@@ -151,7 +151,7 @@ try {
     done(500, 'Could not record payment'); // Stripe retries on 5xx
 }
 
-$host = $_SERVER['HTTP_HOST'] ?? 'businessrunsbetter.com';
+$siteUrl = BRB_SITE_URL;
 brb_mail(
     sprintf('Payment received: %s from %s', brb_money($amount), $name ?: $email),
     implode("\n", [
@@ -162,7 +162,7 @@ brb_mail(
         'Phone: ' . ($phone ?: '-'),
         '',
         $isAudit ? 'Next step: email them to schedule the 90-minute audit.' : '',
-        "Lead: https://$host/leads.php?id=$leadId",
+        "Lead: $siteUrl/leads.php?id=$leadId",
     ]),
     $name,
     $email
@@ -171,7 +171,7 @@ brb_mail(
 brb_notify_phone(
     'Paid ' . brb_money($amount) . ': ' . ($name ?: $email),
     $description,
-    "https://$host/leads.php?id=$leadId",
+    "$siteUrl/leads.php?id=$leadId",
     'high'
 );
 

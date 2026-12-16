@@ -373,6 +373,20 @@ function brb_money(int $cents): string {
     return '$' . number_format($cents / 100, $cents % 100 ? 2 : 0);
 }
 
+/** Canonical site URL for links in emails/push (never trust the request's Host header). */
+const BRB_SITE_URL = 'https://businessrunsbetter.com';
+
+/**
+ * Neutralize spreadsheet formulas in CSV cells (CSV/formula injection). Form input such as
+ * a name of "=HYPERLINK(...)" would otherwise execute when the CSV is opened in Excel/Sheets.
+ */
+function brb_csv_safe($v) {
+    if (is_string($v) && $v !== '' && strpbrk($v[0], "=+-@\t\r") !== false) {
+        return "'" . $v;
+    }
+    return $v;
+}
+
 function h(?string $s): string {
     return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
 }
