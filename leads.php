@@ -234,9 +234,9 @@ if (isset($_GET['export'])) {
     $notes = $db->prepare("SELECT group_concat(created_at || ': ' || body, char(10)) FROM notes WHERE lead_id = ? ORDER BY id");
     foreach ($db->query('SELECT * FROM leads ORDER BY id') as $r) {
         $notes->execute([$r['id']]);
-        fputcsv($out, [$r['id'], $r['created_at'], $r['name'], $r['email'], $r['company'], $r['phone'],
+        fputcsv($out, array_map('brb_csv_safe', [$r['id'], $r['created_at'], $r['name'], $r['email'], $r['company'], $r['phone'],
                        $r['source'], $r['interest'], $r['budget'], BRB_STATUSES[$r['status']] ?? $r['status'],
-                       $r['value_cents'] / 100, $r['paid_cents'] / 100, $r['next_follow_up'], $notes->fetchColumn()]);
+                       $r['value_cents'] / 100, $r['paid_cents'] / 100, $r['next_follow_up'], $notes->fetchColumn()]));
     }
     exit;
 }

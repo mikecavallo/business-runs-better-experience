@@ -99,7 +99,7 @@ if ($fh = @fopen($csv, 'a')) {
     if ($isNew) {
         fputcsv($fh, ['received', 'name', 'email', 'company', 'phone', 'interest', 'budget', 'message', 'ip']);
     }
-    fputcsv($fh, [date('c'), ...array_values($lead), $message, $ip]);
+    fputcsv($fh, array_map('brb_csv_safe', [date('c'), ...array_values($lead), $message, $ip]));
     fclose($fh);
 }
 
@@ -113,7 +113,7 @@ try {
 }
 
 // 3. Email notification.
-$host = $_SERVER['HTTP_HOST'] ?? 'businessrunsbetter.com';
+$siteUrl = BRB_SITE_URL; // not HTTP_HOST: a spoofed Host would plant phishing links in your inbox
 $body = implode("\n", [
     "Name:     {$lead['name']}",
     "Email:    {$lead['email']}",
@@ -125,7 +125,7 @@ $body = implode("\n", [
     $message,
     '',
     '--',
-    $leadId ? "Open in lead tracker: https://$host/leads.php?id=$leadId" : 'Lead tracker save failed; see leads.csv.',
+    $leadId ? "Open in lead tracker: $siteUrl/leads.php?id=$leadId" : 'Lead tracker save failed; see leads.csv.',
 ]);
 brb_mail(
     sprintf('New %s inquiry: %s (%s)', $config['site_name'], $lead['interest'], $lead['name']),
@@ -139,7 +139,7 @@ brb_auto_reply($lead['name'], $lead['email'], $lead['interest']);
 brb_notify_phone(
     'New lead: ' . $lead['name'],
     $lead['interest'] . ($lead['company'] ? ' · ' . $lead['company'] : '') . "\n" . mb_substr($message, 0, 280),
-    $leadId ? "https://$host/leads.php?id=$leadId" : '',
+    $leadId ? "$siteUrl/leads.php?id=$leadId" : '',
     'high'
 );
 
