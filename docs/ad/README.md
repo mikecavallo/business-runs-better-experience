@@ -28,7 +28,7 @@ Key text in every 9:16 file sits inside Meta's safe zone (top 14%, bottom 35% an
 | 15–19 s | Leads answered in seconds, day or night. | The same text, answered in 4 seconds and booked |
 | 19–21 s | A website that rings your phone. | "Call now" tap, then an incoming call |
 | 21–23 s | And AI that clears the busywork. | The notifications get checked off: "All caught up" |
-| 23–30 s | Book a free twenty-minute call at Business Runs Better dot com. | businessrunsbetter.com, 910-524-0056 |
+| 23–30 s | Book a free twenty-minute call at Business Runs Better dot com. | businessrunsbetter.com, 585-259-2426 |
 
 Captions are burned in word by word, because most feed video plays with the sound off.
 
@@ -54,7 +54,7 @@ On Stories, people tap through the cards one by one. In feeds, they swipe. The f
 | 2 | Nobody answered: "Found someone who answered right away." Job lost. | Nobody answered. Job lost. |
 | 3 | The same text, answered in 4 seconds, booked by 9:48 | Answered in 4 seconds. Booked. |
 | 4 | Missed calls, same questions, late quotes, invisible website, mystery ads: each one handled | The busywork, handled |
-| 5 | Book a free 20-minute call, businessrunsbetter.com, 910-524-0056 | Book a free 20-minute call |
+| 5 | Book a free 20-minute call, businessrunsbetter.com, 585-259-2426 | Book a free 20-minute call |
 
 **Description on every card:** Business Runs Better · Leland, NC
 **Button:** Learn More. **URL:** the same link on every card.

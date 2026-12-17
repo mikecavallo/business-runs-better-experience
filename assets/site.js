@@ -19,7 +19,7 @@
     menu.innerHTML = '<button class="close" type="button" aria-label="Close menu">&times;</button>' +
       '<div class="mm-groups"></div>' +
       '<div class="mm-cta"><a class="mm-book" href="#contact" data-book-call>Book a free 20-minute call</a>' +
-      '<a class="mm-phone" href="tel:+19105240056">Or call 910-524-0056</a></div>';
+      '<a class="mm-phone" href="tel:+15852592426">Or call 585-259-2426</a></div>';
     const groups = menu.querySelector('.mm-groups');
     sitemap.querySelectorAll('.sm-group').forEach(g => {
       const group = document.createElement('div');
