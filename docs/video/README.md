@@ -18,7 +18,7 @@ Ray is a made-up roofer. The first 22 seconds are his problems, the turn is the 
 | 37–42 s | New leads get a reply in four seconds. Even at 9:47 at night. | Sarah's roof-leak text, answered and booked while Ray sleeps |
 | 42–46 s | And one dashboard shows him exactly what's working. | Leads, cost per lead, jobs booked. Ads: $1,200 in, 14 leads, 6 jobs |
 | 46–51 s | Ray's still one of the best roofers in town. Now, he's home for dinner. | 5:42 PM, same kitchen, Ray and his kid at the table |
-| 51–60 s | Business Runs Better. Websites, marketing, and AI for local business. Book your free call today. | Logo, "Book your free 20-minute call", businessrunsbetter.com, 910-524-0056 |
+| 51–60 s | Business Runs Better. Websites, marketing, and AI for local business. Book your free call today. | Logo, "Book your free 20-minute call", businessrunsbetter.com, 585-259-2426 |
 
 Captions are burned in, so it works with the sound off. The numbers on Ray's dashboard are illustrative, like Ray. The end card says so: "Ray is made up. His problems aren't."
 
