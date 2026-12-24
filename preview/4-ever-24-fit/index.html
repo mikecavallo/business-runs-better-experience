@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>4 Ever 24 Fit, Leland NC (homepage concept)</title>
+<meta name="description" content="Homepage design concept for 4 Ever 24 Fit, a gym in Leland, North Carolina.">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Unb;font-weight:500 800;src:url(assets/unbounded.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fig;font-weight:400 700;src:url(assets/figtree.woff2) format("woff2");font-display:swap}
+:root{--night:#08202c;--wall:#3a7289;--lime:#c9dc48;--mist:#e3ebee;--gut:clamp(20px,5vw,72px);--sec:clamp(80px,9.5vw,136px);--out:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.125rem/1.5 Fig,system-ui,sans-serif;color:var(--night);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{display:block}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Unb,sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(1.875rem,4vw,3.75rem)}
+.wrap{max-width:1440px;margin-inline:auto;padding-inline:var(--gut)}
+:focus-visible{outline:3px solid var(--night);outline-offset:3px;border-radius:6px}
+.dark :focus-visible{outline-color:#fff}
+.note{background:var(--night);color:#fff;font-size:.8125rem;line-height:1.4;padding:8px var(--gut);text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 28px;border:0;border-radius:28px;background:var(--lime);color:var(--night);font-weight:700;line-height:1.2;text-decoration:none;transition:background-color .2s ease,transform .16s var(--out)}
+.btn:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{background:#dcee62}}
+
+/* the gym, at any hour */
+.hero{position:relative;height:min(980px,calc(100svh - 36px));min-height:700px;color:#fff;background:#24586e;overflow:clip}
+.sky,.sky picture,.sky img{position:absolute;inset:0;width:100%;height:100%}
+.sky img{object-fit:cover;object-position:50% 0}
+.dusk,.night{opacity:0}
+.hero .wrap{position:relative;height:100%}
+.bar{display:flex;align-items:center;gap:36px;padding-block:20px}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.125rem/1 Unb;letter-spacing:-.03em;text-decoration:none;margin-right:auto}
+.brand svg{height:40px;width:auto}
+.bar nav{display:flex;gap:36px}
+.bar nav a,.tel{font-weight:700;text-decoration:none;padding:8px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .25s var(--out)}
+@media(hover:hover){.bar nav a:hover,.tel:hover{background-size:100% 2px}}
+h1{font-size:clamp(2.5rem,7.1vw,6.75rem);line-height:1;letter-spacing:-.045em;margin-top:8px;white-space:nowrap}
+.hero .say{margin-top:16px;font-size:1.25rem;line-height:1.4;font-weight:500}
+.hero .go{position:absolute;left:var(--gut);bottom:40px}
+.clockbox{position:absolute;right:var(--gut);bottom:36px;width:clamp(360px,min(32vw,54vh),470px);aspect-ratio:1}
+.dial{position:absolute;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;border-radius:50%}
+.dial.held{cursor:grabbing}
+.dial>svg{width:100%;height:100%;overflow:visible}
+.dial text{font:700 15px Fig;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.runner{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.runner b{position:absolute;left:50%;top:0;width:18%;aspect-ratio:1;margin:1.5% 0 0 -9%;border-radius:50%;background:var(--night);box-shadow:0 0 0 3px var(--lime);transform-origin:50% 269.4%;display:grid;place-items:center}
+.runner b svg{height:84%;width:auto}.runner b{transition:box-shadow .16s ease}
+.runner b::before,.runner b::after{content:"";position:absolute;top:50%;margin-top:-7px;border:7px solid #0000;transition:opacity .3s ease}.runner b::before{right:100%;margin-right:5px;border-right-color:var(--lime);border-left:0}.runner b::after{left:100%;margin-left:5px;border-left-color:var(--lime);border-right:0}.used .runner b::before,.used .runner b::after{opacity:0}
+.held .runner b{box-shadow:0 0 0 6px var(--lime)}
+.mid{position:absolute;inset:25%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;line-height:1.3}
+.mid strong{font:700 clamp(1.125rem,1.9vw,1.75rem)/1.1 Unb;letter-spacing:-.03em;margin-bottom:8px}
+.mid span{max-width:13ch;text-wrap:balance;font-weight:500}
+.mid .btn{display:none}
+
+/* 168 hours */
+.week{padding-block:var(--sec)}
+.top2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,20rem);gap:20px 48px;align-items:end}.top2 h2{font-size:clamp(1.625rem,3.7vw,3.5rem)}
+.grid{display:grid;grid-template-columns:7.25rem repeat(24,minmax(0,1fr));gap:4px;margin-top:48px}
+.grid span{font-weight:700;font-size:1rem;align-self:center;white-space:nowrap}
+.grid .h{font-size:.875rem;height:24px}
+.grid button{position:relative;border:0;padding:0;height:48px;border-radius:6px;background:var(--mist);transition:background-color .16s ease,transform .16s var(--out)}
+.grid .o{background:#b9d0da}
+.grid button svg{position:absolute;inset:7px 0;height:34px;width:100%;transform:translateY(10px) scale(.7);opacity:0;transition:transform .32s cubic-bezier(.3,1.6,.5,1),opacity .12s ease}
+.grid [aria-pressed=true]{background:var(--night)}
+.grid [aria-pressed=true] svg{transform:none;opacity:1}
+.grid button:active{transform:scale(.92)}
+@media(hover:hover){.grid [aria-pressed=false]:hover{background:var(--lime)}}
+.key{display:flex;gap:12px 32px;flex-wrap:wrap;margin-top:20px;font-size:1rem}.key i{display:inline-block;width:20px;height:20px;border-radius:4px;background:var(--mist);vertical-align:-4px;margin-right:8px}.key .o{background:#b9d0da}
+.plan{display:flex;gap:24px 48px;align-items:center;justify-content:space-between;margin-top:32px;min-height:88px}
+.plan p{font-size:1.25rem;max-width:58ch}
+
+/* the floor */
+.floor{background:var(--wall);color:#fff;padding-block:var(--sec)}
+.floor .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px;row-gap:20px}
+.floor h2{grid-column:1/-1;margin-bottom:28px}
+.floor figure{grid-column:span 7}.floor figure+figure{grid-column:span 5}
+.floor img{width:100%;height:clamp(300px,34vw,500px);object-fit:cover;border-radius:16px}
+.floor figcaption{margin-top:20px;max-width:44ch}.floor h3{font-size:1.5rem;margin-bottom:8px}
+
+/* people and dogs */
+.crew{padding-block:var(--sec)}
+.row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:48px;height:clamp(460px,44vw,640px)}
+.one{position:relative;border:0;padding:0;border-radius:16px;overflow:hidden;background:var(--night);text-align:left;color:#fff;min-width:0;transition:transform .16s var(--out)}
+.row{transition:grid-template-columns .5s var(--out)}
+.one img{position:absolute;left:50%;top:0;height:100%;width:100%;transform:translateX(-50%);object-fit:cover;object-position:var(--p) 0}
+.one::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(#08202c00,#08202cf2 72%)}
+.one .t{position:absolute;z-index:1;left:24px;right:20px;bottom:22px}
+.one h3{font-size:1.25rem}.one[aria-expanded=true] img{object-position:var(--q,var(--p)) 0}
+.one p{font-size:1.0625rem;line-height:1.4;width:21rem;max-width:calc(100vw - 88px);margin-top:10px;display:none}
+.one[aria-expanded=true] p{display:block}.row.used .one[aria-expanded=true] p{animation:in .35s var(--out) .1s both}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(hover:hover){.one[aria-expanded=false]:hover h3{color:var(--lime)}}
+
+.quote{background:var(--lime);padding-block:var(--sec)}
+.quote blockquote{font:700 clamp(1.75rem,4.3vw,4rem)/1.14 Unb;letter-spacing:-.035em;max-width:22ch;text-wrap:balance}
+.quote p{margin-top:28px;font-size:1.25rem}
+
+.join{background:var(--night);color:#fff;padding-block:var(--sec)}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px clamp(40px,8vw,120px)}
+.join address{font-style:normal;margin:28px 0;font-size:1.25rem}
+.join dl{display:grid;grid-template-columns:auto 1fr;gap:6px 28px}.join dt{font-weight:700}.join dd{margin:0}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-content:start}form label{font-weight:700}.w2{grid-column:1/-1}
+input,textarea{display:block;width:100%;margin-top:6px;font:400 1.125rem/1.5 Fig,sans-serif;padding:12px 16px;border:2px solid #0000;border-radius:12px;background:#fff;color:var(--night);resize:none;transition:box-shadow .2s ease}
+input:focus,textarea:focus{outline:0;box-shadow:0 0 0 4px var(--lime)}
+.msg{font-weight:700;color:var(--lime)}
+footer{background:var(--night);color:#fff;border-top:1px solid #ffffff3d;padding-block:32px}footer .wrap{display:flex;gap:12px 40px;flex-wrap:wrap;align-items:center}
+
+@media(max-width:1080px){.bar nav{display:none}}
+@media(min-width:901px) and (max-width:1200px){h1{font-size:6.3vw}.hero .say{margin-top:10px}}
+@media(max-width:900px){.hero{height:760px}.sky img{object-position:42% 0}.clockbox{width:340px}h1{font-size:9.4vw}}
+@media(max-width:600px){.w{display:none}.sky img{object-position:50% 0}
+ .hero{height:auto;min-height:0;aspect-ratio:820/1650;max-height:1100px;width:100%}
+ .bar{padding-block:12px}.brand{font-size:1rem}.brand svg{height:34px}
+ h1{font-size:min(11.6vw,5rem);margin-top:4px;white-space:normal}.hero .say{margin-top:12px;font-size:1rem}
+ .hero .go{display:none}
+ .clockbox{width:min(72vw,440px);right:50%;margin-right:max(-36vw,-220px);bottom:18px}.dial text{font-size:18px}
+ .mid{inset:22%}.mid strong{font-size:1rem;margin-bottom:4px}.mid span{font-size:.9375rem;line-height:1.25}.mid .btn{display:inline-flex;pointer-events:auto;min-height:44px;padding:8px 16px;margin-top:10px;font-size:.9375rem;white-space:nowrap}
+}
+@media(max-width:900px){
+ .note{text-align:left}
+ .top2{grid-template-columns:minmax(0,1fr)}
+ .grid{grid-template:auto repeat(24,28px)/2.75rem repeat(7,minmax(0,1fr));grid-auto-flow:column;margin-top:28px;gap:3px}
+ .grid span{font-size:.875rem}.grid .d{text-align:center;padding-bottom:4px}.grid .d em{display:none}.grid .h{height:auto}
+ .grid button{height:28px;touch-action:manipulation}.grid button svg{inset:2px 0;height:24px}
+ .plan{flex-direction:column;align-items:flex-start}
+ .floor figure,.floor figure+figure{grid-column:1/-1}.floor img{height:auto;aspect-ratio:1.45}.floor figure+figure{margin-top:20px}.floor h2{margin-bottom:8px}
+ .row{display:flex;height:auto;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px calc(var(--gut)*-1) 0;padding:4px var(--gut);scroll-padding-inline:var(--gut);scrollbar-width:none}
+ .row::-webkit-scrollbar{display:none}
+ .one[aria-expanded=true] img{object-position:var(--p) 0}.one{flex:0 0 min(78vw,340px);height:min(116vw,480px);scroll-snap-align:start}.one p{display:block;animation:none!important;width:auto}.one::after{inset:30% 0 0}
+ .join .wrap{grid-template-columns:minmax(0,1fr)}
+}
+.grid em{font-style:normal}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important}}
+#ticks text{transition:opacity .2s}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe85a"/><stop offset=".55" stop-color="#b4cc3e"/><stop offset="1" stop-color="#7fa03a"/></linearGradient>
+<symbol id="fig" viewBox="70 55 420 820"><g fill="url(#lg)"><ellipse cx="242" cy="231" rx="56" ry="70"/><path d="M79 63C100 160 120 300 200 322 235 330 265 320 290 308 350 270 380 190 479 148 390 230 330 320 316 440 312 600 330 740 413 863 340 800 320 735 290 660 275 620 262 590 245 592 225 596 232 640 240 680 255 760 285 810 317 865 230 790 170 640 155 575 135 500 118 420 105 330 92 230 85 140 79 63Z"/></g></symbol></defs></svg>
+<div class="note">Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official 4 Ever 24 Fit website. <a href="https://www.4ever24fit.com/">See the current official site</a></div>
+<main id="top">
+<section class="hero dark" aria-label="The gym at any hour">
+  <div class="sky" id="sky"><picture><source media="(max-width:600px)" srcset="assets/day-m.webp"><img src="assets/day.webp" alt="The cardio room at 4 Ever 24 Fit, with a member running on a treadmill by the windows"></picture><picture class="dusk"><source media="(max-width:600px)" srcset="assets/dusk-m.webp"><img src="assets/dusk.webp" alt=""></picture><picture class="night"><source media="(max-width:600px)" srcset="assets/night-m.webp"><img src="assets/night.webp" alt=""></picture></div>
+  <div class="wrap">
+    <div class="bar"><a class="brand" href="#top"><svg viewBox="0 0 420 820" width="20" height="40" aria-hidden="true"><use href="#fig"/></svg>4 ever 24 fit</a>
+      <nav aria-label="Main"><a href="#week">Your week</a><a href="#floor">The gym</a><a href="#crew">People</a><a href="#join">Visit</a></nav><a class="tel" href="tel:+19103994760">910-399-4760</a></div>
+    <h1>Train at <span id="clock">6:00 am</span></h1>
+    <p class="say">Members get in <span class="w">with a keycard</span> at any hour. Spin the clock.</p>
+    <a class="btn go" href="#join" data-ask>Ask about joining</a>
+    <div class="clockbox"><div class="dial" id="dial" role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="0" aria-valuemax="167.75">
+      <svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="200" fill="#08202c" fill-opacity=".9"/><circle cx="200" cy="200" r="158" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="10"/><path id="arc" fill="none" stroke="#c9dc48" stroke-width="10" stroke-linecap="round"/><g id="ticks"></g></svg>
+      <div class="runner"><b id="run"><svg viewBox="0 0 420 820" id="body" aria-hidden="true"><use href="#fig"/></svg></b></div>
+      </div><div class="mid"><strong id="day"></strong><span id="desk"></span><a class="btn" href="#join" data-ask>Ask to join</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="week" id="week"><div class="wrap"><div class="top2"><h2>Your week has 168&nbsp;hours.<br>So does the gym.</h2><p>Pick the times you'd really go. We'll put them in your message.</p></div>
+  <div class="grid" id="grid" role="group" aria-label="Hours of the week"></div>
+  <div class="key"><span><i class="o"></i>Office open</span><span><i></i>Keycard only</span></div>
+  <div class="plan"><p id="plan" aria-live="polite"></p><button type="button" class="btn" id="planask">Ask about joining</button></div></div></section>
+
+<section class="floor dark" id="floor"><div class="wrap"><h2>What's on the floor</h2>
+  <figure><img src="assets/machines.webp" alt="Life Fitness weight machines in a bright, high-ceilinged room" loading="lazy"><figcaption><h3>Machines</h3><p>All Life Fitness, from the weight machines to the cardio. Cardio machines come with attachable TVs.</p></figcaption></figure>
+  <figure><img src="assets/weights.webp" alt="The free weight room, with racks, plates and mirrors" loading="lazy"><figcaption><h3>Free weights</h3><p>Racks, plates and dumbbells in a room of their own.</p></figcaption></figure></div></section>
+
+<section class="crew" id="crew"><div class="wrap"><h2>The people. And their dogs.</h2><div class="row" id="crewrow"></div></div></section>
+
+<section class="quote"><div class="wrap"><blockquote>“I can’t even picture my life without this fitness journey.”</blockquote><p>A member, four years after joining</p></div></section>
+
+<section class="join dark" id="join"><div class="wrap"><div><h2>Come and look around</h2>
+  <address>477 Olde Waterford Way, Suite 115<br>Leland, NC 28451<br><a href="tel:+19103994760">910-399-4760</a></address>
+  <dl><dt>Members</dt><dd>Any time, every day</dd><dt>Office</dt><dd>Monday to Thursday, 8 am to 7 pm<br>Friday, 8 am to 3 pm<br>Saturday, 9 am to noon</dd></dl></div>
+  <form id="f" novalidate><label>Your name<input autocomplete="name"></label><label>Email<input type="email" autocomplete="email"></label><label class="w2">Message<textarea id="m" rows="5"></textarea></label><div class="w2"><button class="btn">Send message</button></div><p class="msg w2" id="msg" role="status" hidden>This is a design preview. Please contact 4 Ever 24 Fit at 910-399-4760.</p></form></div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 420 820" width="20" height="40" aria-hidden="true"><use href="#fig"/></svg>4 ever 24 fit</a><span>Leland, North Carolina</span></div></footer>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],OFFICE=[null,[8,19],[8,19],[8,19],[8,19],[8,15],[9,12]];
+const hr=h=>{h=((h%24)+24)%24;const m=Math.round(h%1*60);return(Math.floor(h)%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(h<12?' am':' pm')};
+const say=h=>h===12?'noon':hr(h),clockText=h=>{const s=hr(h);return s==='12 pm'?'noon':s==='12 am'?'midnight':s.includes(':')?s:s.replace(' ',':00 ')};
+const ease=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+
+/* clock: `goal` is hours since Sunday midnight, `now` is what is drawn */
+const dial=$('#dial'),run=$('#run'),bod=$('#body'),dusk=$('.dusk'),night=$('.night');let goal=0,now=0,vel=0,raf=0,last=0,lastDay=-1,shown='';
+for(let i=0;i<24;i++){const a=i*15*Math.PI/180,big=i%6===0,r=big?(i%12?98:112):134,x=200+Math.sin(a)*r,y=200-Math.cos(a)*r;$('#ticks').insertAdjacentHTML('beforeend',big?`<text x="${x}" y="${y}">${['12 am','6 am','noon','6 pm'][i/6]}</text>`:`<circle cx="${x}" cy="${y}" r="2.2" fill="#fff" fill-opacity=".6"/>`)}
+const marks=$$('#ticks text');
+const pt=h=>{const a=h*15*Math.PI/180;return`${200+Math.sin(a)*158} ${200-Math.cos(a)*158}`};
+function draw(){const w=((now%168)+168)%168,h=w%24,q=Math.round(w*4)/4%168,d=Math.floor(q/24),t=q%24,o=OFFICE[d];
+ run.style.transform=`rotate(${now*15}deg)`;const lean=Math.max(-24,Math.min(24,vel*2.2));bod.style.transform=`rotate(${-now*15+lean}deg)`;
+ night.style.opacity=h<12?1-ease(5.9,7.3,h):ease(17.7,19.2,h);dusk.style.opacity=h<12?1-ease(7.1,8.6,h):ease(15.9,17.6,h);
+ marks.forEach((m,i)=>m.style.opacity=Math.abs((h-i*6+36)%24-12)<1.3?0:1);
+ const k=d+'|'+t;if(k===shown)return;shown=k;$('#clock').textContent=clockText(t);
+ $('#day').textContent=DAYS[d];const open=o&&t>=o[0]&&t<o[1];$('#desk').textContent=open?`Office open until ${say(o[1]).replace(' ','\u00a0')}`:'Office closed, keycard only';
+ if(d!==lastDay){lastDay=d;$('#arc').setAttribute('d',o?`M${pt(o[0])}A158 158 0 0 1 ${pt(o[1])}`:'')}
+ dial.setAttribute('aria-valuenow',q);dial.setAttribute('aria-valuetext',`${DAYS[d]} ${clockText(t)}`)}
+function step(n){const dt=Math.min(.032,(n-last)/1000||.016);last=n;const stiff=held?420:120,damp=held?38:22;vel+=((goal-now)*stiff-vel*damp)*dt;now+=vel*dt;if(!held&&Math.abs(goal-now)<.002&&Math.abs(vel)<.01){now=goal;vel=0;raf=0;draw();return}draw();raf=requestAnimationFrame(step)}
+const go=(g,snap)=>{goal=g;if(still||snap){now=g;vel=0;draw()}else if(!raf){last=performance.now();raf=requestAnimationFrame(step)}};
+let held=false;const at=e=>{const r=dial.getBoundingClientRect();return((Math.atan2(e.clientX-r.left-r.width/2,r.top+r.height/2-e.clientY)*12/Math.PI)+24)%24};
+const near=h=>{let d=(h-goal%24)%24;if(d>12)d-=24;if(d<-12)d+=24;return goal+d};
+dial.onpointerdown=e=>{if(e.target.closest('a')||held)return;const r=dial.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,R=Math.hypot(x,y)/r.width;if(R>.52||R<.24)return;held=true;dial.classList.add('held','used');dial.setPointerCapture(e.pointerId);go(near(at(e)))};
+dial.onpointermove=e=>held&&go(near(at(e)));
+dial.onpointerup=dial.onpointercancel=()=>{if(!held)return;held=false;dial.classList.remove('held');go(Math.round(goal*4)/4)};
+dial.onkeydown=e=>{const s={ArrowRight:.5,ArrowUp:.5,ArrowLeft:-.5,ArrowDown:-.5,PageUp:6,PageDown:-6}[e.key];if(!s||e.target!==dial)return;e.preventDefault();dial.classList.add('used');cancelAnimationFrame(raf);raf=0;go(Math.round((goal+s)*4)/4,true)};
+/* opens at the real time in Leland, arriving there from a few hours earlier */
+{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'long',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));const w=DAYS.indexOf(p.weekday)*24+ +p.hour+Math.round(p.minute/15)/4+168;go(still?w:w-7,true);if(!still)setTimeout(()=>held||dial.classList.contains('used')||go(w),500)}
+
+/* the 168 hours */
+const grid=$('#grid'),ORDER=[1,2,3,4,5,6,0],picks=new Set(),short=h=>(h%12||12)+(h<12?'am':'pm');
+{let H='<span class="h"></span>';for(let h=0;h<24;h++)H+=`<span class="h">${h%3?'':short(h)}</span>`;ORDER.forEach((d,r)=>{H+=`<span class="d">${DAYS[d].slice(0,3)}<em>${DAYS[d].slice(3)}</em></span>`;for(let h=0;h<24;h++){const o=OFFICE[d];H+=`<button type="button" data-r="${r}" data-h="${h}" tabindex="-1" aria-pressed="false" class="${o&&h>=o[0]&&h<o[1]?'o':''}" aria-label="${DAYS[d]} ${hr(h)}"><svg viewBox="0 0 420 820" aria-hidden="true"><use href="#fig"/></svg></button>`}});grid.innerHTML=H}
+const cell=(r,h)=>$(`[data-r="${r}"][data-h="${h}"]`,grid);cell(0,6).tabIndex=0;
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+const times=()=>[...picks].sort((a,b)=>a-b).map(k=>`${DAYS[ORDER[Math.floor(k/24)]]} at ${say(k%24)}`);
+function tell(){const n=picks.size,late=[...picks].filter(k=>!cell(Math.floor(k/24),k%24).classList.contains('o')).length;$('#plan').textContent=!n?'Nothing picked yet. Tap any hour.':n>6?`${n} hours a week.`+(late?` ${late} of them with your keycard, while the office is closed.`:''):`${list(times())}.`+(late?late===n?' Your keycard covers it.':` Your keycard covers the times when the office is closed.`:'')}
+function set(b,on){const k=b.dataset.r*24+ +b.dataset.h;on?picks.add(k):picks.delete(k);b.setAttribute('aria-pressed',on);tell()}
+let paint=null;grid.onpointerdown=e=>{const b=e.target.closest('button');if(!b||e.pointerType!=='mouse')return;paint=b.getAttribute('aria-pressed')!=='true';set(b,paint)};
+grid.onpointerover=e=>{const b=e.target.closest('button');if(paint!==null&&b)set(b,paint)};addEventListener('pointerup',()=>paint=null);
+grid.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(e.pointerType==='mouse')return;set(b,b.getAttribute('aria-pressed')!=='true')};
+grid.onkeydown=e=>{const b=e.target.closest('button'),m={ArrowRight:[0,1],ArrowLeft:[0,-1],ArrowDown:[1,0],ArrowUp:[-1,0]}[e.key];if(!b||!m)return;e.preventDefault();const v=innerWidth<=900?[m[1],m[0]]:m,n=cell((+b.dataset.r+v[0]+7)%7,(+b.dataset.h+v[1]+24)%24);b.tabIndex=-1;n.tabIndex=0;n.focus()};tell();
+
+/* people */
+const CREW=[['sandra','Sandra Wall','Owner. Sandra has a degree in exercise science, has been a personal trainer since 2006, and opened this gym in November 2011.','50%'],['luna','Luna','Gym mascot. A Boston Terrier born in January 2020, full of energy and looking for attention.','55%'],['harry','Harry Grossman','ACE certified personal trainer and group instructor. Also certified in TRX, spin, kettlebell and triathlon fitness.','78%'],['richie','Richie Sanfilippo','Moved to Leland in 2022. Into sports, fitness and staying active since the teenage years.','50%'],['axel','Acacia Dixon','First joined in 2012, after growing up in Brunswick County. Most spare time goes to spoiling Axel, an Australian Cattle Dog.','16%','44%']];
+const cr=$('#crewrow'),wide=matchMedia('(min-width:901px)');cr.innerHTML=CREW.map((c,i)=>`<button type="button" class="one" style="--p:${c[3]};--q:${c[4]||c[3]}" aria-expanded="${!i}"><img src="assets/${c[0]}.webp" alt=""><span class="t"><h3>${c[1]}</h3><p>${c[2]}</p></span></button>`).join('');
+const show=i=>{$$('.one',cr).forEach((b,j)=>b.setAttribute('aria-expanded',i===j));cr.style.gridTemplateColumns=CREW.map((_,j)=>j===i?'minmax(0,2.7fr)':'minmax(0,1fr)').join(' ')};
+$$('.one',cr).forEach((b,i)=>b.onclick=()=>wide.matches?(cr.classList.add('used'),show(i)):b.scrollIntoView({behavior:still?'auto':'smooth',inline:'start',block:'nearest'}));show(0);
+
+/* form: a preview only */
+function write(t){$('#m').value=t;$('#f').scrollIntoView({block:'center'});$('#f input').focus({preventScroll:true})}
+$$('[data-ask]').forEach(a=>a.onclick=e=>{e.preventDefault();write("I'd like to ask about joining.")});
+$('#planask').onclick=()=>write("I'd like to ask about joining."+(picks.size?` I'd train ${list(times())}.`:''));
+$('#f').onsubmit=e=>{e.preventDefault();$('#msg').hidden=false};
+</script>
+</body>
+</html>
