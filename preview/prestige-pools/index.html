@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Prestige Pools of Wilmington: homepage concept</title>
+<link rel="icon" href="assets/logo.webp">
+<link rel="preload" href="assets/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="bar"><span>Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official Prestige Pools of Wilmington website.</span> <a href="https://www.prestigepoolsofwilmington.com/">See their current site</a></div>
+<header class="top">
+  <a class="logo" href="#home"><img src="assets/logo.webp" width="540" height="157" alt="Prestige Pools of Wilmington, Monkey Junction"></a>
+  <nav aria-label="Main"><a href="#pools">Pools</a><a href="#build">How it's built</a><a href="#about">About</a></nav>
+  <a class="call" href="tel:+19105092370">910-509-2370</a>
+</header>
+<main>
+<section class="hero" id="home" data-light="violet">
+  <div class="stage" id="stage">
+    <img src="assets/hero.webp" width="1280" height="816" alt="A lit freeform pool and raised stone spa at sunset, with palms and Adirondack chairs" fetchpriority="high">
+    <canvas id="water" tabindex="0" role="button" aria-label="Pool water. Press Enter to make a ripple."></canvas>
+    <p class="cue" id="cue" aria-hidden="true">Touch the water</p>
+  </div>
+  <div class="say"><h1>The sun goes down. <span>The pool comes on.</span></h1></div>
+  <div class="dock">
+    <div class="lights" role="radiogroup" aria-label="Pool light">
+      <button role="radio" data-l="violet" aria-checked="true"><i></i>Violet</button>
+      <button role="radio" data-l="blue" aria-checked="false"><i></i>Blue</button>
+      <button role="radio" data-l="sea" aria-checked="false"><i></i>Green</button>
+      <button role="radio" data-l="white" aria-checked="false"><i></i>White</button>
+      <button role="radio" data-l="red" aria-checked="false"><i></i>Red</button>
+      <button role="radio" data-l="off" aria-checked="false"><i></i>Off</button>
+    </div>
+    <div class="go"><p>Prestige Pools has been building pools around Wilmington since 1999.</p><a class="btn" href="#visit">Plan your pool</a><a class="btn ghost only-m" href="tel:+19105092370">Call 910-509-2370</a></div>
+  </div>
+</section>
+
+<section class="night">
+  <div class="wrap">
+    <div class="head"><h2>One pool, three colors</h2><p>Same pool, same camera angle. Only the light changed.</p></div>
+    <div class="trio">
+      <figure><img loading="lazy" src="assets/l-white.webp" width="1280" height="560" alt="Freeform pool from above at night, lit white"><figcaption>White</figcaption></figure>
+      <figure><img loading="lazy" src="assets/l-blue.webp" width="1280" height="560" alt="The same pool lit deep blue"><figcaption>Blue</figcaption></figure>
+      <figure><img loading="lazy" src="assets/l-red.webp" width="1280" height="560" alt="The same pool lit red"><figcaption>Red</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="pools" id="pools">
+  <div class="wrap">
+    <div class="head"><h2>Which one is yours?</h2><p>Pick a shape. Every photo is a pool we built.</p></div>
+    <div class="view" id="view"></div>
+    <div class="shapes" id="shapes" role="radiogroup" aria-label="Pool shape"></div>
+  </div>
+</section>
+
+<section class="build" id="build">
+  <div class="wrap">
+    <h2>Eight steps to your first swim</h2>
+    <div class="cut" id="cut" data-step="1">
+      <svg viewBox="0 -90 1200 530" aria-hidden="true">
+        <defs>
+          <path id="shell" d="M300 112V236q0 28 28 31l170 14q22 2 40 14l128 72q18 10 40 10H862q38 0 38-38V112Z"/>
+          <path id="hole" d="M262 104V250q0 44 46 48l170 14q20 2 36 12l122 72q22 12 46 12H874q64 0 64-64V104Z"/>
+          <path id="holeo" d="M262 104V250q0 44 46 48l170 14q20 2 36 12l122 72q22 12 46 12H874q64 0 64-64V104"/>
+          <clipPath id="in"><use href="#shell"/></clipPath><clipPath id="ho"><use href="#hole"/></clipPath>
+          <linearGradient id="dk" x2="0" y2="1"><stop stop-color="#33251a"/><stop offset="1" stop-color="#6b4f35"/></linearGradient>
+          <linearGradient id="gc" x2="0" y2="1"><stop stop-color="#8fb7d3"/><stop offset="1" stop-color="#d5e8f4"/></linearGradient>
+          <linearGradient id="cn" x2="0" y2="1"><stop stop-color="#eef0f1"/><stop offset=".3" stop-color="#cfd3d5"/><stop offset="1" stop-color="#a9adaf"/></linearGradient>
+          <linearGradient id="tk"><stop stop-color="#1f2a3b"/><stop offset=".35" stop-color="#5c6b82"/><stop offset="1" stop-color="#222d40"/></linearGradient>
+          <radialGradient id="gl" cx=".97" cy=".36" r="1.05"><stop offset="0" stop-color="#fff"/><stop offset=".1" stop-color="#c9b8ff" stop-opacity=".95"/><stop offset=".55" stop-color="#6a4dff" stop-opacity=".75"/><stop offset="1" stop-color="#2a20c8" stop-opacity=".6"/></radialGradient>
+        </defs>
+        <image href="assets/yard.webp" y="-163" width="1200" height="281"/>
+        <image href="assets/soil.webp" y="112" width="1200" height="345" preserveAspectRatio="none"/>
+        <image href="assets/turf.webp" y="88" width="1200" height="34.5"/>
+        <rect class="nite" y="-170" width="1200" height="640"/>
+        <g transform="translate(-60)">
+        <g class="dig"><use href="#hole" fill="url(#dk)"/></g>
+        <use class="bed" href="#holeo"/>
+        <g class="fill" clip-path="url(#ho)"><image href="assets/soil.webp" x="40" y="130" width="1200" height="345" preserveAspectRatio="none"/><rect class="nite" y="90" width="1200" height="400"/><use href="#holeo" class="seam"/></g>
+        <g class="marks"><path d="M262 84Q431 92 600 84T938 84"/><path class="stake" d="M262 62v50M600 62v50M938 62v50"/></g>
+        <g class="pipe"><path class="ps" d="M900 178H1004V98" pathLength="1"/><path class="ps" d="M790 377V396H1030V98" pathLength="1"/><path d="M900 176H1002V98" pathLength="1"/><path d="M788 377V394H1028V98" pathLength="1"/></g>
+        <g class="pool"><use href="#shell" fill="url(#gc)"/><path class="lip" d="M284 112H300V236q0 28 28 31l170 14q22 2 40 14l128 72q18 10 40 10H862q38 0 38-38V112H916"/></g>
+        <g clip-path="url(#in)"><g class="wet"><image href="assets/water.webp" x="290" y="132" width="620" height="567" preserveAspectRatio="xMidYMid slice"/><rect x="290" y="132" width="620" height="3" fill="#fff" opacity=".7"/></g><rect class="glow" x="300" y="135" width="600" height="250" fill="url(#gl)"/></g>
+        <circle class="lampf" cx="892" cy="224" r="9"/>
+        <g class="kit"><rect x="976" y="96" width="196" height="15" rx="2" fill="url(#cn)"/><g fill="url(#tk)"><path d="M986 96V48q0-22 25-22t25 22v48Z"/><rect x="1050" y="66" width="38" height="30" rx="7"/><rect x="1084" y="74" width="32" height="22" rx="4"/><rect x="1126" y="36" width="36" height="60" rx="4"/></g><path class="band" d="M986 58h50M1011 26v-7M1036 44h22q8 0 8 8v14M1132 50h24M1132 58h24M1132 66h24"/></g>
+        <g class="deck"><rect x="126" y="97" width="180" height="19" rx="3"/><rect x="894" y="97" width="76" height="19" rx="3"/></g>
+        </g>
+      </svg>
+    </div>
+    <div class="steps">
+      <p class="now" id="now" aria-live="polite"></p>
+      <div class="track" id="track" role="radiogroup" aria-label="Installation step"></div>
+      <button class="btn" id="next">Next step</button>
+    </div>
+    <p class="fine">Lifetime warranty on the structure of the pool and 20 years on the surface, on Latham fiberglass pools.</p>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <img class="aerial" loading="lazy" src="assets/aerial.webp" width="1280" height="606" alt="Aerial view of a white house with a rectangular pool and spa in the backyard">
+  <div class="wrap">
+    <div class="who"><h2>Our trucks, our excavators, our crews</h2>
+    <p>Shane Kosnik has been building pools since 1991 and started Prestige Pools here in 1999. Shane and Darlene own the company, and the company owns its equipment, which makes builds easier to schedule. The in-house crews have been with us for over 12 years.</p></div>
+    <blockquote><p>They were there to start when he told me they would, and they were actually done ahead of schedule.</p><footer>Lee, Google review</footer></blockquote>
+    <p class="lic">North Carolina General and Electrical Contractors Licenses. Certified Pool Operator. Leaktronics certified leak detection. Member of the Better Business Bureau and the Wilmington Chamber of Commerce.</p>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <img class="dusk" loading="lazy" src="assets/dock.webp" width="1280" height="650" alt="A blue-lit pool beside the water at dusk, with a lit dock beyond">
+  <div class="wrap">
+    <div class="where"><h2>Come by Monkey Junction</h2>
+      <a class="tel" href="tel:+19105092370">910-509-2370</a>
+      <address>5307 South College Rd<br>Wilmington, NC 28412</address>
+      <p>Monday to Friday, 8 to 5<br>Saturday, 10 to 2</p></div>
+    <form id="form" novalidate>
+      <h3>Tell us about your yard</h3>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Phone or email<input name="reach" autocomplete="tel" required></label>
+      <fieldset><legend>I'm thinking about</legend><div class="picks" id="picks"></div></fieldset>
+      <label>Anything else<textarea name="more" rows="3"></textarea></label>
+      <button class="btn">Request a consultation</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="end"><div class="wrap"><p>Prestige Pools of Wilmington, NC</p><p>Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a></p></div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
