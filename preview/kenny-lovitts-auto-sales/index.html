@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kenny Lovitt's Auto Sales, Wilmington NC (homepage concept)</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="Homepage concept for Kenny Lovitt's Auto Sales, buy here pay here cars on Carolina Beach Road in Wilmington, NC.">
+<link rel="preload" href="assets/asap-i.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Asap;src:url(assets/asap.woff2) format("woff2");font-weight:100 900;font-stretch:75% 125%;font-style:normal;font-display:swap}
+@font-face{font-family:Asap;src:url(assets/asap-i.woff2) format("woff2");font-weight:100 900;font-stretch:75% 125%;font-style:italic;font-display:swap}
+:root{--y:#F9B91A;--lamp:#FFE7A6;--red:#C8141B;--redd:#A50F15;--navy:#20263A;--mid:#4B5268;--grey:#E9EAEC;--w:#fff;--out:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1);--g:max(80px,calc((100vw - 1280px)/2))}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.5 Asap,sans-serif;overflow-wrap:break-word;color:var(--navy);background:#fff;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}a{color:inherit}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}.dark :focus-visible,.dark:focus-visible{outline-color:var(--y)}
+.wrap{padding-inline:var(--g)}
+h1,h2,.d{font-style:italic;font-weight:850;font-stretch:78%;line-height:.94;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(40px,5vw,72px)}
+.sec{padding-block:112px}.lead{font-size:20px;color:var(--mid);max-width:54ch;margin-top:20px;text-wrap:pretty}.dark .lead{color:#C9CDDA}
+.dark{background:var(--navy);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border:0;border-radius:6px;font-weight:700;font-size:18px;text-decoration:none;white-space:nowrap;transition:transform .16s var(--out),background-color .2s ease,color .2s ease,box-shadow .2s ease}
+.btn:active{transform:scale(.97)}
+.navy{background:var(--navy);color:#fff}.yel{background:var(--y);color:var(--navy)}.line{background:transparent;box-shadow:inset 0 0 0 2px var(--navy)}.dark .line{box-shadow:inset 0 0 0 2px #fff}
+@media(hover:hover){.navy:hover{background:#343C57}.yel:hover{background:#FFCB45}.line:hover{background:rgba(32,38,58,.1)}.dark .line:hover{background:rgba(255,255,255,.14)}}
+/* bar + header */
+.bar{background:#fff;font-size:14px;line-height:20px;padding-block:10px}.bar a{font-weight:600}
+header{background:var(--navy);color:#fff}header .wrap{display:flex;align-items:center;height:76px;gap:32px}header img{width:158px;height:auto}
+nav{display:flex;gap:28px;margin-left:auto;font-weight:600;font-size:17px}nav a{text-decoration:none;padding:12px 0;box-shadow:inset 0 -2px 0 transparent;transition:box-shadow .2s ease}@media(hover:hover){nav a:hover{box-shadow:inset 0 -2px 0 var(--y)}}
+header .btn{min-height:46px;padding:0 18px;font-size:17px}
+/* hero */
+.hero{background:var(--y);position:relative;overflow:hidden}
+.dial{--w0:min(1280px,calc(100vw - 160px),max(780px,calc((100svh - 350px)/.367)));container-type:inline-size;position:relative;width:var(--w0);margin-inline:auto;min-height:max(calc(var(--w0)*.5614),calc(var(--w0)*.367 + 250px));margin-top:28px}
+.dial>svg{position:absolute;inset:0;width:100%;height:auto;overflow:visible}
+.b{cursor:pointer;outline:0}.b path{fill:var(--lamp);transition:fill .32s var(--out),stroke .2s ease,transform .32s var(--out);transform-box:fill-box;transform-origin:center;stroke:transparent;stroke-width:1.1;stroke-linejoin:round}
+.b text{font:italic 850 11px Asap;font-stretch:78%;fill:var(--navy);text-anchor:middle;dominant-baseline:central;transition:fill .3s ease;pointer-events:none}
+.b.on path{fill:var(--red)}.b.on text{fill:#fff}.b.cur path{stroke:var(--navy)}.b.no path{fill:var(--y);stroke:var(--navy);stroke-width:.7}.b.no.cur path{stroke-width:1.1}
+.b.theirs path{fill:var(--navy)}.b.theirs text{fill:#fff}.b .hit{fill:transparent!important;stroke:transparent!important;stroke-width:10}
+.b:focus-visible path:not(.hit){stroke:var(--navy);stroke-width:2.2}.b:active path:not(.hit){transform:scale(.97)}
+@media(hover:hover){.b:hover path:not(.hit){stroke:var(--navy)}}
+.b.t1 text{fill:var(--navy)}
+.dial.test .b path{transition-duration:.12s}
+h1{position:absolute;left:0;top:17.8cqw;font-size:9.9cqw;line-height:.86}
+.ask{position:absolute;left:0;top:36.7cqw;width:47cqw}
+.ask .n{font-weight:600;font-size:17px;line-height:24px}
+.ask h2{font-size:clamp(26px,2.75cqw,36px);line-height:1.05;font-stretch:84%;font-weight:800;letter-spacing:-.005em;margin-top:2px;min-height:1.05em}
+.ask .t{font-size:17px;line-height:24px;margin-top:8px;min-height:48px;max-width:58ch;text-wrap:pretty}
+.ask .a{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}.ask .in{transition:opacity .16s ease,transform .24s var(--out)}.ask.sw .in{opacity:0;transform:translateX(10px)}
+.car{position:absolute;left:47.6cqw;bottom:-7.4cqw;width:37cqw;pointer-events:none}
+.tiny{font-size:14px;line-height:20px;margin-top:10px}
+/* list */
+.lst{display:grid;grid-template-columns:repeat(12,1fr);column-gap:32px}.lst .hd{grid-column:1/5}.lst ol{grid-column:5/13;list-style:none;padding:0}
+.lst .hd{align-self:start;position:sticky;top:48px}.hd .btn{margin-top:28px}.hd .c{min-height:24px;margin-top:12px;font-size:16px;color:var(--mid)}
+.lst li{display:grid;grid-template-columns:56px 1fr auto;column-gap:16px;padding:22px 0;border-top:2px solid var(--grey);align-items:start}.lst li:last-child{border-bottom:2px solid var(--grey)}
+.lst .k{width:44px;height:36px;display:grid;place-items:center;font-size:22px;line-height:1;background:var(--grey);clip-path:polygon(14% 0,100% 0,86% 100%,0 100%);transition:background-color .3s ease,color .3s ease}.on>.k{background:var(--red);color:#fff}.theirs>.k{background:var(--navy);color:#fff}
+.lst h3{font-size:22px;line-height:1.3;font-weight:750}.lst li p{color:var(--mid);max-width:56ch;margin-top:4px;font-size:17px;text-wrap:pretty}
+.sw2{display:flex;background:var(--grey);border-radius:6px;padding:4px}.sw2 button{border:0;background:transparent;min-height:44px;padding:0 14px;border-radius:4px;font-size:16px;font-weight:650;color:#434A5F;transition:background-color .2s ease,color .2s ease,transform .16s var(--out)}.sw2 button:active{transform:scale(.97)}
+.sw2 .y[aria-pressed=true]{background:var(--red);color:#fff}.sw2 .x[aria-pressed=true]{background:#fff;color:var(--navy)}
+.who{font-weight:650;font-size:16px;padding-top:4px;color:var(--mid)}
+/* glass */
+.gl{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 24px;margin-top:56px;list-style:none;padding:0}
+.gl button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left}.gl .p{overflow:hidden;border-radius:6px;aspect-ratio:2.2;background:#343C57;display:block}
+.gl img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--out)}@media(hover:hover){.gl button:hover img{transform:scale(1.045)}}.gl button:active img{transform:scale(.985)}
+.glass .m{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-weight:700;font-size:19px;line-height:26px}.glass .s{color:#C9CDDA;font-size:16px;line-height:24px;display:block}
+.np{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 24px;margin-top:16px;list-style:none;padding:0}.glass .np .m{margin-top:0}.nh{margin-top:56px;padding-top:28px;border-top:2px solid #3A4260;font-weight:700;font-size:19px}.more{margin-top:32px;color:#C9CDDA;font-size:16px}
+/* dialog */
+dialog{border:0;padding:0;margin:auto;width:min(1180px,calc(100vw - 64px));max-height:calc(100dvh - 48px);background:#fff;color:var(--navy);border-radius:8px;overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:rgba(16,19,30,.82)}
+.dl{display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:560px}.ph{background:var(--navy);display:grid;place-items:center;height:min(690px,calc(100dvh - 48px));position:relative;overflow:hidden;touch-action:pan-y}
+.ph img{width:100%;height:100%;object-fit:contain}
+.inf{padding:28px;display:flex;flex-direction:column}.inf h3{font-size:36px;line-height:1;margin-top:16px}.inf .pr{font-size:30px;font-weight:800;margin-top:16px;line-height:1.1}.inf .f{font-size:14px;line-height:20px;color:var(--mid);margin-top:6px}.inf .mi{margin-top:14px}
+.th{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:20px}.th button{border:0;padding:0;border-radius:4px;overflow:hidden;aspect-ratio:1.25;background:var(--grey);box-shadow:0 0 0 0 var(--red);transition:box-shadow .2s ease}.th img{width:100%;height:100%;object-fit:cover}.th [aria-current=true]{box-shadow:0 0 0 3px var(--red)}
+.top{display:flex;justify-content:space-between;align-items:center;margin:-8px -8px 0 0;font-size:16px;color:var(--mid)}.ic{width:48px;height:48px;border:0;border-radius:6px;background:transparent;display:grid;place-items:center;transition:background-color .2s ease,transform .16s var(--out)}.ic:active{transform:scale(.94)}@media(hover:hover){.ic:hover{background:var(--grey)}}.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.act{margin-top:auto;padding-top:24px;display:grid;gap:10px}.nx{display:flex;gap:10px}.nx .btn{flex:1;padding:0 12px}
+/* lot */
+.lot{display:grid;grid-template-columns:repeat(12,1fr);column-gap:32px;align-items:end;row-gap:48px}.lot .a{grid-column:1/9}.lot .b2{grid-column:9/13}.lot img{width:100%;height:100%;object-fit:cover;border-radius:6px}.lot .a img{aspect-ratio:1.62;object-position:50% 72%}.lot .b2{align-self:stretch;position:relative}.lot .b2 img{position:absolute;inset:0;object-position:50% 0}
+.lot .h{grid-column:1/8}.lot .i{grid-column:9/13;font-size:18px}.lot .i p+p{margin-top:12px}.lot .i b{font-weight:700}
+/* words */
+.words{background:var(--grey)}.words .g{display:grid;grid-template-columns:repeat(12,1fr);column-gap:32px;row-gap:48px}.words blockquote:first-child{grid-column:1/9}.words blockquote:last-child{grid-column:9/13;align-self:end}.words .d{font-size:clamp(34px,4.1vw,58px);line-height:1}.words cite{display:block;font-style:normal;margin-top:20px;color:var(--mid);font-size:17px}.words p{font-size:20px}
+/* form */
+.fm{background:var(--y)}.fm .g{display:grid;grid-template-columns:repeat(12,1fr);column-gap:32px}.fm .l{grid-column:1/6}.fm form{grid-column:7/13;display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}.fm .lead{color:var(--navy)}.fm .tel{display:inline-block;margin-top:28px;font-size:clamp(38px,4vw,54px);text-decoration:none;white-space:nowrap}
+input,textarea{font-weight:400}label{font-weight:650;font-size:16px;display:block}input,textarea{display:block;width:100%;margin-top:6px;border:2px solid var(--navy);border-radius:6px;background:#fff;padding:12px 14px;min-height:52px;font-size:17px}textarea{min-height:150px;resize:vertical;field-sizing:content}.full{grid-column:1/-1}.note{min-height:26px;font-weight:650}
+footer{padding-block:48px;font-size:16px;color:#C9CDDA}footer .wrap{display:flex;gap:32px;justify-content:space-between;align-items:center;flex-wrap:wrap}footer img{width:170px}footer a{color:#fff}
+@media(max-width:1100px){:root{--g:40px}nav{display:none}header .btn{margin-left:auto}.dial{--w0:calc(100vw - 80px)}.lst .hd,.lst ol{grid-column:1/-1}.lst .hd{position:static}.lst ol{margin-top:40px}.gl{grid-template-columns:1fr 1fr}.dl{grid-template-columns:1fr}.dl{min-height:0}.ph{height:auto;aspect-ratio:1.33}.inf{padding:16px 20px 20px}.act{margin-top:0}.fm .l,.fm form{grid-column:1/-1}.fm form{margin-top:40px}.words blockquote:first-child,.words blockquote:last-child,.lot .h,.lot .i{grid-column:1/-1}}
+@media(max-width:1100px) and (min-width:761px){.ask{width:46cqw}.dial{min-height:calc(var(--w0)*.367 + 290px)}}
+@media(max-width:760px){:root{--g:20px}body{font-size:17px}.sec{padding-block:72px}.lead{font-size:18px;margin-top:16px}.bar{font-size:13px;line-height:18px;padding-block:7px}header .wrap{height:58px;gap:12px}header img{width:118px}header .btn{min-height:44px;padding:0 14px;font-size:16px}
+.dial{--w0:calc(100vw - 40px);min-height:0;margin-top:16px;padding-top:0;display:flex;flex-direction:column}.dial>svg{position:relative;order:0}h1{top:20cqw;font-size:14cqw;line-height:.88}
+.ask{position:relative;top:auto;width:auto;margin-top:10px}.ask .n{font-size:16px;line-height:22px}.ask .in{min-height:132px}.ask h2{font-size:27px;min-height:0}.ask .t{font-size:16px;line-height:22px;min-height:0;margin-top:6px}.ask .a{margin-top:14px;flex-wrap:nowrap}.ask .a .btn{flex:1;padding:0 12px;font-size:17px}.tiny{font-size:13px;line-height:18px}
+.car{position:relative;left:auto;bottom:auto;width:84cqw;margin:20px auto -20cqw}
+.lst li{grid-template-columns:44px 1fr;column-gap:14px;padding:20px 0}.lst .k{width:40px;height:32px;font-size:20px}.lst h3{font-size:20px}.sw2,.who{grid-column:2;justify-self:start;margin-top:12px}
+.gl{gap:24px 12px;margin-top:36px}.gl li:first-child{grid-column:1/-1}.np{grid-template-columns:1fr;gap:14px}.nh{margin-top:40px}.glass .m{display:block;font-size:16px;line-height:21px;margin-top:8px}.glass .m span{display:block}.glass .s{font-size:14px;line-height:20px}
+dialog{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;border-radius:0}.dl{height:100%;grid-template-rows:auto 1fr}.ph{aspect-ratio:auto;height:max(180px,calc(100dvh - 420px))}.inf h3{font-size:28px;margin-top:0}.inf .pr{font-size:26px;margin-top:8px}.top{margin-top:-10px}.inf .mi{margin-top:6px}.th{margin-top:12px;grid-template-columns:repeat(5,56px)}.act{margin-top:auto;padding-top:14px}
+.lst,.lot,.words .g,.fm .g{column-gap:0}.lot .a,.lot .b2{grid-column:1/-1}.lot{row-gap:24px}.lot .b2 img{position:static;aspect-ratio:1;object-position:50% 0}.fm form{grid-template-columns:1fr}.words .g{row-gap:36px}}
+@media(max-width:760px) and (max-height:700px){.dial{margin-top:10px}.ask h2{font-size:25px}.ask .in{min-height:126px}.car{margin-top:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation:none!important}}
+</style></head><body>
+<div class="bar"><div class="wrap">Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official Kenny Lovitt's Auto Sales website. <a href="https://kennylovittsautosales.com/">Current official site</a></div></div>
+<header class="dark"><div class="wrap"><a href="#top" aria-label="Kenny Lovitt's Auto Sales, top of page"><img src="assets/logo.webp" width="565" height="189" alt="Kenny Lovitt's Auto Sales"></a>
+<nav aria-label="Main"><a href="#bring">What to bring</a><a href="#glass">Cars</a><a href="#lot">The lot</a><a href="#ask">Contact</a></nav><a class="btn yel" href="tel:+19107625240">(910) 762-5240</a></div></header>
+<main id="top">
+<section class="hero" aria-label="On-lot financing check"><div class="dial" id="dial">
+<svg viewBox="198 14 342 176" role="group" aria-label="Eight requirements for on-lot financing. Seven are yours, the eighth is the finance company's." id="svg"></svg>
+<h1>Buy here.<br>Pay here.</h1>
+<div class="ask" id="q"><div class="in" aria-live="polite"><p class="n" id="qn"></p><h2 id="qh"></h2><p class="t" id="qt"></p></div><div class="a" id="qa"></div><p class="tiny">A checklist, not a credit application. Nothing is saved.</p></div>
+<img class="car" src="assets/miata.webp" width="591" height="494" alt="Red 1990 Mazda Miata from the lot with its price sticker and handwritten notes on the windshield" fetchpriority="high">
+</div></section>
+<section class="sec" id="bring"><div class="wrap lst"><div class="hd"><h2>Eight bars. Eight things.</h2><p class="lead">Seven are yours to bring. The last one is decided at the lot.</p><button class="btn navy" id="copy">Copy my list</button><p class="c" id="cp" role="status"></p></div><ol id="list"></ol></div></section>
+<section class="sec dark glass" id="glass"><div class="wrap"><h2>Read the windshield.</h2><p class="lead">We buy from local auction companies, so new inventory arrives daily. The year, the price and what's good about it go right on the glass. Tap one to see the whole car.</p><ul class="gl" id="gl"></ul><h3 class="nh">Also on the lot, photos not up yet</h3><ul class="np" id="np"></ul><p class="more" id="more"></p></div></section>
+<section class="sec" id="lot"><div class="wrap lot"><div class="h"><h2>Right across the street from the DMV.</h2></div><div class="i"><p><b>2365 Carolina Beach Rd</b><br><b>1949 Carolina Beach Rd</b><br>Wilmington, NC 28401</p><p>Monday to Friday, 9 am to 6 pm<br>Closed Saturday and Sunday</p><p><a href="https://www.google.com/maps/dir/?api=1&destination=2365+Carolina+Beach+Rd,+Wilmington,+NC+28401">Get directions</a></p></div>
+<div class="a"><img loading="lazy" src="assets/lot.webp" width="1024" height="768" alt="Kenny Lovitt's building with its red lettering, flags and garage bays, a white Chevrolet Impala parked in front"></div><div class="b2"><img loading="lazy" src="assets/sign.webp" width="440" height="560" alt="The roadside sign: Kenny Lovitt's Auto Sales, 910-762-5240, Buy Here Pay Here, financing available, your job is your credit"></div></div></section>
+<section class="sec words"><div class="wrap g"><blockquote><p class="d">“You are a rare individual, Mr.&nbsp;Lovitt, not just in the world of car dealers, but in the world in general.”</p><cite>From a letter by a customer's father. She was looking for reliable transportation and chose a Honda Civic.</cite></blockquote><blockquote><p>“We drove off with a great car no hassle and everything done in a professional way!”</p><cite>Ashley Chavis, 2016 Ford Mustang</cite></blockquote></div></section>
+<section class="sec fm" id="ask"><div class="wrap g"><div class="l"><h2>Ask before you drive over.</h2><p class="lead">Tell us which car caught your eye and what you already have.</p><a class="d tel" href="tel:+19107625240">(910) 762-5240</a></div>
+<form id="f" novalidate><label>Your name<input name="n" autocomplete="off"></label><label>Phone<input name="p" type="tel" autocomplete="off"></label><label class="full">Message<textarea name="m" id="msg"></textarea></label><div class="full"><button class="btn navy">Send message</button></div><p class="full note" id="note" role="status"></p></form></div></section>
+</main>
+<footer class="dark"><div class="wrap"><img src="assets/logo.webp" width="565" height="189" alt="" loading="lazy"><p>2365 and 1949 Carolina Beach Rd, Wilmington, NC 28401</p><p>Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a></p></div></footer>
+<dialog id="dg" aria-labelledby="dn"><div class="dl"><div class="ph" id="ph"><img id="pi" src="assets/c17271_0.webp" loading="lazy" alt=""></div><div class="inf"><div class="top"><span id="dc"></span><button class="ic" id="dx" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><h3 class="d" id="dn"></h3><p class="pr" id="dp"></p><p class="f">Price does not include tax, tags, title fees and $299 documentation fee.</p><p class="mi" id="dm"></p><div class="th" id="th"></div><div class="act"><a class="btn navy" href="#ask" id="da">Ask about this car</a><div class="nx"><button class="btn line" id="pv">Previous car</button><button class="btn line" id="nx">Next car</button></div></div></div></div></dialog>
+<script>
+const B=[["M242.5 41.6L247.8 47.2Q223.4 56.8 200.6 69Q218.3 52.3 242.5 41.6Z", 231, 62.5], ["M298 22.2L304.4 36Q284.6 39 263 43.7L254.4 36Q275 26.4 298 22.2Z", 279.5, 33], ["M349.5 16.7L349.5 37Q334.7 36 319 36.7L311.7 20Q330 16.7 349.5 16.7Z", 332, 27.5], ["M362 17Q381.4 16 401 19.2L391.3 45Q377 41 362 39Z", 380, 30], ["M415 21.3Q436.9 25 457.4 33L430 61Q416.8 54.5 403.4 49Z", 427, 41], ["M471 38.5Q497.6 49.9 516.9 71L470 90.5Q457.4 77.6 442.2 68Z", 480, 66], ["M525.9 82Q542.9 107.5 534 137L495.4 137Q490.4 117.6 479.1 101Z", 513, 113], ["M528.3 150Q513.8 173.5 490 187.7Q496.2 170 497 150Z", 509, 160]],M={"17271":[4,952,1024,[8.8,26.5,70.4,24.2]],"17267":[4,1024,768,[14.3,24.8,57.3,28.3]],"17197":[5,1024,768,[7.8,21.9,57.9,21.5]],"17269":[4,1024,768,[16.3,30.7,61.3,32.2]],"17272":[4,1024,768,[12.4,24.8,59.2,28.3]],"17255":[4,1024,768,[15.6,24.8,55.5,27.3]],"17227":[4,1024,768,[20.8,25.8,52.0,29.3]],"17263":[4,1024,768,[25.4,31.6,52.2,31.2]],"17223":[4,1024,768,[21.5,30.7,56.1,32.2]],"17273":[4,1024,768,[10.4,21.9,57.2,24.4]],"17176":[5,1024,768,[24.7,32.6,51.7,28.3]],"17225":[4,1024,768,[16.9,30.7,58.3,28.3]],"17257":[4,1024,768,[16.3,27.7,57.8,29.3]],"17261":[4,706,708,[15.5,43.1,58.9,0.3]],"17270":[4,1024,768,[16.9,29.7,58.3,29.3]]},C=[[17271,"2015 Cadillac ATS Luxury",9999,116811],[17267,"2020 Chevrolet Equinox LT",12999,85357],[17272,"2005 Chevrolet Silverado 2500",10999,89434],[17273,"2014 Honda Accord LX",9999,169209],[17197,"2021 Nissan Altima SV",13999,74755],[17255,"1990 Mazda Miata",6999,205964],[17263,"2020 Chevrolet Traverse LS",13999,86734],[17257,"2019 Nissan Rogue",12999,81496],[17227,"2018 Mazda3 Grand Touring",12999,60096],[17176,"2015 Honda Accord EX",10999,104359],[17225,"2018 Honda Civic EX-L",14999,129969],[17261,"2014 Honda Civic LX",8999,157986],[17269,"2018 Toyota Yaris iA",9999,69953],[17270,"2018 Ford Taurus SEL",10999,98975],[17223,"2014 Chevrolet Impala Limited LT",8999,125245]],
+N=[["2018 GMC Terrain Denali",13999,108445],["2016 Honda Civic EX",12999,159396],["2016 Toyota Camry LE",10999,156291]],
+R=[["Pay stub and one year on the job","Got a current pay stub and a year on the job?","Bank statement instead? It must show direct deposit from your employer.","a current pay stub and a year on my job"],
+["Valid NC driver's license","Got a valid NC driver's license?","Out-of-state license or last address? You'll need proof of a year here, plus a current one-year lease.","a valid NC driver's license"],
+["Proof of NC insurance","Got proof of NC insurance?","If you don't have insurance yet, we can suggest insurance companies for you.","proof of NC insurance"],
+["One year in the area","Lived in the area for at least a year?","You must have lived within the area for at least one year.","a year in the area"],
+["Proof of address","Got proof of your address?","A current lease agreement, or a light, water or gas bill in your name.","proof of address"],
+["Within 50 miles of the lot","Live within 50 miles of the lot?","On-lot financing is for local buyers, no more than a 50-mile radius.","a home within 50 miles"],
+["Down payment","Got your down payment ready?","Cash or cashier's checks only.","a down payment in cash or a cashier's check"]];
+const $=s=>document.querySelector(s),rm=matchMedia('(prefers-reduced-motion:reduce)').matches,fmt=n=>n.toLocaleString('en-US'),s=Array(7).fill(0);let cur=0,done=false;
+$('#svg').innerHTML=B.map((b,i)=>`<g class="b t${i+1}${i==7?' theirs':''}" role="button" tabindex="0" data-i="${i}"><path class="hit" d="${b[0]}"/><path d="${b[0]}"/><text x="${b[1]}" y="${b[2]}">${i+1}</text></g>`).join('');
+const L=[...R,["Approval","","The on-lot finance company makes this decision and can turn down any application."]];
+$('#list').innerHTML=L.map((r,i)=>`<li class="${i==7?'theirs':''}"><span class="k d">${i+1}</span><div><h3>${r[0]}</h3><p>${i==1?"With an out-of-state license or previous address, you must prove at least a year in the area and have a current one-year lease showing you'll be here over a year. That means proof of at least two years in the area.":i==0?"At least one year at your current job, with a current pay stub. A bank statement must show a direct deposit from the company you work for.":r[2]}</p></div>${i<7?`<div class="sw2" role="group" aria-label="${r[0]}"><button class="y" data-r="${i}" data-v="1" aria-pressed="false">Have it</button><button class="x" data-r="${i}" data-v="-1" aria-pressed="false">Not yet</button></div>`:'<span class="who">Decided at the lot</span>'}</li>`).join('');
+const bars=[...document.querySelectorAll('.b')],lis=[...document.querySelectorAll('#list li')],q=$('#q');
+function paint(){bars.forEach((b,i)=>{const v=s[i];b.classList.toggle('on',i<7&&v==1);b.classList.toggle('no',i<7&&v==-1);b.classList.toggle('cur',!done&&i==cur);b.setAttribute('aria-label',i==7?'8. Approval, decided by the finance company':`${i+1}. ${R[i][0]}: ${v==1?'have it':v==-1?'not yet':'not answered'}`)});
+ lis.forEach((l,i)=>{if(i>6)return;l.classList.toggle('on',s[i]==1);l.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',s[i]==+b.dataset.v))})}
+const yes=()=>s.filter(v=>v==1).length;
+function fill(){const y=yes(),miss=R.filter((r,i)=>s[i]==-1).map(r=>r[0].toLowerCase().replace('nc ','NC '));
+ if(cur==7&&!done){$('#qn').textContent='8 of 8';$('#qh').textContent='The last bar is decided at the lot.';$('#qt').textContent=L[7][2];$('#qa').innerHTML='<button class="btn navy" data-b>Back to my seven</button>';return}
+ if(done){$('#qn').textContent=y+' of your 7 ready';$('#qh').textContent=y==7?'All seven lit. Come see us about the eighth.':y?'That’s your list. Here’s what’s left.':'No bars yet. Call and talk it through.';
+  $('#qt').textContent=y==7?'Bring all of it with you. The on-lot finance company makes the final decision.':'Still to get: '+miss.join(', ')+'.';$('#qa').innerHTML='<a class="btn navy" href="#glass">Look at the cars</a><button class="btn line" data-o>Start over</button>';return}
+ $('#qn').textContent=`${cur+1} of 8`;$('#qh').textContent=R[cur][1];$('#qt').textContent=R[cur][2];$('#qa').innerHTML=`<button class="btn navy" data-v="1">Yes, light it up</button><button class="btn line" data-v="-1">Not yet</button>`}
+let tm;function show(f){paint();clearTimeout(tm);q.classList.add('sw');tm=setTimeout(()=>{fill();q.classList.remove('sw');if(f&&f!='m')(q.querySelector('.a .btn')).focus({preventScroll:true})},rm?0:170)}
+function wave(){if(rm||yes()<7)return;bars.slice(0,7).forEach((b,i)=>b.children[1].animate([{transform:'none'},{transform:'scale(1.07)',offset:.4},{transform:'none'}],{duration:420,delay:260+i*55,easing:'cubic-bezier(.23,1,.32,1)'}))}
+function next(f){const i=[1,2,3,4,5,6,7].map(k=>(cur+k)%7).find(k=>!s[k]);if(i==null){done=true;wave()}else cur=i;show(f)}
+q.onclick=e=>{const b=e.target.closest('button');if(!b||q.classList.contains('sw'))return;const kb=e.detail==0;if(b.dataset.v){s[cur]=+b.dataset.v;next(kb)}else if('b'in b.dataset){if(s.every(v=>v))done=true;else cur=s.findIndex(v=>!v);show(kb)}else if('o'in b.dataset){s.fill(0);done=false;cur=0;show(kb)}};
+$('#svg').onclick=e=>{const g=e.target.closest('.b');if(g){stop();cur=+g.dataset.i;done=false;show()}};$('#svg').onkeydown=e=>{const g=e.target.closest('.b');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();stop();cur=+g.dataset.i;done=false;show(true)}};
+$('#list').onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();const i=+b.dataset.r,v=+b.dataset.v;s[i]=s[i]==v?0:v;if(s.every(v=>v))done=true;else{done=false;cur=s.findIndex(v=>!v)}paint();fill()};
+const mine=()=>R.filter((r,i)=>s[i]==1).map(r=>r[3]);
+$('#copy').onclick=async()=>{const t='Kenny Lovitt\'s Auto Sales, on-lot financing\n'+R.map((r,i)=>(s[i]==1?'[x] ':'[ ] ')+r[0]).join('\n')+'\nCall (910) 762-5240';let ok=true;try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove();$('#copy').focus()}$('#cp').textContent=ok?'Copied. Paste it into your notes.':'Your browser blocked copying. Take a screenshot instead.'};
+/* gauge self-test, like turning the key */
+let T=[];function stop(){T.forEach(clearTimeout);T=[];$('#dial').classList.remove('test');paint()}
+fill();paint();if(!rm){$('#dial').classList.add('test');for(let i=0;i<7;i++){T.push(setTimeout(()=>bars[i].classList.add('on'),250+i*75));T.push(setTimeout(()=>bars[i].classList.remove('on'),1150+(6-i)*60))}T.push(setTimeout(stop,1700));q.addEventListener('pointerdown',stop,{once:true});q.addEventListener('keydown',stop,{once:true})}
+/* windshields */
+$('#gl').innerHTML=C.map((c,i)=>`<li><button data-c="${i}"><span class="p"><img loading="lazy" src="assets/g${c[0]}.webp" width="620" height="282" alt="Windshield of the ${c[1]}"></span><span class="m"><span>${c[1]}</span><span>$${fmt(c[2])}</span></span><span class="s">${fmt(c[3])} miles</span></button></li>`).join('');
+$('#np').innerHTML=N.map(n=>`<li><span class="m"><span>${n[0]}</span><span>$${fmt(n[1])}</span></span><span class="s">${fmt(n[2])} miles</span></li>`).join('');$('#more').textContent='Prices do not include tax, tags, title fees and $299 documentation fee. Prices and mileage as listed December 24, 2026.';
+const dg=$('#dg'),pi=$('#pi');let c=0,k=0,an;
+function pic(n,open){const id=C[c][0],m=M[id];k=(n+m[0])%m[0];pi.src=`assets/c${id}_${k}.webp`;pi.alt=`${C[c][1]}, photo ${k+1} of ${m[0]}`;[...$('#th').children].forEach((b,i)=>b.setAttribute('aria-current',i==k));an?.cancel();if(rm)return;
+ const go=()=>{if(open){const r=pi.getBoundingClientRect(),a=m[1]/m[2],w=Math.min(r.width,r.height*a),h=w/a,px=(r.width-w)/2,py=(r.height-h)/2,[t,rt,bt,l]=m[3];const S=Math.min(1.7,r.width/(w*(100-l-rt)/100)),cx=(l+(100-rt))/2/100*w+px,cy=(t+(100-bt))/2/100*h+py;
+  an=pi.animate([{clipPath:`inset(${py+h*t/100}px ${px+w*rt/100}px ${py+h*bt/100}px ${px+w*l/100}px round 6px)`,transform:`translate(${(r.width/2-cx)*S}px,${(r.height/2-cy)*S}px) scale(${S})`},{clipPath:'inset(0 0 0 0 round 0)',transform:'none'}],{duration:620,easing:'cubic-bezier(.77,0,.175,1)'})}
+  else an=pi.animate([{opacity:.25},{opacity:1}],{duration:220,easing:'ease-out'})};pi.decode().then(go,()=>{})}
+function car(i){c=(i+C.length)%C.length;const d=C[c],n=M[d[0]][0];$('#dn').textContent=d[1];$('#dp').textContent='$'+fmt(d[2]);$('#dm').textContent=`${fmt(d[3])} miles. Stock ${d[0]}.`;$('#dc').textContent=`Car ${c+1} of ${C.length}`;$('#th').innerHTML=Array.from({length:n},(_,i)=>`<button data-k="${i}" aria-label="Photo ${i+1}"><img src="assets/c${d[0]}_${i}.webp" alt=""></button>`).join('');pic(0,true)}
+$('#gl').onclick=e=>{const b=e.target.closest('button');if(b){dg.showModal();document.documentElement.style.overflow='hidden';car(+b.dataset.c)}};
+dg.onclose=()=>{document.documentElement.style.overflow='';if(!jump)document.querySelectorAll('#gl button')[c].focus();jump=false};let jump=false;
+$('#dx').onclick=()=>dg.close();dg.onclick=e=>{if(e.target==dg)dg.close()};$('#pv').onclick=()=>car(c-1);$('#nx').onclick=()=>car(c+1);$('#th').onclick=e=>{const b=e.target.closest('button');if(b)pic(+b.dataset.k)};
+dg.onkeydown=e=>{if(e.key=='ArrowRight'){e.preventDefault();pic(k+1)}if(e.key=='ArrowLeft'){e.preventDefault();pic(k-1)}};
+let sx=null;$('#ph').onpointerdown=e=>{sx=e.clientX};$('#ph').onpointerup=e=>{if(sx!=null&&Math.abs(e.clientX-sx)>36)pic(k+(e.clientX<sx?1:-1));sx=null};$('#ph').onpointercancel=()=>sx=null;pi.draggable=false;
+$('#da').onclick=e=>{e.preventDefault();jump=true;const h=mine();dg.close();$('#msg').value=`I'm asking about the ${C[c][1]}, stock ${C[c][0]}.`+(h.length?` I have ${h.length>1?h.slice(0,-1).join(', ')+' and '+h.at(-1):h[0]}.`:'');$('#ask').scrollIntoView({behavior:rm?'auto':'smooth'});$('#msg').focus({preventScroll:true})};
+$('#f').onsubmit=e=>{e.preventDefault();$('#note').textContent="This is a design preview. Please contact Kenny Lovitt's Auto Sales at (910) 762-5240."};
+</script></body></html>
