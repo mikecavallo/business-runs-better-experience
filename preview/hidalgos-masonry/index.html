@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Hidalgo's Masonry & Concrete | Leland and Garner, NC (homepage concept)</title>
+<link rel="icon" href="assets/logo.webp">
+<link rel="preload" href="assets/besley-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="concept">Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official Hidalgo's Masonry website. <a href="https://www.hidalgosmasonry.com/">Current site</a></div>
+<header class="hero" id="top">
+  <div class="mast"><img src="assets/logo.webp" width="302" height="273" alt="Hidalgo's Masonry & Concrete">
+    <nav aria-label="Main"><a href="#materials">Materials</a><a href="#work">Work</a><a href="#quote">Contact</a></nav></div>
+  <div class="say">
+    <h1>Masonry set one stone at a time</h1>
+    <p>Turn-key stone, brick, concrete, stucco and pumping for the Raleigh and Wilmington area.</p>
+    <div class="cta"><a class="btn" href="tel:+19102535598">Call 910-253-5598</a><a class="txt" href="#quote">Request a quote</a></div>
+  </div>
+  <div class="stage" id="stage">
+    <canvas id="cv" role="img" aria-label="A stone fire feature from a finished job, drawn in outline and built stone by stone"></canvas>
+    <div class="tools"><p id="cue" aria-live="polite">Drag across the drawing to set the stone</p><button id="all" type="button">Set them all</button></div>
+  </div>
+</header>
+<main>
+<section class="mat" id="materials">
+  <div class="pic"><canvas id="mc" role="img" aria-label=""></canvas></div>
+  <div class="words">
+    <h2 class="vh">Materials</h2>
+    <div role="group" aria-label="Choose a material" id="ml"><button aria-pressed="true">Stone</button><button aria-pressed="false">Brick</button><button aria-pressed="false">Concrete</button><button aria-pressed="false">Stucco</button><button aria-pressed="false">Pumping</button></div>
+    <p id="mt" aria-live="polite">A stone front, steps and planter wall</p>
+    <a class="txt" id="ma" href="#quote">Ask about stone</a>
+  </div>
+</section>
+<section class="work" id="work">
+  <h2>A few of our jobs</h2>
+  <div class="grid" id="grid"></div>
+</section>
+<section class="story">
+  <div class="in"><h2>Masons since 1999</h2>
+  <p>We started small in the Raleigh area. Demand for masonry preservation and restoration grew quickly, and now our commercial and residential work can be found in most states along the east coast.</p></div>
+  <img loading="lazy" src="assets/crew.webp" width="1300" height="867" alt="House under construction with scaffolding and stone going up on the front walls">
+</section>
+<section class="quote" id="quote">
+  <div class="where">
+    <h2>Tell us what you need built</h2>
+    <dl>
+      <div><dt>Leland</dt><dd>7260 Alexander Rd NE<br>Leland, NC 28451<a href="tel:+19102535598">910-253-5598</a></dd></div>
+      <div><dt>Garner</dt><dd>140 Commerce Pkwy Ste 103<br>Garner, NC 27529<a href="tel:+19193222342">919-322-2342</a></dd></div>
+      <div><dt>Hours</dt><dd>Monday to Friday, 8am to 5pm</dd></div>
+    </dl>
+  </div>
+  <form id="f" novalidate>
+    <fieldset><legend>Material</legend><div class="chips" id="chips"></div></fieldset>
+    <div class="two"><label>Name<input type="text" autocomplete="off"></label><label>Phone<input type="tel" autocomplete="off"></label></div>
+    <label>Email<input type="email" autocomplete="off"></label>
+    <label>What do you need?<textarea></textarea></label>
+    <button class="btn" type="submit">Request a quote</button>
+    <p class="msg" role="status" id="m"></p>
+  </form>
+</section>
+</main>
+<footer><span>Hidalgo's Masonry & Concrete</span><span>PO Box 209, Winnabow, NC 28479</span></footer>
+<div class="dock"><a class="btn" href="tel:+19102535598">Call 910-253-5598</a><a class="alt" href="#quote">Get a quote</a></div>
+<dialog id="d" aria-label="Project photos"><div class="rail" id="rail" tabindex="-1"></div><div class="bar"><p id="dc" aria-live="polite"></p><button id="dp" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M15 4l-8 8 8 8"/></svg></button><button id="dn" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 4l8 8-8 8"/></svg></button><button id="dx">Close</button></div></dialog>
+<script src="assets/stones.js"></script>
+<script src="assets/site.js"></script>
+</body></html>
