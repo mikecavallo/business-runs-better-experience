@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Wilmington Boat Services, boat painting, hull repair and trailers in Wilmington, NC</title>
+<meta name="description" content="Boat painting, gelcoat and fiberglass repair, restoration and complete mobile boat trailer service. Call 910-795-8547.">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" as="image" href="assets/hull.webp">
+<link rel="preload" as="font" type="font/woff2" href="assets/sansita-800.woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<p class="concept">Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official Wilmington Boat Services website. <a href="https://wilmingtonboatservices.com/">Current site</a></p>
+<header class="top">
+  <a class="logo" href="#main"><img src="assets/logo.webp" width="450" height="173" alt="Wilmington Boat Services. We make boating easy!"></a>
+  <nav aria-label="Main"><a href="#work">What we do</a><a href="#depth">How deep is it?</a><a href="#note">Contact</a></nav>
+  <a class="btn call" href="tel:+19107958547">910-795-8547</a>
+</header>
+<main id="main">
+
+<section class="stage" id="stage" aria-label="Paint the boat">
+  <img class="still" id="still" src="assets/hull.webp" width="1600" height="1200" alt="A 14-foot 1971 Wellcraft tied up on a calm river, its hull mirrored in the water." draggable="false">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <canvas id="over" aria-hidden="true"></canvas>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="gun" id="gun" role="slider" tabindex="0" aria-label="Spray gun. Left and right arrow keys paint the hull." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+  <p class="cue" id="cue" aria-hidden="true">Hold and drag</p>
+  <div class="hero">
+    <div class="say">
+      <h1>Hull sides not looking so hot?</h1>
+      <p id="lead">Pick a color, spray this one, pull the tape.</p>
+    </div>
+    <div class="kit">
+      <fieldset class="paints"><legend class="vh">Paint color</legend></fieldset>
+      <p class="status" id="status" role="status">Hold and drag along the hull.</p>
+      <div class="acts"><button class="btn line" id="go" type="button">Spray it for me</button><a class="btn" href="#note" id="talk">Talk about your boat</a></div>
+    </div>
+    <p class="fine">Our latest in-house project, a 14′ 1971 Wellcraft.<span id="simnote"> The primer, paint colors and tape are simulated on the photo.</span></p>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <figure><img src="assets/dock.webp" width="1600" height="1200" loading="lazy" alt="The same blue and white Wellcraft afloat beside a dock, sunlight rippling on its hull."><figcaption>The same Wellcraft at the dock.</figcaption></figure>
+  <div class="list">
+    <h2>We make boating easy</h2>
+    <p>Hull work for the boat, and complete mobile service for the trailer under it. Choose one to start a note.</p>
+    <h3>Boats</h3>
+    <ul>
+      <li><button type="button" data-job="paint">Boat painting</button></li>
+      <li><button type="button" data-job="gel">Gelcoat repair</button></li>
+      <li><button type="button" data-job="glass">Fiberglass repair</button></li>
+      <li><button type="button" data-job="rest">Boat restoration</button></li>
+      <li><button type="button" data-job="insp">Pre-purchase inspections</button></li>
+    </ul>
+    <h3>Trailers</h3>
+    <ul>
+      <li><button type="button" data-job="trl">Trailer repair</button></li>
+      <li><button type="button" data-job="newt">New trailer installations</button></li>
+    </ul>
+  </div>
+</section>
+
+<section class="depth" id="depth">
+  <div class="dhead">
+    <div><h2>How deep is it?</h2><p>Drag to make the scratch deeper. We repair every layer.</p></div>
+    <div class="ans" aria-live="polite"><h3 id="dname">Gelcoat repair</h3><p id="dtext"></p><button class="btn" type="button" id="dask">Ask about gelcoat repair</button></div>
+  </div>
+  <div class="cut" id="cut">
+    <canvas id="cutc" role="img" aria-label="Cut-away of a boat hull with a scratch in it. Paint on top, gelcoat below it, fiberglass underneath."></canvas>
+    <span class="lay l0" aria-hidden="true">Paint</span><span class="lay l1" aria-hidden="true">Gelcoat</span><span class="lay l2" aria-hidden="true">Fiberglass</span>
+  </div>
+  <div class="dctl">
+    <input type="range" id="drange" min="0" max="300" step="1" value="150" aria-label="Scratch depth">
+    <div class="ticks"><button type="button" data-d="50">Paint</button><button type="button" data-d="170">Gelcoat</button><button type="button" data-d="300">Fiberglass</button></div>
+    <p class="fine">An illustration and a rough guide. Let us see the boat before you decide.</p>
+  </div>
+</section>
+
+<section class="note" id="note">
+  <h2 class="vh">Contact</h2>
+  <form id="form" novalidate>
+    <p class="sent" id="sent"></p>
+    <div class="opts" id="opts" role="group" aria-label="Choices"></div>
+    <div class="fields">
+      <label>Your name<input type="text" name="n" autocomplete="off" required></label>
+      <label>Phone or email<input type="text" name="c" autocomplete="off" required></label>
+      <label class="wide">Make, model and size<input type="text" name="m" autocomplete="off"></label>
+    </div>
+    <div class="send"><button class="btn" type="submit">Send the note</button><p id="done" role="status"></p></div>
+  </form>
+  <address>
+    <a class="big" href="tel:+19107958547">910-795-8547</a>
+    <a href="mailto:wilmingtonboatservices@gmail.com">wilmingtonboatservices@gmail.com</a>
+    <p>Monday to Friday, 9:00 am to 5:00 pm</p>
+    <p>Ready for us to start? Fill in the <a href="https://wilmingtonboatservices.com/service-authorization-form/">service authorization form</a>.</p>
+  </address>
+</section>
+</main>
+<footer><p>Wilmington Boat Services, Wilmington, NC</p><p>Preview made by <a href="https://businessrunsbetter.com">Business Runs Better</a></p></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
