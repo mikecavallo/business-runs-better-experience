@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23231f20'/%3E%3C/svg%3E">
+<title>Carolina Custom Exterior | Siding, porches and custom woodwork in Wilmington, NC</title>
+<meta name="description" content="Family operated and serving Eastern North Carolina for over three decades. Siding, porches and custom woodwork for homes and commercial buildings.">
+<link rel="preload" href="assets/hepta.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/blue.webp" as="image">
+<style>
+@font-face{font-family:Hepta;src:url(assets/hepta.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:Instrument;src:url(assets/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--side:#4a6275;--on:#fff;--ink:#231f20;--soft:#57524f;--mist:#eef1f1;--pad:clamp(20px,5vw,72px);--gap:clamp(76px,10vw,148px);--out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font:400 17px/1.6 Instrument,system-ui,sans-serif;color:var(--ink);background:#fff}
+img{display:block;max-width:100%;height:auto}a{color:inherit}button,input,textarea{font:inherit;color:inherit}
+h1,h2{font-family:Hepta,Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
+h2{font-weight:700;font-size:clamp(2.1rem,4.4vw,3.9rem);line-height:1.04}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.concept{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;font-size:13px;line-height:1.35;padding:7px var(--pad);display:flex;flex-wrap:wrap;gap:2px 18px}
+.in{padding-left:var(--pad);padding-right:var(--pad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:0;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .16s var(--out),background-color .2s}
+.btn:active{transform:scale(.97)}
+.hero{position:relative;display:grid;grid-template:auto 1fr auto/minmax(0,1fr);height:calc(100svh - 32px);min-height:600px;max-height:1060px;overflow:hidden;color:var(--on);background:var(--side) repeating-linear-gradient(0deg,#0000 0 55px,#0004 56px 58px)}
+.hero>*{position:relative}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+header{display:flex;align-items:center;gap:28px;background:#fff;color:var(--ink);padding:10px var(--pad)}
+header img{width:150px}nav{margin-left:auto;display:flex;gap:28px}nav a{text-decoration:none;padding:10px 0}
+header .btn{min-height:46px;padding:0 20px}
+.face{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(28px,5vw,80px);align-items:center;min-height:0;padding:clamp(20px,3.4vh,40px) var(--pad)}
+h1{font-weight:750;font-size:clamp(2.7rem,min(7.1vw,12.6vh),7.1rem);line-height:.98;letter-spacing:-.018em;text-wrap:initial}
+h1 span{display:inline-block}h1 i{display:inline-block;width:0;height:0}
+.face p{margin-top:clamp(18px,3.4vh,36px);max-width:28.5em;padding:14px 20px 15px;background:var(--side);transition:background-color .7s .3s;font-size:1.12rem;line-height:1.5;font-weight:500}
+.win{justify-self:end;width:min(100%,calc((100svh - 372px)*1.5));background:#fff;padding:clamp(9px,1.1vw,16px) clamp(9px,1.1vw,16px) 0;color:var(--ink)}
+.pane{position:relative;aspect-ratio:3/2;overflow:hidden;background:#cfd6da}
+.pane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.045);transition:opacity .5s .28s,transform 1.1s .28s var(--out)}
+.pane img.on{opacity:1;transform:none;z-index:1}
+.win figcaption{font-size:.95rem;padding:9px 0 11px;line-height:1.3;display:flex;justify-content:space-between;gap:12px;white-space:nowrap}.gal{color:var(--soft)}
+.sill{background:#fff;color:var(--ink);display:flex;align-items:flex-end;gap:clamp(20px,2.9vw,44px);padding:16px var(--pad) 18px}
+fieldset{border:0;padding:0;min-width:0}legend,.lab{font-weight:600;font-size:.95rem;padding:0;margin-bottom:8px;display:block}
+.row{display:flex;gap:6px}
+.row label{position:relative}.row input{position:absolute;inset:0;opacity:0;pointer-events:none}
+.st label span{display:flex;align-items:center;gap:8px;height:52px;padding:0 14px 0 6px;background:var(--mist);cursor:pointer;transition:background-color .2s,color .2s,transform .16s var(--out);white-space:nowrap}
+.st svg{width:40px;height:40px;flex:none}
+.co label span{display:block;width:52px;height:52px;background:var(--c);cursor:pointer;position:relative;transition:transform .16s var(--out)}
+.co label span:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#fff3 0 1px,#0000 1px 11px,#0004 12px 13px)}
+.co label span:after{content:"";position:absolute;inset:-4px;border:3px solid var(--ink);opacity:0;transform:scale(1.08);transition:opacity .16s,transform .22s var(--out)}
+.co input:checked+span:after{opacity:1;transform:none}
+.co .row{gap:10px}
+.row label span:active{transform:scale(.96)}
+.st input:checked+span{background:var(--ink);color:#fff}
+.row input:focus-visible+span{outline:3px solid #0b63b0;outline-offset:5px}
+.sunny{flex:1;min-width:130px}
+.sunny input{appearance:none;width:100%;height:52px;margin:0;background:linear-gradient(90deg,#f6c78a,#fff3cf 35%,#fff7de 60%,#eda36b) center/100% 8px no-repeat;cursor:grab;display:block;touch-action:pan-y}
+.sunny input:active{cursor:grabbing}
+.sunny input::-webkit-slider-thumb{appearance:none;width:34px;height:34px;border-radius:50%;background:#ffc93d;border:5px solid #fff;box-shadow:0 0 0 2px var(--ink);transition:transform .16s var(--out)}
+.sunny input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#ffc93d;border:5px solid #fff;box-shadow:0 0 0 2px var(--ink)}
+.sunny input:active::-webkit-slider-thumb{transform:scale(1.12)}
+.sill .btn{white-space:nowrap}
+section{padding-top:var(--gap);padding-bottom:var(--gap)}
+.head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px clamp(28px,5vw,80px);align-items:end;margin-bottom:clamp(28px,4vw,56px)}
+.head p{max-width:34em}@media(min-width:1241px){.head h2{white-space:nowrap}}
+.porch{background:var(--ink);color:#fff}
+.stage{--post:26px;position:relative;height:min(74vh,720px);min-height:440px;overflow:hidden;isolation:isolate}.view{position:absolute;inset:0;z-index:-1;background:url(assets/marsh.webp) center 82%/cover;filter:brightness(1.5) saturate(1.25)}
+.stage:before,.stage:after{content:"";position:absolute;z-index:4;left:0;right:0;height:26px;top:0;background:linear-gradient(#fff,#d9dedd);box-shadow:0 6px 16px #0006}.stage:after{top:auto;bottom:0;height:22px;background:linear-gradient(#fff,#e6e9e7);box-shadow:none}
+.bays{position:absolute;inset:26px var(--pad) 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--post);padding:0 var(--post)}
+.bays:before,.bays:after{content:"";position:absolute;top:0;bottom:0;width:var(--post);background:linear-gradient(90deg,#fff,#dfe3e2);left:0}.bays:after{left:auto;right:0}
+.bay{position:relative;touch-action:pan-y;cursor:pointer;background:repeating-linear-gradient(0deg,#1112 0 1px,#0000 1px 3px),repeating-linear-gradient(90deg,#1112 0 1px,#0000 1px 3px)}
+.bay:not(:last-child):after{content:"";position:absolute;top:0;bottom:0;right:calc(var(--post)*-1 - 1px);width:calc(var(--post) + 2px);z-index:4;background:linear-gradient(90deg,#fff,#dfe3e2)}
+.clip{position:absolute;inset:0;overflow:hidden}
+.pn{position:absolute;left:0;right:0;height:25%;border:solid #e9ecea;border-width:7px 8px;background:linear-gradient(118deg,#eef4f56b 0 16%,#d5e0e33d 16.4% 34%,#eef4f557 34.4% 41%,#d5e0e342 41.4%);box-shadow:0 2px 5px #0007,inset 0 0 0 1px #0005;will-change:transform}
+.grip{position:absolute;z-index:5;left:50%;width:84px;height:48px;margin-left:-42px;bottom:-2px;display:grid;place-items:center;touch-action:none;cursor:grab;will-change:transform}
+.grip:before{content:"";position:absolute;width:64px;height:32px;background:#fff;box-shadow:0 3px 10px #0008;transition:transform .16s var(--out)}
+.grip svg{position:relative;width:20px;fill:none;stroke:var(--ink);stroke-width:2}
+.grip:active{cursor:grabbing}.grip:active:before{transform:scale(.94)}
+.bay input{position:absolute;opacity:0;inset:auto 0 0;width:100%;pointer-events:none}
+.bay:has(input:focus-visible) .grip:before{outline:3px solid #ffc93d;outline-offset:3px}
+.under{display:flex;gap:18px 28px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:28px}
+.under p{max-width:46em}.porch .btn{background:#fff;color:var(--ink)}.porch small{color:#c9c5c3;font-size:.95rem}
+.wood{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.7vw,24px)}
+.wood img{width:100%;height:100%;object-fit:cover}
+.wood figcaption{padding-top:10px;font-size:.98rem;line-height:1.35;color:var(--soft)}.wood .f{overflow:hidden}
+.w1{grid-column:1/9}.w1 .f{aspect-ratio:3/2}.w2{grid-column:9/13;display:flex;flex-direction:column}.w2 .f{flex:1;min-height:0;position:relative}.w2 img{position:absolute;inset:0}
+.w3,.w4,.w5{grid-column:span 4}.w3 .f,.w4 .f,.w5 .f{aspect-ratio:4/3}
+.com{padding-top:0;padding-left:0;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.com img{width:100%}.com ul{padding:0;list-style:none;margin-top:24px}.com li{padding:11px 0;border-top:1px solid #d9d6d3}.com p{margin-top:18px}
+.ask{background:var(--side);color:var(--on);transition:background-color .6s}
+.job{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:clamp(24px,3.4vw,52px);align-items:start}
+.house{background:#fff;padding:clamp(9px,1.1vw,16px)}
+.house .f{position:relative}.house img{width:100%}
+.dot{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.dot:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#fff;box-shadow:0 2px 10px #0007;transition:background-color .2s,transform .22s var(--out)}
+.dot svg{position:relative;width:18px;stroke:var(--ink);stroke-width:2.4;fill:none;transition:transform .3s var(--out),stroke .2s}
+.dot[aria-pressed=true]:before{background:var(--ink)}.dot[aria-pressed=true] svg{stroke:#fff}.dot svg .k,.dot[aria-pressed=true] .p{display:none}.dot[aria-pressed=true] .k{display:block}
+.dot.hi:before{transform:scale(1.28)}.dot:active:before{transform:scale(.9)}
+.tag{position:absolute;z-index:2;background:var(--ink);color:#fff;font-size:.95rem;font-weight:600;padding:5px 12px;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,-4px);transition:opacity .16s,transform .2s var(--out)}.tag.on{opacity:1;transform:translate(-50%,0)}
+.parts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.parts button{border:0;background:#fff;color:var(--ink);min-height:44px;padding:0 14px;cursor:pointer;transition:background-color .2s,color .2s,transform .16s var(--out)}
+.parts button[aria-pressed=true]{background:var(--ink);color:#fff}.parts button:active{transform:scale(.96)}
+.ask label{display:block;font-weight:600}
+.ask input,textarea{width:100%;margin-top:6px;border:0;background:#fff;color:var(--ink);padding:13px 14px;font-weight:400;display:block;border-radius:0}
+textarea{resize:vertical;min-height:112px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 20px}
+.ask form .btn{width:100%}#sent{margin-top:14px;font-weight:600}
+.call{font:700 1.3em/1 Hepta,serif;white-space:nowrap;text-underline-offset:.16em}
+footer{background:var(--ink);color:#fff;padding:30px var(--pad);display:flex;flex-wrap:wrap;gap:8px 32px}
+@media(hover:hover){nav a:hover{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}.btn:hover{background:#463f40}.porch .btn:hover{background:#dfe3e2}.st input:not(:checked)+span:hover{background:#dde3e4}.co label:hover span{transform:translateY(-3px)}.parts button:not([aria-pressed=true]):hover{background:#dfe3e2}.dot:hover:before{transform:scale(1.18)}}
+@media(max-width:1430px){.st svg{display:none}.st label span{padding:0 14px}.co label span{width:44px}.co .row{gap:8px}.sill{gap:clamp(16px,2.2vw,32px)}}@media(max-width:1240px){.co label span{width:40px}.sunny{min-width:96px}}
+@media(max-width:1120px){nav{display:none}header .btn{margin-left:auto}
+.hero{height:auto;min-height:0;max-height:none}
+header{padding:8px var(--pad)}.win figcaption{font-size:.9rem}header img{width:118px}
+.face{grid-template-columns:1fr;gap:18px;padding:20px var(--pad) 26px}
+h1{font-size:min(10.6vw - .06rem,5rem)}.face p{display:none}
+.win{width:100%;justify-self:stretch}.pane{aspect-ratio:auto;height:min(44svh,51vw)}
+.sill{display:grid;grid-template-columns:minmax(0,1fr);gap:11px;padding:13px var(--pad) 18px}
+legend,.lab{margin-bottom:6px}
+.st .row{display:grid;grid-template-columns:.8fr .9fr 1.5fr}.st label span{justify-content:center;padding:0;height:46px}
+.co .row{display:grid;grid-template-columns:repeat(7,1fr)}.co label span{width:auto;height:44px}
+.sunny{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}.sunny input{height:44px}.lab{margin:0}
+.head,.com,.job{grid-template-columns:minmax(0,1fr)}.com{padding-right:0}.com>div{padding:0 var(--pad)}
+.stage{--post:18px;height:480px;min-height:0}.view{background-position:46% 100%}
+.bays{grid-template-columns:1fr 1fr}.bay:nth-child(3){display:none}
+.bay:nth-child(2):after{display:none}
+.w1{grid-column:1/-1}.w2{grid-column:1/6}.w3{grid-column:6/-1}.w3 .f{aspect-ratio:auto;height:230px}.w2 .f{flex:none;height:230px}.w4,.w5{grid-column:span 6}.w4 .f,.w5 .f{aspect-ratio:1}
+.house{margin:0 calc(var(--pad)*-1);padding:10px 0}
+}
+@media(max-width:380px){h1{font-size:9.9vw;letter-spacing:-.025em}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<div class="concept"><span>Homepage concept by Business Runs Better. Not the official Carolina Custom Exterior website.</span><span><a href="http://www.carolinacustomexterior.com/">Official site</a>&emsp;<a href="https://businessrunsbetter.com">businessrunsbetter.com</a></span></div>
+<main>
+<div class="hero" id="top">
+<canvas id="wall" aria-hidden="true"></canvas>
+<header data-trim="15"><a href="#top"><img src="assets/logo.webp" width="252" height="108" alt="Carolina Custom Exterior"></a><nav aria-label="Main"><a href="#porches">Porches</a><a href="#woodwork">Woodwork</a><a href="#commercial">Commercial</a><a href="#contact">Contact</a></nav><a class="btn" href="tel:+19102510020">(910) 251-0020</a></header>
+<div class="face"><div><h1 data-raised><span>Try<i></i></span> <span>your<i></i></span> <span>siding<i></i></span> <span>on<i></i></span> <span>this<i></i></span> <span>wall<i></i></span></h1><p data-trim="7">Vinyl, fiber cement and cedar siding from a family operated company that has served Eastern North Carolina for over three decades.</p></div>
+<figure class="win" data-trim="20"><div class="pane" id="pane"></div><figcaption><span id="cap" aria-live="polite"></span><span class="gal">From our gallery</span></figcaption></figure></div>
+<form class="sill" data-trim="15" id="pick" aria-label="Try siding on the wall">
+<fieldset class="st"><legend>Style</legend><div class="row"><label><input type="radio" name="style" value="0"><span><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 6H36M4 13H36M4 20H36M4 27H36M4 34H36"/></svg>Lap</span></label><label><input type="radio" name="style" value="1" checked><span><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M4 6H36M4 15.3H36M4 24.6H36M4 34H36M13 6V15.3M24 6V15.3M8 15.3V24.6M18 15.3V24.6M30 15.3V24.6M14 24.6V34M26 24.6V34"/></svg>Shake</span></label><label><input type="radio" name="style" value="2"><span><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5 6V34M9 6V34M18 6V34M22 6V34M31 6V34M35 6V34"/></svg>Board and batten</span></label></div></fieldset>
+<fieldset class="co"><legend>Color: <span id="cn">Blue</span></legend><div class="row"><label><input type="radio" name="color" value="0" aria-label="Blue" checked><span style="--c:#4a6275"></span></label><label><input type="radio" name="color" value="1" aria-label="Teal"><span style="--c:#7ba39e"></span></label><label><input type="radio" name="color" value="2" aria-label="Gray"><span style="--c:#a5aaa8"></span></label><label><input type="radio" name="color" value="3" aria-label="Aqua"><span style="--c:#83c3cf"></span></label><label><input type="radio" name="color" value="4" aria-label="Green"><span style="--c:#a6c659"></span></label><label><input type="radio" name="color" value="5" aria-label="Yellow"><span style="--c:#e0cd8b"></span></label><label><input type="radio" name="color" value="6" aria-label="Peach"><span style="--c:#e6aa84"></span></label></div></fieldset>
+<label class="sunny"><span class="lab">Move the sun</span><input type="range" id="sun" min="-100" max="100" value="-38" aria-valuetext="Morning sun"></label>
+<a class="btn" href="#contact" id="use">Ask about this look</a>
+</form>
+</div>
+
+<section class="porch" id="porches"><div class="in"><div class="head"><h2>Open the porch</h2><p>Eze-Breeze sliding panels close up a screen porch or open it all the way, with over 70% ventilation. An existing screen porch can be enclosed in as little as one day.</p></div></div>
+<div class="stage"><div class="view"></div><div class="bays" id="bays"><div class="bay"><div class="clip"><div class="pn" style="top:0%;z-index:4"></div><div class="pn" style="top:25%;z-index:3"></div><div class="pn" style="top:50%;z-index:2"></div><div class="pn" style="top:75%;z-index:1"></div></div><div class="grip"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5-5l5 5M5 12l5 5l5-5"/></svg></div><input type="range" min="0" max="100" step="5" value="0" aria-label="Porch window 1" aria-valuetext="Closed"></div><div class="bay"><div class="clip"><div class="pn" style="top:0%;z-index:4"></div><div class="pn" style="top:25%;z-index:3"></div><div class="pn" style="top:50%;z-index:2"></div><div class="pn" style="top:75%;z-index:1"></div></div><div class="grip"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5-5l5 5M5 12l5 5l5-5"/></svg></div><input type="range" min="0" max="100" step="5" value="0" aria-label="Porch window 2" aria-valuetext="Closed"></div><div class="bay"><div class="clip"><div class="pn" style="top:0%;z-index:4"></div><div class="pn" style="top:25%;z-index:3"></div><div class="pn" style="top:50%;z-index:2"></div><div class="pn" style="top:75%;z-index:1"></div></div><div class="grip"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5-5l5 5M5 12l5 5l5-5"/></svg></div><input type="range" min="0" max="100" step="5" value="0" aria-label="Porch window 3" aria-valuetext="Closed"></div></div></div>
+<div class="in under"><p>The windows are shatterproof vinyl. Prefer glass? There is an all-glass option using Energy Star glass.<br><small>Panels are drawn over a photo from our gallery.</small></p><button class="btn" id="all">Open every panel</button></div></section>
+
+<section id="woodwork" class="in"><div class="head"><h2>Custom woodwork</h2><p>Arbors, columns, handrails, brackets and more, in redwood, cedar, pressure-treated pine and synthetic or composite materials.</p></div>
+<div class="wood">
+<figure class="w1"><div class="f"><img src="assets/arbor.webp" loading="lazy" width="1170" height="780" alt="White arbor with shaped rafter tails and round columns over a back porch"></div><figcaption>Arbor and columns</figcaption></figure>
+<figure class="w2"><div class="f"><img src="assets/bahama.webp" loading="lazy" width="520" height="780" alt="Black Bahama-style shutter propped open on a gray shake gable"></div><figcaption>Bahama shutter</figcaption></figure>
+<figure class="w3"><div class="f"><img src="assets/sunburst.webp" loading="lazy" width="1170" height="780" alt="Sunburst gable over a balcony with horizontal rails"></div><figcaption>Sunburst gable</figcaption></figure>
+<figure class="w4"><div class="f"><img src="assets/rail.webp" loading="lazy" width="1170" height="780" alt="White porch handrail with a crossed center panel"></div><figcaption>Porch handrail</figcaption></figure>
+<figure class="w5"><div class="f"><img src="assets/gate.webp" loading="lazy" width="1170" height="780" alt="Arched white garden gate between brick posts"></div><figcaption>Garden gate</figcaption></figure>
+</div></section>
+
+<section id="commercial" class="com in"><img src="assets/commercial.webp" loading="lazy" width="1170" height="780" alt="Two-story commercial building with tan and cream siding and white porch brackets"><div><h2>Commercial buildings, too</h2><p>Residential and commercial work, fully licensed and insured.</p><ul><li>James Hardie Certified Installer</li><li>VSI and CertainTeed certified</li><li>E.P.A. Lead and OSHA certified</li><li>Cape Fear Home Builders Association member</li></ul></div></section>
+
+<section class="ask in" id="contact"><div class="head"><h2>Tap what needs work</h2><p>Point to it on the house and it goes into your request. Or call for a free onsite consultation: <a class="call" href="tel:+19102510020">(910) 251-0020</a></p></div>
+<div class="job"><div class="house"><div class="f" id="house"><img src="assets/aqua2.webp" loading="lazy" width="1170" height="780" alt="Aqua house with board and batten siding, a shake gable, white Bahama shutters and porch columns"><button type="button" class="dot" data-k="shake" aria-pressed="false" aria-label="Shake siding" style="left:23.8%;top:23%"><svg viewBox="0 0 18 18" aria-hidden="true"><path class="p" d="M9 2V16M2 9H16"/><path class="k" d="M2.5 9.5L7 14L15.5 4.5"/></svg></button><button type="button" class="dot" data-k="soffit" aria-pressed="false" aria-label="Soffit and fascia" style="left:48.2%;top:10.5%"><svg viewBox="0 0 18 18" aria-hidden="true"><path class="p" d="M9 2V16M2 9H16"/><path class="k" d="M2.5 9.5L7 14L15.5 4.5"/></svg></button><button type="button" class="dot" data-k="lap" aria-pressed="false" aria-label="Lap siding" style="left:92.3%;top:36%"><svg viewBox="0 0 18 18" aria-hidden="true"><path class="p" d="M9 2V16M2 9H16"/><path class="k" d="M2.5 9.5L7 14L15.5 4.5"/></svg></button><button type="button" class="dot" data-k="shutter" aria-pressed="false" aria-label="Bahama shutters" style="left:13.8%;top:68%"><svg viewBox="0 0 18 18" aria-hidden="true"><path class="p" d="M9 2V16M2 9H16"/><path class="k" d="M2.5 9.5L7 14L15.5 4.5"/></svg></button><button type="button" class="dot" data-k="bb" aria-pressed="false" aria-label="Board and batten" style="left:29%;top:66%"><svg viewBox="0 0 18 18" aria-hidden="true"><path class="p" d="M9 2V16M2 9H16"/><path class="k" d="M2.5 9.5L7 14L15.5 4.5"/></svg></button><button type="button" class="dot" data-k="col" aria-pressed="false" aria-label="Columns" style="left:76%;top:74%"><svg viewBox="0 0 18 18" aria-hidden="true"><path class="p" d="M9 2V16M2 9H16"/><path class="k" d="M2.5 9.5L7 14L15.5 4.5"/></svg></button><button type="button" class="dot" data-k="porch" aria-pressed="false" aria-label="Porch enclosure" style="left:67%;top:60%"><svg viewBox="0 0 18 18" aria-hidden="true"><path class="p" d="M9 2V16M2 9H16"/><path class="k" d="M2.5 9.5L7 14L15.5 4.5"/></svg></button><span class="tag" id="tag" aria-hidden="true"></span></div></div>
+<form id="f" novalidate><div class="parts" role="group" aria-label="What needs work"><button type="button" data-k="shake" data-say="shake siding" aria-pressed="false">Shake siding</button><button type="button" data-k="soffit" data-say="soffit and fascia" aria-pressed="false">Soffit and fascia</button><button type="button" data-k="lap" data-say="lap siding" aria-pressed="false">Lap siding</button><button type="button" data-k="shutter" data-say="Bahama shutters" aria-pressed="false">Bahama shutters</button><button type="button" data-k="bb" data-say="board and batten" aria-pressed="false">Board and batten</button><button type="button" data-k="col" data-say="porch columns" aria-pressed="false">Columns</button><button type="button" data-k="porch" data-say="enclosing a porch" aria-pressed="false">Porch enclosure</button></div>
+<label>Your project<textarea id="msg" name="message"></textarea></label>
+<div class="two"><label>Name<input name="name" autocomplete="name"></label><label>Phone or email<input name="reach"></label></div>
+<button class="btn">Request a consultation</button><p id="sent" role="status"></p></form></div></section>
+</main>
+<footer><span>Carolina Custom Exterior</span><span>1901 Blue Clay Rd, Unit C, Wilmington, NC 28405</span><a href="tel:+19102510020">(910) 251-0020</a><a href="mailto:carolinacustomex@bellsouth.net">carolinacustomex@bellsouth.net</a></footer>
+<script src="assets/wall.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion:reduce)');
+const COL=[{"k": "blue", "n": "Blue", "h": "#4a6275", "on": "#fff", "cap": "Blue house, white stairs", "alt": "Blue raised house with white porch rails and stairs"}, {"k": "teal", "n": "Teal", "h": "#7ba39e", "on": "#231f20", "cap": "Teal house, black shutters", "alt": "Teal house with black shutters and white trim"}, {"k": "grey", "n": "Gray", "h": "#a5aaa8", "on": "#231f20", "cap": "Gray house, white trim", "alt": "Gray house with white trim and gables"}, {"k": "aqua", "n": "Aqua", "h": "#83c3cf", "on": "#231f20", "cap": "Aqua house, Bahama shutters", "alt": "Aqua house with white Bahama shutters"}, {"k": "green", "n": "Green", "h": "#a6c659", "on": "#231f20", "cap": "Green house, front porch", "alt": "Green raised house with a white front porch and double stairs"}, {"k": "yellow", "n": "Yellow", "h": "#e0cd8b", "on": "#231f20", "cap": "Yellow house, black shutters", "alt": "Yellow house with black shutters and white porch"}, {"k": "peach", "n": "Peach", "h": "#e6aa84", "on": "#231f20", "cap": "Peach house, green metal roof", "alt": "Peach house with a green metal roof and front stairs"}],ST=['lap siding','shake siding','board and batten'];
+const hero=$('.hero');let wall=null;const val=n=>$(`input[name=${n}]:checked`).value;
+function look(first){const c=COL[val('color')],p=+val('style'),r=document.documentElement.style;
+ r.setProperty('--side',c.h);r.setProperty('--on',c.on);$('#cn').textContent=c.n;
+ let im=$(`#pane img[data-c="${c.k}"]`);if(!im){im=new Image(1170,780);im.dataset.c=c.k;im.alt=c.alt;im.src=`assets/${c.k}.webp`;$('#pane').append(im);im.offsetWidth}
+ const show=()=>{if(COL[val('color')]!==c)return;$$('#pane img').forEach(i=>{i.classList.toggle('on',i==im);i==im?i.removeAttribute('aria-hidden'):i.setAttribute('aria-hidden','true')});$('#cap').textContent=c.cap};
+ im.decode().then(show,show);wall&&wall.set(c.h,p,first,c.on=='#fff'?1:.32)}
+$('#pick').addEventListener('change',e=>{if(e.target.type=='radio')look()});$('#pick').onsubmit=e=>e.preventDefault();
+const sun=$('#sun'),say=()=>sun.setAttribute('aria-valuetext',sun.value<-20?'Morning sun':sun.value>20?'Evening sun':'Midday sun');
+sun.oninput=()=>{say();wall&&wall.sun(sun.value/100)};
+let ds=null;hero.addEventListener('pointerdown',e=>{if(e.target.closest('header,.sill')||e.pointerType=='touch')return;e.preventDefault();ds=[e.clientX,+sun.value]});addEventListener('pointermove',e=>{if(!ds)return;sun.value=ds[1]+(e.clientX-ds[0])/innerWidth*260;sun.oninput()});for(const t of ['pointerup','pointercancel'])addEventListener(t,()=>ds=null);
+look(true);
+document.fonts.ready.then(()=>{wall=window.Wall&&Wall($('#wall'),hero);if(!wall)return;look(true);if(still.matches)wall.sun(-.38);else{wall.from(-.98);wall.sun(-.38,.028)}});
+/* porch */
+let pr=0;const all=$('#all'),bays=$$('.bay').map(b=>({b,p:[...b.querySelectorAll('.pn')],g:b.querySelector('.grip'),i:b.querySelector('input'),v:0,t:0})),live=()=>bays.filter(o=>o.b.offsetWidth);
+const paint=o=>{o.p.forEach((p,i)=>p.style.transform=`translateY(${-i*100*o.v}%)`);o.g.style.transform=`translateY(${-.75*o.v*o.b.clientHeight}px)`};
+function run(){pr=0;let m=false;for(const o of bays){const d=o.t-o.v;if(Math.abs(d)>.001){o.v+=still.matches?d:d*.17;m=true}else o.v=o.t;paint(o)}if(m)pr=requestAnimationFrame(run)}
+const setBay=(o,v)=>{o.t=Math.max(0,Math.min(1,v));o.i.value=Math.round(o.t*100);o.i.setAttribute('aria-valuetext',o.t<.03?'Closed':o.t>.97?'Open':'Partly open');all.textContent=live().every(x=>x.t>.9)?'Close every panel':'Open every panel';if(!pr)pr=requestAnimationFrame(run)};
+bays.forEach(o=>{let s=null,moved=false;o.b.addEventListener('pointerdown',e=>{moved=false;if(e.pointerType=='touch'&&!e.target.closest('.grip'))return;s={y:e.clientY,v:o.t};o.b.setPointerCapture(e.pointerId)});
+ o.b.addEventListener('pointermove',e=>{if(!s)return;const d=s.y-e.clientY;if(Math.abs(d)>5)moved=true;if(moved)setBay(o,s.v+d/(o.b.clientHeight*.75))});
+ for(const t of ['pointerup','pointercancel'])o.b.addEventListener(t,()=>s=null);
+ o.b.addEventListener('click',()=>{if(!moved)setBay(o,o.t>.5?0:1)});o.i.oninput=()=>setBay(o,o.i.value/100)});
+all.onclick=()=>{const v=live().every(x=>x.t>.9)?0:1;bays.forEach((o,i)=>setTimeout(()=>setBay(o,v),still.matches?0:i*110))};
+addEventListener('resize',()=>bays.forEach(paint));
+new IntersectionObserver((e,ob)=>{if(e[0].isIntersecting){ob.disconnect();setTimeout(()=>{if(bays[0].t==0)setBay(bays[0],.62)},250)}},{threshold:.55}).observe($('.stage'));
+/* house parts and message */
+const on=new Set;let liked='',last='';const msg=$('#msg');
+function write(){const l=[...on].map(k=>$(`.parts [data-k="${k}"]`).dataset.say),s=(liked?`I like the look of ${liked}. `:'')+(l.length?`I'd like to talk about ${l.length>1?l.slice(0,-1).join(', ')+(l.length>2?',':'')+' and '+l.at(-1):l[0]}. `:'');msg.value=s+(msg.value.startsWith(last)?msg.value.slice(last.length):msg.value);last=s}
+const tag=$('#tag'),tip=k=>{const d=k&&$(`.dot[data-k="${k}"]`);$$('.dot').forEach(x=>x.classList.toggle('hi',x==d));tag.classList.toggle('on',!!d);if(d){tag.textContent=d.getAttribute('aria-label');const w=$('#house').clientWidth,h=tag.offsetWidth/2+6;tag.style.left=Math.max(h,Math.min(w-h,d.offsetLeft+24))+'px';tag.style.top=d.offsetTop+50+'px'}};
+$$('[data-k]').forEach(b=>{const k=b.dataset.k;b.onclick=()=>{on.has(k)?on.delete(k):on.add(k);$$(`[data-k="${k}"]`).forEach(x=>x.setAttribute('aria-pressed',on.has(k)));tip(k);write()};b.onmouseenter=b.onfocus=()=>tip(k);b.onmouseleave=b.onblur=()=>tip()});
+$('#use').onclick=()=>{liked=`${COL[val('color')].n.toLowerCase()} ${ST[+val('style')]}`;write()};
+$('#f').onsubmit=e=>{e.preventDefault();$('#sent').textContent='This is a design preview. Please contact Carolina Custom Exterior at (910) 251-0020.'};
+</script>
+</body>
+</html>
