@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231238a6'/%3E%3Cpath d='M7 12h18v8H7z' fill='%23fff'/%3E%3C/svg%3E">
+<title>L&amp;A Coastal Painting | Painters in Holden Beach and Brunswick County, NC</title>
+<meta name="description" content="Family-owned painting company serving homeowners and businesses across Holden Beach and Brunswick County. Interior, exterior and cabinet painting with free estimates.">
+<link rel="preload" href="assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/wood.webp" as="image">
+<style>
+@font-face{font-family:Brico;src:url(assets/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--blue:#1238a6;--ink:#0d1b3d;--soft:#4a5573;--mist:#eef2f9;--paint:#5f8a78;--pad:clamp(20px,5vw,72px);--gap:clamp(80px,10vw,150px);--out:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{font:400 18px/1.55 Brico,system-ui,sans-serif;color:var(--ink);background:#fff}
+img{display:block;max-width:100%;height:auto}a{color:inherit}button,input,select{font:inherit;color:inherit}
+h1,h2{font-weight:800;letter-spacing:-.045em;text-wrap:balance}
+h2{font-size:clamp(2.4rem,5.4vw,5rem);line-height:.96}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.concept{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;font-size:13px;line-height:1.35;padding:7px var(--pad);display:flex;flex-wrap:wrap;gap:2px 18px}
+.in{padding-left:var(--pad);padding-right:var(--pad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;border-radius:27px;background:var(--blue);color:#fff;font-weight:650;text-decoration:none;cursor:pointer;transition:transform .16s var(--out),background-color .2s;white-space:nowrap}
+.btn:active,.txt:active{transform:scale(.97)}
+.txt{border:0;background:none;padding:12px 0;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;cursor:pointer;transition:transform .16s var(--out)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);height:calc(100svh - 32px);min-height:600px;max-height:1080px}
+.left{display:grid;grid-template-rows:auto 1fr auto;padding:24px clamp(28px,4vw,60px) clamp(22px,4vh,44px) var(--pad);min-width:0}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header img{width:84px;height:84px;border-radius:50%}
+header .btn{min-height:48px}
+.say{align-self:center}
+h1{font-size:clamp(3.4rem,min(8.2vw,18.5vh),10.4rem);line-height:.86}
+.say p{margin-top:clamp(16px,3vh,30px);max-width:27em;color:var(--soft)}
+.cans{border:0;padding:0;min-width:0}.cans legend{font-weight:650;padding:0;margin-bottom:12px}
+.row{display:flex;gap:clamp(8px,1vw,16px)}.row label{position:relative;cursor:pointer;text-align:center;font-size:.95rem;line-height:1.2}
+.row input{position:absolute;inset:0;opacity:0;pointer-events:none}
+.can{display:block;width:clamp(58px,5.6vw,84px);aspect-ratio:1;border-radius:50%;margin-bottom:8px;position:relative;background:conic-gradient(from 210deg,#8d97a5,#f6f8fa 12%,#a4adb9 26%,#e9edf1 42%,#8b95a3 55%,#fff 68%,#9aa4b1 82%,#d9dee4 92%,#8d97a5);box-shadow:0 8px 14px -6px #0d1b3d73;transition:transform .3s var(--out),box-shadow .3s}
+.can:before{content:"";position:absolute;inset:9%;border-radius:50%;background:radial-gradient(120% 90% at 30% 18%,#ffffff70 0 9%,#fff0 26%),radial-gradient(circle at 50% 46%,#0000 58%,#0007 73%),var(--c)}
+.can:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--blue);opacity:0;transform:scale(.9);transition:opacity .16s,transform .25s var(--out)}
+input:checked+.can{transform:translateY(-5px)}input:checked+.can:after{opacity:1;transform:none}
+input:focus-visible+.can{outline:3px solid var(--ink);outline-offset:9px}
+.row label:active .can{transform:scale(.95)}
+.acts{display:flex;align-items:center;gap:8px 24px;margin-top:clamp(16px,2.6vh,26px);flex-wrap:wrap}
+.real{margin-top:14px;font-size:.95rem;color:var(--soft)}
+.stage{--fy:.74;position:relative;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#b98652 url(assets/wood.webp) 50% 74%/cover}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}.stage.ready canvas{opacity:1}
+@media(hover:hover){.stage.ready{cursor:none}}
+.brush{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .3s}.ready .brush{opacity:1}
+.brush svg{position:absolute;width:clamp(104px,9vw,138px);left:0;bottom:-8px;transform-origin:50% 100%;transform:translateX(-50%) rotate(24deg);filter:drop-shadow(14px 16px 9px #0006);transition:transform .22s var(--out),filter .22s;overflow:visible}
+.brush.on svg{transform:translateX(-50%) rotate(24deg) scaleY(.96);filter:drop-shadow(6px 7px 5px #0007)}
+.note{position:absolute;left:18px;top:16px;background:#fff;border-radius:18px;padding:7px 16px;font-size:.95rem;font-weight:600;line-height:1.35;pointer-events:none}
+section{padding-top:var(--gap);padding-bottom:var(--gap)}
+.house{padding:0;position:relative;color:#fff;background:var(--ink)}
+.house>img{width:100%;height:min(92vh,900px);object-fit:cover;object-position:50% 42%}
+.house .over{position:absolute;inset:0 0 auto;padding-top:clamp(36px,4.4vw,64px);padding-bottom:120px;background:linear-gradient(#0d1b3de6,#0d1b3da8 58%,#0d1b3d00)}
+.house h2{max-width:12em}@media(min-width:1000px){.house h2{max-width:none;white-space:nowrap}}
+.house ol{list-style:none;padding:34px var(--pad) 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px clamp(20px,3vw,48px);counter-reset:s}
+.house li{counter-increment:s;display:grid;grid-template-columns:auto 1fr;gap:0 16px}.house li:before{content:counter(s);font-weight:800;font-size:3.3rem;line-height:.9;letter-spacing:-.05em;grid-row:span 2}.house b{font-size:1.3rem;line-height:1.1;font-weight:700}.house li span{color:#cfd8ee;font-size:1rem;line-height:1.45;margin-top:6px}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,84px);align-items:stretch}
+.work h2{margin-bottom:clamp(22px,3vw,44px)}
+.tabs button{display:block;width:100%;text-align:left;border:0;background:none;padding:11px 0;cursor:pointer;font-weight:700;font-size:clamp(1.35rem,2.1vw,1.95rem);line-height:1.15;letter-spacing:-.025em;color:#66708c;transition:color .2s,transform .3s var(--out)}
+.tabs button[aria-selected=true]{color:var(--blue);transform:translateX(18px)}
+.tabs button[aria-selected=true]:before{content:"";position:absolute;left:-18px;top:13px;bottom:13px;width:6px;border-radius:3px;background:var(--blue)}.tabs button{position:relative}
+.panel p{margin-top:26px;min-height:6.4em;max-width:31em;color:var(--soft)}
+.wall{position:relative;overflow:hidden;aspect-ratio:1/1;background:var(--mist)}
+.wall img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.strip{position:absolute;inset:0;clip-path:inset(100% 0 0 0)}
+.ask{background:var(--blue);color:#fff}.ask :focus-visible{outline-color:#fff;box-shadow:none}
+.ask h2{margin-bottom:clamp(26px,4vw,54px)}
+.line{font-weight:600;font-size:clamp(1.5rem,3.35vw,3.1rem);line-height:1.62;letter-spacing:-.03em;max-width:27em}
+.line select,.line input{appearance:none;border:0;border-bottom:3px solid #fff;border-radius:0;background:none;color:#fff;font-weight:800;letter-spacing:inherit;padding:0 .1em;line-height:1.15;height:1.32em;max-width:100%;transition:background-color .2s}
+.line select{cursor:pointer;padding-right:.95em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='M2 4l4 4l4-4'/%3E%3C/svg%3E") right .12em center/.5em no-repeat;field-sizing:content}
+.line option{color:var(--ink);background:#fff;font-size:1rem;letter-spacing:0}
+.line input{width:7.4em}.line input::placeholder{color:#c5d2f5;font-weight:600;opacity:1}.line input#re{width:9.4em}
+.send{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;margin-top:clamp(26px,3.4vw,46px)}.ask .btn{background:#fff;color:var(--blue)}
+#sent{flex-basis:100%;font-weight:600}
+footer{background:var(--ink);color:#fff;padding:30px var(--pad);display:flex;flex-wrap:wrap;gap:8px 32px}
+.hero [hidden]{display:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(hover:hover){.btn:hover{background:#0c2a82}.ask .btn:hover{background:#dbe5ff}.row label:hover input:not(:checked)+.can{transform:translateY(-3px)}.tabs button:not([aria-selected=true]):hover{color:var(--ink)}.line select:hover,.line input:hover{background-color:#ffffff1f}}
+@media(min-width:901px) and (max-height:760px){.left{padding-top:14px;padding-bottom:18px}header img{width:66px;height:66px}h1{font-size:min(8.2vw,16.5vh)}.say p{margin-top:14px;font-size:1rem;line-height:1.45}.can{width:58px;margin-bottom:6px}.cans legend{margin-bottom:8px}.acts{margin-top:12px}.btn{min-height:48px}.real{margin-top:8px;font-size:.875rem}}
+@media(max-width:900px){
+.brush svg{width:84px}.real{margin-top:10px;line-height:1.4}
+body{font-size:17px}
+.hero{grid-template-columns:minmax(0,1fr);height:auto;min-height:0;max-height:none}
+.left{display:contents}
+header{order:1;padding:8px var(--pad)}header img{width:60px;height:60px}header .btn{min-height:46px;padding:0 20px}
+.say{order:2;padding:2px var(--pad) 12px}h1{font-size:min(11.1vw,5.4rem);line-height:.95;white-space:nowrap}h1 br{display:none}.say p{display:none}
+.stage{order:3;height:min(50svh,96vw);--fy:.86;background-position:50% 86%}
+.make{order:4;padding:14px var(--pad) 22px}.cans legend{margin-bottom:9px}
+.row{justify-content:space-between}.can{width:56px;margin-bottom:9px}
+.acts{margin-top:12px;justify-content:space-between}
+.house>img{height:560px;object-position:42% 100%}.house .over{padding-bottom:110px}
+.house ol{grid-template-columns:1fr;gap:24px;padding-top:28px}
+.work{grid-template-columns:minmax(0,1fr);gap:22px}.wall{order:-1;margin:0 calc(var(--pad)*-1);aspect-ratio:4/3.5}.work{display:flex;flex-direction:column}.panel{display:contents}.work h2{order:-2;margin:0}
+.tabs{display:flex;overflow-x:auto;gap:8px;margin:0 calc(var(--pad)*-1);padding:4px var(--pad);scrollbar-width:none}.tabs button{width:auto;flex:none;font-size:1rem;letter-spacing:0;font-weight:600;padding:11px 18px;border-radius:24px;background:var(--mist);color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--blue);color:#fff;transform:none}.tabs button[aria-selected=true]:before{display:none}
+.panel p{margin:0}
+.line{line-height:1.75}.line input{width:9em}
+}
+@media(max-width:350px){.row{gap:4px}.can{width:50px}.row label{font-size:.875rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="concept"><span>Homepage concept by Business Runs Better. Not the official L&amp;A Coastal Painting website.</span><span><a href="https://www.landacoastalpainting.com/">Official site</a>&emsp;<a href="https://businessrunsbetter.com">businessrunsbetter.com</a></span></div>
+<main>
+<div class="hero" id="top">
+<div class="left">
+<header><a href="#top"><img src="assets/logo.webp" width="240" height="240" alt="L&amp;A Coastal Painting"></a><a class="btn" href="tel:+19106129228">910-612-9228</a></header>
+<div class="say"><h1>Paint this <br>kitchen</h1><p>Pick a can and brush over the wood. L&amp;A Coastal Painting is a family-owned company serving Holden Beach and Brunswick County, with free estimates on every job.</p></div>
+<div class="make"><fieldset class="cans"><legend>Pick a can</legend><div class="row"><label><input type="radio" name="can" value="green" data-c="#5f8a78" data-n="green" checked><span class="can" style="--c:#5f8a78"></span>Green</label><label><input type="radio" name="can" value="navy" data-c="#27436b" data-n="navy"><span class="can" style="--c:#27436b"></span>Navy</label><label><input type="radio" name="can" value="cream" data-c="#efe7d4" data-n="cream"><span class="can" style="--c:#efe7d4"></span>Cream</label><label><input type="radio" name="can" value="charcoal" data-c="#40464a" data-n="charcoal"><span class="can" style="--c:#40464a"></span>Charcoal</label><label><input type="radio" name="can" value="gold" data-c="#dca441" data-n="gold"><span class="can" style="--c:#dca441"></span>Gold</label></div></fieldset>
+<div class="acts"><a class="btn" href="#estimate" id="want">Get a free estimate</a><button class="txt" id="rest">Paint the rest</button></div><p class="real">Green is the finish in our gallery photo. The other colors are previews.</p></div>
+</div>
+<div class="stage" id="stage" role="img" aria-label="Kitchen from the L&amp;A gallery. Brush over the wood cabinets to paint them, or use the Paint the rest button."><canvas id="cv"></canvas><div class="brush" id="brush"><svg viewBox="0 0 104 244" aria-hidden="true"><defs><linearGradient id="hd"><stop stop-color="#0a2478"/><stop offset=".32" stop-color="#3f6cf0"/><stop offset=".5" stop-color="#1a45c4"/><stop offset="1" stop-color="#081b5c"/></linearGradient><linearGradient id="fe"><stop stop-color="#7d8794"/><stop offset=".22" stop-color="#fbfcfd"/><stop offset=".48" stop-color="#aab3be"/><stop offset=".7" stop-color="#e8ecf0"/><stop offset="1" stop-color="#6d7784"/></linearGradient><linearGradient id="bs" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c9b48a"/><stop offset=".3" stop-color="#b39b6d"/><stop offset=".46" stop-color="var(--paint)"/><stop offset="1" stop-color="var(--paint)"/></linearGradient></defs>
+<path fill="url(#hd)" d="M52 0C60 0 64 7 63 17C61 44 60 62 64 82C67 98 80 104 82 122H22C24 104 37 98 40 82C44 62 43 44 41 17C40 7 44 0 52 0z"/><circle cx="52" cy="13" r="4" fill="#dfe8ff"/>
+<path fill="url(#bs)" d="M22 164H82C83 190 84 214 86 236C74 244 62 240 52 243C42 240 30 244 18 236C20 214 21 190 22 164z"/><path d="M26.0 168Q24.5 206 22.3 236.0" stroke="#000" stroke-opacity="0.16" stroke-width="1.3" fill="none"/><path d="M29.4 168Q28.1 206 26.6 238.5" stroke="#fff" stroke-opacity="0.22" stroke-width="1.3" fill="none"/><path d="M32.8 168Q31.6 206 30.9 241.1" stroke="#000" stroke-opacity="0.16" stroke-width="1.3" fill="none"/><path d="M36.2 168Q35.1 206 33.2 238.6" stroke="#000" stroke-opacity="0.16" stroke-width="1.3" fill="none"/><path d="M39.6 168Q38.7 206 37.5 241.1" stroke="#000" stroke-opacity="0.16" stroke-width="1.3" fill="none"/><path d="M43.0 168Q42.2 206 41.8 238.7" stroke="#fff" stroke-opacity="0.22" stroke-width="1.3" fill="none"/><path d="M46.4 168Q45.8 206 44.0 241.2" stroke="#000" stroke-opacity="0.16" stroke-width="1.3" fill="none"/><path d="M49.8 168Q49.3 206 48.3 243.7" stroke="#000" stroke-opacity="0.16" stroke-width="1.3" fill="none"/><path d="M53.2 168Q52.9 206 52.7 240.7" stroke="#000" stroke-opacity="0.16" stroke-width="1.3" fill="none"/><path d="M56.6 168Q56.5 206 54.9 242.2" stroke="#fff" stroke-opacity="0.22" stroke-width="1.3" fill="none"/><path d="M60.0 168Q60.0 206 59.2 238.7" stroke="#000" stroke-opacity="0.16" stroke-width="1.3" fill="none"/><path d="M63.4 168Q63.5 206 63.5 240.1" stroke="#000" stroke-opacity="0.16" stroke-width="1.3" fill="none"/><path d="M66.8 168Q67.1 206 65.7 241.6" stroke="#000" stroke-opacity="0.16" stroke-width="1.3" fill="none"/><path d="M70.2 168Q70.7 206 70.1 238.1" stroke="#fff" stroke-opacity="0.22" stroke-width="1.3" fill="none"/><path d="M73.6 168Q74.2 206 74.4 239.5" stroke="#000" stroke-opacity="0.16" stroke-width="1.3" fill="none"/><path d="M77.0 168Q77.8 206 76.6 236.0" stroke="#000" stroke-opacity="0.16" stroke-width="1.3" fill="none"/>
+<path fill="url(#fe)" d="M20 120H84V168H20z"/><path stroke="#0003" stroke-width="1.5" d="M20 128H84M20 159H84"/><g fill="#5c6673"><circle cx="30" cy="144" r="2"/><circle cx="74" cy="144" r="2"/><circle cx="52" cy="144" r="2"/></g></svg></div><span class="note" id="note">Drag to paint the cabinets</span></div>
+</div>
+
+<section class="house" id="exterior"><img src="assets/house.webp" loading="lazy" width="1448" height="1086" alt="White house with black shutters, three dormers and a brick front step"><div class="over in"><h2>Coastal weather is tough on paint</h2></div>
+<ol><li><b>Wash</b><span>Mold, mildew, dirt and salt come off first.</span></li><li><b>Scrape</b><span>Loose paint goes before new paint goes on.</span></li><li><b>Prep</b><span>The surface is made ready to hold a coat.</span></li><li><b>Coat</b><span>Weather-resistant coatings for humidity, sun and salt air.</span></li></ol></section>
+
+<section class="in" id="services"><div class="work"><div class="panel"><h2>Inside, outside, overhead</h2><div class="tabs" role="tablist" aria-label="Services"><button role="tab" aria-controls="copy" aria-selected="false">Interior painting</button><button role="tab" aria-controls="copy" aria-selected="false">Cabinet painting</button><button role="tab" aria-controls="copy" aria-selected="false">Popcorn ceilings and drywall</button><button role="tab" aria-controls="copy" aria-selected="false">Decks and fences</button><button role="tab" aria-controls="copy" aria-selected="false">Commercial painting</button></div><p id="copy" role="tabpanel" aria-live="polite"></p></div><div class="wall" id="wall"><img id="base" src="assets/interior.webp" loading="lazy" alt=""></div></div></section>
+
+<section class="ask in" id="estimate"><h2>Tell us about the job</h2>
+<form id="f" novalidate><div class="line">I need <select id="job" aria-label="Type of work"><option>interior painting</option><option>exterior painting</option><option>cabinet painting</option><option>commercial painting</option><option>popcorn ceiling removal</option><option>drywall repairs</option><option>pressure washing</option><option>fence and deck staining</option></select><span id="shade"></span> in <select id="city" aria-label="Town"><option>Leland</option><option>Holden Beach</option><option>Wilmington</option><option>Bolivia</option><option>Oak Island</option><option>Southport</option><option>another town</option></select>, starting <select id="when" aria-label="Start"><option>as soon as possible</option><option>in the next few weeks</option><option>later on</option></select>. My name is <input id="nm" autocomplete="name" placeholder="your name" aria-label="Your name">. Reach me at <input id="re" placeholder="phone or email" aria-label="Phone or email">.</div>
+<div class="send"><button class="btn">Ask for a free estimate</button><span>Or call <a href="tel:+19106129228">910-612-9228</a></span><p id="sent" role="status"></p></div></form></section>
+</main>
+<footer><span>L&amp;A Coastal Painting</span><span>Licensed, insured and locally owned</span><a href="tel:+19106129228">910-612-9228</a><a href="mailto:lapaintingnc1@gmail.com">lapaintingnc1@gmail.com</a></footer>
+<script>/* Paints the real cabinets: strokes go into a paint layer, the photo's own mask keeps them on the wood. */
+window.Kitchen = function (stage, cv, brush, src, on) {
+  const PW = 720, PH = 1086, gl = cv.getContext('webgl', { alpha: false, antialias: false }); if (!gl) return null;
+  const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c };
+  const paint = mk(PW, PH), px = paint.getContext('2d'), wet = mk(PW / 3, PH / 3), wx = wet.getContext('2d'); wx.scale(1 / 3, 1 / 3);
+  const FS = `precision highp float;varying vec2 v;uniform sampler2D A,W,M,P,E;uniform vec2 px;
+void main(){vec3 g=texture2D(A,v).rgb,w=texture2D(W,v).rgb;float m=texture2D(M,v).r;vec4 p=texture2D(P,v);float wt=texture2D(E,v).a;
+ vec3 c=p.a>.01?p.rgb/p.a:vec3(0.);float a=smoothstep(.04,.82,p.a)*m;
+ float l=dot(g,vec3(.3,.59,.11)),s=l/.455;
+ vec3 k=c*min(1.,.16+.84*s)+(vec3(1.)-c)*max(0.,s-1.)*.42;
+ k=mix(g,k,smoothstep(.02,.14,distance(c,vec3(.373,.541,.471))));
+ float h1=texture2D(P,v+vec2(px.x,0)).a-texture2D(P,v-vec2(px.x,0)).a,h2=texture2D(P,v+vec2(0,px.y)).a-texture2D(P,v-vec2(0,px.y)).a;
+ float r=(-h1*.5-h2)*(.10+.55*wt);
+ k=k*(1.-.07*wt)+r*.55+wt*.045*smoothstep(.75,1.3,s);
+ gl_FragColor=vec4(mix(w,k,a),1.);}`;
+  const VS = 'attribute vec2 a;varying vec2 v;uniform vec4 C;void main(){v=C.xy+(a*vec2(.5,-.5)+.5)*C.zw;gl_Position=vec4(a,0,1);}';
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o)); return o };
+  const pr = gl.createProgram(); try { gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw Error('link') } catch (e) { console.warn(e.message); return null }
+  gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const at = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  const U = n => gl.getUniformLocation(pr, n), T = {}; ['A', 'W', 'M', 'P', 'E'].forEach((n, i) => { T[n] = [i, gl.createTexture()]; gl.uniform1i(U(n), i) });
+  const up = (n, s) => { gl.activeTexture(gl.TEXTURE0 + T[n][0]); gl.bindTexture(gl.TEXTURE_2D, T[n][1]); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, s) };
+  gl.uniform2f(U('px'), 1.2 / PW, 1.2 / PH);
+  let crop = [0, 0, 1, 1], S = 1, w = 0, h = 0, col = '#5f8a78', raf = 0, dirty = true, damp = 0, job = null, ready = false, seen = true;
+  const still = matchMedia('(prefers-reduced-motion:reduce)');
+  const size = () => { w = stage.clientWidth; h = stage.clientHeight; if (!w) return; const d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(w * d); cv.height = Math.round(h * d); S = Math.max(w / PW, h / PH); const cw = w / S / PW, ch = h / S / PH, fy = +getComputedStyle(stage).getPropertyValue('--fy') || .7; crop = [(1 - cw) / 2, (1 - ch) * fy, cw, ch]; gl.viewport(0, 0, cv.width, cv.height); gl.uniform4fv(U('C'), crop); place(); draw() };
+  const draw = () => { if (ready) gl.drawArrays(gl.TRIANGLES, 0, 3) };
+  const toP = (x, y) => [(crop[0] + x / w * crop[2]) * PW, (crop[1] + y / h * crop[3]) * PH], toS = (x, y) => [(x / PW - crop[0]) / crop[2] * w, (y / PH - crop[1]) / crop[3] * h];
+  /* bristles */
+  const N = 50, HALF = 45, br = [...Array(N)].map((_, i) => ({ t: (i / (N - 1) * 2 - 1), a: Math.abs(i / (N - 1) * 2 - 1) > .8 ? .25 + .6 * Math.random() : .72 + .28 * Math.random(), e: 520 + 900 * Math.random(), w: 2.3 + 1.8 * Math.random() }));
+  let pos = [300, 760], dir = [1, 0], run = 0, lean = 0, target = 0;
+  const cells = new Uint8Array(40 * 60); let need = null, total = 1, done = 0;
+  const lift = () => br.forEach(b => { b.x = b.y = undefined });
+  function seg(x, y) {
+    const dx = x - pos[0], dy = y - pos[1], d = Math.hypot(dx, dy); if (d < .6) return; const f = Math.min(1, d / 26); dir = [dir[0] + (dx / d - dir[0]) * f, dir[1] + (dy / d - dir[1]) * f]; const L = Math.hypot(...dir) || 1, nx = -dir[1] / L, ny = dir[0] / L;
+    const c = [1, 3, 5].map(i => parseInt(col.substr(i, 2), 16)); px.lineCap = 'butt'; wx.lineCap = 'round'; run += d; const bx = dx / d * .6, by = dy / d * .6;
+    for (const b of br) { const o = b.t * HALF, k = Math.max(0, 1 - Math.max(0, run - b.e) / 260); if (!k) continue; const edge = 1 - Math.pow(Math.abs(b.t), 7) * .7; px.strokeStyle = `rgba(${c},${(b.a * k * edge).toFixed(3)})`; px.lineWidth = b.w; px.beginPath(); px.moveTo((b.x ?? pos[0] + nx * o) - bx, (b.y ?? pos[1] + ny * o) - by); px.lineTo(b.x = x + nx * o, b.y = y + ny * o); px.stroke() }
+    wx.strokeStyle = '#000'; wx.lineWidth = HALF * 1.9; wx.beginPath(); wx.moveTo(...pos); wx.lineTo(x, y); wx.stroke(); damp = 1;
+    for (let q = 0; q <= d; q += 12) { const X = pos[0] + dx * q / (d || 1), Y = pos[1] + dy * q / (d || 1); for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const a = Math.floor((X + i * 18) / 18), e = Math.floor((Y + j * 18) / 18.1); if (a < 0 || e < 0 || a > 39 || e > 59 || i * i + j * j > 5) continue; const z = e * 40 + a; if (need && need[z] && !cells[z]) { cells[z] = 1; done++ } } }
+    pos = [x, y]; dirty = true; on && on(done / total); go();
+  }
+  const place = () => { const [x, y] = toS(...pos); lean += (target - lean) * .22; brush.style.transform = `translate(${x}px,${y}px) rotate(${lean}deg)` };
+  function flush() { up('P', paint); if (damp > 0) up('E', wet); dirty = false }
+  let fill = 0, park = null, down = false;
+  function tick(n) {
+    raf = 0; if (!ready || !seen) return;
+    if (job) { let left = job.v * Math.min(2.2, (n - job.n) / 16.7 || 1); job.n = n; while (left > 0 && job) { const p = job.p[0]; if (!p) { const f = job.f; job = null; f && f(); break } if (p === 'lift') { job.p.shift(); pos = job.p.shift(); run = 0; lift(); continue } const d = Math.hypot(p[0] - pos[0], p[1] - pos[1]), s = Math.min(left, d, 14); if (d <= 1) { job.p.shift(); continue } target = (p[0] - pos[0]) / d * 16; seg(pos[0] + (p[0] - pos[0]) * s / d, pos[1] + (p[1] - pos[1]) * s / d); left -= Math.max(s, .7) } }
+    if (fill > 0) { px.fillStyle = col; px.globalAlpha = .16; px.fillRect(0, 0, PW, PH); px.globalAlpha = 1; if (!--fill) px.fillRect(0, 0, PW, PH); dirty = true }
+    if (damp > 0) { wx.save(); wx.globalCompositeOperation = 'destination-out'; wx.fillStyle = 'rgba(0,0,0,.035)'; wx.fillRect(0, 0, PW, PH); wx.restore(); damp -= .011; if (damp <= 0) { wx.clearRect(0, 0, PW, PH); up('E', wet) } dirty = true }
+    if (Math.abs(target - lean) > .3) dirty = true;
+    if (park && !job && !down) { const e = Math.min(1, (n - park.t) / 700), q = 1 - Math.pow(1 - e, 4); pos = [park.a[0] + (park.b[0] - park.a[0]) * q, park.a[1] + (park.b[1] - park.a[1]) * q]; target = 0; lift(); if (e == 1) park = null; dirty = true } else if (down) park = null;
+    place(); if (dirty) { flush(); draw(); go() }
+  }
+  const go = () => { if (!raf) raf = requestAnimationFrame(tick) };
+  const play = (p, v, f) => { job = { p: p.slice(), v, f, n: 0 }; const a = job.p.shift(); pos = a; run = 0; lift(); go() };
+  /* pointer */
+  const pt = e => { const r = stage.getBoundingClientRect(); return toP(e.clientX - r.left, e.clientY - r.top) };
+  stage.addEventListener('pointerdown', e => { if (!ready || e.button) return; job = null; down = true; pos = pt(e); run = 0; lift(); stage.setPointerCapture(e.pointerId); seg(pos[0] + 2, pos[1] + .5); brush.classList.add('on'); go() });
+  stage.addEventListener('pointermove', e => { if (!ready) return; if (down) { for (const c of (e.getCoalescedEvents ? e.getCoalescedEvents() : [e])) { const q = pt(c); target = Math.max(-22, Math.min(22, (q[0] - pos[0]) * 1.6)); seg(...q) } } else if (e.pointerType == 'mouse' && !job) { park = null; pos = pt(e); target = 0; dirty = true; go() } });
+  for (const t of ['pointerup', 'pointercancel']) stage.addEventListener(t, () => { down = false; target = 0; brush.classList.remove('on'); go() });
+  const img = s => new Promise((r, x) => { const i = new Image(); i.onload = () => r(i); i.onerror = x; i.src = s });
+  new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen) go() }).observe(stage); new ResizeObserver(size).observe(stage);
+  const REST = [[-40, 700], [580, 706], [580, 780], [-40, 776], [-40, 856], [590, 872], 'lift', [120, 330], [150, 560], 'lift', [380, 390], [560, 330], [730, 290], [730, 370], [440, 440], [380, 520], [730, 520], [730, 600], [370, 575], [560, 690], [730, 740], [700, 460]];
+  return {
+    load: () => Promise.all(['A', 'W', 'M'].map(k => img(src[k]).then(i => [k, i]))).then(a => {
+      for (const [k, i] of a) up(k, i); up('P', paint); up('E', wet); const c = mk(40, 60), x = c.getContext('2d'); x.drawImage(a[2][1], 0, 0, 40, 60); const d = x.getImageData(0, 0, 40, 60).data; need = new Uint8Array(2400); total = 0; for (let i = 0; i < 2400; i++) if (d[i * 4] > 150) { need[i] = 1; total++ }
+      ready = true; size(); stage.classList.add('ready') }),
+    color(c) { col = c }, intro() { if (still.matches) { px.fillStyle = col; px.fillRect(0, 0, 305, PH); pos = [305, 760]; for (let i = 0; i < 2400; i++) if (need[i] && i % 40 < 17) { cells[i] = 1; done++ } flush(); place(); draw(); return } play([[-60, 706], [286, 702], [300, 756], [-60, 758], [-60, 812], [300, 812], [292, 868], [-60, 866], [-20, 884], [318, 884], [352, 800]], 24) },
+    rest(f) { if (still.matches) { px.fillStyle = col; px.fillRect(0, 0, PW, PH); done = total; dirty = true; on(1); go(); f && f(); return } play(REST, 46, () => { fill = 22; done = total; on(1); park = { a: pos, b: [600, 880], t: performance.now() }; go(); f && f() }) },
+    complete() { fill = 22; done = total; go() },
+    clear() { job = null; fill = 0; px.clearRect(0, 0, PW, PH); wx.clearRect(0, 0, PW, PH); cells.fill(0); done = 0; damp = .001; dirty = true; on(0); go() }, recoat() { cells.fill(0); done = 0; if (still.matches) { px.fillStyle = col; px.fillRect(0, 0, PW, PH); done = total; dirty = true; on(1); go() } else this.rest() }, busy: () => !!job || down
+  };
+};
+</script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion:reduce)');
+/* kitchen */
+let full=false,touched=false;const rest=$('#rest'),note=$('#note');
+const prog=v=>{if(v>.9&&!full){full=true;k.complete();rest.textContent='Start over';done()}else if(v<.9&&full){full=false;rest.textContent='Paint the rest';note.textContent='Drag to paint the cabinets'}};const done=()=>note.textContent=can().value=='green'?'The finish in our gallery photo':'Color preview. Try another can';
+const k=window.Kitchen?Kitchen($('#stage'),$('#cv'),$('#brush'),{A:'assets/green.webp',W:'assets/wood.webp',M:'assets/mask.webp'},prog):null;
+const can=()=>$('input[name=can]:checked');
+const pick=()=>{const c=can();document.documentElement.style.setProperty('--paint',c.dataset.c);k&&k.color(c.dataset.c)};
+$$('input[name=can]').forEach(i=>i.onchange=()=>{pick();if(full&&k){full=false;k.recoat()}});
+pick();
+if(k)k.load().then(()=>{if(!touched)k.intro()});else{rest.hidden=true;$('.cans').hidden=true;$('.real').hidden=true;$('h1').innerHTML='We paint <br>kitchens';$('.say p').textContent='L&A Coastal Painting is a family-owned company serving Holden Beach and Brunswick County, with free estimates on every job.';note.textContent='From our gallery';$('#stage').style.backgroundImage='url(assets/green.webp)'}
+rest.onclick=()=>{if(full)k.clear();else k.rest()};
+$('#stage').addEventListener('pointerdown',()=>touched=true);
+/* services */
+const SV=[{"n": "Interior painting", "j": "interior painting", "src": "assets/interior.webp", "a": "Kitchen with green walls and dark cabinets", "t": "Bedrooms, living rooms, kitchens, ceilings, trim and doors. We help you choose colors and finishes, prep the walls and protect your belongings."}, {"n": "Cabinet painting", "j": "cabinet painting", "src": "assets/green.webp", "a": "Kitchen with green painted cabinets and island", "p": "50% 80%", "t": "A brand-new look without tearing your kitchen apart. Doors and hardware come off, every surface is cleaned and prepped, and the finish goes on smooth."}, {"n": "Popcorn ceilings and drywall", "j": "popcorn ceiling removal", "src": "assets/popcorn.webp", "a": "Putty knife scraping popcorn texture off a ceiling", "t": "We remove popcorn texture and leave a smooth surface that is ready for paint. Holes, cracks and water damage are repaired so the patch disappears."}, {"n": "Decks and fences", "j": "fence and deck staining", "src": "assets/deck.webp", "a": "Dark stained deck and stairs leading up to a coastal house", "p": "50% 62%", "t": "Cleaned, prepped, then stained and sealed to resist Wilmington's sun, rain and humidity."}, {"n": "Commercial painting", "j": "commercial painting", "src": "assets/commercial.webp", "a": "Commercial interior with red and gray painted walls during a build-out", "t": "Offices, retail spaces, restaurants and multifamily units, with evening and weekend scheduling to keep your business running."}],wall=$('#wall'),base=$('#base'),tabs=$$('.tabs button');let cur=-1,anim=[];
+const N=5,strips=[...Array(N)].map(()=>{const d=document.createElement('div');d.className='strip';d.append(new Image);d.firstChild.alt='';wall.append(d);return d});
+function show(i,first){if(i==cur)return;const prev=cur;cur=i;const s=SV[i];tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j==i);t.tabIndex=j==i?0:-1});$('#copy').textContent=s.t;
+ if(anim.length){base.src=SV[prev].src;base.style.objectPosition=SV[prev].p||'';anim.forEach(a=>a.cancel());anim=[]}
+ const set=()=>{base.src=s.src;base.alt=s.a;base.style.objectPosition=s.p||''};if(first||still.matches)return set();
+ const im=new Image;im.src=s.src;im.decode().catch(()=>{}).then(()=>{if(cur!=i)return;strips.forEach((d,j)=>{const m=d.firstChild;m.src=s.src;m.style.objectPosition=s.p||'';const l=j*100/N,r=100-(j+1)*100/N-.15,down=j%2;anim.push(d.animate([{clipPath:`inset(${down?0:100}% ${r}% ${down?100:0}% ${l}%)`},{clipPath:`inset(0 ${r}% 0 ${l}%)`}],{duration:460,delay:j*95,easing:'cubic-bezier(.5,.05,.2,1)',fill:'both'}))});
+ anim.at(-1).finished.then(()=>{if(cur!=i)return;set();(base.decode?base.decode():Promise.resolve()).catch(()=>{}).then(()=>{if(cur!=i)return;anim.forEach(a=>a.cancel());anim=[]})}).catch(()=>{})})}
+tabs.forEach((t,i)=>{t.onclick=()=>{show(i);$('#job').value=SV[i].j;plain();t.parentNode.scrollTo({left:t.offsetLeft-20,behavior:still.matches?'auto':'smooth'})};t.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const n=(i+d+tabs.length)%tabs.length;tabs[n].focus();tabs[n].click()}});show(0,true);
+/* estimate */
+$('#want').onclick=()=>{$('#job').value='cabinet painting';$('#shade').textContent=` in ${can().dataset.n}`};const plain=()=>{if($('#job').value!='cabinet painting')$('#shade').textContent=''};$('#job').onchange=plain;
+$('#f').onsubmit=e=>{e.preventDefault();$('#sent').textContent='This is a design preview. Please contact L&A Coastal Painting at 910-612-9228.'};
+</script>
+</body>
+</html>
