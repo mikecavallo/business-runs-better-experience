@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>East Atlantic Plumbing | Wilmington, NC (homepage concept)</title>
+<meta name="description" content="Homepage concept for East Atlantic Plumbing LLC, a family-owned plumber in Wilmington, NC.">
+<link rel="icon" href="assets/icon.png">
+<style>
+@font-face{font-family:Gab;src:url(assets/gab.woff2);font-weight:400 900;font-display:swap}
+:root{--navy:#10204d;--green:#04703c;--pale:#f2f6f4;--out:cubic-bezier(.23,1,.32,1);--pad:clamp(20px,4.6vw,88px)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 19px/1.5 Gab,sans-serif;color:var(--navy);background:#fff;overflow-x:hidden}
+h1,h2,.big{font-weight:800;line-height:.95;letter-spacing:-.025em;text-wrap:balance}h2,.big{font-size:clamp(46px,6vw,108px)}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}.nb{white-space:nowrap}
+.concept{background:#fff;font-size:14px;line-height:1.35;padding:8px var(--pad)}.concept a{font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 30px;border:0;border-radius:30px;background:var(--navy);color:#fff;font-weight:700;font-size:20px;text-decoration:none;cursor:pointer;transition:transform .16s var(--out),background-color .2s,color .2s}
+.btn:active{transform:scale(.97)}:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.hero{position:relative;height:calc(100vh - 35px);height:calc(100svh - 35px);min-height:600px;max-height:1200px;overflow:hidden;background:var(--pale);user-select:none;-webkit-user-select:none}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .9s;background:linear-gradient(90deg,rgba(6,7,10,.86),rgba(6,7,10,.5) 34%,transparent 62%),radial-gradient(75% 85% at 50% 50%,transparent 55%,rgba(3,4,6,.75))}.in::after{opacity:1}
+.nav{position:absolute;z-index:3;left:var(--pad);right:var(--pad);top:24px;display:flex;justify-content:space-between;align-items:center}
+.nav img{height:76px;width:auto;display:block;transition:filter .6s}.in .nav img{filter:brightness(0) invert(1)}.nav .btn{min-height:50px;padding:0 24px;font-size:18px}
+.in .btn{background:#fff;color:var(--navy)}
+.head{position:absolute;z-index:2;left:var(--pad);bottom:clamp(30px,7vh,76px);max-width:min(52vw,1000px);pointer-events:none;transition:color .6s}.in .head{color:#fff}
+.ti{display:grid;align-items:end}.ti>*{grid-area:1/1;transition:opacity .28s,transform .7s var(--out);font-size:clamp(60px,min(7.3vw,14.5vh),148px);font-weight:800;line-height:.93;letter-spacing:-.03em}.ti .off{opacity:0;transform:translateY(16px)}
+.ti span{display:block}
+.head p{font-size:clamp(19px,1.55vw,26px);line-height:1.4;max-width:23em;margin:22px 0 28px;min-height:2.8em;text-wrap:pretty}
+.row{display:flex;gap:14px;flex-wrap:wrap}.row .btn{pointer-events:auto;min-width:230px}
+#go[aria-disabled=true]{background:rgba(255,255,255,.16);color:#fff;cursor:default}
+section{padding:clamp(76px,9.5vw,170px) var(--pad)}
+.size{background:var(--green);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(28px,5vw,100px);padding-bottom:0;padding-top:clamp(60px,6vw,110px)}
+.size>div:first-child{padding-bottom:clamp(60px,7vw,130px);display:flex;flex-direction:column;justify-content:space-between;gap:44px}
+.job{font-size:clamp(29px,3.3vw,60px);font-weight:700;line-height:1.08;min-height:2.16em;letter-spacing:-.015em;display:flex;align-items:flex-end}
+.stage{position:relative;height:min(82vh,860px);min-height:520px}
+.fr{position:absolute;right:0;bottom:0;height:100%;aspect-ratio:3/4;max-width:100%;transform-origin:100% 100%;border-radius:14px 14px 0 0;overflow:hidden;background:#03522c;will-change:transform}
+.fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}.fr img.on{opacity:1}
+.rg label{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-bottom:6px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:none;cursor:grab;touch-action:pan-y;display:block}input[type=range]:active{cursor:grabbing}
+input[type=range]::-webkit-slider-runnable-track{height:22px;border-radius:11px;background:#fff}
+input[type=range]::-moz-range-track{height:22px;border-radius:11px;background:#fff}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;margin-top:-15px;border-radius:50%;border:9px solid #fff;background:var(--navy);transition:transform .16s var(--out)}
+input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;border:9px solid #fff;background:var(--navy)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.08)}.size input:focus-visible{outline-color:#fff}
+.floor{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:clamp(28px,6vw,120px);align-items:center}
+.cmp{position:relative;aspect-ratio:943/1180;max-height:86vh;width:100%;border-radius:14px;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.cmp .top{clip-path:inset(0 0 0 var(--x))}
+.cmp i{position:absolute;top:0;bottom:0;left:var(--x);width:6px;margin-left:-3px;background:#fff}.cmp i::after{content:"";position:absolute;top:50%;left:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#fff}
+.cmp i::before{content:"";position:absolute;z-index:1;top:50%;left:50%;width:26px;height:14px;margin:-7px -13px;background:linear-gradient(var(--navy),var(--navy)) 50%/3px 100% no-repeat,conic-gradient(from 45deg at 0 50%,var(--navy) 90deg,transparent 0) 100%/8px 100% no-repeat,conic-gradient(from 225deg at 100% 50%,var(--navy) 90deg,transparent 0) 0/8px 100% no-repeat;background-size:0 0,8px 100%,8px 100%}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;pointer-events:none}.cmp:has(:focus-visible){outline:3px solid var(--green);outline-offset:3px}
+.floor p{max-width:25em;font-size:22px;line-height:1.42;margin-top:22px}
+.van{padding:0;background:var(--pale)}.van img{display:block;width:100%;height:auto;max-height:92vh;object-fit:cover;object-position:50% 62%}
+.van>div{padding:clamp(48px,6vw,110px) var(--pad) clamp(76px,9.5vw,170px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:clamp(28px,6vw,120px)}
+.van ul{list-style:none;padding:0;font-size:21px;line-height:1.4;display:grid;gap:14px}.van b{font-weight:800}
+.van blockquote{grid-column:1/-1;margin-top:clamp(20px,3vw,60px)}.van blockquote p{font-size:clamp(32px,3.9vw,72px);line-height:1.02;font-weight:800;letter-spacing:-.02em;max-width:17em;text-wrap:balance}.van footer{margin-top:18px}
+.end{background:var(--navy);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:clamp(32px,6vw,120px)}
+.num{display:inline-block;font-size:clamp(50px,6.7vw,124px);font-weight:800;letter-spacing:-.03em;line-height:1;text-decoration:none;margin:12px 0 30px;white-space:nowrap}
+dl{display:grid;grid-template-columns:auto 1fr;gap:10px 26px}dt{font-weight:800}dd{margin:0}
+form{background:#fff;color:var(--navy);border-radius:14px;padding:clamp(22px,2.6vw,40px);display:grid;gap:15px;align-self:start}form h3{font-size:26px;line-height:1.1;font-weight:800}
+label{font-weight:700;font-size:17px;display:grid;gap:6px}form input,textarea{font-weight:400;border:0;border-radius:10px;background:#e9efec;padding:13px 15px;width:100%;resize:vertical}
+#msg{background:#e9efec;border-radius:10px;padding:15px 18px;font-weight:700}.sent .btn{display:none}.end :focus-visible{outline-color:#fff}form :focus-visible{outline-color:var(--green)!important;outline-offset:1px}
+.foot{padding:28px var(--pad);display:flex;gap:18px;align-items:center;justify-content:space-between;font-size:16px}.foot img{height:60px;width:auto}
+.nogl .hero{background:url(assets/still.webp) 50% 50%/cover}.nogl #gl{display:none}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:var(--green)}.in .btn:hover:not([aria-disabled=true]){background:#d9efe3;color:var(--navy)}}
+@media(max-width:800px),(max-width:1100px) and (orientation:portrait){
+ body{font-size:18px}.concept{font-size:13.5px}.nav{top:16px}.nav img{height:54px}.nav .btn{min-height:46px;padding:0 17px;font-size:17px}
+ .hero{height:calc(100svh - 74px);max-height:1080px}
+ .hero::after{background:linear-gradient(rgba(6,7,10,.82),rgba(6,7,10,.35) 38%,transparent 55%,transparent 72%,rgba(6,7,10,.8))}
+ .head{top:94px;bottom:20px;right:var(--pad);max-width:none;display:flex;flex-direction:column}.ti>*{font-size:clamp(40px,12.1vw,104px)}.head p{margin:14px 0 0;font-size:clamp(17px,4.6vw,25px);line-height:1.34;max-width:21em}.row{margin-top:auto;flex-direction:column}.row .btn{width:100%}
+ .size,.floor,.van>div,.end{grid-template-columns:minmax(0,1fr)}.size>div:first-child{padding-bottom:0;gap:26px}.stage{height:min(112vw,760px);min-height:0}.floor .t{order:-1}.cmp{aspect-ratio:1/1.12}.num{font-size:min(13.6vw,104px)}.van img{aspect-ratio:1/.86;object-position:22% 60%}
+ .foot{flex-direction:row}.nogl .hero{background-image:url(assets/still-m.webp)}
+}
+@media(max-height:560px) and (orientation:landscape){.nav{top:12px}.nav img{height:52px}.ti>*{font-size:44px}.head{bottom:16px}.head p{font-size:16px;margin:8px 0 12px;min-height:0}.row .btn{min-height:50px}.hero{min-height:360px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,.hero::after{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="concept">Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official East Atlantic Plumbing website. <a href="https://eastatlanticplumbing.net/">Visit the official site</a></div>
+<header class="hero" id="hero">
+ <canvas id="gl" aria-hidden="true"></canvas>
+ <div class="nav"><img src="assets/logo.webp" alt="East Atlantic Plumbing LLC, God Bless America"><a class="btn" href="tel:+19106163238">(910) 616-3238</a></div>
+ <div class="head"><div class="ti"><h1 id="h1"><span>The plumbers</span><span>other plumbers</span><span>call.</span></h1><div id="tt" class="off" aria-hidden="true"></div></div>
+  <p id="cap" role="status">When a drain keeps backing up, we send a camera down to find out why. Then we jet it clear.</p>
+  <div class="row"><button class="btn" type="button" id="go">Send the camera in</button></div></div>
+</header>
+<main>
+<section class="size"><div><h2>No job is too big or too small</h2><div class="rg"><div class="job" id="job" aria-live="polite"></div><label for="sz"><span>Small</span><span>Big</span></label><input type="range" id="sz" min="0" max="100" value="0" aria-label="Job size"></div></div><div class="stage"><div class="fr" id="fr"></div></div></section>
+<section class="floor"><div class="cmp" id="cmp" style="--x:58%"><img src="assets/shut.webp" alt="Fresh concrete filling a trench in a slab floor" loading="lazy"><img class="top" src="assets/open.webp" alt="A trench cut through a slab floor, lined with plastic and steel bars" loading="lazy"><i></i><input type="range" min="4" max="96" value="58" aria-label="Slide between open and filled floor"></div>
+ <div class="t"><h2>When the pipe is under the floor</h2><p>Some lines run under a slab. Slide between two photos from our jobs: the trench open, and the trench filled.</p></div></section>
+<section class="van"><img src="assets/van.webp" width="1800" height="1144" loading="lazy" alt="East Atlantic Plumbing van lettered Camera, Jet Lines, Locater, with one of the plumbers standing beside it"><div><h2>Family owned since 1985</h2><ul><li><b>Fran Richard</b> owns the company and leads the team.</li><li><b>Unlimited license #27975</b> covers homes, businesses and industrial plumbing.</li><li><b>Over $1 million in equipment</b> goes to work on the hard ones.</li><li><b>One year of warranty</b> on workmanship.</li></ul>
+ <blockquote><p>“They repaired a problem that had been hard to diagnose!!”</p><footer>Dale Matthews</footer></blockquote></div></section>
+<section class="end" id="contact"><div><h2>Open 24/7</h2><a class="num" href="tel:+19106163238">(910) 616-3238</a><dl><dt>Office</dt><dd>413 Shipyard Blvd, Wilmington, NC 28412</dd><dt>Area</dt><dd>New Hanover County, Leland and Hampstead</dd><dt>New here</dt><dd>$50 off for new clients</dd><dt>Discounts</dt><dd>5% off plumbing repairs for military, veterans and anyone 62 or older, with ID</dd></dl></div>
+<form id="f"><h3>Tell us what is wrong</h3><label>Name<input autocomplete="off"></label><label>Phone or email<input autocomplete="off"></label><label>Message<textarea rows="5"></textarea></label><button class="btn" type="submit">Send message</button><p id="msg" role="status" hidden>This is a design preview. Please contact East Atlantic Plumbing at <span class="nb">(910) 616-3238</span>.</p></form></section>
+</main>
+<footer class="foot"><img src="assets/logo.webp" alt="" loading="lazy"><p>The drain ride at the top is an illustration.</p></footer>
+<script src="assets/pipe.js"></script>
+<script src="assets/page.js"></script>
+</body></html>
