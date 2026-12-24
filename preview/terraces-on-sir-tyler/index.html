@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23262b30'/%3E%3Cpath d='M7 4h18v24H7zM10 4l9 14M25 9L10 28M7 13l13 15' fill='none' stroke='%23c5a577' stroke-width='1.8'/%3E%3C/svg%3E">
+<title>Terraces on Sir Tyler | Event venue in Mayfaire, Wilmington, NC</title>
+<meta name="description" content="Homepage concept for Terraces on Sir Tyler, an event venue in Wilmington, NC.">
+<style>
+@font-face{font-family:'Antic Didone';font-display:swap;src:url(assets/AnticDidone-400.woff2) format('woff2')}
+@font-face{font-family:'Albert Sans';font-weight:400 700;font-display:swap;src:url(assets/AlbertSans-400-700.woff2) format('woff2')}
+:root{--wall:#dfdeda;--trim:#f1f0ed;--ink:#23282d;--soft:#4b5157;--brass:#7a5a2c;--gilt:#c9aa7c;--slate:#262b30;--g:clamp(20px,4vw,56px);--sec:clamp(76px,8.4vw,124px);--out:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.65,0,.2,1)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--wall);color:var(--ink);font:400 17px/1.6 'Albert Sans',sans-serif;overflow-x:clip}
+h1,h2,h3,.d{font-family:'Antic Didone',serif;font-weight:400;line-height:1.06;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(38px,4.6vw,64px)}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+img{display:block;max-width:100%}button,input,textarea{font:inherit;color:inherit}
+.w{max-width:1560px;margin:auto;padding-inline:var(--g)}
+:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+.dark :focus-visible{outline-color:var(--gilt)}
+.demo{background:var(--slate);color:#e9e7e2;font-size:13px;line-height:1.4;padding:9px var(--g);text-align:center}
+.demo a{white-space:nowrap}
+header{display:flex;align-items:center;gap:32px;padding-block:18px}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none;margin-right:auto}
+.logo svg{width:32px;height:41px}.logo b{font:400 25px/1 'Antic Didone',serif;white-space:nowrap}.logo i{font-style:normal}
+nav{display:flex;gap:28px;font-size:16px}nav a{text-decoration:none;padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 7px)/100% 1px no-repeat;background-size:0 1px;transition:background-size .3s var(--out)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;border:0;cursor:pointer;white-space:nowrap;clip-path:polygon(0 0,100% 0,calc(100% - 20px) 100%,0 100%);padding-right:40px;transition:background-color .2s,transform .16s var(--out)}
+.btn:active{transform:scale(.97)}.btn:focus-visible{outline:0;box-shadow:inset 0 0 0 3px var(--gilt)}
+/* hero */
+.top{display:grid;grid-template-columns:1fr auto;gap:12px 48px;align-items:end;padding-block:10px 28px}
+h1{font-size:clamp(44px,5.3vw,80px)}@media(min-width:1000px){h1{white-space:nowrap}}
+.top p{max-width:22ch;color:var(--soft);padding-bottom:.5em}
+.stage{position:relative;height:clamp(300px,min(calc(100vh - 372px),44vw),700px);display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-inline:10px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.win{position:relative;background:linear-gradient(#39342d,#1d1f21);box-shadow:0 0 0 1px #b7b4ad,0 0 0 9px var(--trim),0 0 0 10px #c3c0b9,0 22px 40px -18px rgba(35,40,45,.45)}
+.base,.pane,.face{position:absolute;inset:0}
+.base,.face{background-repeat:no-repeat}
+.panes{position:absolute;inset:0;overflow:hidden}
+.pane{transform-style:preserve-3d;will-change:transform}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face i{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,246,228,.85) 50%,rgba(255,255,255,0) 70%);opacity:0}
+.win svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
+.set{display:flex;align-items:center;gap:8px;padding-block:30px 36px}
+.set p{margin-left:auto;color:var(--soft);font-size:16px}
+.tab{white-space:nowrap;position:relative;background:none;border:0;cursor:pointer;min-height:48px;padding:0 20px 0 0;margin-right:12px;font-size:18px;color:var(--soft);transition:color .2s}
+.tab::before{content:"";display:inline-block;width:11px;height:14px;margin-right:11px;border:1.5px solid currentColor;vertical-align:-1px;transition:background-color .25s,transform .3s var(--out)}
+.tab[aria-checked=true]{color:var(--ink);font-weight:600}.tab[aria-checked=true]::before{background:var(--brass);border-color:var(--brass);transform:skewX(-14deg)}
+.tab:active::before{transform:scale(.8)}
+.lead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px clamp(32px,5vw,80px);align-items:end}.lead p{font-size:19px;max-width:40ch}
+/* rooms */
+.rooms{background:var(--trim);padding-block:var(--sec)}
+.rgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:stretch;margin-top:48px}
+.cards{position:relative;aspect-ratio:7/5}
+.card{position:absolute;inset:0;margin:0;visibility:hidden;clip-path:polygon(0 0,0 0,-40% 100%,-40% 100%);transition:clip-path .5s var(--io),visibility 0s .5s}
+.card img{width:100%;height:100%;object-fit:cover}
+.card.was{visibility:visible;clip-path:none;transition:none;z-index:1}
+.card.on{visibility:visible;clip-path:polygon(0 0,140% 0,100% 100%,-40% 100%);transition:clip-path .5s var(--io);z-index:2}
+.card h3,.card p{display:none}
+.names{display:flex;flex-direction:column;justify-content:space-between}
+.names button{background:none;border:0;border-top:1px solid #c9c6bf;text-align:left;cursor:pointer;padding:0;flex:1;display:grid;align-content:center;gap:4px;color:#666b70;transition:color .25s}
+.names button:last-child{border-bottom:1px solid #c9c6bf}
+.names b{font:400 clamp(25px,2.5vw,35px)/1.1 'Antic Didone',serif;transition:transform .35s var(--out)}
+.names span{font-size:16px;line-height:1.4;transition:transform .35s var(--out)}
+.names [aria-pressed=true]{color:var(--ink)}.names [aria-pressed=true] :is(b,span){transform:translateX(26px)}
+.names button{position:relative;padding-right:28px}.names button::before{content:"";position:absolute;left:0;top:50%;width:11px;height:14px;background:var(--brass);transform:translateY(-50%) skewX(-14deg) scale(.4);opacity:0;transition:transform .3s var(--out),opacity .2s}
+.names [aria-pressed=true]::before{opacity:1;transform:translateY(-50%) skewX(-14deg)}
+/* terrace */
+.roof{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,7vw,112px);align-items:center;padding-block:var(--sec)}
+.roof figure{position:relative;aspect-ratio:101/128;margin:10px;box-shadow:0 0 0 9px var(--trim),0 0 0 10px #c3c0b9,0 30px 50px -24px rgba(35,40,45,.5)}
+.roof img{width:100%;height:100%;object-fit:cover}
+.roof p{max-width:44ch;margin-top:24px;font-size:19px}
+.roof .btn{margin-top:36px}
+/* rates */
+.dark{background:var(--slate);color:#f0eee9}
+.rates{padding-block:var(--sec)}
+.calc{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,7vw,112px);margin-top:48px}
+fieldset{border:0;padding:0;margin:0 0 32px;min-width:0}legend{font-size:16px;color:#c4c5c4;margin-bottom:12px;padding:0}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #5b6268}
+.opts.h{grid-template-columns:repeat(2,1fr)}
+.opts label,.add label{position:relative;cursor:pointer}
+.opts input,.add input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts span{display:grid;place-items:center;text-align:center;min-height:56px;padding:8px 10px;line-height:1.3;transition:background-color .2s,color .2s}
+.opts label+label span{border-left:1px solid #5b6268}
+.opts input:checked+span{background:var(--gilt);color:#1d2125;font-weight:600}
+.opts input:focus-visible+span,.add input:focus-visible+span{outline:2px solid #fff;outline-offset:3px;position:relative;z-index:1}
+.opts label.solo{grid-column:1/-1}
+.add{display:grid;gap:4px}.add span{display:flex;gap:14px;align-items:center;min-height:44px}
+.add span::before{content:"";width:22px;height:22px;border:1px solid #9aa0a4;flex:none;transition:background-color .2s,box-shadow .2s}
+.add input:checked+span::before{background:var(--gilt);border-color:var(--gilt);box-shadow:inset 0 0 0 4px var(--slate)}
+.sum{align-self:start;border-top:1px solid var(--gilt);padding-top:28px}
+.sum .d{font-size:clamp(76px,9vw,136px);line-height:1;color:#fff;letter-spacing:-.03em;font-variant-numeric:lining-nums}
+.sum p{margin-top:14px;color:#d6d6d3;max-width:38ch}.sum #what{font-size:20px;color:#fff;min-height:3.2em}
+.dark .btn{background:var(--gilt);color:#1d2125;margin-top:28px}
+.cheer{margin:0}.cheer img{width:100%;height:auto}
+/* included + quote */
+.inc{padding-block:var(--sec);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(32px,7vw,112px)}
+.inc ul{list-style:none;padding:0;columns:2;column-gap:40px;font-size:18px}
+.inc li{break-inside:avoid;padding:15px 0;border-bottom:1px solid #bdbab3}
+blockquote{grid-column:1/-1;margin:clamp(48px,6vw,88px) 0 0;font:400 clamp(27px,3.1vw,44px)/1.25 'Antic Didone',serif;max-width:25em;text-wrap:pretty}
+blockquote footer{font:400 17px/1.5 'Albert Sans',sans-serif;margin-top:22px;color:var(--soft)}
+/* contact */
+.visit{background:var(--trim);padding-block:var(--sec)}
+.vg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px clamp(32px,7vw,112px)}
+.vg address{font-style:normal;margin-top:28px;font-size:19px;line-height:1.75}
+.vg address a{display:inline-block;padding:4px 0}
+#ask{display:grid;grid-template-columns:1fr 1fr;gap:26px 28px}
+#ask label{display:grid;gap:4px;font-size:16px;color:var(--soft)}#ask .f{grid-column:1/-1}
+#ask input,#ask textarea{width:100%;background:none;border:0;border-bottom:1px solid #777c80;border-radius:0;padding:10px 0;font-size:18px;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+#ask textarea{min-height:96px;resize:vertical}
+#ask :is(input,textarea):focus{outline:0;border-color:var(--brass);box-shadow:0 1px 0 var(--brass)}
+#msg{grid-column:1/-1;min-height:1.6em;font-weight:500;color:var(--brass)}
+.foot{padding-block:36px;display:flex;flex-wrap:wrap;gap:10px 32px;font-size:16px;color:#d6d6d3}.foot :first-child{margin-right:auto}
+@media(hover:hover) and (pointer:fine){nav a:hover{background-size:100% 1px}.btn:hover{background:#3b4249}.dark .btn:hover{background:#dcc198}.tab:hover,.names button:hover{color:var(--ink)}.opts label:hover input:not(:checked)+span{background:#343b41}.add label:hover span::before{border-color:#fff}}
+@media(max-width:1000px){nav{display:none}.stage{gap:36px}.cards{aspect-ratio:auto;min-height:420px}.rgrid{gap:32px}.lead{align-items:start;gap:16px 32px}}@media(min-width:761px) and (max-width:860px){.set p{display:none}}
+@media(max-width:760px){
+ .demo{font-size:12px;padding-block:7px}
+ header{padding-block:12px;gap:12px}.logo svg{width:25px;height:32px}.logo b{font-size:21px;line-height:1}.logo i{display:block;font-size:15px;margin-top:2px}.logo{gap:10px}header .btn{min-height:44px;padding:0 30px 0 16px;font-size:16px}
+ .top{grid-template-columns:1fr;padding-block:6px 22px}h1{font-size:clamp(39px,11.4vw,52px)}.top p{max-width:none;font-size:16px;padding:0}
+ .stage{grid-template-columns:1fr;height:clamp(300px,calc(100svh - 444px),480px);margin-inline:10px}
+ .win:nth-child(n+2){display:none}
+ .set{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;padding-block:24px 28px}.set p{order:-1;grid-column:1/-1;margin:0 0 4px;font-size:16px}.tab{text-align:left;margin:0;padding:0;font-size:17px}
+ .lead{grid-template-columns:1fr}.rgrid{display:block;margin-top:32px}.names{display:none}
+ .cards{aspect-ratio:auto;min-height:0;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scroll-padding-inline:var(--g);scrollbar-width:none}
+ .card,.card.on,.card.was{position:static;visibility:visible;clip-path:none;flex:0 0 82%;scroll-snap-align:start}.card img{height:auto;aspect-ratio:4/5}
+ .card h3{display:block;font-size:30px;margin-top:18px}.card p{display:block;margin-top:6px;color:var(--soft)}
+ .roof,.calc,.inc,.vg{grid-template-columns:minmax(0,1fr)}.roof figure{margin-inline:10px}
+ .opts.days{grid-template-columns:1fr 1fr}.opts.days label:nth-child(3) span{border-left:0}.opts.days label:nth-child(n+3) span{border-top:1px solid #5b6268}
+ .sum{order:-1;position:sticky;top:0;background:var(--slate);z-index:3;margin-inline:calc(var(--g)*-1);padding:14px var(--g) 16px;border-bottom:1px solid #4a5157}.calc{gap:32px;margin-top:32px}
+ .sum .d{font-size:58px}.sum #what{font-size:16px;min-height:3.2em;margin-top:4px}.sum .more,.sum .btn{display:none}
+ .inc ul{columns:1}#ask{grid-template-columns:1fr}
+}
+@media(min-width:761px){.mm{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important}}
+</style></head><body>
+<div class="demo">Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official Terraces on Sir Tyler website. <a href="https://terracesonsirtyler.com/">Official site</a></div>
+<header class="w"><a class="logo" href="#main" aria-label="Terraces on Sir Tyler, top of page"><svg viewBox="0 0 101 128" aria-hidden="true"><use href="#lat"/></svg><b>Terraces <i>on Sir Tyler</i></b></a>
+<nav aria-label="Main"><a href="#rooms">Rooms</a><a href="#rates">Rates</a><a href="#visit">Visit</a></nav>
+<a class="btn" href="tel:+19104735550">910-473-5550</a></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lat" viewBox="0 0 101 128"><path d="M2 2h97v124H2zM21 0L62 59M65 0L101 58M91 0L78 20.5M41 29.5L15 66M0 46L64.500 128M83 29L15 128M101 75L65 128" fill="none" stroke="#7a5a2c" stroke-width="3"/></symbol></svg>
+<main id="main">
+<section class="w" aria-label="The ballroom">
+<div class="top"><h1>Turn the ballroom into yours.</h1><p>An event venue in Mayfaire, Wilmington.</p></div>
+<div class="stage" id="stage" role="img"></div>
+<div class="set" role="radiogroup" aria-label="Show the ballroom set for">
+<button class="tab" role="radio" aria-checked="true">A dinner</button><button class="tab" role="radio" aria-checked="false" tabindex="-1">A ceremony</button><button class="tab" role="radio" aria-checked="false" tabindex="-1">A reception</button><button class="tab" role="radio" aria-checked="false" tabindex="-1">A meeting</button><p id="cue">Touch the glass to turn it.</p></div>
+</section>
+<section class="rooms" id="rooms"><div class="w"><div class="lead"><h2>Five spaces, one address</h2><p>The ballroom holds up to 320 guests depending on the setup, or around 250 for a wedding, under a <span style="white-space:nowrap">16-foot</span> ceiling.</p></div><div class="rgrid"><div class="cards" id="cards" tabindex="-1" role="group" aria-label="Photos of the five spaces">
+<article class="card on"><img src="assets/r-ballroom.webp" width="1400" height="1000" alt="Grand Ballroom set with round tables and blue and white linens"><h3>Grand Ballroom</h3><p>4,000 sq. ft. with large windows and water walls</p></article>
+<article class="card"><img loading="lazy" src="assets/r-terrace.webp" width="1400" height="1000" alt="Rows of gold chairs facing an altar on the rooftop terrace"><h3>Rooftop Terrace</h3><p>1,085 sq. ft. in the open air</p></article>
+<article class="card"><img loading="lazy" src="assets/r-suite.webp" width="1400" height="1000" alt="Bridal suite with a long vanity, mirrors and pink chairs"><h3>Bridal Suite</h3><p>Four vanity stations, dressing room, private restroom</p></article>
+<article class="card"><img loading="lazy" src="assets/r-classroom.webp" width="1400" height="1000" alt="Classroom with rows of desks and two wall screens"><h3>Classroom</h3><p>Room for 38 guests</p></article>
+<article class="card"><img loading="lazy" src="assets/r-conference.webp" width="1400" height="1000" alt="Conference room with a long table and mesh chairs"><h3>Conference Room</h3><p>Room for 18 guests</p></article>
+</div><div class="names" id="names"></div></div></div></section>
+<section class="w roof"><figure><img loading="lazy" src="assets/sunset.webp" width="1100" height="1400" alt="Couple embracing in golden light on the rooftop terrace, beside the lattice windows"></figure>
+<div><h2>Then step out above the treetops</h2><p>The terrace is one of Wilmington’s few rooftop event venues: 1,085 square feet of open air. Take in the sunset, or stay and dance under the stars.</p><a class="btn" href="#visit">Request a tour</a></div></section>
+<section class="dark rates" id="rates"><div class="w"><h2>See your rental rate</h2><div class="calc"><form id="calc" aria-label="Rental rate">
+<fieldset><legend>Which day?</legend><div class="opts days"><label><input type="radio" name="day" value="wk"><span>Mon to Thu</span></label><label><input type="radio" name="day" value="fr"><span>Friday</span></label><label><input type="radio" name="day" value="sa" checked><span>Saturday</span></label><label><input type="radio" name="day" value="su"><span>Sunday</span></label></div></fieldset>
+<fieldset><legend>What hours?</legend><div class="opts h" id="hrs"></div></fieldset>
+<fieldset><legend>How much of the ballroom?</legend><div class="opts h"><label><input type="radio" name="size" value="0"><span>Half</span></label><label><input type="radio" name="size" value="1" checked><span>Full</span></label></div></fieldset>
+<fieldset style="margin:0"><legend>Add a room</legend><div class="add"><label><input type="checkbox" name="add"><span>Classroom, $200</span></label><label><input type="checkbox" name="add"><span>Conference room, $200</span></label></div></fieldset></form>
+<div class="sum"><div aria-live="polite"><p class="d" id="price" style="margin:0;max-width:none"></p><p id="what"></p></div><p class="more">Extra hours are $150 each. Prices can change, and holiday months may vary.</p><a class="btn" href="#visit">Ask about a date</a></div></div>
+<p class="mm" style="margin-top:28px;color:#d6d6d3">Extra hours are $150 each. Prices can change, and holiday months may vary.</p><a class="btn mm" href="#visit">Ask about a date</a></div></section>
+<figure class="cheer"><picture><source media="(max-width:760px)" srcset="assets/cheer-m.webp"><img loading="lazy" src="assets/cheer.webp" width="1920" height="860" alt="Newlyweds walk into their reception with hands raised as guests smile"></picture></figure>
+<section class="w inc"><h2>Already on site</h2><ul><li>Tables and basic banquet chairs</li><li>Caterer prep and service kitchen</li><li>Wi-Fi</li><li>170 parking spaces</li><li>On-site meeting professional</li><li>Wooded backdrop for photos</li></ul>
+<blockquote>“It is a large venue and is tastefully decorated, yet you can still make it look like your own!”<footer>Bonnie R.</footer></blockquote></section>
+<section class="visit" id="visit"><div class="w vg"><div><h2>Come and see it</h2><address>1826 Sir Tyler Dr<br>Wilmington, NC 28405<br><a href="tel:+19104735550">910-473-5550</a><br><a href="mailto:events@terracesonsirtyler.com">events@terracesonsirtyler.com</a></address></div>
+<form id="ask" novalidate><label>Name<input name="n" autocomplete="name"></label><label>Phone<input name="p" type="tel" autocomplete="tel"></label><label>Email<input name="e" type="email" autocomplete="email"></label><label>Event date<input name="d" placeholder="MM/DD/YYYY"></label><label class="f">What are you planning?<textarea name="m"></textarea></label><div class="f"><button class="btn">Request a tour</button></div><p id="msg" role="status"></p></form></div></section>
+</main>
+<footer class="dark"><div class="w foot"><span>Terraces on Sir Tyler, founded in 2011</span><a href="https://terracesonsirtyler.com/">Official site</a><a href="https://businessrunsbetter.com">Concept by Business Runs Better</a></div></footer>
+<script src="assets/page.js" defer></script></body></html>
