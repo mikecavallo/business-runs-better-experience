@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Custom Auto Body Collision Repair | Wilmington, NC (homepage concept)</title>
+<meta name="description" content="Homepage concept for Custom Auto Body Collision Repair, a body shop on Carolina Beach Road in Wilmington, NC.">
+<link rel="icon" href="assets/logo.webp">
+<link rel="preload" href="assets/zilla.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Zilla Slab";src:url(assets/zilla.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(assets/public.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--ink:#17181a;--mid:#54565a;--line:#d3d3cf;--red:#b5161c;--red-d:#92100f;--paper:#f7f7f5;--dark:#1b1b1c;--m:clamp(20px,3.34vw,64px);--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.55 "Public Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,canvas{display:block}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+button,input,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Zilla Slab",Rockwell,serif;font-weight:700;line-height:.98;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:clamp(42px,5.6vw,92px)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.dark :focus-visible{outline-color:#fff}
+[id]{scroll-margin-top:24px}
+.bar{background:var(--ink);color:#fff;font-size:13px;line-height:1.4;padding:9px var(--m);display:flex;justify-content:space-between;gap:4px 24px;flex-wrap:wrap}
+.bar span:last-child{display:flex;gap:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 26px;border-radius:6px;border:0;background:var(--red);color:#fff;font-weight:650;font-size:17px;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s var(--ease),box-shadow .2s}
+.btn.alt{background:none;box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
+.btn:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{background:var(--red-d)}.btn.alt:hover{background:var(--ink);color:#fff}}
+
+/* first screen */
+.hero{position:relative;background:#ededec;overflow:hidden;height:max(calc(100svh - 37px),calc(50.7vw + 122px));min-height:640px}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.top{position:relative;z-index:2;display:flex;align-items:center;gap:36px;padding:20px var(--m) 0;font-weight:600;font-size:16px}
+.top img{width:84px;height:84px;margin-right:auto}
+.top nav{display:flex;gap:32px}
+.top nav a{text-decoration:none;padding:12px 0;background:linear-gradient(var(--red),var(--red)) 0 calc(100% - 8px)/0 2px no-repeat;transition:background-size .3s var(--ease)}
+@media(hover:hover){.top nav a:hover{background-size:100% 2px}}
+.say{position:relative;z-index:2;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding:clamp(20px,2.6vw,48px) var(--m) 0;pointer-events:none}
+.say>*{pointer-events:auto}
+h1{grid-column:1/9;font-size:clamp(56px,7.7vw,148px);line-height:.93;letter-spacing:-.03em}
+h1 b{white-space:nowrap;display:inline-block}
+h1 i{display:inline-block;font-style:normal;will-change:transform}
+.lead{grid-column:9/13;padding-top:.7vw}
+.lead p{font-size:clamp(17px,1.32vw,22px);line-height:1.5;margin-bottom:24px;max-width:28em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.grip{position:absolute;z-index:3;left:0;top:0;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:grab;touch-action:none;display:grid;place-items:center;transition:background .2s,box-shadow .25s,opacity .3s;box-shadow:0 0 0 0 rgba(23,24,26,.25)}
+.grip svg{width:30px;height:30px;transition:transform .25s var(--ease)}
+.grip:active,.grip.on{cursor:grabbing;background:var(--red)}
+@media(hover:hover){.grip:hover{box-shadow:0 0 0 10px rgba(23,24,26,.12)}}
+.grip.cue{animation:cue 2.2s ease-out infinite}
+@keyframes cue{0%{box-shadow:0 0 0 0 rgba(181,22,28,.55)}70%,100%{box-shadow:0 0 0 26px rgba(181,22,28,0)}}
+.grip.done{opacity:0;pointer-events:none}
+.tell{position:absolute;z-index:2;right:var(--m);width:min(290px,60vw);text-align:right;font-weight:600;font-size:17px;line-height:1.4;text-wrap:balance}
+.tell button{display:block;margin:4px 0 0 auto;min-height:44px;padding:0;background:none;border:0;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.tell button[hidden]{display:none}
+.tell .kb{display:none;font-weight:400;font-size:15px}
+.grip:focus-visible~.tell .kb{display:block}
+.note{position:absolute;z-index:2;left:var(--m);bottom:16px;font-size:13px;color:var(--mid)}
+
+/* repair sheet */
+.wrap{padding:clamp(80px,9vw,152px) var(--m)}
+.sheet{display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:start}
+.sheet h2{grid-column:1/9;margin-bottom:clamp(32px,4vw,64px)}
+.lists{grid-column:1/9}
+.lists h3{font:600 16px/1 "Public Sans",sans-serif;letter-spacing:0;color:var(--mid);padding-bottom:16px}
+.lists ul+h3{margin-top:56px}
+.lists ul{list-style:none;padding:0;border-top:1.5px solid var(--ink)}
+.pick{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:72px;padding:12px 0;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);font:700 clamp(25px,2.9vw,44px)/1.05 "Zilla Slab",serif;letter-spacing:-.018em;cursor:pointer;transition:color .2s}
+.pick span{transition:transform .35s var(--ease)}
+.pick svg{flex:none;width:36px;height:36px;border-radius:6px;box-shadow:inset 0 0 0 1.5px #8b8c8c;transition:background .2s,box-shadow .2s,transform .2s var(--ease)}
+.pick path{fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:26;stroke-dashoffset:26;transition:stroke-dashoffset .3s var(--ease)}
+.pick[aria-pressed=true]{color:var(--red)}
+.pick[aria-pressed=true] svg{background:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+.pick[aria-pressed=true] path{stroke-dashoffset:0}
+.pick:active svg{transform:scale(.88)}
+@media(hover:hover){.pick:hover span{transform:translateX(12px)}.pick:hover svg{box-shadow:inset 0 0 0 2px var(--red)}}
+.ticket{transition:opacity .25s;grid-column:9/13;position:sticky;top:32px;background:#fff;border-radius:10px;padding:28px;margin-left:clamp(0px,2vw,40px);box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 48px -28px rgba(0,0,0,.28)}
+.ticket h3{font-size:28px;padding-bottom:18px;border-bottom:1.5px solid var(--ink)}
+.ticket ol{list-style:none;padding:0;min-height:148px}
+.ticket li{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);min-height:48px;font-weight:600;font-size:17px;animation:inn .3s var(--ease)}
+@keyframes inn{from{opacity:0;transform:translateY(-8px)}}
+.ticket li button{width:44px;height:44px;margin-right:-14px;background:none;border:0;font-size:22px;line-height:1;cursor:pointer;color:var(--mid)}
+.ticket .none{display:block;border:0;font-weight:400;color:var(--mid);padding-top:18px;animation:none}
+.ticket .btn{width:100%;margin-top:20px}
+.ticket .btn[aria-disabled=true]{background:#e6e6e2;color:#5c5e61;cursor:default}
+
+/* adjuster */
+.adj{position:relative;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:center;background:var(--red);color:#fff;overflow:hidden}
+.adj div{grid-column:1/6;padding:clamp(64px,8vw,128px) 0 clamp(64px,8vw,128px) var(--m);position:relative;z-index:1}
+.adj p{margin-top:24px;max-width:25em;font-size:clamp(18px,1.4vw,22px)}
+.adj figure{grid-column:6/13;position:relative;align-self:stretch;margin:0}
+.adj figcaption{position:absolute;right:16px;bottom:12px;font-size:13px;line-height:1.4;color:var(--ink);background:var(--paper);padding:3px 8px;border-radius:4px}
+.adj img{width:100%;height:100%;min-height:560px;object-fit:cover;object-position:40% 50%}
+
+/* paint */
+.dark{background:var(--dark);color:#fff}
+.paint{position:relative;overflow:hidden}
+.paint canvas{width:100%;height:auto;aspect-ratio:1800/1000}
+.paint .txt{position:absolute;z-index:1;left:var(--m);top:clamp(56px,4.6vw,88px);pointer-events:none}
+.sw{position:absolute;z-index:1;left:var(--m);right:var(--m);bottom:clamp(32px,3.6vw,64px);display:flex;align-items:center;gap:14px}
+.sw button{width:60px;height:60px;border-radius:50%;border:0;background:var(--c);cursor:pointer;box-shadow:0 0 0 3px var(--dark),0 0 0 4px rgba(255,255,255,.34);transition:box-shadow .25s,transform .25s var(--ease)}
+.sw button[aria-checked=true]{box-shadow:0 0 0 5px var(--dark),0 0 0 8px #fff}
+.sw button:active{transform:scale(.9)}
+@media(hover:hover){.sw button:hover{transform:translateY(-4px)}}
+.sw p{margin-left:12px;font-weight:600}
+.sw small{margin-left:auto;font-size:13px;color:#b9bbbd}
+
+/* shop */
+.shop{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(48px,5vw,88px) 24px}
+.shop h2{grid-column:1/11}
+.shop dl{grid-column:1/13;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1.5px solid var(--ink)}
+.shop dl div{padding-top:20px}
+.shop dt{font:700 clamp(36px,4vw,64px)/1 "Zilla Slab",serif;letter-spacing:-.02em}
+.shop dd{margin:12px 0 0;max-width:19em;color:var(--mid)}
+
+/* contact */
+.contact{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(12,1fr);gap:48px 24px;align-items:start}
+.contact>div{grid-column:1/6}
+.contact address{font-style:normal;margin-top:32px}
+.contact address p{padding:16px 0;border-bottom:1px solid var(--line)}
+.contact address p:first-child{border-top:1.5px solid var(--ink)}
+.tel{font:700 clamp(32px,3.2vw,48px)/1.1 "Zilla Slab",serif;letter-spacing:-.02em;text-decoration:none;display:inline-block;padding:4px 0}
+form{grid-column:7/13;display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}
+label{font-weight:600;font-size:16px;display:block}
+.full{grid-column:1/-1}
+input,textarea{display:block;width:100%;margin-top:8px;padding:14px 16px;min-height:56px;background:#fff;border:1.5px solid #8b8c8c;border-radius:6px;font-weight:400;font-size:17px;transition:border-color .2s,box-shadow .2s}
+textarea{min-height:168px;resize:vertical}
+input:focus,textarea:focus{outline:0;border-color:var(--red);box-shadow:0 0 0 3px rgba(181,22,28,.18)}
+.said{align-self:center;font-weight:600}
+footer{padding:28px var(--m);background:var(--ink);color:#fff;font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px}
+
+@media(max-width:1099px){.top nav{display:none}.top .btn{margin:0}}
+@media(max-width:899px){
+ .bar{font-size:12px;padding:8px var(--m)}
+ .hero{height:auto;max-height:none;min-height:0;display:flex;flex-direction:column}
+ .hero canvas{position:absolute}
+ .top{padding-top:8px;gap:12px}.top img{width:52px;height:52px}.top .btn{min-height:44px;padding:0 16px;font-size:16px}
+ .say{display:contents}
+ .say h1{position:relative;z-index:2;padding:8px var(--m) 0}
+ h1{font-size:clamp(46px,13.4vw,104px)}
+ .lead{order:3;position:relative;z-index:2;background:var(--paper);padding:20px var(--m) 8px}.lead p{font-size:17px;margin-bottom:14px;text-wrap:balance}
+ .room{order:2;height:min(100vw,740px)}
+ .grip{width:60px;height:60px;margin:-30px 0 0 -30px}.grip svg{transform:rotate(76deg)}
+ .tell{right:var(--m);left:var(--m);text-align:left;width:auto;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;line-height:1.3}
+ .tell button{margin:0;white-space:nowrap}
+ .note{bottom:8px}.wide{display:none}.ticket.nil{opacity:0;pointer-events:none}
+ .sheet h2,.lists{grid-column:1/-1}
+ .pick{min-height:64px}
+ .ticket{grid-column:1/-1;top:auto;bottom:12px;margin:28px 0 0;padding:14px;z-index:4;display:flex;align-items:center;gap:14px;box-shadow:0 1px 0 rgba(0,0,0,.05),0 14px 34px -8px rgba(0,0,0,.35)}
+ .ticket h3,.ticket ol{display:none}
+ .ticket .count{display:block!important;flex:1;font-weight:600;font-size:16px;line-height:1.3}
+ .ticket .btn{width:auto;margin:0;min-height:48px;padding:0 18px;font-size:16px}
+ .adj{display:flex;flex-direction:column;align-items:stretch}
+ .adj div{padding:72px var(--m) 32px}
+ .adj img{min-height:0;height:auto;aspect-ratio:1.15;object-position:50% 50%}
+ .paint .txt{position:relative;left:0;top:0;padding:72px var(--m) 0;max-width:none}
+ .paint canvas{width:128%;margin:-12px 0 0 -20.5%}
+ .sw{position:static;padding:0 var(--m) 64px;flex-wrap:wrap;gap:12px}
+ .sw button{width:48px;height:48px;flex:none}
+ .sw p{order:-1;width:100%;margin:0 0 8px}.sw small{width:100%;margin:8px 0 0}
+ .shop h2{grid-column:1/-1}
+ .shop dl{grid-template-columns:1fr;gap:0;border:0}
+ .shop dl div{padding:20px 0;border-top:1px solid var(--line)}
+ .shop dl div:first-child{border-top:1.5px solid var(--ink)}
+ .contact>div,form{grid-column:1/-1}
+}
+@media(hover:none){.grip:focus-visible~.tell .kb{display:none}}
+@media(max-width:560px){form{grid-template-columns:1fr}.cta .btn{flex:1;padding:0 14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="bar"><span>Homepage concept by Business Runs Better. Not the official Custom Auto Body Collision Repair website.</span><span><a href="https://customautobodycollisionrepair.com/">Current official site</a><a href="https://businessrunsbetter.com">businessrunsbetter.com</a></span></div>
+
+<header class="hero" id="top">
+ <canvas id="cv" role="img" aria-label="Illustration of a red truck frame with its front corner bent, and a chain hooked to the bumper"></canvas>
+ <div class="top"><img src="assets/logo.webp" alt="Custom Auto Body Collision" width="84" height="84"><nav aria-label="Main"><a href="#repairs">Repairs</a><a href="#insurance">Insurance</a><a href="#paint">Custom paint</a><a href="#contact">Contact</a></nav><a class="btn" href="tel:+19108338032">Call 910-833-8032</a></div>
+ <div class="say">
+  <h1 aria-label="Wrecked? We pull it straight.">Wrecked?<br>We pull it <b id="st" aria-hidden="true">straight.</b></h1>
+  <div class="lead"><p>Collision repair, insurance work and detailing<span class="wide"> on Carolina Beach Road</span> in Wilmington.</p><div class="cta"><a class="btn alt" href="#contact">Tell us what happened</a></div></div>
+ </div>
+ <div class="room"></div>
+ <button class="grip cue" id="grip" type="button" role="slider" aria-label="Pull the chain" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Bent"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15h19M16 7l8 8-8 8"/></svg></button>
+ <div class="tell" id="tell"><span id="msg" aria-live="polite">Drag the chain past the dotted line, then let go.</span><button type="button" id="again" hidden>Bend it again</button><span class="kb">Arrow keys pull. Enter lets go.</span></div>
+ <span class="note">Illustration</span>
+</header>
+
+<main>
+<section class="wrap sheet" id="repairs">
+ <h2>What does your car need?</h2>
+ <div class="lists"><h3>Repair</h3><ul id="l1"></ul><h3>Detailing</h3><ul id="l2"></ul></div>
+ <aside class="ticket" aria-label="Your list"><h3>Your list</h3><ol id="ol"></ol><span class="count" id="count" style="display:none" aria-live="polite"></span><button class="btn" type="button" id="use" aria-disabled="true">Add to my message</button></aside>
+</section>
+
+<section class="adj" id="insurance">
+ <div><h2>We work with the adjuster.</h2><p>On the estimate and on the repair. The shop works closely with insurance companies and dealerships.</p></div>
+ <figure><img src="assets/close.webp" width="1500" height="1000" loading="lazy" alt="Illustration of the bent front corner of a truck frame, seen close up"><figcaption>Illustration</figcaption></figure>
+</section>
+
+<section class="paint dark" id="paint">
+ <h2 class="txt">Custom paint. Try a color.</h2>
+ <canvas id="pc" width="1800" height="1000" role="img" aria-label="Illustration of a glossy car-shaped paint sample"></canvas>
+ <div class="sw" role="radiogroup" aria-label="Paint color" id="sw"><p id="cn" aria-live="polite">Red</p><small>Illustration of a painter's test shape</small></div>
+</section>
+
+<section class="wrap shop" id="shop">
+ <h2>Sam founded the shop. Every technician has over 15 years of experience.</h2>
+ <dl>
+  <div><dt>Any make</dt><dd>and any model. No job is too big or too small.</dd></div>
+  <div><dt>12 services</dt><dd>from frame straightening to steam cleaned carpets.</dd></div>
+  <div><dt>4.6 stars</dt><dd>from 134 Google reviews, as of December 2026.</dd></div>
+ </dl>
+</section>
+
+<section class="wrap contact" id="contact">
+ <div><h2>Tell us what happened.</h2>
+ <address><p><a class="tel" href="tel:+19108338032">910-833-8032</a></p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=2326+Carolina+Beach+Road+Unit+B+Wilmington+NC+28401">2326 Carolina Beach Road, Unit B<br>Wilmington, NC 28401</a></p><p>Monday to Saturday, 9:00 to 5:30</p></address></div>
+ <form id="fm" novalidate>
+  <label>Name<input type="text" autocomplete="name"></label>
+  <label>Phone<input type="tel" autocomplete="tel"></label>
+  <label class="full">Email<input type="email" autocomplete="email"></label>
+  <label class="full">What happened?<textarea id="ta"></textarea></label>
+  <button class="btn" type="submit">Send</button><p class="said" id="said" role="status"></p>
+ </form>
+</section>
+</main>
+<footer><span>Custom Auto Body Collision Repair, 2326 Carolina Beach Road, Unit B, Wilmington, NC 28401</span><span>Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a></span></footer>
+
+<script>
+(()=>{const $=s=>document.getElementById(s),RM=matchMedia('(prefers-reduced-motion:reduce)');
+/* ---------- the pull ---------- */
+const V={d:{W:1920,H:1080,crop:[960,520,900,560],line:[[1623,693],[1601,703],[1576,713],[1549,722],[1519,732],[1486,741],[1451,750],[1413,759],[1372,768],[1329,776],[1282,784],[1233,792],[1181,799]],hook:[[1489,742],[1599,739],[1647,738]],dir:[.905,.425],len:188},
+ m:{W:1170,H:1320,crop:[750,640,420,580],line:[[1042,757],[1010,773],[976,787],[941,802],[904,815],[866,828],[826,840],[784,851],[741,861],[696,871],[650,879],[603,887],[554,893]],hook:[[912,787],[1000,799],[1048,806]],dir:[.24,.97],len:205}};
+const N=41,MAX=1.44,BACK=.44,hero=$('top'),cv=$('cv'),cx=cv.getContext('2d'),grip=$('grip'),tell=$('tell'),room=document.querySelector('.room');
+const img={};const load=(k,s)=>img[k]||(img[k]=new Promise(r=>{const i=new Image;i.onload=()=>{i.ok=1;r(i)};i.onerror=()=>r(null);i.src='assets/'+s;img[k+'_']=i}));
+let v,mode,W,H,S,ox,oy,dpr,set=0,D=0,slack=1,grab=null,anim=0,solid=0;
+const HINT=()=>innerWidth<900?'Drag the chain down past the dotted line, then let go.':'Drag the chain past the dotted line, then let go.';
+const say=t=>{$('msg').textContent=t};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const hook=d=>{const h=v.hook,[a,b,t]=d<=1?[h[0],h[1],d]:[h[1],h[2],(d-1)/BACK];return[lerp(a[0],b[0],t)*S+ox,lerp(a[1],b[1],t)*S+oy]};
+$('st').textContent='';const letters=[...'straight.'].map(c=>{const i=document.createElement('i');i.textContent=c;$('st').append(i);return i});
+const ROT=[-9,7,-5,13,-15,8,-10,17,0],DY=[.03,-.07,.07,-.05,.1,-.08,.06,-.13,0];
+function word(){const k=1-Math.min(D,1.12);letters.forEach((e,i)=>e.style.transform=Math.abs(k)<.004?'none':`translateY(${DY[i]*k}em) rotate(${ROT[i]*k}deg)`)}
+/* the hand is on a chain of fixed length: slack 1 = hanging, 0 = tight */
+const hand=()=>{const h=hook(D),L=v.len*S,q=L*(1-.13*slack);return[h[0]+v.dir[0]*q,h[1]+v.dir[1]*q]};
+const SL=()=>v.len*S*.13, TR=()=>Math.hypot(v.hook[1][0]-v.hook[0][0],v.hook[1][1]-v.hook[0][1])*S;
+function links(h,p){const L=v.len*S,dx=p[0]-h[0],dy=p[1]-h[1],d=Math.hypot(dx,dy),sag=Math.sqrt(Math.max(0,.4*d*(L-d))),n=mode=='d'?13:11,pts=[];
+ for(let i=0;i<=60;i++){const t=i/60;pts.push([h[0]+dx*t+(mode=='m'?-sag*4*t*(1-t):0),h[1]+dy*t+(mode=='d'?sag*4*t*(1-t):0)])}
+ let len=[0];for(let i=1;i<pts.length;i++)len.push(len[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+ const at=s=>{let i=1;while(i<60&&len[i]<s)i++;const a=pts[i-1],b=pts[i],t=(s-len[i-1])/((len[i]-len[i-1])||1);return[lerp(a[0],b[0],t),lerp(a[1],b[1],t),Math.atan2(b[1]-a[1],b[0]-a[0])]};
+ const st=len[60]/n,lw=Math.max(2.6,st*.2);
+ for(const pass of [1,0])for(let i=0;i<n;i++){if(i%2!=pass)continue;const[x,y,a]=at((i+.5)*st);cx.save();cx.translate(x,y);cx.rotate(a);cx.lineCap='round';const w=st*1.34;
+  const ring=()=>{cx.beginPath();if(pass){cx.moveTo(-w/2+lw/2,0);cx.lineTo(w/2-lw/2,0)}else cx.roundRect(-w/2+lw/2,-st*.36,w-lw,st*.72,st*.36)};
+  ring();cx.lineWidth=lw+1.6;cx.strokeStyle='#1d1e20';cx.stroke();ring();cx.lineWidth=lw;cx.strokeStyle='#777a7e';cx.stroke();cx.translate(0,-lw*.22);ring();cx.lineWidth=lw*.34;cx.strokeStyle='#e4e6e8';cx.stroke();cx.restore()}
+ /* shackle on the bumper */
+ cx.beginPath();cx.arc(h[0],h[1],st*.62,0,7);cx.fillStyle='#2a2b2d';cx.fill();cx.beginPath();cx.arc(h[0]-st*.1,h[1]-st*.12,st*.3,0,7);cx.fillStyle='#a9acb0';cx.fill()}
+function draw(){const base=img[mode+'_'];cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+ if(base&&base.ok){const w=v.W*S,h=v.H*S;
+  if(oy>0)cx.drawImage(base,0,0,v.W,2,ox,0,w,oy+1);
+  cx.drawImage(base,ox,oy,w,h);
+  const f=Math.min(N-1,D/MAX*(N-1)),a=Math.floor(f),[cw,ch,x,y]=v.crop,put=(i,al)=>{const m=img[mode+i+'_'];if(m&&m.ok){cx.globalAlpha=al;cx.drawImage(m,ox+x*S,oy+y*S,cw*S,ch*S);cx.globalAlpha=1}};
+  put(a,1);if(f-a>.02)put(a+1,f-a);
+  if(ox>0){cx.drawImage(base,0,0,2,v.H,0,oy,ox+1,h);if(oy>0){cx.drawImage(base,0,0,2,2,0,0,ox+1,oy+1)}}
+  const r=ox+w;if(r<W){cx.drawImage(base,v.W-2,0,2,v.H,r-1,oy,W-r+1,h);if(oy>0)cx.drawImage(base,v.W-2,0,2,2,r-1,0,W-r+1,oy+1)}
+ }
+ /* where straight is */
+ const P=v.line.map(p=>[p[0]*S+ox,p[1]*S+oy]),n=P.length,ext=(a,b,k)=>[a[0]+(a[0]-b[0])*k,a[1]+(a[1]-b[1])*k];P.unshift(ext(P[0],P[1],1.1));P.push(ext(P[n],P[n-1],.7));
+ cx.beginPath();P.forEach((p,i)=>i?cx.lineTo(...p):cx.moveTo(...p));cx.lineCap='butt';cx.lineWidth=solid?3:2.5;cx.strokeStyle='#17181a';cx.setLineDash(solid?[]:[7,6]);cx.stroke();cx.setLineDash([]);
+ const p=hand();if(!solid)links(hook(D),p);else{const h=hook(D);cx.beginPath();cx.arc(h[0],h[1],6*Math.max(.8,S),0,7);cx.fillStyle='#2a2b2d';cx.fill()}
+ grip.style.transform=`translate(${p[0]}px,${p[1]}px)`;word()}
+let q=0;const ask=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;draw()})};
+function size(){W=hero.clientWidth;H=hero.clientHeight;dpr=Math.min(2,devicePixelRatio||1);mode=innerWidth<900?'m':'d';v=V[mode];
+ if(mode=='d'){{const g=(H-114-document.querySelector('.say').offsetHeight)/647;S=Math.max(W/1920,Math.min(g,W/1650))}ox=W-1920*S;oy=H-1080*S}
+ else{const rh=room.clientHeight;S=Math.min(W/1170*.955,(rh-70)/1000);ox=(W-1170*S)/2-W*.03;oy=room.offsetTop+54-140*S}
+ cv.width=W*dpr;cv.height=H*dpr;
+ document.querySelector('.note').style.bottom=mode=='m'?(H-room.offsetTop-room.clientHeight+8)+'px':'';
+ if(mode=='d'){tell.style.top='';tell.style.bottom=(H-(oy+662*S))+'px';tell.style.width=Math.min(290,400*S-W*.0334-14)+'px'}else{tell.style.top=(room.offsetTop+8)+'px';tell.style.bottom='';tell.style.width=''}
+ load(mode,mode+'.webp').then(ask);const M=mode;load(mode,'').then(async()=>{for(const step of [4,1])for(let i=0;i<N;i+=step){load(M+i,'f/'+M+String(i).padStart(2,'0')+'.webp').then(ask);if(i%8==7)await img[M+i]}});draw()}
+const val=()=>{grip.setAttribute('aria-valuenow',Math.round(D/MAX*100));grip.setAttribute('aria-valuetext',D<.05?'Bent':D<1?'Coming forward':'Past straight')};
+function go(d,sl,then){cancelAnimationFrame(anim);if(RM.matches){D=d;slack=sl;draw();then&&then();return}let vel=0,t0=performance.now(),s0=slack,last=t0;const run=t=>{const dt=Math.min(.032,(t-last)/1000);last=t;for(let i=0;i<4;i++){vel+=((d-D)*620-vel*21)*dt/4;D+=vel*dt/4}D=Math.max(0,Math.min(MAX,D));slack=lerp(s0,sl,Math.min(1,(t-t0)/260));draw();if(t-t0<620)anim=requestAnimationFrame(run);else{D=d;slack=sl;draw();then&&then()}};anim=requestAnimationFrame(run)}
+function pull(px){ /* px = how far the hand has moved out from its resting place */
+ const s=SL();slack=Math.max(0,1-px/s);D=Math.min(MAX,set+Math.max(0,px-s)/TR());val();ask();if(!RM.matches&&D>=1&&!pull.past&&navigator.vibrate){navigator.vibrate(12)}pull.past=D>=1}
+function letgo(){grip.classList.remove('on');pull.past=0;const was=set;if(D>=1.32){set=1;grip.classList.add('done');grip.tabIndex=-1;say('Straight.');go(1,0,()=>{solid=1;draw();$('again').hidden=false;if(document.activeElement==grip)$('again').focus({preventScroll:true})});return}
+ set=Math.max(set,D-BACK);if(D>was+.02)say(D>=1?'Close. Steel springs back, so pull it well past the line.':'Steel springs back. Pull it past the line.');go(set,1,val)}
+grip.onpointerdown=e=>{if(e.button)return;e.preventDefault();cancelAnimationFrame(anim);D=set;slack=1;grip.setPointerCapture(e.pointerId);grab=[e.clientX,e.clientY];grip.classList.remove('cue');grip.classList.add('on');draw()};
+grip.onpointermove=e=>{if(!grab)return;pull(Math.max(0,(e.clientX-grab[0])*v.dir[0]+(e.clientY-grab[1])*v.dir[1]))};
+grip.onpointerup=grip.onpointercancel=()=>{if(grab){grab=null;letgo()}};
+let kp=0;grip.onkeydown=e=>{const up=['ArrowRight','ArrowDown'].includes(e.key),dn=['ArrowLeft','ArrowUp'].includes(e.key);if(up||dn){e.preventDefault();cancelAnimationFrame(anim);if(!kp){D=set;slack=1}grip.classList.remove('cue');grip.classList.add('on');kp=Math.max(0,Math.min(SL()+(MAX-set)*TR(),kp+(up?1:-1)*TR()*.09));pull(kp)}else if((e.key=='Enter'||e.key==' ')){e.preventDefault();if(kp){kp=0;letgo()}}};
+grip.onblur=()=>{if(kp){kp=0;letgo()}};
+$('again').onclick=()=>{set=0;solid=0;$('again').hidden=true;grip.classList.remove('done');grip.tabIndex=0;say(HINT());slack=1;go(0,1,()=>{val();grip.focus({preventScroll:true})})};
+let rw;addEventListener('resize',()=>{if(hero.clientWidth==rw)return;rw=hero.clientWidth;size()});rw=hero.clientWidth;size();say(HINT());document.fonts&&document.fonts.ready.then(size);
+
+/* ---------- the list ---------- */
+const picked=[];const mk=(ul,a)=>a.forEach(n=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.className='pick';b.setAttribute('aria-pressed','false');b.innerHTML='<span></span><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M10 18.5l6 6L27 12"/></svg>';b.firstChild.textContent=n;b.onclick=()=>flip(n);b.dataset.n=n;li.append(b);ul.append(li)});
+mk($('l1'),['Collision repair','Frame straightening','Dent removal','Hail damage','Paint correction','Custom paint','Wheel repair','Custom exhaust']);mk($('l2'),['Exterior','Interior','Engine detailing','Steam cleaning']);
+function flip(n){const i=picked.indexOf(n);i<0?picked.push(n):picked.splice(i,1);document.querySelector(`[data-n="${n}"]`).setAttribute('aria-pressed',i<0);list(i<0?n:'')}
+function list(add){const o=$('ol');if(!picked.length){o.innerHTML='<li class="none">Tick anything that fits. It goes into your message so you don\'t have to type it.</li>'}else{o.querySelector('.none')?.remove();[...o.children].forEach(l=>picked.includes(l.dataset.k)||l.remove());if(add){const l=document.createElement('li');l.dataset.k=add;l.append(add);const x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label','Remove '+add);x.onclick=()=>{flip(add);$('use').focus({preventScroll:true})};l.append(x);o.append(l)}}
+ $('count').closest('aside').classList.toggle('nil',!picked.length);$('count').textContent=picked.length?(picked.length==1?picked[0]:picked.length+' picked'):'Tick anything that fits';$('use').setAttribute('aria-disabled',!picked.length)}
+list();
+$('use').onclick=()=>{if(!picked.length)return;const t=$('ta'),line='My car needs: '+picked.map((p,i)=>(['Exterior','Interior'].includes(p)?p+' detailing':p)).map((p,i)=>i?p[0].toLowerCase()+p.slice(1):p).join(', ')+'.';t.value=/^My car needs: .*\./.test(t.value)?t.value.replace(/^My car needs: .*\./,line):line+(t.value?'\n'+t.value:'\n');$('contact').scrollIntoView();t.focus({preventScroll:true})};
+
+/* ---------- paint ---------- */
+const C=[['Red','#c4161c'],['Deep blue','#123a8c'],['Orange','#e8590c'],['Racing green','#0d4a34'],['Pearl white','#eceae2'],['Graphite','#4b4f55']];
+const pc=$('pc'),px=pc.getContext('2d',{willReadFrequently:false}),cache={};let spec,mask,cur=0,sweep=0;
+const lin=new Float32Array(256).map((_,i)=>Math.pow(i/255,2.2)),enc=new Uint8ClampedArray(4096).map((_,i)=>Math.round(255*Math.pow(i/4095,1/2.2)));
+function coat(i){if(cache[i])return cache[i];const h=C[i][1],t=[1,3,5].map(k=>lin[parseInt(h.substr(k,2),16)]/.46),c=document.createElement('canvas');c.width=1800;c.height=1000;const g=c.getContext('2d'),o=g.createImageData(1800,1000),a=spec.data,m=mask.data,d=o.data;for(let p=0;p<d.length;p+=4){const k=m[p]>2?lin[m[p]]:0;for(let j=0;j<3;j++)d[p+j]=k?enc[Math.min(4095,(lin[a[p+j]]+k*t[j])*4095|0)]:a[p+j];d[p+3]=255}g.putImageData(o,0,0);return cache[i]=c}
+const tmp=document.createElement('canvas');tmp.width=1800;tmp.height=1000;const tg=tmp.getContext('2d');
+function spray(to){const from=cur;cur=to;cancelAnimationFrame(sweep);const A=coat(from),B=coat(to);if(RM.matches||from==to){px.drawImage(B,0,0);return}const t0=performance.now();const run=t=>{const k=Math.min(1,(t-t0)/900),e=k<.5?2*k*k:1-2*(1-k)*(1-k),x=100+e*1900;tg.globalCompositeOperation='copy';tg.drawImage(B,0,0);tg.globalCompositeOperation='destination-in';const g=tg.createLinearGradient(x-260,0,x,120);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');tg.fillStyle=g;tg.fillRect(0,0,1800,1000);px.drawImage(A,0,0);px.drawImage(tmp,0,0);if(k<1)sweep=requestAnimationFrame(run);else px.drawImage(B,0,0)};sweep=requestAnimationFrame(run)}
+const sw=$('sw'),sb=C.map(([n,c],i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-label',n);b.setAttribute('aria-checked',!i);b.tabIndex=i?-1:0;b.style.setProperty('--c',c);b.onclick=()=>choose(i);sw.insertBefore(b,$('cn'));return b});
+function choose(i){sb.forEach((b,j)=>{b.setAttribute('aria-checked',j==i);b.tabIndex=j==i?0:-1});$('cn').textContent=C[i][0];if(spec)spray(i);else cur=i}
+sw.onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();const i=(cur+d+C.length)%C.length;choose(i);sb[i].focus()};
+const read=async s=>{const i=new Image;i.src='assets/'+s;await i.decode();const c=document.createElement('canvas');c.width=1800;c.height=1000;const g=c.getContext('2d');g.drawImage(i,0,0);return[g.getImageData(0,0,1800,1000),i]};
+const io=new IntersectionObserver(async e=>{if(!e.some(x=>x.isIntersecting))return;io.disconnect();const[a,m]=await Promise.all([read('shape.webp'),read('mask.webp')]);spec=a[0];mask=m[0];px.drawImage(coat(cur),0,0)},{rootMargin:'900px'});io.observe(pc);
+
+$('fm').onsubmit=e=>{e.preventDefault();$('said').textContent='This is a design preview. Please contact Custom Auto Body Collision Repair at 910-833-8032.'};
+})();
+</script>
+</body>
+</html>
