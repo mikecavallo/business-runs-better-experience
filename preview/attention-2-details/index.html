@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Attention 2 Details | Boat detailing in Wilmington, NC</title>
+<meta name="description" content="Boat detailing in Wilmington, NC: oxidation removal, polish and wax, washes and maintenance plans. Call Rick Nelson at 910-520-2919.">
+<link rel="icon" href="assets/word.webp">
+<style>
+@font-face{font-family:Gloock;font-display:swap;src:url(assets/gloock.woff2) format("woff2")}
+@font-face{font-family:Mulish;font-weight:400 800;font-display:swap;src:url(assets/mulish.woff2) format("woff2")}
+:root{--ink:#0b1f33;--soft:#46586a;--hull:#62c4bf;--line:#d5dce2;--edge:clamp(1.25rem,5.5vw,5.5rem);--gap:clamp(4.5rem,8.5vw,8rem);--out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:500 1.0625rem/1.6 Mulish,"Segoe UI",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+img,canvas{display:block}img{max-width:100%;height:auto}
+button,input,textarea{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:2px}
+.big{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.012em;text-wrap:balance}
+h2.big{font-size:clamp(2.6rem,5.4vw,5.25rem)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1.5rem;padding-inline:var(--edge)}
+.concept{background:var(--ink);color:#fff;font-size:.8125rem;line-height:1.35;padding:.6rem var(--edge);text-align:center;text-wrap:balance}
+.concept a{white-space:nowrap}
+.top{display:flex;justify-content:space-between;align-items:center;height:4.75rem;padding:0 var(--edge);background:#fff}
+.top img{width:15.5rem}.top nav{display:flex;gap:2.25rem;align-items:center;font-weight:700}
+.top nav a:not(.go){text-decoration:none;padding:.5rem 0;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1.5px no-repeat;transition:background-size .3s var(--out)}
+.go{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:0 1.5rem;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;border-radius:99px;transition:transform .16s var(--out);font-variant-numeric:tabular-nums}
+.go::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.42) 50%,transparent 65%);transform:translateX(-110%)}
+.go:active{transform:scale(.97)}
+
+.hero{position:relative;height:calc(100svh - 7rem);min-height:36rem;max-height:60rem;overflow:hidden;background:#8fa9a5;transition:color .4s}
+#hull{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:none;outline-offset:-6px;-webkit-tap-highlight-color:transparent}
+.name{position:absolute;z-index:1;left:var(--edge);top:23%;pointer-events:none;color:var(--ink);transition:color .4s}
+.name h1{font-size:clamp(3.2rem,8vw,8.25rem);line-height:.96}
+.name p{font-size:1.25rem;font-weight:700;margin-top:1.5rem;max-width:26rem;line-height:1.45}
+.deep .name{color:#fff}
+.kit{position:absolute;z-index:1;inset:auto var(--edge) 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;pointer-events:none}
+.kit>*{pointer-events:auto}
+.meter{display:flex;align-items:center;gap:1rem;font-weight:700}
+.meter button{min-height:3.25rem;padding:0 1.4rem;border-radius:99px;background:#fff;box-shadow:0 0 0 1.5px var(--ink) inset;transition:background-color .2s,color .2s,transform .16s var(--out)}
+.meter button:active{transform:scale(.97)}
+.meter output{min-width:8.5rem;font-variant-numeric:tabular-nums}
+.paint{display:flex;gap:.5rem;align-items:center}
+.paint button{display:flex;align-items:center;gap:.6rem;min-height:3.25rem;padding:0 .8rem;font-weight:700;border-radius:99px;transition:background-color .2s}
+.paint i{width:1.6rem;height:1.6rem;border-radius:50%;background:linear-gradient(160deg,rgba(255,255,255,.75),transparent 45%),var(--c);box-shadow:0 0 0 1px rgba(11,31,51,.35)}
+.paint [aria-pressed=true] i{box-shadow:0 0 0 2.5px #dcdcda,0 0 0 4.5px var(--ink)}
+
+.proof{padding-block:var(--gap)}
+.proof h2{grid-column:1/9}
+.pick{grid-column:1/-1;display:flex;gap:2.25rem;margin:2rem 0 1.5rem;border-bottom:1px solid var(--line)}
+.pick button{position:relative;padding:.75rem 0;font-weight:700;font-size:1.125rem;color:var(--soft);transition:color .2s}
+.pick button::after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--out)}
+.pick [aria-pressed=true]{color:var(--ink)}.pick [aria-pressed=true]::after{transform:none}
+.pair{grid-column:1/-1;display:grid}
+.pair>div{grid-area:1/1;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.pair>.on{opacity:1;visibility:visible;transition:opacity .35s}
+.pair figure{overflow:hidden}.pair img{width:100%;aspect-ratio:636/420;object-fit:cover}
+.pair figure:last-child img{clip-path:inset(0 100% 0 0);transition:clip-path 0s .35s}
+.pair .on figure:last-child img{clip-path:inset(0);transition:clip-path .8s .12s var(--out)}
+.pair figcaption{font-weight:700;padding-top:.75rem}
+
+.work{padding-bottom:var(--gap);align-items:start}
+.work>img{grid-column:1/6;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 70%}
+.work>div{grid-column:7/-1}
+.work dl{margin-top:2.5rem}
+.work dl div{padding:1.6rem 0;border-top:1px solid var(--line)}
+.work dt{font-family:Gloock,Georgia,serif;font-size:1.875rem;line-height:1.15}
+.work dd{margin:.5rem 0 0;color:var(--soft);max-width:34rem;text-wrap:pretty}
+
+.plan{background:var(--ink);color:#fff;padding-block:var(--gap);overflow:hidden}
+.plan h2{grid-column:1/8}.plan .lead{grid-column:8/-1;align-self:end;color:#c9d5df;text-wrap:pretty}
+.plan :focus-visible{outline-color:#fff}
+.often{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;margin:2.75rem 0 1rem}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;border-radius:99px;box-shadow:0 0 0 1.5px #60758a inset}
+.seg::before{content:"";position:absolute;inset:0 50% 0 0;border-radius:99px;background:var(--hull);transition:transform .4s var(--out),background-color .4s}
+.seg.m::before{transform:translateX(100%)}
+.seg button{position:relative;min-height:3.25rem;padding:0 1.6rem;white-space:nowrap;font-weight:700;transition:color .2s}
+.seg [aria-pressed=true]{color:var(--ink)}
+.year{width:100%;height:auto;display:block;overflow:visible}
+.year path{fill:none;stroke:#4a6178;stroke-width:1.5}
+.year .w{fill:#fff;transition:opacity .35s,r .35s var(--out)}
+.year .w.off{opacity:0;r:0}
+.year .q{fill:var(--hull);transition:fill .4s}
+.year text{fill:#c9d5df;font:700 15px Mulish,sans-serif;text-anchor:middle}
+.keyr{grid-column:1/-1;display:flex;gap:1rem 2.25rem;flex-wrap:wrap;font-weight:700;margin-top:1rem}
+.keyr span{display:flex;align-items:center;gap:.7rem}.keyr i{width:.6rem;height:.6rem;border-radius:50%;background:#fff}.keyr i.b{width:1.3rem;height:1.3rem;background:var(--hull);transition:background-color .4s}
+
+.said{padding-block:var(--gap);row-gap:4rem}
+.said figure{display:grid;grid-template-columns:subgrid;align-items:center}
+.said figure:first-child{grid-column:1/-1}.said figure:last-child{grid-column:1/-1}
+.said img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.said figure:first-child img{grid-column:1/5}.said figure:first-child div{grid-column:6/-1}
+.said figure:last-child div{grid-column:1/8;grid-row:1}.said figure:last-child img{grid-column:9/-1;grid-row:1}
+.said blockquote{font-family:Gloock,Georgia,serif;font-size:clamp(1.8rem,3.5vw,3.35rem);line-height:1.14;letter-spacing:-.008em;text-wrap:pretty}
+.said figcaption{margin-top:1.5rem;font-weight:700}
+
+.ask{border-top:1px solid var(--line);padding-block:var(--gap);align-items:start}
+.ask .in{grid-column:1/6}.ask .in p{color:var(--soft);margin:1.25rem 0 2rem;max-width:25rem}
+.tel{font-family:Gloock,Georgia,serif;font-size:clamp(2.2rem,3.6vw,3.25rem);line-height:1.1;text-decoration-thickness:2px;white-space:nowrap}
+.ask form{grid-column:7/-1;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.ask label{font-weight:700}.wide{grid-column:1/-1}
+.ask input,.ask textarea{display:block;width:100%;margin-top:.5rem;min-height:3.5rem;padding:.8rem 1rem;background:#fff;border:1px solid #7b8996;border-radius:6px;font-weight:500;transition:border-color .2s,box-shadow .2s}
+.ask textarea{min-height:8.5rem;resize:vertical}
+.ask input:focus,.ask textarea:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.ask .go{justify-self:start}#sent:not(:empty){font-weight:700}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem 2rem;padding:1.75rem var(--edge);border-top:1px solid var(--line);color:var(--soft)}
+footer img{width:11rem}footer a{padding:.5rem 0}
+@media(hover:hover) and (pointer:fine){
+ .top nav a:not(.go):hover{background-size:100% 1.5px}
+ .go:hover::after{transform:translateX(110%);transition:transform .7s var(--out)}
+ .meter button:hover{background:var(--ink);color:#fff}.paint button:hover{background:rgba(11,31,51,.08)}
+ .pick button:hover{color:var(--ink)}.seg button[aria-pressed=false]:hover{color:var(--hull)}
+ .ask input:hover,.ask textarea:hover{border-color:var(--ink)}
+}
+@media(max-width:1040px){.paint span{display:none}.paint button{padding:0 .5rem}}
+@media(max-width:860px){
+ .top{height:4rem}.top img{width:min(11.5rem,45vw)}.top nav a:not(.go){display:none}.top .go{min-height:2.75rem;padding:0 1.1rem;font-size:.9375rem}
+ .hero{height:calc(100svh - 7.4rem);min-height:33rem;max-height:46rem}
+ .name{top:19%;right:var(--edge)}.name h1{font-size:clamp(3rem,16vw,6rem)}.name h1 br{display:none}.name p{font-size:1.0625rem;margin-top:1rem;max-width:18rem}
+ .kit{bottom:.9rem;gap:.5rem}.meter{gap:.75rem}.meter button{padding:0 1.1rem;font-size:.9375rem}.meter output{position:absolute;bottom:calc(100% + .35rem);left:0;font-size:.9375rem;display:none}
+ .paint{gap:0}.paint button{padding:0 .45rem}
+ .grid{display:block}
+ .pick{gap:1.5rem;margin:1.25rem 0 1rem}.pick button{font-size:1rem;min-height:3rem}
+ .pair{margin-inline:calc(var(--edge)*-1)}.pair>div{grid-template-columns:1fr;gap:.25rem}.pair figure{position:relative}
+ .pair figcaption{position:absolute;left:0;bottom:0;padding:.35rem .9rem .35rem var(--edge);background:#fff}
+ .work>img{width:calc(100% + 2*var(--edge));max-width:none;margin:0 calc(var(--edge)*-1) 3rem;aspect-ratio:1}
+ .work dl{margin-top:1.75rem}.plan .lead{margin-top:1rem}.often{margin:2rem 0 1.5rem}.seg{width:100%}
+ .said figure{display:block}.said img{width:72%}.said figure:last-child img{margin-left:auto}.said div{margin-top:1.5rem}
+ .said figure+figure{margin-top:var(--gap)}
+ .ask form{margin-top:2.75rem;grid-template-columns:1fr}.ask .go{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}html{scroll-behavior:auto}}
+.nogl .meter,.nogl .paint,.nogl .name p{display:none}.nogl .hero{background:url(assets/scout-a.webp) center/cover}
+</style>
+</head>
+<body>
+<div class="concept">Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official Attention 2 Details website. <a href="https://att2details.com/">Visit the official site</a></div>
+<header class="top"><a href="#top"><img src="assets/word.webp" width="713" height="65" alt="Attention 2 Details"></a><nav aria-label="Main"><a href="#work">Services</a><a href="#plan">Maintenance plans</a><a class="go" href="tel:+19105202919">910-520-2919</a></nav></header>
+<main id="top">
+<section class="hero" id="hero">
+  <canvas id="hull" tabindex="0" role="img" aria-label="A drawn boat hull, dull with oxidation. Rub it, or use the arrow keys, to buff it until it reflects a marina."></canvas>
+  <div class="name"><h1 class="big">Bring your boat <br>back to life.</h1><p id="line">Oxidation turns gel coat to chalk. Go ahead, buff it.</p></div>
+  <div class="kit"><div class="meter"><button id="auto">Buff it for me</button><output id="pct" aria-live="off">0% buffed</output></div>
+    <div class="paint" id="paint" role="group" aria-label="Hull color"><button data-i="0" aria-pressed="true" aria-label="Seafoam hull"><i style="--c:#62c4bf"></i><span>Seafoam</span></button><button data-i="1" aria-pressed="false" aria-label="White hull"><i style="--c:#dfe5e8"></i><span>White</span></button><button data-i="2" aria-pressed="false" aria-label="Navy hull"><i style="--c:#14203c"></i><span>Navy</span></button></div></div>
+</section>
+<section class="proof grid" id="proof">
+  <h2 class="big">Now on real boats</h2>
+  <div class="pick" id="pick" role="group" aria-label="Boats"><button data-i="0" aria-pressed="true">Scout</button><button data-i="1" aria-pressed="false">Yellowfin</button><button data-i="2" aria-pressed="false">Regulator</button></div>
+  <div class="pair" id="pair">
+    <div class="on"><figure><img src="assets/scout-b.webp" width="636" height="420" alt="Seafoam Scout hull, flat and dull"><figcaption>Before</figcaption></figure><figure><img src="assets/scout-a.webp" width="636" height="420" alt="The Scout hull after, reflecting its surroundings"><figcaption>After</figcaption></figure></div>
+    <div><figure><img src="assets/yellowfin-b.webp" width="636" height="420" alt="White Yellowfin with a stained hull"><figcaption>Before</figcaption></figure><figure><img src="assets/yellowfin-a.webp" width="636" height="420" alt="The Yellowfin hull after, clean and bright"><figcaption>After</figcaption></figure></div>
+    <div><figure><img src="assets/regulator-b.webp" width="636" height="420" alt="Navy Regulator hull with a hazy finish"><figcaption>Before</figcaption></figure><figure><img src="assets/regulator-a.webp" width="636" height="420" alt="The Regulator hull after, deep and glossy"><figcaption>After</figcaption></figure></div>
+  </div>
+</section>
+<section class="work grid" id="work">
+  <img src="assets/crew.webp" loading="lazy" width="730" height="973" alt="Two Attention 2 Details crew members at work on a center console at the dock, wool pads on the bow">
+  <div><h2 class="big">Three ways to shine</h2><dl>
+    <div><dt>Wash &amp; wax</dt><dd>A detailed wash, then Collinite paste wax from the waterline up. Metal and aluminum polished, vinyl conditioned.</dd></div>
+    <div><dt>Polish &amp; wax</dt><dd>High-speed buffing with a polish that brightens and screens UV, sealed with marine-grade carnauba.</dd></div>
+    <div><dt>Oxidation removal</dt><dd>Compounding or sanding, depending on how far it has gone. Then polish, then wax to protect it.</dd></div></dl></div>
+</section>
+<section class="plan" id="plan"><div class="grid">
+  <h2 class="big">Or never let it go dull</h2><p class="lead">A maintenance plan, built around your boat. Regular washes and a quarterly polish help you avoid compounding, and that preserves the gel coat.</p>
+  <div class="often"><div class="seg" id="seg" role="group" aria-label="Wash schedule"><button aria-pressed="true">Every 2 weeks</button><button aria-pressed="false">Monthly</button></div></div>
+  <svg class="year" id="year" style="grid-column:1/-1" role="img" aria-label="A year on a plan"></svg>
+  <div class="keyr"><span><i></i><b id="count">26 washes</b></span><span><i class="b"></i>4 rounds of polish &amp; wax</span></div>
+</div></section>
+<section class="said grid">
+  <figure><img src="assets/jupiter.webp" loading="lazy" width="480" height="640" alt="White Jupiter center console on blocks at a boatyard"><div><blockquote>&ldquo;&hellip;it looks just as good 3 1/2 years later as it did on delivery day.&rdquo;</blockquote><figcaption>Steve Johnson, 2014 Jupiter 30&prime; center console</figcaption></div></figure>
+  <figure><img src="assets/chaparral.webp" loading="lazy" width="480" height="640" alt="White and navy Chaparral on a lift"><div><blockquote>&ldquo;I would recommend Rick Nelson to anyone that wants their boat to last for years to come.&rdquo;</blockquote><figcaption>Dana B. Shumate DDS, PA</figcaption></div></figure>
+</section>
+<section class="ask grid" id="contact">
+  <div class="in"><h2 class="big">Get a free quote</h2><p>Tell Rick the type and size of your boat, and what it needs. Expect a reply within 24 hours.</p><a class="tel" href="tel:+19105202919">910-520-2919</a></div>
+  <form id="form"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input type="email" name="email" autocomplete="email" required></label><label class="wide">Type and size of boat<input name="boat"></label><label class="wide">Message<textarea name="message"></textarea></label><button class="go">Ask for a quote</button><p class="wide" id="sent" role="status"></p></form>
+</section>
+</main>
+<footer><img src="assets/word.webp" loading="lazy" width="713" height="65" alt="Attention 2 Details"><span>Boat detailing in Wilmington, NC</span><a href="https://www.facebook.com/wilmingtonboats/">Facebook</a></footer>
+<script src="assets/marina.js"></script><script src="assets/hull.js"></script><script src="assets/page.js"></script>
+</body>
+</html>
