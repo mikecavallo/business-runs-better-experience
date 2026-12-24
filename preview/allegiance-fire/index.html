@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Allegiance Fire Protection | Wilmington, NC (homepage concept)</title>
+<meta name="description" content="Homepage concept for Allegiance Fire Protection, fire protection inspections and testing. Office in Wilmington, NC.">
+<link rel="icon" href="assets/icon.svg">
+<style>
+@font-face{font-family:Npk;src:url(assets/np.woff2);font-weight:200 800;font-display:swap}
+:root{--navy:#0e1c3a;--red:#c4161c;--pale:#e8ebef;--ink:#0b1428;--out:cubic-bezier(.23,1,.32,1);--pad:clamp(20px,4.4vw,84px)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 20px/1.5 Npk,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+h1,h2,h3{font-weight:700;letter-spacing:-.022em;line-height:1;text-wrap:balance}h2{font-size:clamp(42px,5.2vw,92px)}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}.nb{white-space:nowrap}
+.concept{font-size:14px;line-height:1.35;padding:8px var(--pad);background:#fff}.concept a{font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 28px;border:0;border-radius:29px;background:var(--red);color:#fff;font-weight:700;font-size:20px;text-decoration:none;cursor:pointer;transition:transform .16s var(--out),background-color .2s,color .2s}
+.btn:active{transform:scale(.97)}.btn.w{background:#fff;color:var(--ink)}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.hero{position:relative;height:calc(100vh - 35px);height:calc(100svh - 35px);min-height:600px;max-height:1240px;overflow:hidden;background:var(--navy) url(assets/still.webp) 0 50%/cover no-repeat;color:#fff;user-select:none;-webkit-user-select:none}.hero :focus-visible{outline-color:#fff}
+.hero:before{content:"";position:absolute;z-index:1;inset:0 55% 0 0;background:linear-gradient(90deg,rgba(9,17,36,.62),rgba(9,17,36,.34) 60%,transparent);pointer-events:none}#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;opacity:0;transition:opacity .4s}.gl #gl{opacity:1}.dark #gl{cursor:none}
+.nav{position:absolute;z-index:4;left:var(--pad);right:var(--pad);top:24px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.nav a{pointer-events:auto}
+.mark{font-weight:800;font-size:29px;line-height:.95;letter-spacing:-.02em}.mark small{display:block;font-weight:600;font-size:16.5px;letter-spacing:0;margin-top:5px}
+.nav .btn{min-height:50px;font-size:18px;padding:0 22px}
+.say{position:absolute;z-index:3;left:var(--pad);bottom:clamp(40px,8vh,96px);width:min(33vw,620px);pointer-events:none}.say button,.say a{pointer-events:auto}
+.lit,.out{transition:opacity .35s,transform .6s var(--out),visibility 0s .35s}.dark .lit,.hero:not(.dark) .out{opacity:0;visibility:hidden;transform:translateY(14px)}.dark .out,.hero:not(.dark) .lit{transition-delay:.0s}.dark .out{transition-delay:.55s,.55s,0s}
+h1{font-size:clamp(56px,min(6.6vw,14.4vh),132px);line-height:.92;font-weight:800}h1 span{display:block}
+.lit p{font-size:clamp(19px,1.45vw,24px);line-height:1.42;max-width:19em;margin:24px 0 30px}
+.out{position:absolute;left:0;right:0;bottom:0}.out h2{font-size:clamp(32px,3.1vw,56px)}.items{list-style:none;padding:0;margin:20px 0 16px}
+.items button{display:flex;align-items:center;gap:13px;background:none;border:0;padding:0;min-height:44px;cursor:pointer;font-weight:600;font-size:21px;color:rgba(255,255,255,.62);transition:color .25s}.items i{width:22px;height:22px;border-radius:50%;border:2px solid currentColor;flex:none;display:grid;place-items:center}.items svg{width:22px;height:22px;margin:-2px;stroke-dasharray:18;stroke-dashoffset:18;transition:stroke-dashoffset .35s var(--out) .1s}.items .f{color:#fff}.btn[hidden]{display:none}.two{display:flex;gap:10px;width:max-content}.f svg{stroke-dashoffset:0}.items .f i{background:var(--red);border-color:var(--red)}
+#cap{font-size:19px;line-height:1.4;min-height:4.2em;max-width:20em;margin-bottom:20px}
+.spot{position:absolute;z-index:2;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .3s}.dark .spot.f{opacity:1}.spot:before{content:"";position:absolute;left:calc(var(--s)*-.5);top:calc(var(--s)*-.5);width:var(--s);height:var(--s);border:2.5px solid #fff;border-radius:50%;transform:scale(1.35);transition:transform .5s var(--out)}.spot.f:before{transform:none}
+section{padding:clamp(80px,9.5vw,170px) var(--pad)}
+.rep{background:var(--pale);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(36px,6vw,120px);align-items:center}
+.rep p{margin:24px 0 30px;max-width:25em;font-size:21px}.pick{display:flex;flex-wrap:wrap;gap:10px}.pick button{min-height:48px;padding:0 20px;border-radius:24px;border:2px solid var(--navy);background:none;font-weight:600;cursor:pointer;transition:background-color .2s,color .2s,transform .16s var(--out)}.pick button:active{transform:scale(.97)}.pick [aria-pressed=true]{background:var(--navy);color:#fff}
+.sheet{background:#fff;padding:clamp(24px,3.2vw,56px);box-shadow:0 1px 2px rgba(14,28,58,.18),0 30px 60px -24px rgba(14,28,58,.4);max-width:720px;width:100%;justify-self:end}
+.sheet header{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;border-bottom:4px solid var(--red);padding-bottom:18px}.sheet h3{font-size:clamp(25px,2.2vw,36px)}.sheet header .mark{color:var(--navy);font-size:22px}.sheet header small{font-size:14px}
+.sheet dl{display:flex;gap:12px;padding:16px 0 4px;font-size:19px}.sheet dt{font-weight:700}.sheet dd{margin:0}
+.sheet ul{list-style:none;padding:0}.sheet li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #d5dae1;font-size:20px}.sheet li b{font-weight:600}.sheet li span{color:#5c6779;white-space:nowrap}.sheet li.f span{color:var(--navy);font-weight:700}
+.sheet>p{font-size:16px;margin:18px 0 0;color:#4c576a;max-width:none}
+.six{padding-right:0}.six .top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-right:var(--pad);margin-bottom:clamp(30px,3.6vw,60px)}
+.arr{display:flex;gap:10px}.arr button{width:58px;height:58px;border-radius:50%;border:0;background:var(--navy);color:#fff;cursor:pointer;display:grid;place-items:center;transition:transform .16s var(--out),background-color .2s,opacity .2s}.arr button:active{transform:scale(.95)}.arr button:disabled{opacity:.25;cursor:default}.arr svg{width:24px}
+.strip{display:flex;gap:clamp(14px,1.6vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-right:var(--pad);cursor:grab}.strip::-webkit-scrollbar{display:none}.strip.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.strip article{flex:0 0 min(60vw,calc((100vh - 390px)*1.25),900px);min-width:380px;scroll-snap-align:start}.strip img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;border-radius:10px;pointer-events:none;background:var(--pale)}.strip h3{font-size:clamp(27px,2.3vw,38px);margin:22px 0 8px}.strip p{max-width:27em}
+.who{background:var(--navy);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,120px)}.who ul{list-style:none;padding:0;display:grid;gap:22px;font-size:22px;line-height:1.42}.who li b{display:block;font-weight:700}
+.end{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(36px,6vw,120px)}
+.num{display:inline-block;color:var(--red);font-size:clamp(46px,6vw,108px);font-weight:800;letter-spacing:-.035em;line-height:1;text-decoration:none;margin:18px 0 30px;white-space:nowrap}
+.end dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px}.end dt{font-weight:700}.end dd{margin:0;overflow-wrap:anywhere}
+form{background:var(--pale);border-radius:14px;padding:clamp(22px,2.6vw,42px);display:grid;gap:16px;align-self:start}form h3{font-size:28px}label{font-weight:600;font-size:18px;display:grid;gap:6px}form input,textarea{font-weight:400;border:0;border-radius:8px;background:#fff;padding:13px 15px;width:100%;resize:vertical}
+#msg{background:#fff;border-radius:8px;padding:15px 18px;font-weight:600}.sent .btn{display:none}
+.foot{padding:26px var(--pad);font-size:16px;background:var(--pale)}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:#9b0d13}.btn.w:hover{background:var(--red);color:#fff}.items button:hover{color:#fff}.pick button:hover{background:var(--navy);color:#fff}.arr button:not(:disabled):hover{background:var(--red)}}
+@media(max-width:800px),(max-width:1100px) and (orientation:portrait){
+ body{font-size:18.5px}.concept{font-size:13.5px}.nav{top:16px}.mark{font-size:24px}.mark small{font-size:14px}.nav .btn{min-height:46px;font-size:17px;padding:0 17px}
+ .hero{height:calc(100svh - 56px);background-image:url(assets/still-m.webp);background-position:45% 50%}.hero:before,.hero:after{content:"";position:absolute;z-index:1;left:0;right:0;pointer-events:none}.hero:before{inset:0 0 auto 0;height:50%;background:linear-gradient(rgba(9,17,36,.88),rgba(9,17,36,.78) 62%,transparent)}.hero:after{bottom:0;height:34%;background:linear-gradient(transparent,rgba(9,17,36,.86) 45%)}
+ .say{top:86px;bottom:22px;right:var(--pad);width:auto}.lit{display:flex;flex-direction:column;height:100%}h1{font-size:clamp(46px,14vw,112px)}h1 span{display:inline}.lit p{font-size:clamp(17px,4.6vw,26px);margin:12px 0 0;max-width:22em}.lit .btn{margin-top:auto}
+ .out{top:0;display:flex;flex-direction:column}.out h2{font-size:clamp(29px,8vw,56px)}#cap{order:1;margin:8px 0 0;font-size:17px;max-width:26em;min-height:0}.items{order:2;display:grid;grid-template-columns:1fr 1fr;margin:auto 0 12px}.items button{font-size:17px;gap:9px}.two{order:3;flex-direction:column-reverse;width:100%}.all:after{height:52%!important}
+ .rep,.who,.end{grid-template-columns:minmax(0,1fr)}.sheet{justify-self:start}.sheet li{font-size:18px}.strip article{flex-basis:80vw;min-width:0}.arr{display:none}.num{font-size:min(13.4vw,104px)}
+}
+@media(max-height:560px) and (orientation:landscape){.say .btn{padding:0 16px;font-size:16px}.hero{min-height:340px}.nav{top:10px}h1{font-size:44px}.lit p{font-size:16px;margin:10px 0 14px}.say{bottom:14px;width:46vw}.btn{min-height:46px}.items{display:grid;grid-template-columns:1fr 1fr;margin:6px 0}.items button{font-size:15px;min-height:34px}#cap{font-size:15px;min-height:2.8em;margin-bottom:8px;max-width:none}.out h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="concept">Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official Allegiance website. <a href="https://allegiancefire.com/">Visit the official site</a></div>
+<header class="hero" id="hero">
+ <canvas id="gl" aria-hidden="true"></canvas><div id="spots" aria-hidden="true"></div>
+ <div class="nav"><div class="mark">Allegiance<small>Fire Protection</small></div><a class="btn w" href="tel:+19102321043">910-232-1043</a></div>
+ <div class="say">
+  <div class="lit" id="lit"><h1><span>Would </span><span>it all </span><span>work?</span></h1><p>Allegiance inspects and tests fire protection from the North Carolina mountains to the <span class="nb">coast.</span></p><button class="btn" type="button" id="cut">Cut the power</button></div>
+  <div class="out" id="out"><h2 id="ttl" tabindex="-1">Find six things we test</h2><ul class="items" id="items"></ul><p id="cap" role="status"></p><div class="two"><button class="btn w" type="button" id="back">Turn the power on</button><a class="btn" id="see" href="#report" hidden>See the report</a></div></div>
+ </div>
+</header>
+<main>
+<section class="rep" id="report"><div><h2>You get it in writing</h2><p>We type every result into a professional inspection and test form, then e-mail it straight to you.</p><div class="pick" id="pick" role="group" aria-label="Type of building"></div></div>
+ <div class="sheet"><header><h3>Inspection and test report</h3><div class="mark">Allegiance<small>Fire Protection</small></div></header><dl><dt>Building</dt><dd id="bld" aria-live="polite"></dd></dl><ul id="rows"></ul><p id="note">Sample only.</p></div></section>
+<section class="six"><div class="top"><h2>Six things, all tested</h2><div class="arr"><button type="button" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5l-7 7 7 7"/></svg></button><button type="button" id="next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5l7 7-7 7"/></svg></button></div></div><div class="strip" id="strip" tabindex="0" role="region" aria-label="What we test"></div></section>
+<section class="who"><h2>Inspecting since September 2001</h2><ul><li><b>Licensed in North Carolina</b>as a Fire Sprinkler Inspections Contractor.</li><li><b>NICET Level III certified</b>in inspection and testing of automatic sprinkler systems.</li><li><b>Available 24/7</b>with same-day service in most areas.</li><li><b>Free training</b>on your fire protection systems, assemblies and extinguishers.</li></ul></section>
+<section class="end" id="contact"><div><h2>Book an inspection</h2><a class="num" href="tel:+19102321043">910-232-1043</a><dl><dt>E-mail</dt><dd><a href="mailto:inspections-service@allegiancefire.com">inspections-service@<wbr>allegiancefire.com</a></dd><dt>Office</dt><dd>795 Myrtle Landing Pl., Wilmington, NC 28409</dd><dt>Area</dt><dd>North Carolina, and down into South Carolina</dd></dl></div>
+<form id="f"><h3>What needs testing?</h3><label>Name<input autocomplete="off"></label><label>Phone or e-mail<input autocomplete="off"></label><label>Your building<textarea rows="4"></textarea></label><button class="btn" type="submit">Send message</button><p id="msg" role="status" hidden>This is a design preview. Please contact Allegiance at <span class="nb">910-232-1043</span>.</p></form></section>
+</main>
+<footer class="foot"><p>The hallway and equipment on this page are computer illustrations.</p></footer>
+<script src="assets/page.js"></script>
+</body></html>
