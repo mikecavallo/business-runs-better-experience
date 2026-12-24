@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Seidokan Dojo, Leland NC (homepage concept)</title>
+<meta name="description" content="Homepage design concept for Seidokan Dojo in Leland, North Carolina.">
+<link rel="icon" href="assets/logo.png">
+<style>
+@font-face{font-family:Dela;src:url(assets/dela-gothic-one-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:DelaK;src:url(assets/dela-kanji.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Zen;font-weight:400;src:url(assets/zen-kaku-gothic-new-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Zen;font-weight:700;src:url(assets/zen-kaku-gothic-new-700.woff2) format("woff2");font-display:swap}
+:root{--sun:#ffcb0c;--deep:#f7b900;--red:#a8142b;--gut:clamp(20px,5vw,72px);--sec:clamp(80px,9.5vw,136px);--out:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:0;-webkit-text-size-adjust:100%}
+body{font:400 1.125rem/1.55 Zen,system-ui,sans-serif;color:#000;background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}img{height:auto}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.dela{font-family:Dela,sans-serif;font-weight:400;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(2.25rem,5vw,4.25rem)}
+.wrap{max-width:1440px;margin-inline:auto;padding-inline:var(--gut)}
+:focus-visible{outline:3px solid #000;outline-offset:4px}
+.note{background:#000;color:#fff;font-size:.8125rem;line-height:1.4;padding:8px var(--gut);text-align:center;position:relative;z-index:5}
+.note a{color:var(--sun);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;background:#000;color:#fff;font-weight:700;line-height:1.2;text-decoration:none;padding:12px 28px;border:0;transition:background-color .2s ease,color .2s ease,transform .16s var(--out)}
+.btn:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{background:var(--red)}}
+
+/* first screen */
+.hero{background:var(--sun);overflow:clip;position:relative}
+.bar{display:flex;align-items:center;gap:40px;padding-block:24px;position:relative;z-index:4}
+.brand{font:400 1.25rem/1 Dela;text-decoration:none;margin-right:auto}
+.bar nav{display:flex;gap:32px}
+.bar nav a,.tel{font-weight:700;text-decoration:none;background:linear-gradient(#000,#000) 0 100%/0 3px no-repeat;padding:6px 0;transition:background-size .25s var(--out)}
+@media(hover:hover){.bar nav a:hover,.tel:hover{background-size:100% 3px}}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:clamp(16px,3vw,48px);min-height:min(800px,calc(100svh - 34px - 80px));padding-block:0 40px}
+.lead{position:relative;z-index:4}
+h1{font-size:clamp(3rem,6.55vw,6.4rem);line-height:.94;letter-spacing:-.012em}
+.tabs{display:flex;gap:28px;margin:40px 0 0 0}
+.tabs button{background:none;border:0;padding:6px 0 10px;min-height:44px;font-weight:700;font-size:1.1875rem;line-height:1.3;position:relative;white-space:nowrap}
+.tabs button::after{content:"";position:absolute;inset:auto 0 2px;height:5px;background:#000;transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--out)}
+.tabs [aria-pressed=true]::after{transform:none}
+@media(hover:hover){.tabs [aria-pressed=false]:hover::after{transform:scaleX(.35)}}
+.say{display:grid;margin:14px 0 32px}
+.say>*{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s}
+.say>.on{opacity:1;visibility:visible}
+.say p{font-size:1.1875rem;max-width:33ch}
+.arms{display:flex;flex-wrap:wrap;gap:0 18px;margin:0 0 0;max-width:30rem}
+.arms button{background:none;border:0;padding:6px 0;min-height:44px;font:400 1.1875rem/1.2 Dela;color:#6b5300;transition:color .2s ease}
+.arms [aria-pressed=true]{color:#000;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:7px}
+@media(hover:hover){.arms button:hover{color:#000}}
+
+.dial{--d:min(52vw,calc(100svh - 190px),730px);position:relative;width:var(--d);height:var(--d);margin-top:calc(var(--d)*.05);user-select:none;-webkit-user-select:none}
+.dial>*{position:absolute}
+.disc{inset:9%;border-radius:50%;background:var(--sun);overflow:hidden}
+.ring{inset:0;width:100%;height:100%;overflow:visible}
+.ring text{transition:opacity .2s ease;font-family:Dela;font-size:62px;fill:var(--sun);letter-spacing:.02em}
+.grab{inset:0;border-radius:50%;cursor:grab;touch-action:pan-y;z-index:3}
+.grab.on{cursor:grabbing}
+/* figures stand in the disc and break out over its top edge */
+.scene{inset:-22% -22% 0;pointer-events:none;z-index:2;visibility:hidden;}
+.scene.show{visibility:visible}
+.scene img,.scene svg{position:absolute;max-width:none}
+.karate img{width:75%;left:16%;bottom:7.5%}
+.aiki img{width:85%;left:3.500%;bottom:5.500%}
+.weapon{left:0;top:0;width:100%;height:100%;overflow:visible}
+.weapon g[data-w]{opacity:0;transition:opacity .16s ease}
+.weapon g.on{opacity:1}
+.weapon .key *{fill:var(--sun)!important;stroke:var(--sun);stroke-width:22;stroke-linejoin:round}
+.spin{transform-box:view-box;transform-origin:500px 500px}
+.pin{left:50%;top:100%;width:calc(var(--d)*.036);height:calc(var(--d)*.036);transform:translate(-50%,-10%) rotate(45deg);background:var(--red);z-index:3}
+.cue{z-index:4;right:0;bottom:3%;background:none;border:0;padding:8px 0;min-height:44px;font-weight:700;display:flex;gap:10px;align-items:center;transition:transform .16s var(--out)}
+.cue:active{transform:scale(.97)}
+.cue i{font-style:normal}
+.cue svg{width:26px;height:26px;transition:transform .4s var(--out)}
+@media(hover:hover){.cue:hover svg{transform:rotate(90deg)}}
+
+/* class board: name tags on a rail, turned over when they fit */
+.when{padding-block:var(--sec)}
+.ages{position:relative;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));margin:40px -8px 0 -24px;touch-action:manipulation}
+.ages button{position:relative;z-index:1;height:80px;background:none;border:0;padding:0;font:400 clamp(1.25rem,2.35vw,2.125rem)/1 Dela;transition:color .2s ease,transform .16s var(--out)}
+.ages button:active{transform:scale(.94)}
+.ages [aria-checked=true]{color:var(--sun)}
+@media(hover:hover){.ages [aria-checked=false]:hover{color:var(--red)}}
+.puck{position:absolute;left:0;top:0;width:80px;height:80px;border-radius:50%;background:#000;transition:transform .35s var(--out)}
+.board{display:grid;grid-template-columns:4fr 2fr 4fr;gap:32px}
+.day h3{font-size:1.5rem;padding-bottom:16px;border-bottom:12px solid #000}
+.tags{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;padding:0 8px}
+.tag{border:0;background:none;padding:0;text-align:left;height:248px;perspective:900px}
+.tag .in{position:relative;display:block;height:100%;transform-style:preserve-3d;transform-origin:50% 0;transition:transform .55s var(--io)}
+.tag.on .in{transform:rotateY(180deg)}
+.tag .f{position:absolute;inset:0;display:flex;flex-direction:column;padding:28px 12px 14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#ededed;color:#595959;font-size:.9375rem;line-height:1.3}
+.tag .f::before{content:"";position:absolute;left:50%;top:10px;width:8px;height:8px;border-radius:50%;background:#fff;transform:translateX(-50%)}
+.tag .b{background:var(--sun);color:#000;transform:rotateY(180deg)}
+.tag .b::before{background:#000}
+.tag b{font:400 clamp(1.1rem,1.75vw,1.5625rem)/1.1 Dela}
+.tag span span{display:block}.tag .n{margin-top:20px;font-weight:700;font-size:1.0625rem;line-height:1.2}.tag .k{margin-top:6px}.tag u{margin-top:auto;font-weight:700;font-size:1.0625rem;text-decoration-thickness:3px;text-underline-offset:5px}
+.tag:not(.on){cursor:default}
+@media(hover:hover){.tag.on:hover .b{background:#000;color:var(--sun)}.tag.on:hover .b::before{background:var(--sun)}}
+.tag .b{transition:background-color .2s ease,color .2s ease}
+.hint{margin:20px 0 48px}
+
+/* vans */
+.vans{background:var(--red);color:#fff;overflow:clip;position:relative}
+.vans .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(720px,58vw);align-items:center}
+.vans .txt{padding-block:var(--sec);position:relative;z-index:1}
+.vans h2{font-size:clamp(2.25rem,4.1vw,3.75rem);white-space:nowrap}
+.vans p{margin-top:24px;max-width:38ch}
+.van{position:absolute;right:max(var(--gut),calc((100vw - 1440px)/2 + var(--gut)));top:50%;width:min(50vw,800px);transform:translateY(-46%)}
+.van::before{content:"";position:absolute;left:4%;right:2%;bottom:-1%;height:17%;border-radius:50%;background:#7a0b1d}
+.van img{position:relative;width:100%}
+.vans.wait .van{transform:translate(120%,-46%)}
+.van{transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+.vans :focus-visible{outline-color:#fff}
+
+/* belt */
+.path{padding-block:var(--sec)}
+.path .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,7vw,104px);align-items:center}
+.pic{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 24%}
+.belt{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin:48px 0 28px}
+.strap{position:absolute;left:0;right:0;top:12px;height:40px;background:#000;overflow:hidden}
+.strap::before{content:"";position:absolute;inset:0;background:var(--red);transform:translateX(-101%);transition:transform .7s var(--io)}
+.strap span{position:absolute;right:20px;top:0;font:400 1.375rem/40px DelaK;letter-spacing:.3em;color:var(--sun)}
+.strap::after{content:"";position:absolute;inset:7px 0;border-block:1.5px solid #fff3}
+.belt.red .strap::before{transform:none}
+.knot{position:absolute;left:-6px;top:0;width:64px;height:64px;color:#000;transform:translateX(calc(var(--k,0)*var(--w,200px)));transition:transform .5s var(--io),color .3s ease .15s}
+.belt.red .knot{color:var(--red)}
+.belt button{background:none;border:0;padding:84px 0 0;text-align:left;font:400 clamp(1.375rem,2.4vw,2.125rem)/1 Dela;color:#6b6b6b;transition:color .2s ease}
+.belt [aria-pressed=true]{color:#000}
+@media(hover:hover){.belt button:hover{color:#000}}
+.tale{display:grid}.tale p{grid-area:1/1;max-width:44ch;font-size:1.25rem;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s}
+.tale .on{opacity:1;visibility:visible}
+.fam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:56px}
+.fam div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;align-items:center;line-height:1.35}
+.fam img{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:50% 16%}
+
+.visit{background:var(--sun);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.gate{position:relative;min-height:100%}.gate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.visit .txt{padding:var(--sec) var(--gut);max-width:720px;width:100%}
+.lines{margin:24px 0 40px;font-weight:700;line-height:1.9}
+form{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+form label{font-weight:700}.w2{grid-column:1/-1}
+input,textarea{display:block;width:100%;margin-top:4px;font:400 1.125rem/1.5 Zen,sans-serif;padding:10px 0;border:0;border-bottom:3px solid #000;background:none;color:#000;border-radius:0;resize:none;transition:background-color .2s ease,padding .2s var(--out)}
+input:focus,textarea:focus{outline:0;background:#fff;padding-inline:12px}
+.msg{font-weight:700;background:#000;color:#fff;padding:16px}
+footer{background:#000;color:#fff;padding-block:40px}
+footer .wrap{display:flex;gap:24px;align-items:center}
+footer img{width:72px}footer a{color:var(--sun);font-weight:700}footer p:last-child{margin-left:auto}
+
+@media(max-width:1020px){.bar nav{display:none}}
+@media(max-width:820px){
+ .note{text-align:left}
+ .bar{padding-block:10px}.brand{font-size:1.125rem}
+ .stage{grid-template-columns:minmax(0,1fr);row-gap:0;min-height:0;padding-block:8px 24px}
+ .lead{display:contents}
+ h1{font-size:clamp(2.5rem,12.6vw,5.5rem);order:0;position:relative;z-index:4}
+ .dial{--d:min(80vw,58svh);order:1;margin:calc(var(--d)*.11) auto 0}
+ .tabs{order:2;justify-content:space-between;gap:12px;margin-top:26px;z-index:4}
+ .tabs button{font-size:1.0625rem}
+ .say{order:3;margin:4px 0 14px;min-height:88px}.say p{font-size:1.0625rem}
+ .arms{gap:0 16px}.arms button{font-size:1.0625rem}
+ .stage>.lead>.btn{order:4;width:100%}
+ .cue{right:calc((var(--d) - 100vw)/2 + var(--gut));bottom:-5%;gap:7px;font-size:.9375rem}.cue i{display:none}
+ .ages{grid-template-columns:repeat(5,minmax(0,1fr));margin:24px 0 0}.hint{margin:16px 0 36px}.ages button{height:60px;font-size:1.375rem}.puck{width:60px;height:60px}
+ .board{grid-template-columns:minmax(0,1fr);gap:36px}
+ .day h3{border-width:8px;padding-bottom:12px}
+ .tags{grid-auto-flow:row;gap:6px;padding:0}
+ .tag{height:76px}.tag.on .in{transform:rotateX(180deg)}.tag .b{transform:rotateX(180deg)}.tag .in{transform-origin:50% 50%}
+ .tag .f{display:grid;align-content:center;gap:0 12px;padding:10px 14px 10px 16px}
+ .tag .f::before{display:none}.tag .n{grid-area:1/2}.tag .k{grid-area:2/2}.tag b{grid-row:1/3;align-self:center;font-size:1.3125rem}.tag .n,.tag .k,.tag u{margin:0}.tag .to{display:none}.tag .f{grid-template-columns:92px minmax(0,1fr) auto}.tag u{grid-area:1/3/3/4;align-self:center}
+ .vans .wrap{grid-template-columns:minmax(0,1fr);min-height:0}.vans{padding-bottom:56px}.vans .txt{padding-bottom:0}
+ .van,.vans.wait .van{position:relative;top:0;right:0;width:calc(100% - 2*var(--gut));margin:32px var(--gut) 0;transform:none}.vans.wait .van{transform:translateX(120%)}
+ .path .wrap,.visit{grid-template-columns:minmax(0,1fr)}
+ .belt{margin-top:32px}.strap span{right:6px;font-size:1.0625rem;letter-spacing:0}.knot{width:56px;left:0}.tale p{font-size:1.125rem}
+ .fam{gap:16px;grid-template-columns:minmax(0,1fr);margin-top:40px}
+ .gate{aspect-ratio:1/1.05;min-height:0}
+ footer .wrap{flex-wrap:wrap}footer p:last-child{margin-left:0;width:100%}
+}
+@media(max-width:400px){form{gap:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="note">Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official Seidokan Dojo website. <a href="https://lelandkarate.com/">See the current official site</a></div>
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="bar"><a class="brand" href="#top">Seidokan Dojo</a>
+    <nav aria-label="Main"><a href="#classes">Class times</a><a href="#kids">After school</a><a href="#instructors">Instructors</a><a href="#visit">Visit</a></nav>
+    <a class="tel" href="tel:+19106167470">910-616-7470</a></div>
+  <div class="stage">
+    <div class="lead">
+      <h1>House of the True Way</h1>
+      <div class="tabs" role="group" aria-label="Choose an art"><button aria-pressed="false">Karate</button><button aria-pressed="true">Aiki-jujutsu</button><button aria-pressed="false">Kobudo</button></div>
+      <div class="say" aria-live="polite">
+        <p>Kicking, punching and blocking. Classes in Leland from age 4 to adult.</p>
+        <p class="on">Throwing and joint-locking, also called Toide. Adult class on Tuesdays.</p>
+        <div class="arms" role="group" aria-label="Choose a weapon"><button aria-pressed="true">Bo</button><button aria-pressed="false">Sai</button><button aria-pressed="false">Tonfa</button><button aria-pressed="false">Kama</button><button aria-pressed="false">Nunchaku</button><button aria-pressed="false">Sword</button></div>
+      </div>
+      <a class="btn" href="#classes">Find your class</a>
+    </div>
+    <div class="dial" id="dial">
+      <div class="disc"></div>
+      <svg class="ring" id="ring" viewBox="0 0 1000 1000" aria-hidden="true">
+        <circle cx="500" cy="500" r="455" fill="none" stroke="#000" stroke-width="90"/>
+        <defs><path id="arc" d="M500 23.500A476.500 476.500 0 1 0 500.010 23.500"/></defs>
+        <g><text text-anchor="middle"><textPath href="#arc" startOffset="50%">Karate</textPath></text></g>
+        <g transform="rotate(-120 500 500)"><text text-anchor="middle"><textPath href="#arc" startOffset="50%">Aiki-jujutsu</textPath></text></g>
+        <g transform="rotate(-240 500 500)"><text text-anchor="middle"><textPath href="#arc" startOffset="50%">Kobudo</textPath></text></g>
+        <g fill="#ffcb0c"><circle cx="500" cy="45" r="12"/><circle cx="500" cy="45" r="12" transform="rotate(120 500 500)"/><circle cx="500" cy="45" r="12" transform="rotate(240 500 500)"/></g>
+      </svg>
+      <div class="scene karate"><img src="assets/karate.webp" alt="Hanshi Mike Holmes in a white gi, fists raised, facing a training partner" width="1150" height="1182"></div>
+      <div class="scene aiki show"><img src="assets/aiki.webp" alt="Hanshi Mike Holmes with one hand raised, holding a training partner in a joint lock on the mat" width="1290" height="1200"></div>
+      <div class="scene kobudo"><svg class="weapon" id="weapon" viewBox="-220 -220 1440 1220" aria-hidden="true"><g class="spin" id="spin"><g data-w="0" transform="matrix(1.5 0 0 1 -250 0)"><path d="M491 -90Q500 -98 509 -90L513 500L509 1090Q500 1098 491 1090L487 500Z" fill="#000" /><path d="M497 -60L501 -60L503 500L501 1060L497 1060L496 500Z" fill="#fff" /></g><g data-w="1"><path d="M500 40L513 640H487Z" fill="#000" /><path d="M500 90L506 636H500Z" fill="#fff" /><path d="M489 668C440 664 402 626 398 552C396 512 408 474 420 446C418 486 420 520 426 548C434 594 458 616 490 622Z" fill="#000" /><g transform="translate(1000) scale(-1 1)"><path d="M489 668C440 664 402 626 398 552C396 512 408 474 420 446C418 486 420 520 426 548C434 594 458 616 490 622Z" fill="#000" /></g><rect x="482" y="618" width="36" height="54" rx="10" fill="#000"/><rect x="486" y="672" width="28" height="196" rx="6" fill="#000"/><path d="M486 684L514 675V681L486 690Z" fill="#ffcb0c" /><path d="M486 704L514 695V701L486 710Z" fill="#ffcb0c" /><path d="M486 724L514 715V721L486 730Z" fill="#ffcb0c" /><path d="M486 744L514 735V741L486 750Z" fill="#ffcb0c" /><path d="M486 764L514 755V761L486 770Z" fill="#ffcb0c" /><path d="M486 784L514 775V781L486 790Z" fill="#ffcb0c" /><path d="M486 804L514 795V801L486 810Z" fill="#ffcb0c" /><path d="M486 824L514 815V821L486 830Z" fill="#ffcb0c" /><path d="M486 844L514 835V841L486 850Z" fill="#ffcb0c" /><path d="M480 868H520L526 886L520 906H480L474 886Z" fill="#000" /></g><g data-w="2"><path d="M470 170Q470 150 490 150H514Q534 150 534 170L540 840Q540 862 516 862H488Q464 862 464 840Z" fill="#000" /><path d="M484 180H491L488 832H480Z" fill="#fff" /><path d="M534 322H612C622 322 626 316 636 312Q664 304 664 338Q664 372 636 364C626 360 622 354 612 354H535Z" fill="#000" /><path d="M548 330H610V336H548Z" fill="#fff" /></g><g data-w="3"><path d="M485 160H517L519 620L526 900Q526 916 502 916Q478 916 478 900L484 620Z" fill="#000" /><path d="M492 330H498L497 880H490Z" fill="#fff" /><path d="M517 136V236H484C400 238 318 280 252 396C262 268 352 140 517 136Z" fill="#000" /><path d="M484 226C404 228 330 262 268 356C322 286 400 246 484 244Z" fill="#fff" /><rect x="481" y="250" width="39" height="8" rx="0" fill="#ffcb0c"/><rect x="481" y="270" width="39" height="8" rx="0" fill="#ffcb0c"/><rect x="481" y="290" width="39" height="8" rx="0" fill="#ffcb0c"/></g><g data-w="4"><path d="M404 266C404 150 596 150 596 266" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/><path d="M404 266C404 150 596 150 596 266" fill="none" stroke="#ffcb0c" stroke-width="4" stroke-dasharray="5 11"/><g transform="translate(404 270) rotate(9) translate(-500 0)"><path d="M484 0Q484 -12 500 -12Q516 -12 516 0L524 560Q524 576 500 576Q476 576 476 560Z" fill="#000" /><path d="M493 26H499L497 545H489Z" fill="#fff" /><rect x="484" y="16" width="32" height="7" rx="0" fill="#ffcb0c"/><rect x="477" y="540" width="46" height="7" rx="0" fill="#ffcb0c"/></g><g transform="translate(596 270) rotate(-9) translate(-500 0)"><path d="M484 0Q484 -12 500 -12Q516 -12 516 0L524 560Q524 576 500 576Q476 576 476 560Z" fill="#000" /><path d="M493 26H499L497 545H489Z" fill="#fff" /><rect x="484" y="16" width="32" height="7" rx="0" fill="#ffcb0c"/><rect x="477" y="540" width="46" height="7" rx="0" fill="#ffcb0c"/></g></g><g data-w="5"><path d="M470 -84C516 60 530 360 514 706H484C498 380 490 110 470 -84Z" fill="#000" /><path d="M470 -84C516 60 530 360 514 706H504C516 380 504 110 470 -84Z" fill="#fff" /><path d="M470 -84C516 60 530 360 514 706" fill="none" stroke="#000" stroke-width="4"/><rect x="481" y="700" width="36" height="30" rx="0" fill="#ffcb0c"/><rect x="481" y="700" width="36" height="30" fill="none" stroke="#000" stroke-width="4"/><rect x="446" y="728" width="106" height="17" rx="7" fill="#000"/><path d="M483 745H515C516 860 510 960 500 1048Q498 1060 482 1058Q466 1055 468 1044C478 950 483 850 483 745Z" fill="#000" /><path d="M498.9 766L507.9 782L498.9 798L489.9 782Z" fill="#ffcb0c" /><path d="M498.5 803L507.5 819L498.5 835L489.5 819Z" fill="#ffcb0c" /><path d="M497.7 840L506.7 856L497.7 872L488.7 856Z" fill="#ffcb0c" /><path d="M496.5 877L505.5 893L496.5 909L487.5 893Z" fill="#ffcb0c" /><path d="M494.9 914L503.9 930L494.9 946L485.9 930Z" fill="#ffcb0c" /><path d="M492.9 951L501.9 967L492.9 983L483.9 967Z" fill="#ffcb0c" /><path d="M490.5 988L499.5 1004L490.5 1020L481.5 1004Z" fill="#ffcb0c" /><path d="M487.7 1025L496.7 1041L487.7 1057L478.7 1041Z" fill="#ffcb0c" /></g></g></svg></div>
+      <span class="pin"></span>
+      <div class="grab" id="grab"></div>
+      <button class="cue" id="turn" aria-label="Turn the ring to the next art"><svg viewBox="0 0 26 26" fill="none" stroke="#000" stroke-width="3"><path d="M22 13a9 9 0 1 1-3-6.700"/><path d="M20 1.500v6h-6"/></svg><span>Turn<i> the ring</i></span></button>
+    </div>
+  </div>
+</div></section>
+<section class="when" id="classes"><div class="wrap">
+  <h2>How old is the student?</h2>
+  <div class="ages" id="ages" role="radiogroup" aria-label="Student age"><span class="puck" id="puck"></span></div>
+  <p class="hint" id="hint" aria-live="polite"></p>
+  <div class="board" id="board"></div>
+</div></section>
+
+<section class="vans" id="kids"><div class="wrap"><div class="txt">
+  <h2>After school<br>and all summer</h2>
+  <p>We pick up from local elementary schools. Then it's homework and snack time, martial arts and dojo games.</p>
+  <p>Summer camp is for children 11 and under, Monday through Friday, 7:00 am to 6:00 pm.</p></div></div>
+  <div class="van"><img src="assets/van.webp" alt="White Seidokan Karate van lettered After School and Summer Programs" width="940" height="567"></div>
+</section>
+
+<section class="path" id="instructors"><div class="wrap">
+  <img class="pic" src="assets/holmes.jpg" alt="Hanshi Mike Holmes holding a framed certificate in the dojo" width="900" height="1200" loading="lazy">
+  <div>
+    <h2>Hanshi Mike Holmes</h2>
+    <div class="belt" id="belt" role="group" aria-label="Steps in Hanshi Holmes' training"><div class="strap" aria-hidden="true"><span>正道館</span></div><svg class="knot" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor" stroke="#fff" stroke-width="2.500" stroke-linejoin="round"><path d="M22 34 8 62h17l12-24zM40 34l14 28H38L27 38z"/><path d="M14 10h36l5 13-5 19H14L9 29z"/><path d="M27 9h14l-6 34H21z"/></g></svg><button aria-pressed="true">1969</button><button aria-pressed="false">1980</button><button aria-pressed="false">Today</button></div>
+    <div class="tale" aria-live="polite">
+      <p class="on">Training starts in a small dojo at 2nd and Dock Streets in Wilmington. The first black belt takes three hard years.</p>
+      <p>On a return visit from Japan, Master Roy Jerry Hobbs tests Holmes and grades him to black belt in Okinawan Seidokan Karate.</p>
+      <p>A 9th degree black belt with a teaching certificate from Japan, authorized to teach, test and grade traditional arts.</p>
+    </div>
+    <div class="fam">
+      <div><img src="assets/ruby.jpg" alt="" width="250" height="304" loading="lazy"><p><b>Sensei Ruby Holmes</b><br>4th degree black belt</p></div>
+      <div><img src="assets/brandon.jpg" alt="" width="248" height="302" loading="lazy"><p><b>Sensei Brandon White</b><br>5th degree black belt</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="visit" id="visit">
+  <div class="gate"><img src="assets/torii.jpg" alt="The red gate and carved Seidokan Karate sign outside the dojo" width="1000" height="1333" loading="lazy"></div>
+  <div class="txt">
+    <h2>Look for the red gate</h2>
+    <p class="lines">9381 Old Mill Rd NE, Leland, NC 28451<br><a href="tel:+19106167470">910-616-7470</a><br><a href="mailto:lelandkarate@yahoo.com">lelandkarate@yahoo.com</a></p>
+    <form id="f" novalidate>
+      <label>Your name<input autocomplete="name"></label>
+      <label>Phone number<input type="tel" autocomplete="tel"></label>
+      <label class="w2">Your message<textarea id="m" rows="3"></textarea></label>
+      <div class="w2"><button class="btn">Send message</button></div>
+      <p class="msg w2" id="msg" role="status" hidden>This is a design preview. Please contact Seidokan Dojo at 910-616-7470.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><img src="assets/logo.png" alt="Ryukoku Seidokan crest" width="72" height="72"><p>Seidokan Dojo<br>9381 Old Mill Rd NE, Leland, NC 28451</p><p><a href="tel:+19106167470">910-616-7470</a></p></div></footer>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* a small spring: interruptible, keeps its velocity */
+function spring(x,draw,k=130,c=17){const s={x,v:0,to:x,raf:0};let last;
+ const step=t=>{let dt=Math.min(.032,(t-last)/1000||.016);last=t;for(let i=0;i<4;i++){s.v+=(-k*(s.x-s.to)-c*s.v)*dt/4;s.x+=s.v*dt/4}
+  if(Math.abs(s.x-s.to)<.0006&&Math.abs(s.v)<.004){s.x=s.to;s.v=0;s.raf=0;draw(s.x);return}draw(s.x);s.raf=requestAnimationFrame(step)};
+ s.go=(to,jump)=>{s.to=to;if(jump||still){cancelAnimationFrame(s.raf);s.raf=0;s.v=0;s.x=to;draw(to)}else if(!s.raf){last=performance.now();s.raf=requestAnimationFrame(step)}};
+ s.hold=()=>{cancelAnimationFrame(s.raf);s.raf=0};return s}
+/* the ring */
+const dial=$('#dial'),ring=$('#ring'),grab=$('#grab'),tabs=$$('.tabs button'),says=$$('.say>*'),scenes=$$('.scene'),lab=$$('#ring text'),mod=n=>((n%3)+3)%3;let now=1;
+/* each figure shows inside the disc, plus the part allowed to break out over the ring */
+function fit(){const d=dial.offsetWidth,r=d*.411,c=d*.72,w=d*1.44,disc=`M${c-r} ${c}a${r} ${r} 0 1 1 ${2*r} 0a${r} ${r} 0 1 1 ${-2*r} 0Z`;
+ [[0,0,c+r*.2,c],[c-r*.3,0,w,c+r*.14],[0,0,w,c*2]].forEach(([x,y,x2,y2],i)=>scenes[i].style.clipPath=`path("${disc}M${x} ${y}H${x2}V${y2}H${x}Z")`)}
+function draw(p){ring.style.transform=`rotate(${p*120}deg)`;const a=Math.floor(p+1e-6),f=p-a,u=mod(a),o=mod(a+1);
+ scenes.forEach((s,i)=>{const on=i===u||(i===o&&f>.002);s.classList.toggle('show',on);s.style.zIndex=i===o&&f>.002?3:2;
+  const m=i===o&&f>.002?`conic-gradient(from 180deg at 50% 59.016%,#000 ${f*360}deg,#0000 ${f*360+.4}deg)`:i===u&&f>.002?`conic-gradient(from 180deg at 50% 59.016%,#0000 ${f*360}deg,#000 ${f*360+.4}deg)`:'none';s.style.webkitMaskImage=s.style.maskImage=m});
+ lab.forEach((t,i)=>t.style.opacity=f<.02||f>.98?(i===2&&mod(Math.round(p))!==2?0:1):1);const n=mod(Math.round(p));if(n!==now){now=n;tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));says.forEach((b,i)=>b.classList.toggle('on',i===n))}}
+const wheel=spring(1,draw);fit();addEventListener('resize',fit);
+tabs.forEach((b,i)=>b.onclick=e=>{let t=Math.round(wheel.to),d=mod(i-t);if(d===2)d=-1;wheel.go(t+d,e.detail===0)});
+$('#turn').onclick=e=>wheel.go(Math.round(wheel.to)+1,e.detail===0);
+let g=null;const ang=e=>{const r=dial.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
+grab.onpointerdown=e=>{if(g)return;g={id:e.pointerId,a:ang(e),t:e.timeStamp,v:0,m:0};grab.setPointerCapture(e.pointerId);grab.classList.add('on');wheel.hold()};
+grab.onpointermove=e=>{if(!g||e.pointerId!==g.id)return;const x=(ang(e)-g.a+540)%360-180,dt=Math.max(1,e.timeStamp-g.t)/1000;g.a+=x;g.t=e.timeStamp;g.m+=Math.abs(x);wheel.x+=x/120;g.v=g.v*.6+(x/120/dt)*.4;draw(wheel.x)};
+grab.onpointerup=grab.onpointercancel=e=>{if(!g)return;grab.classList.remove('on');const tap=g.m<3&&e.type==='pointerup',v=e.timeStamp-g.t>80?0:g.v;g=null;wheel.v=v;wheel.go(tap?Math.round(wheel.x)+1:Math.round(wheel.x+Math.max(-1,Math.min(1,v*.22))))};
+/* weapons */
+const arms=$$('.arms button'),kit=$$('#weapon g[data-w]'),twirl=spring(38,x=>$('#spin').style.transform=`rotate(${x}deg)`,70,11);twirl.go(38,true);kit[0].classList.add('on');
+arms.forEach((b,i)=>b.onclick=e=>{arms.forEach(x=>x.setAttribute('aria-pressed',x===b));kit.forEach((w,j)=>w.classList.toggle('on',i===j));twirl.go(twirl.to+360,e.detail===0)});
+$$('#weapon g[data-w]').forEach(w=>{const k=document.createElementNS('http://www.w3.org/2000/svg','g');k.setAttribute('class','key');k.append(...[...w.children].map(c=>c.cloneNode(true)));w.prepend(k)});
+/* one opening turn, so the ring shows that it moves */
+if(!still){wheel.x=.2;draw(.2);setTimeout(()=>wheel.go(1),350)}
+/* class board: times from the dojo's Schedules page */
+const C={Monday:[['5:30',"Lil' Dragons",'5:30 to 6:00 pm',4,6,'Ages 4 to 6'],['6:00','Junior 1','6:00 to 7:00 pm',7,10,'Ages 7 to 10, kata'],['7:00','Junior 2','7:00 to 8:00 pm',10,15,'Ages 10 to 15, kata'],['8:00','Adult Karate','8:00 to 9:00 pm',16,99,'Ages 16 and up, kata']],
+Tuesday:[['5:30',"Lil' Dragons",'5:30 to 6:00 pm',4,6,'Ages 4 to 6'],['6:30','Aiki Jujutsu','6:30 to 8:00 pm',18,99,'Ages 18 and up']],
+Thursday:[['5:30',"Lil' Dragons",'5:30 to 6:00 pm',4,6,'Ages 4 to 6'],['6:00','Karate','6:00 to 7:00 pm',7,9,'Ages 7 to 9, sparring'],['7:00','Karate','7:00 to 8:00 pm',10,15,'Ages 10 to 15, sparring'],['8:00','Adult Karate','8:00 to 9:00 pm',16,99,'Ages 16 and up, sparring']]};
+const A=$('#ages'),all=[];let who=8;
+for(const d in C){const e=document.createElement('div');e.className='day';e.innerHTML=`<h3>${d}</h3><div class="tags"></div>`;
+ C[d].forEach(c=>{const t=document.createElement('button'),face=x=>`<span class="f ${x}"><b>${c[0]}</b><span class="to">to ${c[2].split(' to ')[1]}</span><span class="n">${c[1]}</span><span class="k">${c[5]}</span>${x?'<u>Ask</u>':''}</span>`;t.type='button';t.className='tag';t.innerHTML=`<span class="in">${face('')}${face('b')}</span>`;t.setAttribute('aria-label',`${d}, ${c[1]}, ${c[2]}, ${c[5]}`);
+  t.onclick=()=>{if(!t.classList.contains('on'))return;$('#m').value=`I'd like to ask about ${c[1]} on ${d}, ${c[2]}. The student is ${who>17?'an adult':who+' years old'}.`;$('#f').scrollIntoView({block:'center'});$('#f input').focus({preventScroll:true})};
+  $('.tags',e).append(t);all.push({t,c,d})});$('#board').append(e)}
+for(let a=4;a<19;a++){const b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.textContent=a>17?'18+':a;b.dataset.a=a;b.onclick=()=>age(a);A.append(b)}
+function puck(){const b=$('[aria-checked=true]',A),k=$('#puck');k.style.transform=`translate(${b.offsetLeft+b.offsetWidth/2-k.offsetWidth/2}px,${b.offsetTop+b.offsetHeight/2-k.offsetHeight/2}px)`}
+function age(a){who=a;$$('button',A).forEach(b=>{const k=+b.dataset.a===a;b.setAttribute('aria-checked',k);b.tabIndex=k?0:-1});puck();let n=0;
+ all.forEach(({t,c})=>{const k=a>=c[3]&&a<=c[4];if(k!==t.classList.contains('on'))$('.in',t).style.transitionDelay=(n++*45)+'ms';t.classList.toggle('on',k);t.tabIndex=k?0:-1;t.setAttribute('aria-disabled',!k)});
+ const m=all.filter(({t})=>t.classList.contains('on')).length;$('#hint').textContent=`${['','One class fits','Two classes fit','Three classes fit'][m]}. No classes on Wednesday or Friday.`}
+A.onkeydown=e=>{const s={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!s)return;e.preventDefault();const n=Math.min(18,Math.max(4,who+s));age(n);$(`[data-a="${n}"]`,A).focus()};
+age(8);addEventListener('resize',puck);document.fonts.ready.then(puck);
+/* vans roll in once */
+const V=$('.vans');if(!still&&V.getBoundingClientRect().top>innerHeight){V.classList.add('wait');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){V.classList.remove('wait');o.disconnect()}},{threshold:.3}).observe(V)}
+/* belt */
+const belt=$('#belt'),bw=()=>belt.style.setProperty('--w',belt.offsetWidth/3+'px');bw();addEventListener('resize',bw);
+$$('button',belt).forEach((b,i,a)=>b.onclick=()=>{belt.style.setProperty('--k',i);belt.classList.toggle('red',i===2);a.forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.tale p').forEach((p,j)=>p.classList.toggle('on',i===j))});
+$('#f').onsubmit=e=>{e.preventDefault();$('#msg').hidden=false};
+</script>
+</body>
+</html>
