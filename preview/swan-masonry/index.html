@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Swan Masonry | Masonry contractor in Wilmington, NC since 1997</title>
+<meta name="description" content="Homepage concept for Swan Masonry, a commercial, residential, designer and historic masonry contractor.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23151412'/%3E%3Cpath d='M15 3h2v9h-2zM16 11l6 7-6 11-6-11z' fill='%23f2efa6'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/abril.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Abril;src:url(assets/abril.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Schib;src:url(assets/schib.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--ink:#151412;--paint:#efe8c9;--gold:#f2efa6;--mortar:#d3cbbb;--g:clamp(20px,5vw,76px);--out:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--paint);font:400 18px/1.55 Schib,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2{font-family:Abril,Georgia,serif;font-weight:400;line-height:.98;letter-spacing:-.008em;text-wrap:balance}
+h2{font-size:clamp(42px,5.6vw,84px)}
+.concept{min-height:34px;padding:7px var(--g);font-size:13px;line-height:20px;display:flex;flex-wrap:wrap;gap:0 18px;background:#000;color:#f3f0e2}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:0;border-radius:3px;background:var(--gold);color:var(--ink);font-weight:650;text-decoration:none;cursor:pointer;transition:transform .16s var(--out),background-color .2s var(--out)}
+.btn.line{background:none;color:var(--paint);box-shadow:inset 0 0 0 1.5px rgba(239,232,201,.55)}
+.btn:active,.kinds button:active,.nav a:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{background:#fffdc4}.btn.line:hover{background:rgba(239,232,201,.12)}nav a:hover{color:var(--gold)}}
+/* wall */
+.hero{position:relative;height:calc(100svh - 34px);min-height:600px;max-height:1100px;overflow:clip;isolation:isolate;background:#4a2820}
+#wall{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.top{position:absolute;inset:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;padding:0 var(--g)}
+.top .sign{width:204px;display:block}.top .sign img{width:100%;height:auto;filter:drop-shadow(3px 6px 5px rgba(0,0,0,.5))}
+nav{display:flex;align-items:center;gap:28px;height:60px;padding:0 24px;background:var(--ink);font-weight:550}nav a{text-decoration:none;transition:color .2s var(--out)}nav .tel{color:var(--gold);font-weight:700}
+h1{position:absolute;color:transparent;pointer-events:none;left:var(--g);top:16%;font-size:10vw}
+.say{position:absolute;left:var(--g);bottom:44px;display:flex;flex-wrap:wrap;gap:12px;width:min(520px,46vw)}.say p{width:100%;padding:16px 20px;background:var(--ink);border-radius:3px;line-height:1.45}
+.say .line{background:var(--ink);box-shadow:none}
+.mix{position:absolute;right:var(--g);bottom:44px;width:372px;padding:22px;background:var(--ink);border-radius:4px;box-shadow:0 24px 50px -18px rgba(0,0,0,.7)}
+.mix h2{font-size:29px;line-height:1.08;min-height:63px}.mix h2 span{display:block}
+.board{position:relative;margin-top:16px;height:216px;border-radius:3px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.board:active{cursor:grabbing}.board canvas{width:100%;height:100%;display:block;border-radius:3px}
+.board:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:3px}
+.board input{position:absolute;inset:0;opacity:0;pointer-events:none}
+.board i{position:absolute;font-style:normal;font-size:14px;font-weight:600;color:var(--ink);pointer-events:none}
+.board .a{left:10px;top:50%;transform:translateY(-50%)}.board .b{right:10px;top:50%;transform:translateY(-50%)}.board .c{top:7px;left:50%;transform:translateX(-50%)}.board .d{bottom:7px;left:50%;transform:translateX(-50%);color:#fff}
+.dab{position:absolute;left:0;top:0;width:52px;height:52px;margin:-26px;border-radius:50%;border:3px solid #fff;box-shadow:0 3px 12px rgba(0,0,0,.55),inset 0 0 0 2px rgba(0,0,0,.35);pointer-events:none;will-change:transform}
+.dab::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid #fff;opacity:0}
+.fresh .dab::after{animation:ping 1.5s var(--out) .9s 3}@keyframes ping{0%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(2.3)}}
+.mix .row{display:grid;margin-top:14px;min-height:46px}.mix .row>*{grid-area:1/1;transition:opacity .25s var(--out),transform .35s var(--out)}
+.mix .row p{font-size:16px;line-height:1.4;align-self:center;color:#cfc8b0}
+.mix .done{display:flex;gap:10px;opacity:0;transform:translateY(8px);visibility:hidden}.mix .done .btn{min-height:46px;padding:0 16px;font-size:16px;flex:1}
+.won .done{opacity:1;transform:none;visibility:visible}.won .row p{opacity:0;visibility:hidden}
+.won .board .a,.won .board .b,.won .board .c,.won .board .d{opacity:0}
+.board i{transition:opacity .25s var(--out)}
+.nogl .mix{display:none}.nogl .hero{background:#4a2820 url(assets/wall-still.webp) center/cover}.nogl #wall{display:none}.nogl h1{color:var(--paint)}
+/* story */
+.story{padding:clamp(88px,11vw,168px) var(--g);display:grid;grid-template-columns:repeat(12,1fr);gap:0 24px;align-items:center;background:var(--mortar);color:var(--ink)}
+.story .txt{grid-column:1/6}.story h2{margin-bottom:32px}.story p{max-width:33em}.story p+p{margin-top:18px}.story cite{font-style:normal;font-weight:650}
+.look{grid-column:6/13;position:relative;user-select:none;-webkit-user-select:none}
+.look>img{width:100%;height:auto;border-radius:3px}
+.lens{position:absolute;left:0;top:0;width:204px;height:204px;margin:-102px;border-radius:50%;overflow:hidden;cursor:grab;touch-action:none;border:0;padding:0;background:#333;box-shadow:0 0 0 6px var(--ink),0 0 0 7.5px #6d675a,0 22px 34px -6px rgba(0,0,0,.6);will-change:transform}
+.lens:active{cursor:grabbing}.lens:focus-visible{outline-offset:9px;outline-color:#7a2e1f}.lens img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform;pointer-events:none}
+.look figcaption{margin-top:16px;font-size:16px}
+/* work */
+.work{padding:clamp(88px,10vw,150px) 0 clamp(80px,9vw,136px);background:var(--ink)}
+.work .head{padding:0 var(--g);display:flex;flex-wrap:wrap;gap:28px 48px;align-items:end;justify-content:space-between}
+.kinds{display:flex;flex-wrap:wrap;gap:8px}.kinds button{min-height:46px;padding:0 18px;border:0;border-radius:3px;background:rgba(239,232,201,.1);cursor:pointer;font-weight:600;font-size:16px;transition:background-color .25s var(--out),color .25s var(--out),transform .16s var(--out)}
+.kinds button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+@media(hover:hover){.kinds button:not([aria-pressed=true]):hover{background:rgba(239,232,201,.2)}}
+.strip{display:flex;gap:16px;margin-top:44px;padding:4px var(--g);overflow-x:auto;scrollbar-width:none;cursor:grab;scroll-padding-left:var(--g)}
+.strip::-webkit-scrollbar{display:none}.strip.drag{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.strip figure{flex:none}.strip img{height:clamp(330px,60vh,560px);width:auto;max-width:none;border-radius:3px;pointer-events:none;-webkit-user-drag:none}
+.strip figcaption{margin-top:12px;font-size:16px;color:#d8d1b8}
+.bar{height:3px;margin:30px var(--g) 0;background:rgba(239,232,201,.18);overflow:hidden}.bar b{display:block;height:100%;width:100%;background:var(--gold);transform-origin:0 0;transform:scaleX(.2)}
+/* clearance */
+.clear{padding:clamp(88px,11vw,170px) var(--g);background:#7a2e1f;color:#fbf3d9}
+.clear h2{max-width:13em}.clear p{max-width:36em;margin-top:28px}.clear p+p{margin-top:clamp(40px,4.5vw,68px);font-weight:650}
+.clear ul{list-style:none;padding:0;margin-top:18px;display:grid;grid-template-columns:repeat(2,1fr);gap:0 24px}
+.clear li{font:400 clamp(24px,2.7vw,40px)/1.15 Abril,Georgia,serif;padding:18px 0;box-shadow:inset 0 1px rgba(251,243,217,.3)}
+/* contact */
+.ask{padding:clamp(88px,10vw,150px) var(--g);background:var(--mortar);color:var(--ink);display:grid;grid-template-columns:repeat(12,1fr);gap:56px 24px}
+.ask .l{grid-column:1/6}.ask .l>p{margin:26px 0 34px;max-width:27em}
+.ask dl{display:grid;gap:18px}.ask dt{font-size:16px}.ask dd{margin:0}.ask dd a{font:400 clamp(30px,3vw,42px)/1.1 Abril,Georgia,serif;text-decoration:none}.ask dd a.m{font:600 18px/1.5 Schib,sans-serif;text-decoration:underline;text-underline-offset:4px}
+form{grid-column:7/13;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+label{display:grid;gap:7px;font-weight:600;font-size:16px}.w{grid-column:1/-1}
+input:not([type=range]),textarea{width:100%;min-height:54px;padding:13px 15px;border:1.5px solid #6d675a;border-radius:3px;background:#f3eee2;font-weight:400;font-size:17px;transition:border-color .2s var(--out)}textarea{min-height:148px;resize:vertical}
+.ask :focus-visible{outline-color:#7a2e1f}.ask .btn{background:var(--ink);color:var(--gold)}@media(hover:hover){.ask .btn:hover{background:#2b2823}}
+#sent{min-height:1.6em;font-weight:600}
+footer{padding:44px var(--g);display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;background:var(--ink)}footer img{width:210px;height:auto}
+@media(max-width:1080px){.top nav a:not(.tel){display:none}.mix{width:344px}}
+@media(max-width:760px){
+.hero{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column}
+.top{position:static;justify-content:space-between}.top .sign{width:128px}nav{height:46px;padding:0 14px}
+#wall{height:var(--wh,560px);bottom:auto}.gap{height:calc(var(--wh,560px) - 62px)}
+.say{position:static;order:3;width:auto;padding:26px 20px 34px;background:#0d0c0b;gap:10px}.say p{padding:0 0 8px;background:none}.say .btn{flex:1;padding:0 10px}.say .line{box-shadow:inset 0 0 0 1.5px rgba(239,232,201,.55)}.kinds{display:grid;grid-template-columns:1fr 1fr;width:100%}.mix{position:static;width:auto;border-radius:0;padding:18px 20px 22px;box-shadow:none}.mix h2{font-size:25px;min-height:54px}.board{height:158px;margin-top:12px}.mix .row{margin-top:10px}
+.story{display:block}.look{margin:56px 0 0}.lens{width:168px;height:168px;margin:-84px}
+.clear ul{grid-template-columns:1fr}.ask{display:block}.ask form{margin-top:48px}
+.strip{gap:12px;margin-top:32px}.strip img{height:348px}
+}
+@media(max-width:420px){form{grid-template-columns:1fr}}
+@media(min-width:761px) and (max-height:760px){.board{height:160px}.mix h2{font-size:25px;min-height:54px}.say,.mix{bottom:28px}.say p{padding:12px 18px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style></head><body>
+<div class="concept"><span>Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official Swan Masonry website.</span><a href="https://swanmasonry.com/">Visit the official site</a></div>
+<main>
+<section class="hero" id="top">
+<canvas id="wall" aria-hidden="true"></canvas>
+<header class="top"><a class="sign" href="#top"><img src="assets/sign.webp" width="1080" height="522" alt="Swan Masonry, since 1997. Brick, block, stone, stucco, concrete."></a><nav><a href="#work">Work</a><a href="#story">Story</a><a href="#contact">Contact</a><a class="tel" href="tel:+19103621111">(910) 362-1111</a></nav></header>
+<h1>Built to look old.</h1><div class="gap"></div>
+<div class="say"><p>Commercial, residential, designer and historic masonry in Wilmington, Raleigh, Charlotte and Asheville.</p><a class="btn" href="#contact">Talk to a mason</a><a class="btn line" href="#work">See our work</a></div>
+<div class="mix fresh" id="mix">
+<h2 aria-live="polite"><span id="t1">There’s a bad patch.</span> <span id="t2">Fix the mortar.</span></h2>
+<div class="board" id="board"><canvas></canvas><i class="a">Grayer</i><i class="b">Sandier</i><i class="c">Lighter</i><i class="d">Darker</i><div class="dab"></div>
+<input id="mx" type="range" min="0" max="100" aria-label="Mortar colour, gray to sandy"><input id="my" type="range" min="0" max="100" aria-label="Mortar shade, light to dark"></div>
+<div class="row"><p id="hint">Drag the dab until the patch disappears.</p><div class="done"><button class="btn" type="button" id="show" aria-pressed="false">Show the patch</button><button class="btn line" type="button" id="again">Start over</button></div></div>
+</div>
+</section>
+<section class="story" id="story">
+<div class="txt"><h2>It started with a scolding.</h2>
+<p>Jim Swan was scolded by his employer for taking extra time to properly match the mortar on a historic wall. In September 1997 he formed Swan Masonry, with the tagline “Built to Look Old.”</p>
+<p>“The eyesores annoyed me and I quickly built a reputation for impeccable mortar matching.”</p>
+<p><cite>James G. Swan, founder and owner</cite></p></div>
+<figure class="look" id="look"><img src="assets/joints.webp" width="1572" height="1179" loading="lazy" alt="Red brick steps with neat, even mortar joints"><button class="lens" type="button" aria-label="Magnifier. Use the arrow keys to move it over the steps."><img src="assets/joints.webp" alt="" loading="lazy"></button><figcaption>Our historic brick steps. Move the glass to check the joints.</figcaption></figure>
+</section>
+<section class="work" id="work">
+<div class="head"><h2>All of it is our work.</h2><div class="kinds" role="group" aria-label="Kind of work"></div></div>
+<div class="strip" tabindex="0" role="region" aria-label="Project photos. Scroll sideways."></div><div class="bar"><b></b></div>
+</section>
+<section class="clear"><h2>Some of our work can’t be photographed.</h2>
+<p>Many of the military installations we work on prohibit photography. We have been fully cleared to work at some of the nation’s most secure nuclear power facilities and military installations.</p><p>Our project history includes:</p>
+<ul><li>Fort Bragg</li><li>Camp Lejeune</li><li>Quantico</li><li>Brunswick Nuclear</li><li>MOTSU</li><li>Ocracoke Light Station</li><li>Cape Hatteras Light House</li><li>Oak Island Light House</li><li>NC Aquarium at Fort Fisher</li><li>University of North Carolina</li></ul></section>
+<section class="ask" id="contact">
+<div class="l"><h2>We will do it right.</h2><p>“We can be underbid but no one does better work.”<br>James G. Swan</p>
+<dl><div><dt>Wilmington and Raleigh</dt><dd><a href="tel:+19103621111">(910) 362-1111</a></dd></div><div><dt>Charlotte and Asheville</dt><dd><a href="tel:+17043621111">(704) 362-1111</a></dd></div><div><dt>Email</dt><dd><a class="m" href="mailto:info@swanmasonry.com">info@swanmasonry.com</a></dd></div></dl></div>
+<form id="f" novalidate><label class="w">Full name<input autocomplete="name"></label><label>Email address<input type="email" autocomplete="email"></label><label>Phone number<input type="tel" autocomplete="tel"></label><label class="w">Message<textarea id="msg"></textarea></label><button class="btn w">Send message</button><p class="w" id="sent" role="status"></p></form>
+</section>
+</main>
+<footer><img src="assets/sign-light.webp" width="1080" height="584" alt="Swan Masonry, since 1997" loading="lazy"><span>Swan Masonry Company, LLC</span></footer>
+<script>// The wall: baked brick + painted sign + one bad repair whose mortar colour is live.
+window.Wall=function(cv,{img,sign,onfail}){
+ const g=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});if(!g)return onfail(),null;
+ const VS='#version 300 es\nin vec2 a;out vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}';
+ const FS=`#version 300 es
+precision highp float;in vec2 v;out vec4 o;uniform sampler2D a,b,c,s;uniform vec4 uv;uniform vec4 patchR;uniform vec3 mix3;uniform vec2 sun;uniform float bad,show,asp;
+const vec3 GOOD=vec3(.335,.262,.182);
+void main(){vec2 t=uv.xy+v*uv.zw;vec3 A=texture(a,t).rgb,B=texture(b,t).rgb,C=texture(c,t).rgb;float m=B.b;
+ vec3 alb=pow(A,vec3(2.2));
+ // repair region, a ragged blob
+ vec2 q=(t-patchR.xy)/patchR.zw;float r=length(pow(abs(q),vec2(1.35)));float reg=1.-smoothstep(-.04,.04,r-1.+(C.b-.5)*1.5);
+ float blur=textureLod(b,t,3.).b;float slop=mix(m,max(m,smoothstep(.16,.40,blur+(C.b-.5)*.25)),reg*bad);
+ vec3 mort=GOOD*(A.r*2.);float gr=mix(.5,A.r,m)*2.;vec3 bm=mix3*mix(.90+.10*gr,gr,1.-bad*.55);
+ vec3 mc=mix(mort,bm,reg);
+ vec3 base=mix(alb,mc,mix(m,slop,reg));
+ // sign paint: worn, thin over joints, gone where the wall was repaired
+ float p=texture(s,v).r;float wear=smoothstep(.30,.62,C.b+.16*(A.g-.4)-.10*m+.10);float ink=p*(.42+.50*wear)*(1.-.35*m)*(1.-.92*reg*slop);
+ base=mix(base,vec3(.80,.735,.56)*(.72+.56*A.g),ink);
+ vec2 gd=(B.xy-.5)/.34;vec3 N=normalize(vec3(gd*mix(.95,.45,reg*bad*slop),1.));vec3 L=normalize(vec3(sun,.66));
+ float d=max(dot(N,L),0.);float sh=mix(C.r,1.,reg*bad*slop*.6);
+ vec3 col=base*(d*sh*vec3(1.,.89,.73)*2.25+vec3(.40,.48,.62)*.42*C.g*C.g);
+ vec2 e=v-vec2(.42,.36);col*=1.08-.62*dot(e*vec2(1.,.9),e);
+ col=mix(col,col*.34,show*(1.-reg*m));col=mix(col,vec3(1.15,1.05,.42)*(.55+.9*A.r)*(.45+.55*C.r),show*reg*m);
+ col=(col*(2.51*col+.03))/(col*(2.43*col+.59)+.14);o=vec4(pow(col,vec3(1./2.2)),1.);}`;
+ const P=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,VS],[g.FRAGMENT_SHADER,FS]]){const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS)){console.warn(g.getShaderInfoLog(x));return onfail(),null}g.attachShader(P,x)}g.linkProgram(P);g.useProgram(P);
+ g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
+ const U=n=>g.getUniformLocation(P,n),tex=(i,im)=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,T[i]||(T[i]=g.createTexture()));g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL,g.NONE);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,im);g.generateMipmap(g.TEXTURE_2D);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE)},T=[];
+ 'abcs'.split('').forEach((k,i)=>g.uniform1i(U(k),i));img.forEach((im,i)=>tex(i,im));
+ const IA=img[0].naturalWidth/img[0].naturalHeight,st={mix:[.4,.4,.4],bad:1,show:0,sun:[-.8,.6]};let raf=0;
+ const u={uv:U('uv'),pr:U('patchR'),m:U('mix3'),sun:U('sun'),bad:U('bad'),show:U('show')};
+ const draw=()=>{raf=0;g.uniform3fv(u.m,st.mix);g.uniform2fv(u.sun,st.sun);g.uniform1f(u.bad,st.bad);g.uniform1f(u.show,st.show);g.drawArrays(g.TRIANGLES,0,3)};
+ const api={st,paint(){raf||(raf=requestAnimationFrame(draw))},
+ size(W,H,spot){const d=Math.min(devicePixelRatio||1,W<700?2:1.6);cv.width=W*d;cv.height=H*d;g.viewport(0,0,cv.width,cv.height);
+  const minH=W<700?760:820,sc=Math.max(H,minH,W/IA),vw=W/(sc*IA),vh=H/sc;api.uv=[(1-vw)*.5,0,vw,vh];g.uniform4fv(u.uv,api.uv);
+  g.uniform4f(u.pr,api.uv[0]+spot.x/W*vw,spot.y/H*vh,spot.rx/W*vw,spot.ry/H*vh);
+  tex(3,sign(W,H,d));draw()}};
+ return api};
+</script>
+<script>(()=>{const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+// ---- mortar colour: x gray to sandy, y light to dark. GOOD matches the wall's own joints.
+const GOOD=[.648,.600],START=[.13,.17],col=(x,y)=>{const w=-.25+1.6*x,L=.66*Math.exp(-1.567*y);return[L*(1+.38*w),L*(1+.02*w),L*(1-.37*w)]};
+const css=c=>c.map((v,i)=>{v*=[1.41,1.31,1.17][i];v=v*(2.51*v+.03)/(v*(2.43*v+.59)+.14);return Math.round(255*Math.pow(cl(v,0,1),1/2.2))});
+const hero=$('.hero'),mix=$('#mix'),board=$('#board'),dab=board.querySelector('.dab'),h1=$('h1'),mx=$('#mx'),my=$('#my'),small=()=>innerWidth<=760;
+let pos=[...START],tgt=[...START],won=false,wall=null,bad=1,showP=0,showT=0,raf=0,last=0,held=false,BW=1,BH=1;
+const say=(a,b,h)=>{if($('#t1').textContent!=a)$('#t1').textContent=a;if($('#t2').textContent!=b)$('#t2').textContent=b;if(h)$('#hint').textContent=h};
+const judge=()=>{const dx=tgt[0]-GOOD[0],dy=(tgt[1]-GOOD[1])*1.2,e=Math.hypot(dx,dy);if(e<.075)return win();const s=Math.abs(dx)>Math.abs(dy)?(dx<0?'gray':'sandy'):(dy<0?'light':'dark');say(e<.2?'Close.':'Still an eyesore.',e<.2?`A touch too ${s}.`:`Too ${s}.`,'Drag the dab until the patch disappears.')};
+const win=()=>{won=true;held=false;tgt=[...GOOD];mix.classList.add('won');say('A perfect match.','Now find the patch.');go()};
+const put=()=>{dab.style.transform=`translate(${pos[0]*BW}px,${pos[1]*BH}px)`;dab.style.backgroundColor=`rgb(${css(col(...pos))})`;mx.value=Math.round(tgt[0]*100);my.value=Math.round(tgt[1]*100)};
+const step=t=>{const dt=Math.min(.05,(t-last)/1000||.016);last=t;const k=calm?1:1-Math.exp(-dt*(won?9:26));pos=pos.map((v,i)=>v+(tgt[i]-v)*k);const b=won?0:1;bad+=(b-bad)*(calm?1:1-Math.exp(-dt*6));showP+=(showT-showP)*(calm?1:1-Math.exp(-dt*9));
+ const live=Math.hypot(pos[0]-tgt[0],pos[1]-tgt[1])>.0008||Math.abs(bad-b)>.003||Math.abs(showP-showT)>.003;if(!live){pos=[...tgt];bad=b;showP=showT}
+ put();if(wall){wall.st.mix=col(...pos);wall.st.bad=bad;wall.st.show=showP;wall.paint()}raf=live?requestAnimationFrame(step):0};
+const go=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(step)}};
+const at=e=>{const r=board.getBoundingClientRect();tgt=[cl((e.clientX-r.left)/r.width,.03,.97),cl((e.clientY-r.top)/r.height,.05,.95)];judge();go()};
+board.addEventListener('pointerdown',e=>{if(held||won)return;e.preventDefault();held=e.pointerId;board.setPointerCapture(e.pointerId);mix.classList.remove('fresh');at(e)});
+board.addEventListener('pointermove',e=>{if(held===e.pointerId&&!won)at(e)});for(const k of['pointerup','pointercancel'])board.addEventListener(k,e=>{if(held===e.pointerId)held=false});
+for(const[el,i]of[[mx,0],[my,1]])el.addEventListener('input',()=>{if(won){put();return}mix.classList.remove('fresh');tgt[i]=cl(el.value/100,.03,.97);judge();go()});
+const setShow=v=>{showT=v?1:0;$('#show').setAttribute('aria-pressed',v);$('#show').textContent=v?'Hide the patch':'Show the patch';go()};
+$('#show').onclick=()=>setShow(!showT);$('#again').onclick=()=>{won=false;setShow(false);mix.classList.remove('won');tgt=[...START];say('There’s a bad patch.','Fix the mortar.','Drag the dab until the patch disappears.');go()};
+const paintBoard=()=>{const c=board.querySelector('canvas'),W=180,H=110;c.width=W;c.height=H;const x=c.getContext('2d'),d=x.createImageData(W,H);let s=7;for(let j=0;j<H;j++)for(let i=0;i<W;i++){s=s*16807%2147483647;const g=.93+.14*(s/2147483647),p=css(col(i/W,j/H).map(v=>v*g)),k=(j*W+i)*4;d.data[k]=p[0];d.data[k+1]=p[1];d.data[k+2]=p[2];d.data[k+3]=255}x.putImageData(d,0,0)};
+// ---- the painted sign, and where the bad patch sits in it
+const lines=()=>small()?['Built','to look','old.']:['Built to','look old.'];
+const lay=(W,H)=>{const L=lines(),x=lay.x||(lay.x=document.createElement('canvas').getContext('2d'));x.font='400px Abril';const mw=Math.max(...L.map(t=>x.measureText(t).width)),gut=parseFloat(getComputedStyle($('.top')).paddingLeft),sm=small();
+ const tall=H>W*1.1,top=sm?74:tall?H*.13:Math.max(108,H*.175),wide=sm||tall?W-gut*2:Math.min(W*.595,W-gut*2-$('.mix').offsetWidth-22),fs=Math.min(400*wide/mw,(sm?H-top-30:tall?H*.5:H-top-$('.say').offsetHeight-74)/L.length/.88);return{L,fs,left:gut,top,w:mw*fs/400}};
+const sign=(W,H,d)=>{const{L,fs,left,top}=lay(W,H),c=document.createElement('canvas');c.width=W*d;c.height=H*d;const x=c.getContext('2d');x.fillRect(0,0,c.width,c.height);x.scale(d,d);x.fillStyle='#fff';x.font=fs+'px Abril';L.forEach((t,i)=>x.fillText(t,left-fs*.02,top+fs*.76+i*fs*.88));return c};
+const size=()=>{const W=innerWidth;if(small())hero.style.setProperty('--wh',cl(innerHeight-($('.concept').offsetHeight+262),272,innerWidth*1.06)+'px');BW=board.clientWidth;BH=board.clientHeight;put();const cv=$('#wall'),H=cv.clientHeight||hero.clientHeight,l=lay(W,H);h1.style.cssText=`left:${l.left}px;top:${l.top}px;width:${l.w*1.04}px;font-size:${l.fs}px;line-height:.88`;
+ if(wall)wall.size(W,H,small()?{x:W*.63,y:l.top+l.fs*1.50,rx:W*.30,ry:l.fs*.92}:{x:l.left+l.w*.80,y:l.top+l.fs*.96,rx:Math.min(W*.14,235),ry:l.fs*.78})};
+paintBoard();put();
+const load=u=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=u}),nogl=()=>{document.documentElement.classList.add('nogl');wall=null};
+Promise.all([...['a','b','c'].map(k=>load(`assets/wall-${k}.webp`)),document.fonts.load('100px Abril')]).then(I=>{const w=Wall($('#wall'),{img:I.slice(0,3),sign,onfail:nogl});if(!w)return size();wall=w;w.st.mix=col(...pos);size();window.SWAN={wall:w,get won(){return won},GOOD};$('#wall').addEventListener('webglcontextlost',e=>{e.preventDefault();nogl()})}).catch(nogl);
+let rz=0,lw=innerWidth,lh=innerHeight;addEventListener('resize',()=>{if(small()&&innerWidth==lw&&Math.abs(innerHeight-lh)<130)return;lw=innerWidth;lh=innerHeight;cancelAnimationFrame(rz);rz=requestAnimationFrame(size)});
+// ---- the glass
+const look=$('#look'),pic=look.firstElementChild,lens=$('.lens'),li=lens.firstElementChild,Z=2.3;let lp=[.58,.36],lt=[.58,.36],lr=0,lh2=null;
+const lput=()=>{const w=pic.clientWidth,h=pic.clientHeight,r=lens.clientWidth/2;li.style.width=w+'px';lens.style.transform=`translate(${lp[0]*w}px,${lp[1]*h}px)`;li.style.transform=`translate(${r-lp[0]*w*Z}px,${r-lp[1]*h*Z}px) scale(${Z})`};
+const lgo=()=>{if(lr)return;const f=()=>{const k=calm?1:.28;lp=lp.map((v,i)=>v+(lt[i]-v)*k);const live=Math.hypot(lp[0]-lt[0],lp[1]-lt[1])>.0006;if(!live)lp=[...lt];lput();lr=live?requestAnimationFrame(f):0};lr=requestAnimationFrame(f)};
+const lat=(x,y)=>{const r=pic.getBoundingClientRect();lt=[cl((x-r.left)/r.width,.12,.88),cl((y-r.top)/r.height,.08,.92)];lgo()};
+look.addEventListener('pointermove',e=>{if(e.pointerType=='mouse'||lh2===e.pointerId)lat(e.clientX,e.clientY)});lens.addEventListener('pointerdown',e=>{lh2=e.pointerId;lens.setPointerCapture(e.pointerId)});for(const k of['pointerup','pointercancel'])lens.addEventListener(k,()=>lh2=null);
+pic.addEventListener('click',e=>lat(e.clientX,e.clientY));lens.addEventListener('keydown',e=>{const d={ArrowLeft:[-.05,0],ArrowRight:[.05,0],ArrowUp:[0,-.035],ArrowDown:[0,.035]}[e.key];if(!d)return;e.preventDefault();lt=[cl(lt[0]+d[0],.12,.88),cl(lt[1]+d[1],.08,.92)];lgo()});
+new ResizeObserver(lput).observe(pic);
+// ---- gallery
+const G=[["Historic", [["garden", 1149, 760, "Brick garden walls, piers and a stone terrace", "Garden walls and stone terrace"], ["wall", 1116, 760, "Brick garden wall with piers under construction", "Garden wall, in progress"], ["chimney", 511, 760, "Restored brick chimney above a rooftop", "Historic chimney"], ["street", 1070, 760, "Long street wall of stone and old brick", "Street wall"]]], ["Designer", [["kitchen", 1014, 760, "Stone outdoor kitchen with a curved bluestone step", "Outdoor kitchen"], ["water", 1014, 760, "Bluestone landing and stone piers beside the water", "Waterside stonework"], ["path", 1014, 760, "Curving bluestone path with brick edging", "Bluestone path"]]], ["Residential", [["house", 1014, 760, "Brick house with red shutters and a wide driveway", "Brick home"], ["stack", 506, 760, "Tall stacked stone chimney on a yellow house", "Stone chimney"], ["landfall", 1004, 760, "Brick being laid on a new house", "New home, in progress"]]], ["Commercial", [["hobby", 1014, 760, "Hobby Lobby storefront in brick", "Hobby Lobby"], ["tower", 477, 760, "Tall block shaft inside scaffolding", "Block shaft"], ["clinic", 1165, 760, "Modern health clinic with brick and wood panels", "Michael Jordan Novant Health clinic"]]]],strip=$('.strip'),kinds=$('.kinds'),bar=$('.bar b'),msg=$('#msg');let cur='',auto='';
+G.forEach(([k,ph])=>{ph.forEach(([f,w,h,alt,cap],i)=>{const e=document.createElement('figure');if(!i)e.dataset.k=k;e.innerHTML=`<img src="assets/${f}.webp" width="${w}" height="${h}" loading="lazy" draggable="false" alt="${alt}"><figcaption>${cap}</figcaption>`;strip.append(e)});const b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=()=>{vel=0;const f=strip.querySelector(`[data-k="${k}"]`);strip.scrollTo({left:f.offsetLeft-strip.offsetLeft-parseFloat(getComputedStyle(strip).paddingLeft),behavior:calm?'auto':'smooth'});pick(k,true);hold=performance.now()+900};kinds.append(b)});
+let hold=0;const pick=(k,user)=>{if(k!=cur){cur=k;for(const b of kinds.children)b.setAttribute('aria-pressed',b.textContent==k)}if(user&&(!msg.value||msg.value==auto))msg.value=auto=`I'd like to talk about a ${k.toLowerCase()} masonry project.`};
+const seen=()=>{const max=strip.scrollWidth-strip.clientWidth,p=max>0?strip.scrollLeft/max:1;bar.style.transform=`scaleX(${.12+.88*p})`;if(performance.now()<hold)return;const x=strip.scrollLeft+strip.clientWidth*(.12+.7*p);let k=G[0][0];strip.querySelectorAll('[data-k]').forEach(f=>{if(f.offsetLeft-strip.offsetLeft<=x)k=f.dataset.k});pick(k)};
+strip.addEventListener('scroll',()=>requestAnimationFrame(seen),{passive:true});seen();
+let sd=null,vel=0,vr=0;strip.addEventListener('pointerdown',e=>{if(e.pointerType!='mouse'||e.button)return;vel=0;hold=0;sd={x:e.clientX,l:strip.scrollLeft,t:e.timeStamp};strip.setPointerCapture(e.pointerId);strip.classList.add('drag')});
+strip.addEventListener('pointermove',e=>{if(!sd)return;const n=sd.l-(e.clientX-sd.x),dt=Math.max(1,e.timeStamp-sd.t);vel=.6*vel+.4*(n-strip.scrollLeft)/dt;sd.t=e.timeStamp;strip.scrollLeft=n});
+for(const k of['pointerup','pointercancel'])strip.addEventListener(k,e=>{if(!sd)return;if(e.timeStamp-sd.t>90)vel=0;sd=null;strip.classList.remove('drag');if(calm)return;let l=performance.now(),x=strip.scrollLeft;const f=t=>{const d=t-l;l=t;if(sd||Math.abs(vel)<.02)return;x+=vel*d;strip.scrollLeft=x;vel*=Math.exp(-d/320);requestAnimationFrame(f)};requestAnimationFrame(f)});
+$('#f').onsubmit=e=>{e.preventDefault();$('#sent').textContent='This is a design preview. Please contact Swan Masonry at (910) 362-1111.'};
+})();
+</script>
+</body></html>
