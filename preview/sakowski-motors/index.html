@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Sakowski Motors | Classic cars, hot rods and motorcycles | Wilmington, NC</title>
+<link rel="preload" href="assets/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<p class="bar">Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official Sakowski Motors website. <a href="https://sakowskimotors.com/">Visit the official site</a></p>
+<header class="top">
+  <a href="#main" class="logo"><img src="assets/logo.webp" width="250" height="103" alt="Sakowski Motors: classics, hot rods, customs"></a>
+  <nav aria-label="Main"><a href="#work">What we do</a><a href="#road">The road here</a><a href="#ask">Contact</a></nav>
+  <a class="tel" href="tel:+13109789558">310-978-9558</a>
+</header>
+<main id="main">
+<section class="hero" id="hero" aria-label="Tune through the years">
+  <div class="panel" id="panel">
+    <h1>We make classic cars actually work.</h1>
+    <p class="cue">Slide the dial through some of the cars we&rsquo;ve sold or had for sale.</p>
+    <div class="now" aria-live="polite" aria-atomic="true"><span class="yr" id="yr">1932</span><span class="nm" id="nm">Ford Roadster</span></div>
+    <a class="cta" href="tel:+13109789558">Call 310-978-9558</a>
+  </div>
+  <div class="screen" id="screen"><img id="still" src="assets/c1932.webp" alt="Black 1932 Ford roadster on the Wilmington riverfront"><canvas id="cv" aria-hidden="true"></canvas></div>
+  <div class="radio" id="radio">
+    <button class="snd" id="snd" aria-pressed="false"><i></i><span>Sound off</span></button>
+    <div class="face">
+      <div class="dial" id="dial">
+        <svg id="ticks" aria-hidden="true"></svg>
+        <i class="needle" id="needle"></i>
+        <input id="tune" type="range" min="0" max="1000" value="90" step="1" aria-label="Tune by year" aria-valuetext="1932 Ford Roadster">
+      </div>
+      <div class="keys" id="keys" role="group" aria-label="Preset years"></div>
+    </div>
+    <a class="cta mcta" href="tel:+13109789558">Call 310-978-9558</a>
+    <div class="knob" id="knob" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <h2>What does yours need?</h2>
+  <div class="wgrid">
+    <div class="wlist" id="wlist" role="tablist" aria-orientation="vertical" aria-label="Services"></div>
+    <div class="wshow" id="wshow" role="tabpanel" tabindex="0">
+      <div class="wimg" id="wimg"></div>
+      <div class="wtxt"><p id="wcopy"></p><a class="lk" id="wask" href="#ask">Ask about this</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="road" id="road">
+  <div class="rhead"><h2>Coast to coast since 1990.</h2><p class="coasts" aria-hidden="true"><span>California</span><span>The East Coast</span></p></div>
+  <div class="map" id="map">
+    <svg id="rsvg" aria-hidden="true"><path class="bed"/><path class="paint"/></svg>
+    <ol>
+      <li class="e"><i></i><div><b>1990</b><h3>Richmond, Virginia</h3><p>The first shop: a rented corner in a classic car dealership.</p></div></li>
+      <li class="w"><i></i><div><b>2000</b><h3>Los Angeles</h3><p>One bay, painting custom motorcycles one at a time.</p></div></li>
+      <li class="e"><i></i><div><b>2002</b><h3>Richmond, again</h3><p>A classic car and motorcycle dealership and shop.</p></div></li>
+      <li class="w"><i></i><div><b>2004</b><h3>Hawthorne, California</h3><p>Hot rods, motorcycle tours, and cars for TV and photo shoots.</p><img src="assets/r2004.webp" width="700" height="523" loading="lazy" alt="Classic cars inside the Hawthorne shop"></div></li>
+      <li class="e"><i></i><div><b>2010</b><h3>Wilmington, North Carolina</h3><p>Warm waves, vintage homes and a 6,000 square foot 1940s warehouse.</p><img src="assets/r2010.webp" width="760" height="570" loading="lazy" alt="The 1940s Wilmington warehouse with a purple 1932 Ford coupe out front"></div></li>
+      <li class="w"><i></i><div><b>2013</b><h3>Next to LAX</h3><p>Classic Mustangs and vintage Cadillacs, rented out for Route 66.</p><img src="assets/r2013.webp" width="900" height="382" loading="lazy" alt="Two classic Mustangs and touring motorcycles lined up outside the shop"></div></li>
+      <li class="e now2"><i></i><div><b>Now</b><h3>Both coasts</h3><p>A small shop in Wilmington, by appointment. Los Angeles by appointment or video.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="ask" id="ask">
+  <div class="al">
+    <h2>Tell us about the car.</h2>
+    <a class="big" href="tel:+13109789558">310-978-9558</a>
+    <p>Please call. This number doesn&rsquo;t get texts.</p>
+    <address>6727 Amsterdam Way, Unit A<br>Wilmington, NC 28405<br>By appointment only</address>
+  </div>
+  <form id="f" novalidate>
+    <label>Name<input name="n" autocomplete="off"></label>
+    <label>Phone<input name="p" type="tel" autocomplete="off"></label>
+    <label class="full">Email<input name="e" type="email" autocomplete="off"></label>
+    <label class="full">What do you need?<input name="s" id="fs" autocomplete="off"></label>
+    <label class="full">Year, make, model and the story so far<textarea name="m" rows="4"></textarea></label>
+    <div class="full send"><button class="cta" type="submit">Send it over</button><p id="fn" role="status"></p></div>
+  </form>
+</section>
+</main>
+<footer><b>Sakowski Motors</b><span>Classics, hot rods, customs</span><a href="https://ridefree.com/blog">Read the blog</a></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
