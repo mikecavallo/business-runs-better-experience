@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Creative Fabrication and Welding | Custom metalwork in Navassa and NE Leland, NC</title>
+<meta name="description" content="Handrails, staircases, gates, ornamental fencing and commercial metalwork, fabricated in Navassa, North Carolina since 1998.">
+<link rel="preload" href="assets/grenze.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Grenze;src:url(assets/grenze.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Hanken;src:url(assets/hanken.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--wall:#dfe5e6;--sheet:#f3f6f6;--iron:#1c2a30;--steel:#4c5f67;--oak:#8a4b1c;--oakl:#e2b07a;--line:#b4c0c3;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{font:400 17px/1.6 Hanken,system-ui,sans-serif;color:var(--iron);background:var(--sheet)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:Grenze,Georgia,serif;font-weight:500;line-height:1;text-wrap:balance}
+h2{font-size:clamp(2.4rem,5vw,4rem)}
+:focus-visible{outline:3px solid var(--oak);outline-offset:3px}
+.concept{position:sticky;top:0;z-index:20;background:var(--iron);color:#fff;font-size:13px;line-height:1.35;padding:7px var(--pad);display:flex;flex-wrap:wrap;gap:2px 18px}
+.concept a{padding:3px 0}
+header{display:flex;align-items:center;gap:16px 28px;padding:16px var(--pad);background:var(--wall)}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;font:500 1.35rem/1 Grenze,serif;margin-right:auto}
+.brand img{width:80px;height:55px;object-fit:cover}
+nav{display:flex;gap:26px}nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}nav a:hover{border-color:var(--oak)}
+.btn{display:inline-block;background:var(--oak);color:#fff;text-decoration:none;font:600 1rem/1 Hanken,sans-serif;padding:16px 22px;border:0;cursor:pointer}
+.btn[href^=tel]{white-space:nowrap}.btn:hover{background:#6d3911}
+.btn.o{background:none;color:var(--iron);box-shadow:inset 0 0 0 2px var(--iron)}.btn.o:hover{background:var(--iron);color:#fff}
+.hero{background:var(--wall);position:relative;overflow:hidden;padding:clamp(20px,4vw,56px) var(--pad) 0}
+.hero .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,576px);gap:clamp(24px,5vw,80px);align-items:end}
+.hero h1{font-size:clamp(3rem,7.4vw,7rem);line-height:.88;letter-spacing:-.015em}
+.hero p{max-width:33em;margin:22px 0 26px;font-size:1.1rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:36px}
+.hero figure img{width:100%}
+.railwrap{position:relative;margin:0 calc(var(--pad)*-1);height:clamp(120px,15vw,200px);margin-top:-34px}
+.rail{position:absolute;inset:0;width:100%;height:100%}
+.i{fill:none;stroke:var(--iron);stroke-width:4;stroke-linecap:round}.t{fill:none;stroke:var(--iron);stroke-width:2.4;stroke-linecap:round}
+.h{stroke:var(--iron);stroke-width:12}.b{stroke:var(--iron);stroke-width:6}.f{fill:var(--iron)}
+.spark{position:absolute;top:0;left:0;width:26px;height:26px;margin:-7px 0 0 -13px;border-radius:50%;background:radial-gradient(#fff 0 18%,#ffe3a6 30%,#f59a2e99 48%,#f59a2e00 70%);opacity:0}
+@media (prefers-reduced-motion:no-preference){
+ .rail{animation:weld 2.6s .35s cubic-bezier(.45,.05,.4,1) both}
+ .spark{animation:go 2.6s .35s cubic-bezier(.45,.05,.4,1) both}
+ @keyframes weld{from{clip-path:inset(-20px 100% -20px 0)}to{clip-path:inset(-20px 0 -20px 0)}}
+ @keyframes go{0%{left:0;opacity:1;scale:1}20%{scale:1.7}40%{scale:1.1}60%{scale:1.9}80%{scale:1.2}96%{opacity:1}100%{left:100%;opacity:0}}
+}
+section{padding:clamp(56px,8vw,112px) var(--pad)}
+.make{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,96px);align-items:start}
+.make ul{list-style:none;padding:0;margin-top:26px;border-top:2px solid var(--iron)}
+.make li{border-bottom:1px solid var(--line)}
+.make li button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;font:500 clamp(1.7rem,3vw,2.5rem)/1.1 Grenze,serif;padding:14px 0;color:var(--steel)}
+.make li button:focus-visible{outline:3px solid var(--oak)}
+.make li button[aria-pressed=true]{color:var(--oak)}
+.make .show{position:sticky;top:130px;max-width:576px}
+.show img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.show figcaption,.work figcaption{font-size:.95rem;color:var(--steel);padding-top:8px}
+.work{background:var(--iron);color:#fff}
+.work .top{display:flex;flex-wrap:wrap;gap:12px 48px;align-items:end;justify-content:space-between;margin-bottom:36px}
+.work .top p{max-width:34em}
+.mas{columns:3 260px;column-gap:18px}.mas figure{break-inside:avoid;margin-bottom:22px}.mas img{width:100%}
+.work figcaption{color:#c9d4d8}
+.com{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);background:var(--wall)}
+.com p+p{margin-top:1em}.com h2{margin-bottom:22px}
+.com dl{display:grid;gap:20px}.com dt{font:500 1.5rem/1.1 Grenze,serif;margin-bottom:4px}.com dd{margin:0}
+.com dl>div{border-left:5px solid var(--oak);padding-left:18px}
+.say{display:grid;grid-template-columns:repeat(12,1fr);gap:40px 24px}
+.say h2{grid-column:1/-1}
+.say blockquote{margin:0;font:500 1.55rem/1.22 Grenze,serif}.say blockquote:nth-of-type(1){grid-column:1/8;font-size:clamp(1.8rem,3.4vw,2.8rem);grid-row:2/4}
+.say blockquote:nth-of-type(n+2){grid-column:8/-1}
+.say cite{display:block;font:400 1rem Hanken,sans-serif;color:var(--steel);margin-top:12px}
+.ask{background:var(--oakl);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px)}
+.ask .big{font:500 clamp(2.4rem,5vw,4rem)/1 Grenze,serif;display:inline-block;margin:18px 0}
+.ask address{font-style:normal}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{display:grid;gap:5px;font-weight:600}.w{grid-column:1/-1}
+input,textarea{font:400 1rem Hanken,sans-serif;padding:13px;border:2px solid var(--iron);background:#fff;color:var(--iron);width:100%;border-radius:0}
+.note{grid-column:1/-1;font-weight:600}.note:empty{display:none}
+footer{padding:28px var(--pad) 40px;background:var(--iron);color:#fff;display:flex;flex-wrap:wrap;gap:8px 32px}
+@media(max-width:860px){nav{display:none}.hero .g,.make,.com,.ask{grid-template-columns:minmax(0,1fr)}.brand{font-size:1.1rem}.brand img{width:62px;height:43px}
+ .hero h1{font-size:clamp(2.7rem,13.4vw,5rem)}.hero p{margin:16px 0 20px;font-size:1.05rem}.cta{padding-bottom:0}header{padding-block:12px}header .btn{padding:13px 12px;font-size:.95rem}.brand{gap:10px;font-size:1.02rem}
+ .make .show{position:static;order:-1}.make{display:flex;flex-direction:column;align-items:stretch}.say blockquote:nth-of-type(n){grid-column:1/-1;grid-row:auto}.concept{position:sticky}}
+@media(max-width:420px){header .btn span{display:none}form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="concept"><span>Homepage concept by Business Runs Better. Not the official Creative Fabrication and Welding website.</span> <a href="https://www.cfwinc.net/">Official site</a> <a href="https://businessrunsbetter.com">businessrunsbetter.com</a></div>
+<header>
+ <a class="brand" href="#top"><img src="assets/logo.webp" alt="CF&amp;W logo" width="172" height="118"><span>Creative Fabrication<br>and Welding</span></a>
+ <nav aria-label="Main"><a href="#make">What we make</a><a href="#work">Our work</a><a href="#commercial">Commercial</a><a href="#ask">Contact</a></nav>
+ <a class="btn" href="tel:+19103711174"><span>Call </span>910-371-1174</a>
+</header>
+<main id="top">
+<div class="hero">
+ <div class="g">
+  <div><h1>Gates, railings and stairs, built to your idea</h1>
+  <p>An established metal fabrication shop in Navassa, serving NE Leland and surrounding areas. We work in carbon and stainless steel, aluminum and cast iron for homes, businesses and industry.</p>
+  <div class="cta"><a class="btn" href="#ask">Tell us your idea</a><a class="btn o" href="#work">See our work</a></div></div>
+  <figure><img src="assets/curved-stair.webp" width="576" height="432" alt="Curved staircase with an ornate dark iron railing and wood handrail in a two-story foyer" fetchpriority="high"></figure>
+ </div>
+ <div class="railwrap"><svg class="rail" viewBox="0 0 2400 200" preserveAspectRatio="xMinYMax slice" aria-hidden="true" focusable="false"><defs><symbol id="pan" viewBox="0 0 200 200" overflow="visible"><g transform="translate(100 0)"><path d="M2.8 52.0L3.3 49.1L4.4 46.3L5.9 43.9L7.8 41.8L10.0 40.1L12.5 38.9L15.0 38.2L17.7 38.0L20.2 38.3L22.7 39.0L24.9 40.1L26.8 41.6L28.3 43.4L29.5 45.4L30.3 47.5L30.6 49.7L30.6 51.9L30.1 54.0L29.3 55.9L28.1 57.6L26.8 58.9L25.2 60.0L23.5 60.7L21.7 61.1L19.9 61.2L18.3 60.9L16.7 60.3L15.4 59.5L14.3 58.4L13.4 57.2L12.8 55.9L12.5 54.6L12.5 53.3L12.7 52.1L13.1 51.0L13.7 50.0L14.5 49.3L15.3 48.8L16.2 48.4L17.1 48.3L17.9 48.4L18.6 48.7L19.2 49.1L19.6 49.7L19.8 50.3L19.7 51.0" class="i"/><path d="M2.8 150.0L3.3 152.9L4.4 155.7L5.9 158.1L7.8 160.2L10.0 161.9L12.5 163.1L15.0 163.8L17.7 164.0L20.2 163.7L22.7 163.0L24.9 161.9L26.8 160.4L28.3 158.6L29.5 156.6L30.3 154.5L30.6 152.3L30.6 150.1L30.1 148.0L29.3 146.1L28.1 144.4L26.8 143.1L25.2 142.0L23.5 141.3L21.7 140.9L19.9 140.8L18.3 141.1L16.7 141.7L15.4 142.5L14.3 143.6L13.4 144.8L12.8 146.1L12.5 147.4L12.5 148.7L12.7 149.9L13.1 151.0L13.7 152.0L14.5 152.7L15.3 153.2L16.2 153.6L17.1 153.7L17.9 153.6L18.6 153.3L19.2 152.9L19.6 152.3L19.8 151.7L19.7 151.0" class="i"/><path d="M4 52C4 80 3 82 3 101C3 120 4 122 4 150" class="i"/><path d="M-2.8 52.0L-3.3 49.1L-4.4 46.3L-5.9 43.9L-7.8 41.8L-10.0 40.1L-12.5 38.9L-15.0 38.2L-17.7 38.0L-20.2 38.3L-22.7 39.0L-24.9 40.1L-26.8 41.6L-28.3 43.4L-29.5 45.4L-30.3 47.5L-30.6 49.7L-30.6 51.9L-30.1 54.0L-29.3 55.9L-28.1 57.6L-26.8 58.9L-25.2 60.0L-23.5 60.7L-21.7 61.1L-19.9 61.2L-18.3 60.9L-16.7 60.3L-15.4 59.5L-14.3 58.4L-13.4 57.2L-12.8 55.9L-12.5 54.6L-12.5 53.3L-12.7 52.1L-13.1 51.0L-13.7 50.0L-14.5 49.3L-15.3 48.8L-16.2 48.4L-17.1 48.3L-17.9 48.4L-18.6 48.7L-19.2 49.1L-19.6 49.7L-19.8 50.3L-19.7 51.0" class="i"/><path d="M-2.8 150.0L-3.3 152.9L-4.4 155.7L-5.9 158.1L-7.8 160.2L-10.0 161.9L-12.5 163.1L-15.0 163.8L-17.7 164.0L-20.2 163.7L-22.7 163.0L-24.9 161.9L-26.8 160.4L-28.3 158.6L-29.5 156.6L-30.3 154.5L-30.6 152.3L-30.6 150.1L-30.1 148.0L-29.3 146.1L-28.1 144.4L-26.8 143.1L-25.2 142.0L-23.5 141.3L-21.7 140.9L-19.9 140.8L-18.3 141.1L-16.7 141.7L-15.4 142.5L-14.3 143.6L-13.4 144.8L-12.8 146.1L-12.5 147.4L-12.5 148.7L-12.7 149.9L-13.1 151.0L-13.7 152.0L-14.5 152.7L-15.3 153.2L-16.2 153.6L-17.1 153.7L-17.9 153.6L-18.6 153.3L-19.2 152.9L-19.6 152.3L-19.8 151.7L-19.7 151.0" class="i"/><path d="M-4 52C-4 80 -3 82 -3 101C-3 120 -4 122 -4 150" class="i"/><rect x="-6" y="97" width="12" height="8" class="f"/></g><rect x="96" y="14" width="0" height="0"/><path d="M20 22V182" class="i"/><path d="M17 87L23 82" class="t"/><path d="M17 95L23 90" class="t"/><path d="M17 103L23 98" class="t"/><path d="M17 111L23 106" class="t"/><path d="M17 119L23 114" class="t"/><path d="M44 22V84M44 120V182" class="i"/><path d="M44 84C33 94 33 110 44 120M44 84C55 94 55 110 44 120M44 84C40 94 40 110 44 120M44 84C48 94 48 110 44 120" class="t"/><path d="M156 22V182" class="i"/><path d="M153 87L159 82" class="t"/><path d="M153 95L159 90" class="t"/><path d="M153 103L159 98" class="t"/><path d="M153 111L159 106" class="t"/><path d="M153 119L159 114" class="t"/><path d="M180 22V84M180 120V182" class="i"/><path d="M180 84C169 94 169 110 180 120M180 84C191 94 191 110 180 120M180 84C176 94 176 110 180 120M180 84C184 94 184 110 180 120" class="t"/><path d="M100 22V38M100 164V182" class="i"/></symbol></defs><use href="#pan" x="0" y="0" width="200" height="200"/><use href="#pan" x="200" y="0" width="200" height="200"/><use href="#pan" x="400" y="0" width="200" height="200"/><use href="#pan" x="600" y="0" width="200" height="200"/><use href="#pan" x="800" y="0" width="200" height="200"/><use href="#pan" x="1000" y="0" width="200" height="200"/><use href="#pan" x="1200" y="0" width="200" height="200"/><use href="#pan" x="1400" y="0" width="200" height="200"/><use href="#pan" x="1600" y="0" width="200" height="200"/><use href="#pan" x="1800" y="0" width="200" height="200"/><use href="#pan" x="2000" y="0" width="200" height="200"/><use href="#pan" x="2200" y="0" width="200" height="200"/><path d="M0 12H2400" class="h"/><path d="M0 24H2400M0 180H2400" class="b"/><rect x="-5" y="6" width="10" height="194" class="f"/><circle cx="0" cy="2" r="8" class="f"/><rect x="595" y="6" width="10" height="194" class="f"/><circle cx="600" cy="2" r="8" class="f"/><rect x="1195" y="6" width="10" height="194" class="f"/><circle cx="1200" cy="2" r="8" class="f"/><rect x="1795" y="6" width="10" height="194" class="f"/><circle cx="1800" cy="2" r="8" class="f"/><rect x="2395" y="6" width="10" height="194" class="f"/><circle cx="2400" cy="2" r="8" class="f"/></svg><span class="spark" aria-hidden="true"></span></div>
+</div>
+<section class="make" id="make">
+ <div><h2>What we make for homes</h2>
+ <ul>
+  <li><button aria-pressed="true" data-i="stone-steps" data-c="Iron handrail on natural stone steps">Handrails</button></li>
+  <li><button aria-pressed="false" data-i="cable-rail" data-c="Metal railing around an interior stairwell">Stairs and banisters</button></li>
+  <li><button aria-pressed="false" data-i="balcony" data-c="Curved iron balcony on a coastal home">Balconies</button></li>
+  <li><button aria-pressed="false" data-i="entry-rail" data-c="Scrolled iron panels beside a brick entry">Gates and ornamental fencing</button></li>
+  <li><button aria-pressed="false" data-i="wall-grille" data-c="Scrolled iron panel with a grape and vine center">Architectural details</button></li>
+ </ul></div>
+ <figure class="show" aria-live="polite"><img id="si" src="assets/stone-steps.webp" width="576" height="432" alt="Iron handrail on natural stone steps"><figcaption id="sc">Iron handrail on natural stone steps</figcaption></figure>
+</section>
+<section class="work" id="work">
+ <div class="top"><h2>Made at our shop</h2><p>You will find CFW pieces throughout Landfall, Tangle Oaks, Waterford, Magnolia Greens and St. James.</p></div>
+ <div class="mas">
+  <figure><img loading="lazy" src="assets/leaf-rail.webp" width="576" height="432" alt="Interior iron railing with tall leaf panels"><figcaption>Interior railing with leaf panels</figcaption></figure>
+  <figure><img loading="lazy" src="assets/vine-stand.webp" width="384" height="512" alt="Iron table base wrapped in grapevines"><figcaption>Table base wrapped in grapevines</figcaption></figure>
+  <figure><img loading="lazy" src="assets/porches.webp" width="576" height="432" alt="White two-story house with dark metal porch railings"><figcaption>Railings on upper and lower porches</figcaption></figure>
+  <figure><img loading="lazy" src="assets/brick-steps.webp" width="576" height="432" alt="Curved-bar iron railing down brick steps"><figcaption>Railing down brick steps</figcaption></figure>
+  <figure><img loading="lazy" src="assets/cross.webp" width="384" height="512" alt="Metal Celtic-style cross on a rooftop against blue sky"><figcaption>Rooftop cross</figcaption></figure>
+  <figure><img loading="lazy" src="assets/front-steps.webp" width="576" height="432" alt="Sweeping iron railings on wide white front steps"><figcaption>Sweeping front-step railings</figcaption></figure>
+  <figure><img loading="lazy" src="assets/stair-exterior.webp" width="576" height="432" alt="Scrolled iron railing on an exterior stucco staircase"><figcaption>Exterior stair railing</figcaption></figure>
+  <figure><img loading="lazy" src="assets/ramp-rail.webp" width="576" height="432" alt="Metal handrails along a curved entrance ramp"><figcaption>Entrance ramp handrails</figcaption></figure>
+  <figure><img loading="lazy" src="assets/open-stair.webp" width="384" height="512" alt="Open-riser staircase with horizontal metal rails"><figcaption>Open staircase with horizontal rails</figcaption></figure>
+ </div>
+</section>
+<section class="com" id="commercial">
+ <div><h2>Commercial and industrial work since 1998</h2>
+ <p>From aluminum freeze chambers to awnings, rail systems, spiral staircases, platforms, guard rails and security gates, specialized items are routine orders for CFW.</p>
+ <p>Through layout, marking, cutting, bending and welding, we deliver the results you want in the timeline you need.</p></div>
+ <dl>
+  <div><dt>Who we work with</dt><dd>Electrical, mechanical, marine and general contractors, railways, schools, hotels, churches, city and county agencies, home builders and landscapers.</dd></div>
+  <div><dt>What we work from</dt><dd>Plate, tubing, pipe, angle, flat bar, channel and rebar.</dd></div>
+  <div><dt>How we stay safe</dt><dd>SSI safety certification, with craftsmen completing annual certification through MASC.</dd></div>
+ </dl>
+</section>
+<section class="say">
+ <h2>What customers say</h2>
+ <blockquote>“They see a vision and make it come to reality!!! They can do anything from signs to bon fire pits to well... ANYTHING! I'm in love with my piece!”<cite>Krystina H.</cite></blockquote>
+ <blockquote>“Best fabrication shop around anytime I needed something custom Max got it done”<cite>Mike V.</cite></blockquote>
+ <blockquote>“Great people. Great top quality work.”<cite>Mikel L.</cite></blockquote>
+</section>
+<section class="ask" id="ask">
+ <div><h2>Bring us the idea. We'll build it.</h2>
+ <a class="big" href="tel:+19103711174">910-371-1174</a>
+ <address>400 Bluff Hill Drive NE<br>Navassa, North Carolina 28451<br><a href="mailto:creativefab@att.net">creativefab@att.net</a></address></div>
+ <form>
+  <label>Name<input name="n" autocomplete="name" required></label><label>Phone<input name="p" type="tel" autocomplete="tel" required></label>
+  <label class="w">What would you like made?<textarea name="m" rows="5" required></textarea></label>
+  <button class="btn w">Send my idea</button><p class="note" role="status"></p>
+ </form>
+</section>
+</main>
+<footer><span>Creative Fabrication and Welding</span><span>400 Bluff Hill Drive NE, Navassa, NC 28451</span><a href="tel:+19103711174">910-371-1174</a></footer>
+<script>
+const si=document.getElementById('si'),sc=document.getElementById('sc'),bs=[...document.querySelectorAll('.make button')];
+bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));si.src='assets/'+b.dataset.i+'.webp';si.alt=sc.textContent=b.dataset.c});
+document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();e.target.querySelector('.note').textContent='This is a design preview. Please contact Creative Fabrication and Welding at 910-371-1174.'});
+</script>
+</body></html>
