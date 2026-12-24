@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Keller's | Fire protection, Wilmington, NC (homepage concept)</title>
+<meta name="description" content="Homepage concept for Keller's LLC, fire protection specialists since 1973. Office in Wilmington, NC.">
+<link rel="icon" href="assets/icon.png">
+<style>
+@font-face{font-family:Enc;src:url(assets/es.woff2);font-weight:400 900;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:Stm;src:url(assets/stm.woff2);font-display:swap}
+:root{--red:#c8101a;--ink:#0d0d0e;--steel:#e9ebec;--out:cubic-bezier(.23,1,.32,1);--pad:clamp(20px,4.6vw,88px)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 19px/1.5 Enc,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+h1,h2,.ti div{font-weight:800;font-stretch:108%;line-height:.96;letter-spacing:-.032em;text-wrap:balance}h2{font-size:clamp(42px,5.5vw,100px)}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}.nb{white-space:nowrap}
+.concept{background:#fff;font-size:14px;line-height:1.35;padding:8px var(--pad)}.concept a{font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 30px;border:0;border-radius:4px;background:var(--red);color:#fff;font-weight:700;font-size:20px;text-decoration:none;cursor:pointer;transition:transform .16s var(--out),background-color .2s,color .2s}
+.btn:active{transform:scale(.97)}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.hero{position:relative;height:calc(100vh - 35px);height:calc(100svh - 35px);min-height:600px;max-height:1200px;overflow:hidden;background:#160d0a;color:#fff;user-select:none;-webkit-user-select:none;transition:color .5s}.hero.ok{color:var(--ink);background:#fff}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.hero :focus-visible{outline-color:currentColor}
+.nav{position:absolute;z-index:3;left:var(--pad);right:var(--pad);top:22px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.nav a{pointer-events:auto}
+.nav img{height:86px;width:auto;display:block;filter:brightness(0) invert(1);transition:filter .5s}.hero:is(.ok,.gone) .nav img{filter:none}.gone:not(.ok) .nav :is(img,.btn){transition-delay:.7s}.gone:not(.ok) .head :is(.ti,p){opacity:0}.head .ti,.head p{transition:opacity .35s}
+.nav .btn{min-height:50px;padding:0 22px;font-size:18px;background:#fff;color:var(--ink)}.hero:is(.ok,.gone) .nav .btn{background:var(--ink);color:#fff}
+.head{position:absolute;z-index:2;left:var(--pad);bottom:clamp(64px,15vh,170px);width:min(50vw,1000px);pointer-events:none}
+.ti{display:grid;align-items:end}.ti>*{grid-area:1/1;transition:opacity .35s,transform .7s var(--out);font-size:clamp(54px,min(6.9vw,13.6vh),140px)}.ti span{display:block}.off{opacity:0;transform:translateY(16px)}
+.head p{font-size:clamp(19px,1.5vw,25px);line-height:1.42;max-width:24em;margin:22px 0 28px;min-height:4.26em;text-wrap:pretty;text-shadow:0 0 18px rgba(10,5,3,.8)}.ok .head p{text-shadow:none}
+.head .btn{pointer-events:auto;min-width:236px}.head .btn[aria-disabled=true]{opacity:.0;pointer-events:none}.head .btn{transition:transform .16s var(--out),background-color .2s,opacity .3s}
+section{padding:clamp(76px,9.5vw,170px) var(--pad)}
+.sign{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(28px,5vw,100px);align-items:center;background:var(--steel);padding-block:clamp(50px,5vw,90px)}
+.sign p{margin:22px 0 30px;max-width:27em}#turn{width:100%;height:min(86vh,860px);display:block;cursor:grab;touch-action:pan-y}#turn:active{cursor:grabbing}
+.plate{background:var(--red);border-radius:4px;padding:18px clamp(16px,2vw,30px);display:grid;max-width:500px;color:#fff}
+.plate input{font-family:Stm,monospace;font-size:clamp(33px,3.3vw,50px);line-height:1.1;text-transform:uppercase;text-align:center;letter-spacing:.06em;background:none;border:0;border-bottom:2px solid rgba(255,255,255,.4);border-radius:0;width:100%;padding:7px 0;color:#fff}.plate input:last-child{border:0}.plate input::placeholder{color:rgba(255,255,255,.72)}.plate input:focus{outline:0;border-color:#fff;background:rgba(0,0,0,.2)}
+.where{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,100px);align-items:center}
+.where h2{grid-column:1/-1;max-width:13em}
+.lst{display:grid;justify-items:start}.lst button{background:none;border:0;padding:.14em 0;text-align:left;cursor:pointer;font-weight:800;font-stretch:108%;letter-spacing:-.025em;font-size:clamp(33px,4vw,72px);line-height:1.08;color:#74777a;transition:color .2s}.lst button[aria-pressed=true]{color:var(--red)}
+.pics{position:relative;aspect-ratio:669/445;border-radius:4px;overflow:hidden;background:var(--steel)}.pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s,clip-path .6s var(--out);clip-path:inset(100% 0 0 0)}.pics .on{opacity:1;clip-path:inset(0)}
+#wt{margin-top:16px;min-height:4.5em;max-width:30em}
+.shop{padding:0;background:var(--ink);color:#fff}.shop img,.crew img{display:block;width:100%;height:auto;max-height:86vh;object-fit:cover}
+.two{padding:clamp(48px,6vw,110px) var(--pad) clamp(76px,9.5vw,170px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,100px)}
+.two ul{list-style:none;padding:0;font-size:21px;line-height:1.4;display:grid;gap:14px}.two p{font-size:21px;line-height:1.45}.crew{padding:0}.crew h2{line-height:1.02}.crew .two{grid-template-columns:minmax(0,1.5fr) minmax(0,.9fr)}
+.end{background:var(--red);color:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,100px)}.end :focus-visible{outline-color:#fff}
+.num{display:inline-block;font-size:clamp(44px,5.6vw,102px);font-weight:800;font-stretch:108%;letter-spacing:-.035em;line-height:1;text-decoration:none;margin:14px 0 32px;white-space:nowrap}
+dl{display:grid;grid-template-columns:auto 1fr;gap:10px 26px}dt{font-weight:800}dd{margin:0}
+form{background:#fff;color:var(--ink);border-radius:4px;padding:clamp(22px,2.6vw,40px);display:grid;gap:15px;align-self:start}form h3{font-size:26px;line-height:1.1;font-weight:800}form .btn{background:var(--ink)}
+label{font-weight:700;font-size:17px;display:grid;gap:6px}form input,textarea{font-weight:400;border:0;border-radius:4px;background:var(--steel);padding:13px 15px;width:100%;resize:vertical}form :focus-visible{outline-color:var(--ink)!important;outline-offset:1px}
+#msg{background:var(--steel);border-radius:4px;padding:15px 18px;font-weight:700}.sent .btn{display:none}
+.foot{padding:28px var(--pad);display:flex;gap:18px;align-items:center;justify-content:space-between;font-size:16px}.foot img{height:70px;width:auto}
+.nogl .hero{background:url(assets/still.webp) 50% 50%/cover}.nogl #gl{display:none}.nogl #turn{background:url(assets/turn.webp) 50% 50%/contain no-repeat;cursor:default}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:#9f0b13;color:#fff}.nav .btn:hover,.ok .nav .btn:hover,form .btn:hover{background:var(--red);color:#fff}.lst button:hover{color:var(--ink)}.lst button[aria-pressed=true]:hover{color:var(--red)}}
+@media(max-width:800px),(max-width:1100px) and (orientation:portrait){
+ body{font-size:18px}.concept{font-size:13.5px}.nav{top:14px}.nav img{height:66px}.nav .btn{min-height:46px;padding:0 16px;font-size:17px}
+ .hero{height:calc(100svh - 56px);max-height:1080px}
+ .head{top:92px;bottom:20px;right:var(--pad);width:auto;display:flex;flex-direction:column}.ti>*{font-size:clamp(40px,12.4vw,108px)}.head p{margin:12px 0 0;font-size:clamp(16.5px,4.35vw,25px);line-height:1.36;max-width:23em;min-height:0}.head .btn{margin-top:auto;width:100%}
+ .sign,.where,.two,.crew .two,.end{grid-template-columns:minmax(0,1fr)}#turn{height:112vw;max-height:700px;order:-1}.plate{max-width:none}.plate input{font-size:min(10.4vw,60px)}.num{font-size:min(12.2vw,96px)}.shop img{aspect-ratio:1.25;object-position:18% 50%}.crew img{aspect-ratio:1.55;object-position:52% 50%}.nogl .hero{background-image:url(assets/still-m.webp)}
+}
+@media(max-height:560px) and (orientation:landscape){.nav{top:10px}.nav img{height:58px}.ti>*{font-size:44px}.head{bottom:14px;top:auto}.head p{font-size:16px;margin:8px 0 12px;min-height:0}.head .btn{min-height:48px}.hero{min-height:350px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="concept">Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official Keller's website. <a href="https://www.kellersinc.com/">Visit the official site</a></div>
+<header class="hero" id="hero">
+ <canvas id="gl" aria-hidden="true"></canvas>
+ <div class="nav"><img src="assets/logo.webp" alt="Keller's"><a class="btn" href="tel:+18002481301">800-248-1301</a></div>
+ <div class="head"><div class="ti"><h1 id="h1"><span>Go ahead.</span><span>Pull the pin.</span></h1><div id="tt" class="off" aria-hidden="true">Fire’s out.</div></div>
+  <p id="cap" role="status">Keller’s designs, builds and services fire protection for power plants, heavy industry and government sites.</p>
+  <button class="btn" type="button" id="go">Pull the pin</button></div>
+</header>
+<main>
+<section class="sign"><div><h2>Our own pull station</h2><p>The Model 100-308 is UL listed and made for harsh places, with a red fiberglass case and stainless steel hardware. We can put your words on it, up to three lines of 11 characters. Try yours.</p>
+ <div class="plate" id="plate"><input maxlength="11" value="PULL PIN" aria-label="Sign, line 1" spellcheck="false" autocomplete="off"><input maxlength="11" value="TO ACTUATE" aria-label="Sign, line 2" spellcheck="false" autocomplete="off"><input maxlength="11" value="" placeholder="LINE 3" aria-label="Sign, line 3" spellcheck="false" autocomplete="off"></div></div>
+ <canvas id="turn" tabindex="0" role="img" aria-label="Red pull station with your sign on it. Drag, or use the left and right arrow keys, to turn it."></canvas></section>
+<section class="where"><h2>Places that can’t afford a fire</h2><div class="lst" id="lst"></div><div><div class="pics" id="pics"></div><p id="wt" aria-live="polite"></p></div></section>
+<section class="shop"><img src="assets/shop.webp" width="2000" height="752" loading="lazy" alt="Open control panel full of circuit boards beside the Keller's fabrication shop"><div class="two"><h2>Panels built in our own shop</h2><p>We assemble custom fire and industrial control panels ourselves. The shop is UL 508A certified, and every panel goes through quality control testing.</p></div></section>
+<section class="crew"><img src="assets/team.webp" width="2000" height="752" loading="lazy" alt="Ten Keller's team members standing in front of their service vans"><div class="two"><h2>Protecting people and property <span class="nb">since 1973</span></h2><ul><li><b>Independently owned</b>, with Stella Keller Black as president.</li><li><b>Design is supervised</b> by a Professional Engineer on staff.</li><li><b>Technicians are NICET certified</b> and factory trained.</li><li><b>Stock parts ship the same day</b> when ordered before 2:00 p.m. Eastern.</li><li><b>Emergency service</b> runs 24/7.</li></ul></div></section>
+<section class="end" id="contact"><div><h2>Talk to Keller’s</h2><a class="num" href="tel:+18002481301">800-248-1301</a><dl><dt>Local</dt><dd><a href="tel:+19103927011">910-392-7011</a></dd><dt>Office</dt><dd>6750 Gordon Road, Wilmington, NC 28411</dd><dt>Hours</dt><dd>Monday to Friday, 8:00 a.m. to 5:00 p.m.</dd></dl></div>
+<form id="f"><h3>What do you need to protect?</h3><label>Name<input autocomplete="off"></label><label>Phone or email<input autocomplete="off"></label><label>Message<textarea rows="5"></textarea></label><button class="btn" type="submit">Send message</button><p id="msg" role="status" hidden>This is a design preview. Please contact Keller’s at <span class="nb">910-392-7011</span>.</p></form></section>
+</main>
+<footer class="foot"><img src="assets/logo.webp" alt="" loading="lazy"><p>The fire and the pull station on this page are computer illustrations.</p></footer>
+<script src="assets/fire.js"></script>
+<script src="assets/page.js"></script>
+</body></html>
