@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Mr. Rescue Towing | 24/7 towing and roadside help in Leland and Bolivia, NC</title>
+<meta name="description" content="Towing and roadside assistance, 24/7, across Brunswick and New Hanover counties. Fully insured, serving since 1993. Call 910-471-8034.">
+<meta name="theme-color" content="#08090b">
+<link rel="icon" href="assets/logo.webp">
+<style>
+@font-face{font-family:Saira;font-weight:100 900;font-stretch:50% 125%;font-display:swap;src:url(assets/saira.woff2) format("woff2")}
+:root{--night:#08090b;--road:#191b1f;--sun:#ffe800;--fog:#c6cad0;--edge:clamp(1.25rem,5vw,5rem);--gap:clamp(4rem,6.6vw,6rem);
+ --out:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.5 Saira,"Segoe UI",sans-serif;color:#fff;background:var(--night);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--sun);outline-offset:4px}
+.big{font-stretch:62%;font-weight:800;line-height:.92;letter-spacing:-.005em;text-wrap:balance}
+h1.big,.say .big{font-size:clamp(3.1rem,7.3vw,7.25rem)}
+h2.big{font-size:clamp(3rem,6.4vw,6.25rem)}
+.concept{background:#fff;color:#08090b;font-size:.8125rem;line-height:1.35;padding:.6rem var(--edge);text-align:center;text-wrap:balance}
+.concept a{white-space:nowrap}
+.call{display:inline-flex;align-items:center;justify-content:center;min-height:3.5rem;padding:0 1.6rem;background:var(--sun);color:#08090b;font-weight:700;font-size:1.125rem;text-decoration:none;white-space:nowrap;border-radius:4px;transition:background-color .2s,transform .16s var(--out);font-variant-numeric:tabular-nums}
+.call:active{transform:scale(.97)}
+
+.hero{position:relative;height:calc(100svh - 2.3rem);min-height:42rem;max-height:62rem;overflow:hidden;display:grid;grid-template-columns:62.5% minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+.photo{position:absolute;left:0;top:0;bottom:4.5rem;width:77%}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:0 40%;-webkit-mask-image:linear-gradient(90deg,#000 60%,transparent 98%),linear-gradient(#000,#000);mask-image:linear-gradient(90deg,#000 60%,transparent 98%)}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--night) 3%,rgba(8,9,11,.5) 24%,transparent 44%),linear-gradient(180deg,rgba(8,9,11,.6) 0,transparent 22%)}
+.beacon{position:absolute;left:68%;top:17%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,164,40,.75) 0,rgba(255,130,20,.22) 32%,transparent 66%);mix-blend-mode:screen;animation:bcn 1.9s ease-in-out infinite;pointer-events:none}
+@keyframes bcn{0%,100%{opacity:.12}45%{opacity:.95}60%{opacity:.5}}
+.top{position:absolute;z-index:4;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:1.25rem var(--edge)}
+.top .logo{width:9.5rem}
+.top nav{display:flex;gap:2.25rem;align-items:center;height:3.5rem;font-weight:600}
+.top nav a{text-decoration:none;padding:.5rem 0;background:linear-gradient(var(--sun),var(--sun)) 0 100%/0 2px no-repeat;transition:background-size .3s var(--out)}
+#rope{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.grab{position:absolute;z-index:3;left:0;top:0;width:12rem;height:16rem;margin:-3rem 0 0 -6rem;cursor:grab;touch-action:none;border-radius:6rem;-webkit-tap-highlight-color:transparent}
+.grab.on{cursor:grabbing}
+.say{position:relative;z-index:2;grid-column:2;align-self:end;display:grid;padding:0 var(--edge) 2.75rem 1.5rem}
+.say>div{grid-area:1/1;align-self:end;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .16s,transform .16s,visibility 0s .16s}
+.say>.on{opacity:1;visibility:visible;transform:none;transition:opacity .34s .2s,transform .5s .2s var(--out)}
+.say p{font-size:1.125rem;color:#e4e7ea;margin:1rem 0 1.5rem;text-wrap:pretty}
+.plates{position:relative;z-index:2;grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.75rem;padding:0 var(--edge) 1.75rem}
+.plates button{position:relative;height:5.25rem;padding-top:1.35rem;border-radius:6px;background:radial-gradient(circle at 50% 1.05rem,var(--night) .36rem,transparent .4rem),var(--sun);color:#08090b;font-stretch:68%;font-weight:750;font-size:min(1.625rem,2.25vw);line-height:1;white-space:nowrap;transition:transform .2s var(--out),color .15s,background-color .15s,box-shadow .15s}
+.plates button:active{transform:translateY(3px)}
+.plates .taken{background:transparent;color:transparent;box-shadow:inset 0 0 0 2px #4c4f38}
+.plates .hot{transform:translateY(-6px)}
+
+main section{position:relative}
+.carry{padding:var(--gap) 0 0}
+.carry .head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1.5rem;align-items:end;padding:0 var(--edge) 2.5rem}
+.carry h2{grid-column:1/8}
+.carry .head p{grid-column:8/-1;font-size:1.125rem;color:var(--fog);text-wrap:pretty}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;height:min(74svh,46rem)}
+.strip img{width:100%;height:100%;object-fit:cover}
+.names{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;padding:0 var(--edge)}
+.names button{text-align:left;padding:1.5rem 0 .5rem;border-top:4px solid #34373c;margin-top:-4px;color:#9ea3aa;font-stretch:62%;font-weight:800;font-size:clamp(1.6rem,3.4vw,3.25rem);line-height:1;transition:color .2s,border-color .3s}
+.names [aria-pressed=true]{color:#fff;border-color:var(--sun)}
+.talk{background:var(--sun);color:#08090b;margin-top:var(--gap);padding:var(--gap) var(--edge)}
+.talk h2{font-size:1.25rem;font-weight:700;margin-bottom:1.5rem}
+.line{font-stretch:62%;font-weight:800;font-size:clamp(2.5rem,6.6vw,6.5rem);line-height:1.12;max-width:15em;letter-spacing:-.005em}
+.line select,.line input{appearance:none;font:inherit;letter-spacing:inherit;line-height:1;color:inherit;background:none;border:0;border-bottom:.07em solid #08090b;border-radius:0;padding:0 .04em;max-width:100%;vertical-align:baseline;height:1.06em;transition:background-color .2s}
+.line select{cursor:pointer}
+.line input::placeholder{color:#6b6200;opacity:1}
+.line select:focus,.line input:focus{outline:0;background:#fff}
+.line option{font:500 1rem Saira,sans-serif;background:#fff}
+.ruler{position:absolute;visibility:hidden;white-space:pre;left:0;top:0;font-stretch:62%;font-weight:800;letter-spacing:-.005em}
+.talk .do{display:flex;flex-wrap:wrap;gap:1rem 1.75rem;align-items:center;margin-top:2.75rem;font-weight:500}
+.talk .call{background:#08090b;color:#fff}
+.talk :focus-visible{outline-color:#08090b}
+.yards{overflow:hidden;min-height:min(100svh,58rem);display:flex;flex-direction:column;justify-content:space-between;padding:var(--gap) var(--edge) 3.5rem}
+.yards>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.yards::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,11,.72),rgba(8,9,11,.05) 42%,transparent 56%,var(--night) 97%)}
+.yards>div{position:relative;z-index:1}
+.yards .in p{font-size:1.125rem;margin-top:1rem;max-width:30rem}
+.two{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1.5rem}
+.two address{font-style:normal;grid-column:span 4}
+.two b{display:block;font-stretch:62%;font-weight:800;font-size:2.25rem;line-height:1.1;margin-bottom:.25rem}
+.two a{display:inline-block;padding:.25rem 0}
+.note{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1.5rem;padding:var(--gap) var(--edge)}
+.note .in{grid-column:1/6}.note .in p{font-size:1.125rem;color:var(--fog);margin:1rem 0 1.75rem;max-width:26rem}
+.note form{grid-column:7/-1;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.note label{font-weight:600;font-size:1rem}.wide{grid-column:1/-1}
+.note input,.note textarea{display:block;width:100%;margin-top:.5rem;min-height:3.5rem;padding:.8rem 1rem;background:var(--road);border:1px solid #6d727a;border-radius:4px;font-weight:400;transition:border-color .2s}
+.note textarea{min-height:9rem;resize:vertical}
+.note input:focus,.note textarea:focus{outline:0;border-color:var(--sun);box-shadow:0 0 0 1px var(--sun)}
+.send{justify-self:start;min-height:3.5rem;padding:0 1.6rem;border:2px solid #fff;border-radius:4px;font-weight:700;font-size:1.125rem;transition:background-color .2s,color .2s,transform .16s var(--out)}
+.send:active{transform:scale(.97)}
+#sent:not(:empty){font-weight:600;color:var(--sun)}
+footer{display:flex;justify-content:space-between;align-items:center;gap:1.5rem 2.5rem;flex-wrap:wrap;padding:2rem var(--edge);border-top:1px solid #2b2e33;color:var(--fog)}
+footer img{width:7.5rem}footer a{display:inline-block;padding:.5rem 0}
+
+@media(hover:hover) and (pointer:fine){
+ .call:hover{background:#fff27a}
+ .top nav a:hover{background-size:100% 2px}
+ .plates button:not(.taken):hover{transform:translateY(-6px)}
+ .names button:hover{color:#fff}.talk .call:hover{background:#2a2c20}.send:hover{background:#fff;color:#08090b}
+ .line select:hover,.line input:hover:not(:focus){background:#fff27a}.note input:hover,.note textarea:hover{border-color:#fff}
+}
+.bar{display:none}
+.nb{display:inline-block;white-space:nowrap}.nb>*{max-width:calc(100vw - 2*var(--edge) - .4em)!important}
+@media(max-width:1000px){.top nav{display:none}}
+@media(max-width:860px){
+ .top nav{display:none}.top{padding-block:.8rem}.top .logo{width:7.5rem}
+ .hero{height:auto;min-height:0;max-height:none;display:block;padding-top:clamp(15rem,37svh,21rem)}
+ .photo{width:100%;bottom:auto;height:clamp(17rem,42svh,24rem)}
+ .photo img{object-position:16% 50%;-webkit-mask-image:none;mask-image:none}
+ .photo::after{background:linear-gradient(0deg,var(--night) 2%,transparent 46%),linear-gradient(180deg,rgba(8,9,11,.6) 0,transparent 26%)}
+ .beacon{left:80%;top:20%;width:46%}
+ .grab{width:8rem;height:11rem;margin:-2rem 0 0 -4rem}
+ .say{padding:0 var(--edge) 1.25rem}
+ .say>div{align-self:start}
+ h1.big,.say .big{font-size:clamp(2.9rem,14vw,5rem)}
+ .say p{font-size:1.0625rem;margin:.6rem 0 0}
+ .say .call{display:none}
+ .plates{grid-template-columns:1fr 1fr;gap:.45rem;padding-bottom:2.25rem}
+ .plates button{height:3rem;padding:0;background:var(--sun);font-size:1.5rem}
+ .plates button:last-child{grid-column:1/-1}
+ .carry .head{display:block;padding-bottom:1.75rem}.carry .head p{margin-top:.75rem}
+ .strip{padding:0 var(--edge);scroll-padding:0 var(--edge);gap:.75rem}.strip figure{flex-basis:88%;height:auto;aspect-ratio:4/5;border-radius:6px}
+ .names{gap:.75rem;margin-top:1rem}.names button{margin:0;padding-top:.9rem;font-size:1.5rem;min-height:3.5rem}
+ .line{font-size:clamp(2.5rem,12.2vw,4.5rem);line-height:1.18}.talk .call{display:none}.talk .do{margin-top:1.75rem}
+ .yards{min-height:44rem;padding-bottom:2.5rem}.yards>img{object-position:62% 50%}
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.two address{grid-column:auto;font-size:1rem}
+ .note{display:block}.note form{margin-top:2.5rem}.note .call{display:none}.send{width:100%;grid-column:1/-1}
+ footer{padding-bottom:6.5rem}
+ .bar{display:block;position:fixed;z-index:9;inset:auto 0 0;padding:.5rem var(--edge) calc(.5rem + env(safe-area-inset-bottom));background:rgba(8,9,11,.92)}
+ .bar .call{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="concept">Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official Mr. Rescue Towing website. <a href="https://www.mrrescuetowing.com/">Visit the official site</a></div>
+<section class="hero" id="top">
+  <div class="photo"><img src="assets/truck.webp" srcset="assets/truck-m.webp 1000w, assets/truck.webp 1900w" sizes="(max-width:860px) 100vw, 77vw" width="1900" height="1425" alt="Mr. Rescue tow truck with a stars and stripes wrap, all lights on at night" fetchpriority="high"><i class="beacon"></i></div>
+  <header class="top">
+    <a href="#top"><img class="logo" src="assets/logo.webp" width="425" height="234" alt="Mr. Rescue Towing"></a>
+    <nav aria-label="Main"><a href="#carry">What we carry</a><a href="#say-this">When you call</a><a href="#contact">Contact</a></nav>
+  </header>
+  <div class="say" id="say" aria-live="polite">
+    <div class="on" data-k=""><h1 class="big">What's got you stuck?</h1><p>Hook it. We'll take it from there, 24/7, across Brunswick and New Hanover counties.</p><a class="call" href="tel:+19104718034">Call 910-471-8034</a></div>
+  </div>
+  <div class="plates" id="plates" role="group" aria-label="What happened?"></div>
+  <canvas id="rope" aria-hidden="true"></canvas>
+  <div class="grab" id="grab" aria-hidden="true"></div>
+</section>
+<main>
+<section class="carry" id="carry">
+  <div class="head"><h2 class="big">What we carry</h2><p>Personal vehicles, classic cars, commercial fleets, heavy equipment, even sheds.</p></div>
+  <div class="strip" id="strip" tabindex="0" role="group" aria-label="Recent tows">
+    <figure><img src="assets/job-classic.webp" loading="lazy" width="1900" height="1000" alt="Mr. Rescue truck towing a red classic sports car from a home garage" style="object-position:7% 50%"></figure>
+    <figure><img src="assets/job-sports.webp" loading="lazy" width="1900" height="1000" alt="Star-wrapped Mr. Rescue truck towing a black sports car on a wheel dolly" style="object-position:68% 50%"></figure>
+    <figure><img src="assets/job-van.webp" loading="lazy" width="1900" height="1000" alt="Star-wrapped Mr. Rescue truck towing a tall yellow van" style="object-position:92% 50%"></figure>
+  </div>
+  <div class="names" id="names"><button aria-pressed="true">The classic</button><button aria-pressed="false">The sports car</button><button aria-pressed="false">The work van</button></div>
+</section>
+<section class="talk" id="say-this">
+  <h2>Say this when you call</h2>
+  <p class="line">Hi, <span class="nb"><select id="f-job" aria-label="What happened"></select>.</span> I'm driving <span class="nb"><input id="f-car" aria-label="What you drive" placeholder="a blue pickup" maxlength="32" autocomplete="off">,</span> near <span class="nb"><input id="f-near" aria-label="Nearest landmark" placeholder="a landmark" maxlength="40" autocomplete="off">.</span></p>
+  <div class="do"><a class="call" href="tel:+19104718034">Call 910-471-8034</a><span>We know the area. A nearby landmark is enough.</span></div>
+</section>
+<section class="yards">
+  <img src="assets/snow.webp" loading="lazy" width="1900" height="1425" alt="Mr. Rescue truck working at night in falling snow">
+  <div class="in"><h2 class="big">Day, night, snow.</h2><p>On call 24/7, and in business since 1993. Fully insured, courteous and family-oriented.</p></div>
+  <div class="two">
+    <address><b>Leland</b>9971 Chappell Loop Rd.<br>Leland, NC 28451<br><a href="https://www.google.com/maps/search/?api=1&amp;query=9971+Chappell+Loop+Rd+Leland+NC+28451">Get directions</a></address>
+    <address><b>Bolivia</b>20-B Corbett St. NE<br>Bolivia, NC 28422<br><a href="https://www.google.com/maps/search/?api=1&amp;query=20-B+Corbett+St+NE+Bolivia+NC+28422">Get directions</a></address>
+  </div>
+</section>
+<section class="note" id="contact">
+  <div class="in"><h2 class="big">Not stuck right now?</h2><p>Send a note about a planned move. If you need a truck today, call.</p><a class="call" href="tel:+19104718034">Call 910-471-8034</a></div>
+  <form id="form"><label>First name<input name="first" autocomplete="given-name" required></label><label>Last name<input name="last" autocomplete="family-name" required></label><label class="wide">Email<input type="email" name="email" autocomplete="email" required></label><label class="wide">Message<textarea name="message" required></textarea></label><button class="send">Send note</button><p class="wide" id="sent" role="status"></p></form>
+</section>
+</main>
+<footer><img src="assets/logo.webp" loading="lazy" width="425" height="234" alt="Mr. Rescue Towing"><span>Mr. Rescue Towing &amp; Recovery Inc. Serving New Hanover and Brunswick County.</span><a href="https://g.co/kgs/UyJh1XK">Leave a Google review</a></footer>
+<span class="ruler" id="ruler" aria-hidden="true"></span>
+<div class="bar"><a class="call" href="tel:+19104718034">Call 910-471-8034, 24/7</a></div>
+<script src="assets/hook.js"></script>
+<script src="assets/page.js"></script>
+</body>
+</html>
