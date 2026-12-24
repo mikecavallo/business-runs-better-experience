@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Neil Smith's Paint &amp; Body Shop | Wilmington, NC</title>
+<meta name="description" content="Complete auto body repair and refinishing in Wilmington, NC. Second generation body shop. Call (910) 791-7781.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="assets/krona.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Krona;font-display:swap;src:url(assets/krona.woff2) format("woff2")}
+@font-face{font-family:RedHat;font-weight:400 700;font-display:swap;src:url(assets/redhat.woff2) format("woff2")}
+:root{--night:#0a2129;--teal:#225560;--mid:#2c7284;--sky:#8fd3e6;--ink:#0d2027;--soft:#48606a;--rule:#c4d3d8;--edge:clamp(1.25rem,5vw,5rem);--gap:clamp(5rem,9.5vw,9rem);--out:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.125rem/1.55 RedHat,"Segoe UI",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.22em}button,input,textarea{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}img,canvas,svg{display:block}
+.kr{font-family:Krona,"Arial Black",sans-serif;font-weight:400;letter-spacing:-.035em;line-height:1.12;text-wrap:balance}
+h2.kr{font-size:clamp(1.85rem,3.7vw,3.5rem)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:1.5rem;padding-inline:var(--edge)}
+.concept{background:#06161b;color:#fff;font-size:.8125rem;line-height:1.35;padding:.6rem var(--edge);text-align:center;text-wrap:balance}.concept a{white-space:nowrap}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:3.5rem;padding:0 1.75rem;border-radius:1.75rem;background:var(--sky);color:#06161b;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .2s var(--out),background-color .25s,color .25s}.go:active,.ghost:active{transform:scale(.97)}
+.go.dk{background:var(--teal);color:#fff}
+.ghost{display:inline-flex;align-items:center;min-height:3.5rem;font-weight:700;white-space:nowrap;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(50% + .85em)/100% 2px no-repeat;transition:background-size .35s var(--out),transform .2s var(--out)}
+
+.hero{position:relative;height:calc(100svh - 2.3rem);min-height:41rem;max-height:66rem;background:var(--night);color:#fff;overflow:hidden}
+#panel{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#panel:focus-visible{outline-offset:-6px}
+.top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;height:5.5rem;padding:0 var(--edge);pointer-events:none}.top a{pointer-events:auto}
+.top img{width:12.5rem;height:auto}.top nav{display:flex;gap:2.25rem;align-items:center;font-weight:600}.top nav a{display:inline-flex;min-height:2.75rem;align-items:center;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(50% + .8em)/0 2px no-repeat;transition:background-size .35s var(--out)}
+.say{position:absolute;z-index:2;left:var(--edge);bottom:clamp(2rem,5vh,3.5rem);width:46vw;pointer-events:none}.say h1{font-size:clamp(2rem,3.75vw,4.1rem);line-height:1.1}.say p{margin:1.1rem 0 1.6rem;max-width:min(29rem,40vw);min-height:4.35em;font-size:1.1875rem;line-height:1.45;color:#dcecf0;text-wrap:pretty}
+.act{display:flex;gap:2rem;align-items:center}.act a,.act button{pointer-events:auto}
+#cue{position:absolute;z-index:1;left:0;top:0;width:5.5rem;height:5.5rem;margin:-2.75rem;border:2px solid #fff;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .3s}#cue.on{opacity:1}#cue::before{content:"";position:absolute;inset:-2px;border:2px solid #fff;border-radius:50%;animation:ring 2s var(--out) infinite}
+#cue span{position:absolute;left:50%;top:calc(100% + .7rem);transform:translateX(-50%);background:#fff;color:#06161b;font-weight:700;font-size:1rem;line-height:1;padding:.6rem .9rem;border-radius:1.2rem;white-space:nowrap}
+@keyframes ring{0%{transform:scale(.6);opacity:1}80%,100%{transform:scale(1.5);opacity:0}}
+
+.map{padding-block:var(--gap);align-items:center}.map .txt{grid-column:1/5}.map p{margin-top:1.25rem;color:var(--soft);max-width:26rem;text-wrap:pretty}
+#hit{margin:2.25rem 0 1.75rem;min-height:4.4em;font-weight:700;font-size:1.375rem;line-height:1.4;color:var(--ink);max-width:none;text-wrap:balance}#hit.none{color:var(--soft);font-weight:400}
+.map svg{grid-column:5/-1;width:100%;height:auto;overflow:visible}
+.pn{cursor:pointer;outline:0}.pn .bd{stroke:var(--b);stroke-width:1}.pn .ol{fill:none;stroke:#fff;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}.pn .sel{fill:var(--sky);stroke:var(--sky);opacity:0;transition:opacity .3s}.pn[aria-pressed=true] .sel{opacity:1}.pn .ht{fill:transparent;stroke:transparent;stroke-width:13}.pn:focus-visible .sel{opacity:.55}.pn:focus-visible .ol{stroke:#06161b;stroke-width:4}
+.shn{fill:#d9f3fa;opacity:.2;pointer-events:none}
+
+.jobs{background:var(--night);color:#fff;padding-block:var(--gap)}.jobs h2{padding:0 var(--edge) clamp(.5rem,2vw,2rem);max-width:21em}
+.row{position:relative;padding:0 var(--edge);height:clamp(6.25rem,10.5vw,10rem);display:flex;align-items:flex-end}.row b{font-size:clamp(1.3rem,4.1vw,4rem);line-height:1;padding-bottom:clamp(1.6rem,2.6vw,2.5rem);position:relative;z-index:1}
+.row svg{position:absolute;left:0;bottom:0;width:100%;height:5rem;transform:translateY(50%);overflow:visible;pointer-events:none}.row path{fill:none;stroke:#e9f7fb;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 9px rgba(143,211,230,.55));vector-effect:non-scaling-stroke}
+
+.word{padding-block:var(--gap);row-gap:2.5rem}.word .qs{grid-column:1/11;display:grid}.word blockquote{grid-area:1/1;font-size:clamp(1.5rem,3.15vw,3rem);line-height:1.22;opacity:0;visibility:hidden;transform:translateY(.6rem);transition:opacity .3s,transform .45s var(--out),visibility 0s .3s}.word .on{opacity:1;visibility:visible;transform:none;transition:opacity .4s .12s,transform .5s var(--out) .12s}.word blockquote.long{font-size:clamp(1.1875rem,2.35vw,2.25rem);line-height:1.32}
+.who{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.5rem 3rem}.who button{min-height:3.5rem;text-align:left;line-height:1.35;color:var(--soft);padding-top:.9rem;background:linear-gradient(var(--teal),var(--teal)) 0 0/0 4px no-repeat;transition:background-size .5s var(--out),color .25s}.who b{display:block;color:inherit;font-size:1.25rem}.who [aria-pressed=true]{color:var(--ink);background-size:100% 4px}
+
+.ask{background:#e8f1f3;padding-block:var(--gap);align-items:start}.ask>div{grid-column:1/6}.tel{display:inline-block;font-size:clamp(1.55rem,2.35vw,2.3rem);margin:2rem 0 1.5rem;color:var(--teal);text-decoration-thickness:3px;white-space:nowrap}
+.ask form{grid-column:7/-1;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}.ask label{font-weight:600}.wide{grid-column:1/-1}.ask input,.ask textarea{display:block;width:100%;min-height:3.5rem;margin-top:.5rem;padding:.8rem 1.1rem;border:2px solid #6d8790;border-radius:.9rem;background:#fff;font-weight:500;transition:border-color .2s,box-shadow .2s}.ask textarea{min-height:9.5rem;resize:vertical}.ask input:focus,.ask textarea:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 2px var(--teal)}.ask .go{justify-self:start}#sent:not(:empty){font-weight:700}
+footer{background:var(--night);color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem 2rem;padding:2.25rem var(--edge)}footer img{width:10.5rem;height:auto}
+@media(hover:hover) and (pointer:fine){.top nav a:hover{background-size:100% 2px}.go:hover{background:#fff}.go.dk:hover{background:var(--ink)}.ghost:hover{background-size:0 2px;background-position-x:100%}.pn:hover .sel{opacity:.45}.pn[aria-pressed=true]:hover .sel{opacity:.85}.who button:hover{color:var(--ink)}}
+.vert{display:none!important}
+@media(max-width:860px){
+ .hero{height:auto;min-height:0;max-height:none;padding-bottom:2rem;background:#07191f}#panel{position:relative;height:min(96vw,26rem);-webkit-mask:linear-gradient(#000 86%,transparent);mask:linear-gradient(#000 86%,transparent)}
+ .top{height:4.5rem;background:#07191f}.top img{width:8.75rem}.top nav a:not(.ph){display:none}
+ .say{position:relative;left:auto;bottom:auto;width:auto;padding:.75rem var(--edge) 0}.say h1{font-size:clamp(1.75rem,8.6vw,3.4rem)}.say p{font-size:1.0625rem;margin:.8rem 0 1.25rem;max-width:23rem}.act{gap:1.5rem;justify-content:space-between}.act .go{padding:0 1.4rem}
+ #cue{width:4.5rem;height:4.5rem;margin:-2.25rem}
+ .grid{display:block}.horiz{display:none!important}.vert{display:block!important}.map{display:flex;flex-direction:column;align-items:stretch}.map .txt{display:contents}.map svg.vert{order:1;width:min(70vw,19rem);margin:2.25rem auto 0}.map .go{order:3}#hit{order:2;margin:1.75rem 0 1.25rem;min-height:2.9em;font-size:1.1875rem}.map .go{width:100%}
+ .who{margin-top:2rem;gap:.5rem 0;display:grid;grid-template-columns:repeat(3,1fr)}.who button{font-size:.9375rem;padding-right:.5rem}.who b{font-size:1.0625rem}
+ .ask form{margin-top:2.75rem;grid-template-columns:1fr}.ask .go{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}html{scroll-behavior:auto}}
+.nogl #panel,.nogl #cue,.nogl #pop{display:none}.nogl .hero{background:#0a2129 url(assets/panel.webp) 70% 0/cover}
+@media(max-width:860px){.nogl .hero{background-size:auto 26rem;background-repeat:no-repeat}.nogl .say{padding-top:22.5rem}}
+</style>
+</head>
+<body>
+<div class="concept">Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official Neil Smith&rsquo;s Paint &amp; Body Shop website. <a href="https://neilsmithpaintandbodyshop.com/">Visit the official site</a></div>
+<main id="top">
+<section class="hero">
+  <header class="top"><a href="#top"><img src="assets/logo-white.webp" width="760" height="270" alt="Neil Smith's Paint &amp; Body Shop"></a><nav aria-label="Main"><a href="#map">Damage</a><a href="#jobs">Services</a><a href="#ask">Contact</a><a class="ph" href="tel:+19107917781">(910) 791-7781</a></nav></header>
+  <canvas id="panel" tabindex="0" role="img" aria-label="A dented teal car fender and door reflecting light tubes. Press a dent, or press Enter, to pop it out."></canvas>
+  <div id="cue" aria-hidden="true"><span>Press the dent</span></div>
+  <div class="say"><h1 class="kr">Bent lines.<br>Bent metal.</h1><p id="line" role="status">Second generation body repair and refinishing in Wilmington. When the reflections run straight, so does the metal.</p>
+  <div class="act"><a class="go" href="tel:+19107917781">Call the shop</a><button class="ghost" id="pop">Pop them all</button></div></div>
+</section>
+
+<section class="map grid" id="map">
+  <div class="txt"><h2 class="kr">Where did it get&nbsp;hit?</h2><p>Tap every panel that took it. You can put it straight in a message to the shop.</p><p id="hit" class="none" aria-live="polite">Nothing marked yet</p><a class="go dk" href="#ask" id="put">Put it in a message</a></div>
+  <svg class="horiz" id="car" viewBox="-242 -122 484 244" role="group" aria-label="Car from above, front to the right"></svg>
+  <svg class="vert" id="carv" viewBox="-122 -242 244 484" role="group" aria-label="Car from above, front at the top"></svg>
+</section>
+
+<section class="jobs" id="jobs"><h2 class="kr">From the tow to the keys, one shop</h2><div id="rows"></div></section>
+
+<section class="word grid" id="reviews">
+  <div class="qs" id="qs"><blockquote class="kr on">&ldquo;A little unexpected surprise - the truck was fully washed and detailed inside and out when I went to pick it up. Thanks!&rdquo;</blockquote>
+  <blockquote class="kr long">&ldquo;I called several different body shops in Wilmington and none were willing to help create an easy repair to my fender but Neil Smith. This is a friendly, down to earth, kind, and hard working establishment.&rdquo;</blockquote>
+  <blockquote class="kr">&ldquo;Great customer service, on time, and the work speaks for itself!&rdquo;</blockquote></div>
+  <div class="who" id="who" role="group" aria-label="Customer reviews"><button aria-pressed="true"><b>Zack B.</b>October 2017</button><button aria-pressed="false"><b>Callie H.</b>August 2019</button><button aria-pressed="false"><b>Beverly G.</b>January 2019</button></div>
+</section>
+
+<section class="ask grid" id="ask">
+  <div><h2 class="kr">Let&rsquo;s see the damage</h2><a class="tel kr" href="tel:+19107917781">(910) 791-7781</a><p>15 New Bern Street<br>Wilmington, NC 28403<br>Monday to Friday, 8 to 5</p></div>
+  <form id="form"><label>Name<input name="name" autocomplete="name" required></label><label>Cell phone<input type="tel" name="phone" autocomplete="tel"></label><label class="wide">Email<input type="email" name="email" autocomplete="email" required></label><label class="wide">What happened?<textarea name="message" id="msg" required></textarea></label><button class="go dk">Send to the shop</button><p class="wide" id="sent" role="status"></p></form>
+</section>
+</main>
+<footer><img src="assets/logo-white.webp" loading="lazy" width="760" height="270" alt="Neil Smith's"><span>Complete auto body repair &amp; refinishing</span><a href="#top">Back to top</a></footer>
+<script src="assets/panel.js"></script><script src="assets/page.js"></script>
+</body>
+</html>
