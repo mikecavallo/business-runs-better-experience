@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Gene's Tire and Autocare Specialist | Homepage concept</title>
+<meta name="description" content="Homepage concept for Gene's Tire and Autocare Specialist in Wilmington, NC.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/shop.webp" as="image">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#story">Skip to the shop</a>
+<p class="concept">Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official Gene’s Tire and Autocare Specialist website. <a href="https://genestireandautocare.com/">Current site</a></p>
+<header class="top">
+  <a class="logo" href="#shop" aria-label="Gene’s, top of page"><img src="assets/logo.webp" width="532" height="480" alt="Gene’s Tire and Autocare Specialists, est. 1959"></a>
+  <nav aria-label="Main"><a href="#story">The shop</a><a href="#tires">Tires</a><a href="#offers">Offers</a><a href="#contact">Contact</a></nav>
+  <a class="btn red call" href="tel:+19109943922">910-994-3922</a>
+</header>
+<main>
+<section class="shop" id="shop" aria-label="The shop">
+  <img class="still" id="still" src="assets/shop.webp" alt="Gene’s yellow building on Carolina Beach Road. Its bay doors are painted as an American flag." draggable="false">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="wall" id="wall" aria-hidden="true"></div>
+  <div class="words" id="words">
+    <h1>Wilmington’s auto shop since 1959</h1>
+    <p>Tires, brakes, oil changes, A/C and engine work. Walk-ins are always welcome.</p>
+  </div>
+  <div class="ctas" id="ctas"><a class="btn red" href="#contact">Contact us</a><a class="btn white" href="#offers">See the offers</a></div>
+  <div id="bays">
+    <button class="bay" type="button" data-bay="0" aria-label="Open the brakes bay"></button>
+    <button class="bay" type="button" data-bay="1" aria-label="Open the oil change bay"></button>
+    <button class="bay" type="button" data-bay="2" aria-label="Open the A/C service bay"></button>
+  </div>
+  <p class="cue" id="cue">Open a bay</p>
+  <div class="pull" id="pull" role="slider" tabindex="0" aria-label="Bay door" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span id="grip">Pull up</span></div>
+  <aside class="board" id="board" aria-live="polite" hidden>
+    <img id="inside" alt="" width="670" height="670" hidden>
+    <h2 id="bt"></h2><p id="bp"></p><p class="more" id="bm"></p>
+    <div class="acts"><button class="btn red" type="button" id="ask">Add to my note</button><button class="btn line" type="button" id="back">Step back</button></div>
+    <div class="tabs" id="tabs" role="group" aria-label="Bays"><button type="button" data-bay="0">Brakes</button><button type="button" data-bay="1">Oil change</button><button type="button" data-bay="2">A/C</button></div>
+  </aside>
+</section>
+
+<section class="story" id="story">
+  <img src="assets/front.webp" width="1500" height="1000" loading="lazy" alt="A member of the Gene’s team outside the yellow shop, under the Gene’s Tire Service sign">
+  <div>
+    <h2>Quality work at a fair price</h2>
+    <p>The shop has changed hands over the years. Its current owner is the first woman to own Gene’s.</p>
+    <ul><li>ASE-certified technicians</li><li>36-month, 36,000-mile warranty</li><li>All makes and models, foreign and domestic</li></ul>
+  </div>
+</section>
+
+<section class="tires" id="tires">
+  <div class="tirewrap" id="tire" role="slider" tabindex="0" aria-label="Tire size, spin to read each part" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1">
+    <div class="spin" id="spin"><img src="assets/tire.webp" width="1400" height="1400" loading="lazy" alt="" draggable="false"><i id="hot"></i></div>
+    <div class="hub" aria-live="polite"><b id="hn"></b><span id="ht"></span></div>
+  </div>
+  <div class="read">
+    <h2>Read your tire</h2>
+    <p>Every tire has its size on the side. Spin this one, or pick a part, to see what it means.</p>
+    <div class="size" id="size"></div>
+    <p class="say" id="say"></p>
+    <a class="btn ink" href="#contact" id="mine">Ask about tires</a>
+    <p class="fine">Tire: an illustration.</p>
+  </div>
+</section>
+
+<section class="offers" id="offers">
+  <h2>Tear one off</h2>
+  <p class="terms">Good through 01-31-27. Offers cannot be combined.</p>
+  <div class="strip" id="strip">
+    <div class="slot"><button type="button" class="tk" data-say="the $69.99 full synthetic oil change"><span class="in"><b>$69.99</b><strong>Full synthetic oil change</strong><small>First-time customers. Up to 5 qts of oil and a new filter, most cars and light trucks. Special oil or filters, tax and disposal fee extra.</small></span><em>Pull to tear</em></button></div>
+    <div class="slot"><button type="button" class="tk" data-say="the $99 alignment"><span class="in"><b>$99</b><strong>Wheel alignment</strong><small>On most makes and models. See the store for details.</small></span><em>Pull to tear</em></button></div>
+    <div class="slot"><button type="button" class="tk" data-say="a free second opinion"><span class="in"><b>Free</b><strong>Second opinion</strong><small>Additional charges may apply should further diagnostics be needed to determine cause.</small></span><em>Pull to tear</em></button></div>
+  </div>
+  <p class="note" id="note" aria-live="polite">Torn-off offers go into your note below.</p>
+</section>
+
+<section class="contact" id="contact">
+  <form id="form" novalidate>
+    <h2>Tell us what it’s doing</h2>
+    <div class="two"><label>Name<input name="n" autocomplete="name" required></label><label>Phone or email<input name="c" autocomplete="email" required></label></div>
+    <label>Message<textarea name="m" id="msg" rows="4"></textarea></label>
+    <button class="btn red" type="submit">Send message</button>
+    <p class="done" id="done" role="status"></p>
+  </form>
+  <address>
+    <img src="assets/gable.webp" width="1100" height="733" loading="lazy" alt="The Gene’s Tire Service sign on the yellow building">
+    <a class="tel" href="tel:+19109943922">910-994-3922</a>
+    <p><b>Look for the yellow building.</b></p>
+    <p>2311 Carolina Beach Rd<br>Wilmington, NC 28401</p>
+    <p>Monday to Friday, 7:00 am to 5:00 pm</p>
+  </address>
+</section>
+</main>
+<footer><p>Photos: Gene’s Tire and Autocare Specialist. The moving bay doors and tickets are an illustration.</p><p>Preview made by <a href="https://businessrunsbetter.com">Business Runs Better</a></p></footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
