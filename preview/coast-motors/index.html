@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Coast Motors, used cars in Wilmington NC (homepage concept)</title>
+<meta name="description" content="Homepage concept for Coast Motors, a family-owned used car lot at 4203 Oleander Drive, Wilmington NC.">
+<style>
+@font-face{font-family:Encode;src:url(assets/encode.woff2) format("woff2");font-weight:100 900;font-stretch:75% 125%;font-display:swap}
+:root{--blue:#1277ae;--deep:#0d5f8d;--ink:#0b1217;--mute:#4a5a65;--sky:#e8f2f8;--line:#c9dae5;--pad:clamp(20px,4.6vw,72px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.55 Encode,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-stretch:125%;font-weight:700;line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,64px)}
+.wrap{max-width:1424px;margin:0 auto;padding-inline:var(--pad)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bar{background:var(--ink);color:#fff;font-size:13px;line-height:1.4;padding:8px var(--pad);text-align:center}
+.bar a{text-underline-offset:3px}
+.sky{background:var(--sky)}
+header{display:flex;align-items:center;gap:32px;padding-block:16px;position:relative;z-index:5}
+header img{display:block;width:176px;height:auto}
+header nav{display:flex;gap:28px;margin-left:auto;font-weight:500;font-size:16px}
+header nav a{text-decoration:none;padding:12px 0;background:linear-gradient(var(--blue),var(--blue)) 0 34px/0 2px no-repeat;transition:background-size .25s}
+header nav a:hover{background-size:100% 2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:24px;border:0;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s,transform .2s}
+.btn:hover{background:var(--deep)}.btn:active{transform:scale(.97)}
+.btn.w{background:#fff;color:var(--ink)}.btn.w:hover{background:var(--sky)}
+
+/* hero */
+.hero{position:relative;display:flex;flex-direction:column;height:calc(100svh - var(--top,112px));min-height:560px;max-height:900px;overflow:hidden}
+.say{position:absolute;left:0;right:0;top:clamp(8px,2.4vh,28px);z-index:2;pointer-events:none}
+h1{font-size:clamp(38px,6.1vw,92px);line-height:.98;max-width:7.6em}
+.say p{margin-top:16px;color:var(--mute);max-width:27em}
+.stage{position:relative;flex:1;min-height:0}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.car{position:absolute;left:0;top:0;transform-origin:0 0;cursor:grab;touch-action:pan-y;will-change:transform;-webkit-user-select:none;user-select:none;border-radius:8px}
+.car:active{cursor:grabbing}
+.car canvas{display:block;width:100%;height:100%;pointer-events:none}
+.tag{position:absolute;display:flex;flex-direction:column;justify-content:center;transition:opacity .25s,transform .35s}
+.tag.off{opacity:0;transform:translateX(16px)}
+.tag b{font-stretch:125%;font-weight:700;font-size:clamp(28px,3.1vw,46px);line-height:1;letter-spacing:-.03em}
+.tag span{font-size:clamp(12.5px,1.15vw,17px);line-height:1.35;margin-top:6px}
+.tag i{display:block;font-style:normal;color:var(--mute)}
+.pull{position:absolute;z-index:3;font-weight:600;font-size:15px;display:flex;align-items:center;gap:12px;border:0;background:none;padding:0;min-height:44px;text-align:left}
+.pull svg{position:static;width:36px;height:36px;flex:none;padding:9px;border-radius:50%;background:var(--ink);color:#fff;transition:background .2s,transform .3s}
+.pull:hover svg{background:var(--blue);transform:rotate(-20deg)}
+.pick{position:relative;z-index:3;background:#fff}
+.pick ul{list-style:none;padding:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.pick ul::-webkit-scrollbar{display:none}
+.pick li{flex:1 0 104px;scroll-snap-align:center}
+.pick button{display:block;width:100%;height:96px;border:0;background:none;padding:14px 8px 10px;border-top:4px solid transparent;position:relative;transition:border-color .25s}
+.pick img{display:block;width:100%;height:44px;object-fit:contain;object-position:50% 100%;transition:transform .3s}
+.pick span{display:block;font-size:13px;line-height:1;margin-top:10px;color:var(--mute);white-space:nowrap;text-align:center}
+.pick button:hover img{transform:translateX(-6px)}
+.pick [aria-pressed=true]{border-color:var(--blue)}
+.pick [aria-pressed=true] span{color:var(--ink);font-weight:600}
+.pick :focus-visible{outline-offset:-4px}
+
+section{padding-block:clamp(72px,9vw,136px)}
+/* walk */
+.walk .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
+.walk .hd{grid-column:1/8}.walk .hd p{color:var(--mute);margin-top:16px;max-width:36em}
+.walk .who{grid-column:9/13;font-size:19px;line-height:1.35}
+.walk .who b{display:block;font-stretch:125%;font-size:26px;line-height:1.15;letter-spacing:-.02em}
+.turn{grid-column:1/9;position:relative;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;border-radius:8px}
+.turn:active{cursor:grabbing}
+.frames{position:relative;aspect-ratio:880/430;z-index:1}
+.frames img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;opacity:0;transition:opacity .16s;pointer-events:none}
+.frames img.on{opacity:1}
+.ring{display:block;width:100%;margin-top:-17%;overflow:visible}
+.ring ellipse{fill:var(--sky)}
+.seg{display:flex;gap:4px;margin-left:auto;margin-right:16px}.seg i{width:20px;height:4px;border-radius:2px;background:#bcd3e1;transition:background .2s}.seg i.on{background:var(--blue)}
+.where{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;font-weight:600}
+.where div{display:flex;gap:8px}
+.rnd{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:none;display:grid;place-items:center;transition:background .2s,color .2s}
+.rnd:hover{background:var(--ink);color:#fff}.rnd:active{transform:scale(.94)}
+.rnd svg{width:20px;height:20px}
+.spec{grid-column:9/13;align-self:center}
+.spec dl{border-top:2px solid var(--ink)}
+.spec dl div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.spec dt{color:var(--mute)}.spec dd{margin:0;font-weight:600;text-align:right}
+.spec small{display:block;color:var(--mute);font-size:14px;line-height:1.5;margin-top:16px}
+
+/* budget */
+.lot{background:var(--sky)}
+.lot .top{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end;margin-bottom:56px}
+.lot h2{grid-column:1/7}
+.lot .ctl{grid-column:7/13}
+.lot output{font-weight:600}
+.lot .ctl label{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.lot .amt{font-stretch:125%;font-weight:700;font-size:clamp(28px,3vw,44px);letter-spacing:-.03em;line-height:1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:48px;background:none;margin:8px 0 0;display:block;cursor:pointer;--f:50%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--blue) var(--f),#bcd3e1 var(--f))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--blue) var(--f),#bcd3e1 var(--f))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:var(--ink);margin-top:-12px;border:0;transition:transform .2s}
+input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:var(--ink);border:0}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
+.cars{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:48px 24px}
+.cars button{display:block;width:100%;text-align:left;background:none;border:0;padding:0}
+.cars .r{display:block;overflow:hidden;border-bottom:4px solid var(--blue);transition:border-color .35s}
+.cars img{display:block;width:100%;height:auto;aspect-ratio:300/128;object-fit:contain;object-position:50% 100%;transition:transform .5s cubic-bezier(.3,.7,.2,1),opacity .35s}
+.cars b{display:block;font-size:20px;font-stretch:112%;letter-spacing:-.02em;margin-top:12px;line-height:1.2}
+.cars span.n{display:block;font-size:15px;line-height:1.4;color:var(--mute)}
+.cars button:hover img{transform:translateX(-10px)}
+.cars .no img{transform:translateX(-112%);opacity:0}
+.cars .no .r{border-color:#bcd3e1}
+.cars .no b{color:var(--mute);font-weight:500}
+
+/* family */
+.fam{background:var(--blue);color:#fff}
+.fam .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:48px 24px}
+.fam h2{grid-column:1/7}
+.fam dl{grid-column:7/13;display:grid;grid-template-columns:1fr 1fr;gap:40px 24px}
+.fam dt{font-stretch:125%;font-weight:700;font-size:22px;letter-spacing:-.02em;line-height:1.2;padding-top:16px;border-top:2px solid #fff}
+.fam dd{margin:8px 0 0}
+
+.rev .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:48px 24px}
+.rev figure{grid-column:span 5}.rev figure:first-child{grid-column:1/13}
+.rev figure:nth-child(3){grid-column:7/12}
+.rev blockquote{line-height:1.5;font-size:19px}
+.rev figure:first-child blockquote{font-stretch:125%;font-weight:600;font-size:clamp(26px,3.5vw,50px);line-height:1.14;letter-spacing:-.03em;text-wrap:balance}
+.rev figcaption{margin-top:16px;color:var(--mute)}
+
+.rev{padding-bottom:0}
+.go .g,form{display:grid;grid-template-columns:repeat(12,1fr);gap:40px 24px}
+.go .a{grid-column:1/6;align-self:center}.go h2{font-size:clamp(32px,3.7vw,54px)}.go .a p{margin-top:16px}
+.go .pic{grid-column:6/13;padding-left:24px}
+.go .pic img{display:block;width:100%;height:auto;border-radius:8px}
+.go figcaption{margin-top:12px;font-weight:600}
+.go table{border-collapse:collapse;margin:28px 0 32px;width:100%}
+.go td{padding:12px 0;border-bottom:1px solid var(--line)}.go td+td{text-align:right;font-weight:600}
+.go .btns{display:flex;gap:12px;flex-wrap:wrap}
+.go .btn.o{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.go .btn.o:hover{background:var(--ink);color:#fff}
+form{margin-top:clamp(64px,7vw,104px);padding-top:32px;border-top:2px solid var(--ink)}
+form h3{font-size:clamp(26px,2.6vw,36px);grid-column:1/6}
+.fl{grid-column:6/13;padding-left:24px;display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;align-items:start}.fl .x,.fl p{grid-column:1/3}
+form label{display:grid;gap:6px;font-weight:600;font-size:15px}
+form input,form textarea{width:100%;border:0;border-bottom:2px solid var(--ink);background:var(--sky);padding:13px 14px;border-radius:4px 4px 0 0;font-weight:400;font-size:17px}
+form textarea{min-height:120px;resize:vertical}
+form input:focus,form textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 2px 0 var(--blue)}
+form .btn{justify-self:start}
+form [role=status]{min-height:1.6em;font-weight:600}
+footer{border-top:1px solid var(--line);padding-block:32px;font-size:15px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+
+@media(max-width:1000px){
+ header nav{display:none}header .btn{margin-left:auto}
+ .walk .hd,.walk .who,.turn,.spec{grid-column:1/13}
+ .lot h2,.lot .ctl,.fam h2,.fam dl{grid-column:1/13}
+ .cars{grid-template-columns:repeat(3,1fr);gap:36px 20px}
+ .go .a,.go .pic,form h3,.fl{grid-column:1/13;padding-left:0}.go .pic{grid-row:1}
+ .rev figure,.rev figure:nth-child(3){grid-column:1/13}
+}
+@media(max-width:640px){
+ .bar{font-size:12px;padding-block:6px}
+ header{padding-block:8px}header img{width:140px}header .btn{min-height:44px;padding:0 18px;font-size:15px}
+ .hero{min-height:0;height:calc(100svh - var(--top,118px));max-height:700px}
+ .say{top:4px}.say p{display:none}
+ h1{font-size:clamp(34px,10.2vw,44px)}
+ .pull{font-size:14px;gap:10px}.tag b{font-size:23px}
+ .pick button{height:80px;padding-top:10px}.pick img{height:38px}.pick span{margin-top:8px}
+ section{padding-block:72px}
+ .walk .wrap{gap:20px}
+ .seg{display:none}
+ .turn{margin-inline:-12px}.where{margin-inline:12px}
+ .cars{grid-template-columns:1fr 1fr;gap:28px 16px}.lot .top{margin-bottom:36px}
+ .cars b{font-size:18px}
+ .fam dl{grid-template-columns:1fr;gap:28px}
+ .fl{grid-template-columns:1fr}.fl .x,.fl p{grid-column:auto}
+}
+@media(max-height:620px) and (max-width:640px){h1{font-size:34px}.pick button{height:70px}.pick img{height:32px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="bar">Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official Coast Motors website. <a href="https://coastmotorsinc.com/">Visit the current official site</a></div>
+<div class="sky">
+<header class="wrap">
+ <a href="#top" aria-label="Coast Motors, top of page"><img src="assets/logo.webp" width="504" height="157" alt="Coast Motors"></a>
+ <nav aria-label="Main"><a href="#walk">Walk around</a><a href="#lot">The lot</a><a href="#family">About us</a><a href="#visit">Visit</a></nav>
+ <a class="btn" href="tel:+19108994020">(910) 899-4020</a>
+</header>
+<main id="top">
+<div class="hero" id="hero">
+ <div class="say wrap"><h1>Coast and enjoy the ride.</h1><p>Clean, low mileage used cars from a family-owned lot on Oleander Drive in Wilmington.</p></div>
+ <div class="stage" id="stage">
+  <svg aria-hidden="true"><path id="wave" fill="#1277ae"/><path id="cee" fill="#1277ae"/></svg>
+  <div class="tag" id="tag" aria-live="polite"></div>
+  <div class="car" id="car" role="slider" tabindex="0" aria-label="Car on the wave. Arrow keys pull it up, Enter lets go." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><canvas id="cv"></canvas></div>
+  <button class="pull" id="pull" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17 16 4M7 4h9v9"/></svg><span>Pull the car up<br>the wave and let go</span></button>
+ </div>
+ <div class="pick"><div class="wrap"><ul id="pick" aria-label="Cars on the lot"></ul></div></div>
+</div>
+</main>
+</div>
+
+<section class="walk" id="walk"><div class="wrap">
+ <div class="hd"><h2>Walk around it.</h2><p>Drag the car to turn it. These are the lot's own photos of the car you picked.</p></div>
+ <div class="who" id="who" aria-live="polite"></div>
+ <div class="turn" id="turn" role="slider" tabindex="0" aria-label="Turn the car. Use the left and right arrow keys." aria-valuemin="1" aria-valuemax="8" aria-valuenow="1">
+  <div class="frames" id="frames"></div>
+  <svg class="ring" viewBox="0 0 880 190" aria-hidden="true"><ellipse cx="440" cy="92" rx="426" ry="80"/></svg>
+  <div class="where"><span id="where"></span><span class="seg" id="dots"></span><div><button class="rnd" id="tl" type="button" aria-label="Turn left"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10H3M9 4 3 10l6 6"/></svg></button><button class="rnd" id="tr" type="button" aria-label="Turn right"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h14M11 4l6 6-6 6"/></svg></button></div></div>
+ </div>
+ <div class="spec"><dl id="spec"></dl><small>As listed on coastmotorsinc.com on December 24, 2026. Tax, tag, title and dealer fee are extra. The lot changes daily, so call to check.</small></div>
+</div></section>
+
+<section class="lot" id="lot"><div class="wrap">
+ <div class="top"><h2>Name your price. See what stays.</h2>
+ <div class="ctl"><label for="bud"><output id="cnt" for="bud"></output><span class="amt" id="amt"></span></label><input type="range" id="bud" min="14000" max="31000" step="500" value="22000"></div></div>
+ <ul class="cars" id="cars"></ul>
+</div></section>
+
+<section class="fam" id="family"><div class="wrap">
+ <h2>Family-owned, with 30+ years in the car business.</h2>
+ <dl>
+  <div><dt>Clean titles</dt><dd>Carfax Guaranteed clean titles, and most of the cars have had one owner.</dd></div>
+  <div><dt>Serviced first</dt><dd>Each vehicle is serviced from top to bottom before it is sold.</dd></div>
+  <div><dt>Warranty</dt><dd>Insurance-backed bumper to bumper warranty available.</dd></div>
+  <div><dt>Financing</dt><dd>Low rate loans through credit unions and banks.</dd></div>
+ </dl>
+</div></section>
+
+<section class="rev"><div class="wrap">
+ <figure><blockquote>“Prices were transparent and it was the easiest car buying experience I have ever had.”</blockquote><figcaption>Hunter M, Nissan Frontier</figcaption></figure>
+ <figure><blockquote>“Billy and the Coast Motors Team were Awesome to work with. I would highly recommend them. I live an hour away and this place is worth the drive.”</blockquote><figcaption>Ernie G, Honda Fit</figcaption></figure>
+ <figure><blockquote>“Best experience ever. Associates made me feel very welcome and they were very patient. Highly recommend”</blockquote><figcaption>Danielle M, Chevy Camaro</figcaption></figure>
+</div></section>
+
+<section class="go" id="visit"><div class="wrap">
+ <div class="g">
+ <div class="a"><h2>Drop by. Bring the one you want to sell.</h2>
+  <p>We buy good, clean, low mileage vehicles. Ask for a free appraisal while you are here. We are a U-Haul dealer too.</p>
+  <table><caption class="vh">Opening hours</caption><tr><td>Monday to Friday</td><td>9 am to 5 pm</td></tr><tr><td>Saturday</td><td>9 am to 1 pm</td></tr><tr><td>Sunday</td><td>By appointment</td></tr></table>
+  <div class="btns"><a class="btn" href="tel:+19108994020">Call (910) 899-4020</a><a class="btn o" href="https://www.google.com/maps/search/?api=1&amp;query=Coast+Motors+4203+Oleander+Drive+Wilmington+NC+28403">Get directions</a></div></div>
+ <figure class="pic"><img src="assets/lot.webp" width="1024" height="768" loading="lazy" alt="Yellow Mustang on the Coast Motors lot, with the Coast Motors sign behind it"><figcaption>4203 Oleander Drive, Wilmington, NC 28403</figcaption></figure>
+ </div>
+ <form id="f" novalidate><h3>Ask about a car</h3><div class="fl">
+  <label>Your name<input name="n" autocomplete="name"></label><label>Phone<input name="p" type="tel" autocomplete="tel"></label><label class="x">Email<input name="e" type="email" autocomplete="email"></label><label class="x">Message<textarea name="m" id="msg"></textarea></label>
+  <button class="btn">Send message</button><p role="status" id="st"></p></div></form>
+</div></section>
+<footer><div class="wrap"><span>Coast Motors, 4203 Oleander Drive, Wilmington, NC 28403</span><span>Design concept by <a href="https://businessrunsbetter.com">Business Runs Better</a></span></div></footer>
+<script>
+const CARS=[{"id":"1362","y":2004,"n":"Ford Mustang GT","t":"40th Anniversary","p":16090,"m":34820,"e":"4.6L","g":"Automatic","d":"Rear wheel","mpg":"18 city, 26 highway","x":"Yellow","i":"Grey","own":1,"w":985,"h":329,"wh":[[186.8,260.1,53.81,50.8,0.55,325],[776.3,246.8,55.57,51.37,-0.39,314]]},{"id":"1353","y":2012,"n":"Nissan 370Z","t":"Touring Roadster","p":21895,"m":39227,"e":"3.7L","g":"Manual","d":"Rear wheel","mpg":"18 city, 25 highway","x":"Silver","i":"Black","own":0,"w":1012,"h":352,"wh":[[155.0,256.6,75.37,68.55,0.54,339],[853.3,267.8,71.62,66.04,-0.69,348]]},{"id":"1369","y":2022,"n":"Jeep Wrangler","t":"Unlimited Sport S","p":27291,"m":26947,"e":"2.0L","g":"Automatic","d":"Four wheel","mpg":"17 city, 23 highway","x":"White","i":"Black","own":1,"w":915,"h":393,"wh":[[119.3,301.4,44.86,48.66,-0.88,372],[739.5,316.5,51.39,47.52,-0.28,389]]},{"id":"1364","y":2010,"n":"Dodge Challenger","t":"SE","p":14402,"m":28796,"e":"3.5L","g":"Automatic","d":"Rear wheel","mpg":"17 city, 25 highway","x":"Black","i":"Grey","own":1,"w":955,"h":297,"wh":[[156.6,231.7,47.68,45.45,0.46,293],[743.4,222.3,47.54,45.44,0.0,285]]},{"id":"1296","y":2025,"n":"Chevrolet Silverado 1500","t":"W/T Reg Cab, long bed","p":30317,"m":12924,"e":"5.3L","g":"Automatic","d":"Rear wheel","mpg":"18 city, 21 highway","x":"White","i":"Black","own":1,"w":997,"h":349,"wh":[[126.1,271.2,43.98,40.21,0.64,334],[762.4,282.1,43.29,40.18,-0.43,345]]},{"id":"1356","y":2022,"n":"Mazda CX-30","t":"Carbon Edition","p":23805,"m":14438,"e":"2.5L","g":"Automatic","d":"All wheel","mpg":"24 city, 31 highway","x":"Grey","i":"Red","own":1,"w":960,"h":387,"wh":[[157.4,310.0,60.75,54.29,0.59,383],[803.4,304.2,61.93,57.29,-0.45,381]]},{"id":"1347","y":2005,"n":"Volvo XC90","t":"2.5T AWD","p":14288,"m":22201,"e":"2.5L","g":"Automatic","d":"All wheel","mpg":"14 city, 20 highway","x":"Grey","i":"Grey","own":1,"w":921,"h":376,"wh":[[130.8,306.9,47.92,46.37,0.57,371],[722.0,304.8,51.03,47.89,0.0,372]]},{"id":"1345","y":2017,"n":"Toyota RAV4","t":"LE","p":21425,"m":38130,"e":"2.5L","g":"Automatic","d":"All wheel","mpg":"22 city, 28 highway","x":"Grey","i":"Grey","own":1,"w":967,"h":401,"wh":[[161.8,303.3,56.6,49.99,0.53,375],[777.1,323.4,55.58,50.43,-0.44,397]]},{"id":"1367","y":2014,"n":"GMC Sierra 1500","t":"SLT Z71 Crew Cab","p":24571,"m":66601,"e":"5.3L","g":"Automatic","d":"Four wheel","mpg":"16 city, 22 highway","x":"White","i":"Tan","own":1,"w":975,"h":336,"wh":[[132.2,270.7,49.29,45.34,0.67,333],[771.1,267.6,50.64,46.46,-0.48,331]]},{"id":"1365","y":2014,"n":"Nissan Titan","t":"SV Heavy Metal Edition","p":21004,"m":46419,"e":"5.6L","g":"Automatic","d":"Four wheel","mpg":"12 city, 17 highway","x":"White","i":"Grey","own":0,"w":982,"h":327,"wh":[[119.6,260.8,38.17,41.56,-0.87,320],[711.0,262.0,42.29,39.44,-0.31,323]]}];
+
+const $=i=>document.getElementById(i),RM=matchMedia('(prefers-reduced-motion:reduce)').matches,usd=n=>'$'+n.toLocaleString('en-US');
+const LEN={1296:1.1,1365:1.09,1367:1.1,1364:1.03,1362:1,1353:.96,1369:1,1356:.96,1347:1,1345:.98};
+const full=c=>c.y+' '+c.n,imgs={};
+const load=c=>imgs[c.id]||(imgs[c.id]=new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.src='assets/side/'+c.id+'.webp'}));
+
+/* ---------- the wave: the road is the top edge of the logo's wave ---------- */
+const stage=$('stage'),carEl=$('car'),cv=$('cv'),cx=cv.getContext('2d');
+let W,H,pts=[],cum=[],total,R={},cur=CARS[0],img=null,sc=1,wb=1,phi=0;
+let s=0,v=0,mode='idle',rest=0,sTop=0,sIn=0,G=1400,drag=1,last=0,raf=0,dpr=1;
+function spline(P,n){ // natural-looking curve through points
+ const o=[];for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],c=P[i+1],d=P[i+2]||c;
+  for(let k=0;k<n;k++){const t=k/n,t2=t*t,t3=t2*t,f=j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t2+(3*b[j]-a[j]-3*c[j]+d[j])*t3);o.push([f(0),f(1)])}}
+ o.push(P[P.length-1]);return o}
+function smooth(o,k){for(let r=0;r<k;r++)o=o.map((p,i)=>i&&i<o.length-1?[(o[i-1][0]+2*p[0]+o[i+1][0])/4,(o[i-1][1]+2*p[1]+o[i+1][1])/4]:p);return o}
+function at(d){d=Math.max(0,Math.min(total,d));let a=0,b=cum.length-1;while(b-a>1){const m=a+b>>1;cum[m]<=d?a=m:b=m}const t=(d-cum[a])/(cum[b]-cum[a]||1);return[pts[a][0]+(pts[b][0]-pts[a][0])*t,pts[a][1]+(pts[b][1]-pts[a][1])*t]}
+function ribbon(p,th){let u='',l='';p.forEach((q,i)=>{const a=p[Math.max(0,i-1)],b=p[Math.min(p.length-1,i+1)],n=Math.hypot(b[0]-a[0],b[1]-a[1])||1;u+=(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1);l='L'+(q[0]-(b[1]-a[1])/n*th).toFixed(1)+' '+(q[1]+(b[0]-a[0])/n*th).toFixed(1)+l});return u+l+'Z'}
+function build(){
+ W=stage.clientWidth;H=stage.clientHeight;const m=W<=640,mid=!m&&W<1000;dpr=Math.min(2,devicePixelRatio||1);
+ const top=document.querySelector('.say').offsetTop+document.querySelector('h1').offsetHeight;
+ let P,C;
+ if(m){P=[[-1.2,.52],[-.5,.50],[-.2,.545],[.04,.605],[.26,.655],[.42,.632],[.55,.555],[.68,.465],[.80,.41],[.90,.418],[.985,.462]];C={x:.815,y:.745,rx:.225,ry:.18}}
+ else{P=[[-.9,.70],[-.35,.68],[-.12,.74],[.08,.88],[.25,.945],[.40,.88],[.52,.70],[.63,.49],[.745,.375],[.85,.385],[.955,.475]];C={x:.845,y:.745,rx:.135,ry:.195}}
+ const th=m?17:Math.max(26,W*.024);
+ pts=smooth(spline(P.map(p=>[p[0]*W,p[1]*H]),40),30);const lip=pts.length,E=pts[lip-1],K=pts[lip-9],eq=Math.hypot(E[0]-K[0],E[1]-K[1]);for(let i=1;i<=60;i++)pts.push([E[0]+(E[0]-K[0])/eq*i*W*.014,E[1]+(E[1]-K[1])/eq*i*W*.014*Math.exp(-i/8)]);cum=[0];for(let i=1;i<pts.length;i++)cum[i]=cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);total=cum[cum.length-1];
+ $('wave').setAttribute('d',ribbon(pts.slice(0,lip),th));
+ // the C, open to the right, like the logo
+ const o=[];for(let a=-62;a>=-298;a-=2){const r=a*Math.PI/180;o.push([C.x*W+Math.cos(r)*C.rx*W,C.y*H+Math.sin(r)*C.ry*H])}
+ $('cee').setAttribute('d',ribbon(o.reverse(),-th*1.12));
+ const tg=$('tag');tg.style.left=(C.x-C.rx)*W+th*(m?1.75:2.1)+'px';tg.style.top=(C.y-C.ry)*H+'px';tg.style.height=2*C.ry*H+'px';tg.style.right=m?'4px':'16px';
+ const pl=$('pull');if(m){pl.style.left='20px';pl.style.top=H*.80+'px'}else{pl.style.left=W*.51+'px';pl.style.top='auto';pl.style.bottom='20px'}
+ G=H*(m?3.1:2.5);size();
+ // resting place and top
+ let lo=0,by=-1e9;for(let d=wb/2;at(d)[0]<W*.45;d+=2){const y=mid2(d);if(y>by){by=y;lo=d}}rest=lo;sTop=rest;for(let d=rest;d<total-wb/2;d+=2){const f=at(d-wb/2),q=at(d+wb/2);if(d>rest+wb*.4&&(q[1]-f[1])/wb>-.1)break;sTop=d}sIn=rest;for(let d=sTop;d<total-wb/2;d+=4){sIn=d;if(at(d-wb/2)[0]-carL>W+4)break}
+ // choose the drag so a full run just stays on screen
+ let a=.1,b=6;for(let k=0;k<16;k++){drag=(a+b)/2;let q=sTop,u=0,mn=q;for(let t=0;t<900;t++){[q,u]=step(q,u,1/120);if(q<mn)mn=q}const p=at(mn-wb/2)[0]-carL;p<W*.012?a=drag:b=drag}
+}
+let carL=0;
+function size(){const c=cur,m=W<=640,cw=(m?.54*W:Math.min(.355*W,H*1.02))*LEN[c.id];sc=cw/c.w;wb=(c.wh[1][0]-c.wh[0][0])*sc;carL=c.wh[0][0]*sc;const pad=16;R={w:c.w*sc,h:(c.h+pad)*sc};carEl.style.width=R.w+'px';carEl.style.height=R.h+'px';cv.width=Math.round(R.w*dpr);cv.height=Math.round(R.h*dpr);paint(0)}
+function mid2(d){return(at(d-wb/2)[1]+at(d+wb/2)[1])/2}
+function step(q,u,dt){const f=at(q-wb/2),r=at(q+wb/2),sl=(r[1]-f[1])/wb;let ac=G*sl-u*drag;const c=G*.03;const nu=u+ac*dt;if(Math.abs(nu)<c*dt*2&&Math.abs(sl)<.03)return[q,0];u=nu-Math.sign(nu)*c*dt;return[q+u*dt,u]}
+function paint(dp){if(!img)return;const k=cv.width/cur.w,c=cx;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.setTransform(k,0,0,k,0,0);
+ for(const w of cur.wh){c.save();c.translate(w[0]+4,w[5]-1);c.scale(1,.1);const g=c.createRadialGradient(0,0,0,0,0,105);g.addColorStop(0,'rgba(2,16,26,.85)');g.addColorStop(.5,'rgba(2,16,26,.5)');g.addColorStop(1,'rgba(2,16,26,0)');c.fillStyle=g;c.fillRect(-110,-110,220,220);c.restore()}
+ c.drawImage(img,0,0);
+ const n=Math.abs(dp)>.16?4:1;
+ for(const w of cur.wh){const[x,y,rx,ry,t]=w;for(let i=0;i<n;i++){c.save();c.globalAlpha=1/(i+1);c.translate(x,y);c.rotate(t);c.beginPath();c.ellipse(0,0,rx,ry,0,0,7);c.clip();c.scale(rx,ry);c.rotate(phi-dp*i/n);c.scale(1/rx,1/ry);c.rotate(-t);c.drawImage(img,x-90,y-90,180,180,-90,-90,180,180);c.restore()}}}
+function place(){const f=at(s-wb/2),r=at(s+wb/2),a=cur.wh[0],b=cur.wh[1],mx=(a[0]+b[0])/2*sc,my=(a[5]+b[5])/2*sc,an=Math.atan2(r[1]-f[1],r[0]-f[0])-Math.atan2(b[5]-a[5],b[0]-a[0]),X=(f[0]+r[0])/2,Y=(f[1]+r[1])/2+1,co=Math.cos(an),si=Math.sin(an);
+ carEl.style.transform=`matrix(${co},${si},${-si},${co},${X-(mx*co-my*si)},${Y-(mx*si+my*co)})`;
+ carEl.setAttribute('aria-valuenow',Math.max(0,Math.min(100,Math.round((s-rest)/(sTop-rest)*100))))}
+function move(ns){const w=cur.wh[0],dp=(ns-s)/((w[5]-w[1])*sc);phi+=dp;s=ns;paint(dp);place()}
+let goal=0,after=null;
+function tick(t){const dt=Math.min(.033,(t-last)/1000||.016);last=t;let go=true;
+ if(mode==='roll'){let q=s,u=v;for(let i=0;i<4;i++)[q,u]=step(q,u,dt/4);v=u;move(q);if(!u){mode='idle';go=false}}
+ else if(mode==='hold'){const d=goal-s;move(s+d*Math.min(1,dt*16));go=Math.abs(d)>.3||down}
+ else if(mode==='up'){const d=sTop-s;v=Math.min(H*1.9,v+H*4*dt);const n=Math.min(d,v*dt,d*dt*7+.5);move(s+n);if(d<1){v=0;mode='roll'}}
+ else if(mode==='in'){v=-H*1.5;move(Math.max(sTop,s+v*dt));if(s<=sTop){v=-H*.35;mode='roll'}}
+ else if(mode==='out'){v-=H*5*dt;move(s+v*dt);if(at(s+wb/2)[0]<-R.w*.45||s<=wb/2+1){mode='idle';raf=0;if(after)after();return}}
+ else go=false;
+ raf=go?requestAnimationFrame(tick):0}
+function run(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
+function letgo(){if(RM){v=0;move(rest);mode='idle';return}mode='roll';run()}
+/* pull it */
+let down=false,gx=0;
+const near=x=>{let b=0,d=1e9;for(let q=wb/2;q<total;q+=3){const p=at(q),e=Math.abs(p[0]-x);if(e<d){d=e;b=q}}return b};
+carEl.addEventListener('pointerdown',e=>{if(mode==='out'||mode==='in'||e.button)return;down=true;carEl.setPointerCapture(e.pointerId);gx=e.clientX-at(s)[0];goal=s;v=0;mode='hold';run()});
+carEl.addEventListener('pointermove',e=>{if(!down)return;goal=Math.max(near(W<=640?.22*W:.17*W),Math.min(sTop,near(e.clientX-gx)));mode='hold';run()});
+const up=()=>{if(!down)return;down=false;v=0;letgo()};
+carEl.addEventListener('pointerup',up);carEl.addEventListener('pointercancel',up);
+carEl.addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowRight'||k==='ArrowUp'){e.preventDefault();goal=Math.min(sTop,(mode==='hold'?goal:s)+W*.06);v=0;mode='hold';run()}else if(k==='ArrowLeft'||k==='ArrowDown'){e.preventDefault();goal=Math.max(rest,(mode==='hold'?goal:s)-W*.06);v=0;mode='hold';run()}else if(k==='Enter'||k===' '){e.preventDefault();if(s<rest+W*.05)haul();else letgo()}});
+function haul(){if(mode==='out'||mode==='in')return;if(RM){move(sTop);setTimeout(()=>move(rest),900);return}v=0;mode='up';run()}
+$('pull').addEventListener('click',haul);
+/* pick a car */
+function tagText(c){$('tag').innerHTML=`<b>${usd(c.p)}</b><span>${full(c)} <i>${c.m.toLocaleString('en-US')} miles</i></span>`}
+let req=0;
+async function choose(c,first){const id=++req;document.querySelectorAll('#pick button').forEach(b=>{const on=b.dataset.i===c.id;b.setAttribute('aria-pressed',on);if(on){const u=$('pick');u.scrollTo({left:b.parentNode.offsetLeft-u.offsetLeft-u.clientWidth/2+b.offsetWidth/2,behavior:first||RM?'auto':'smooth'})}});
+ setTurn(c);const im=await load(c);if(id!==req)return;
+ const enter=()=>{if(id!==req)return;cur=c;img=im;build();tagText(c);$('tag').classList.remove('off');s=RM?rest:sIn;v=0;move(s);carEl.style.opacity=1;if(!RM){mode='in';run()}};
+ if(first||RM)return enter();
+ $('tag').classList.add('off');after=enter;down=false;if(mode!=='out'){v=Math.min(v,0);mode='out';run()}}
+$('pick').innerHTML=CARS.map(c=>`<li><button type="button" data-i="${c.id}" aria-pressed="false" aria-label="${full(c)}, ${usd(c.p)}"><img src="assets/thumb/${c.id}.webp" alt="" width="104" height="44"><span>${usd(c.p)}</span></button></li>`).join('');
+$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.i!==picked)choose(CARS.find(c=>c.id===b.dataset.i))});
+
+/* ---------- walk around ---------- */
+const N8=['Front, passenger side','Passenger side','Rear, passenger side','Rear','Rear, driver side','Driver side','Front, driver side','Front'],N7=[N8[0],N8[2],N8[3],N8[4],N8[5],N8[6],N8[7]];
+let picked='',ti=0,tn=8,seen=false,tc=CARS[0];const turn=$('turn');
+function frames(){if(!seen)return;$('frames').innerHTML=Array.from({length:tn},(_,i)=>`<img src="assets/spin/${tc.id}-${i}.webp" alt="" width="880" height="520">`).join('');show()}
+function show(){const n=tn===7?N7:N8;$('frames').querySelectorAll('img').forEach((m,i)=>m.classList.toggle('on',i===ti));$('dots').querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i===ti));$('where').textContent=n[ti];turn.setAttribute('aria-valuenow',ti+1);turn.setAttribute('aria-valuetext',n[ti])}
+function setTurn(c){picked=c.id;tc=c;tn=c.id==='1364'?7:8;ti=0;turn.setAttribute('aria-valuemax',tn);
+ $('dots').innerHTML='<i></i>'.repeat(tn);
+ $('who').innerHTML=`<b>${full(c)}</b>${c.t}`;
+ $('spec').innerHTML=[['Price',usd(c.p)],['Mileage',c.m.toLocaleString('en-US')],['Engine',c.e],['Transmission',c.g],['Drive',c.d],['Listed MPG',c.mpg],['Color',c.x+', '+c.i.toLowerCase()+' inside']].concat(c.own?[['Carfax','One owner']]:[]).map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
+ $('msg').placeholder='I would like to see the '+full(c)+'.';frames();show()}
+const spin=d=>{ti=(ti+d+tn)%tn;show()};
+let tx=null,tb=0;
+turn.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;tx=e.clientX;tb=ti;turn.setPointerCapture(e.pointerId)});
+turn.addEventListener('pointermove',e=>{if(tx===null)return;const st=Math.max(34,turn.clientWidth/13),n=((tb+Math.round((e.clientX-tx)/st))%tn+tn)%tn;if(n!==ti){ti=n;show()}});
+['pointerup','pointercancel'].forEach(k=>turn.addEventListener(k,()=>tx=null));
+turn.addEventListener('keydown',e=>{if(e.target!==turn)return;if(e.key==='ArrowRight'){e.preventDefault();spin(1)}if(e.key==='ArrowLeft'){e.preventDefault();spin(-1)}});
+$('tr').onclick=()=>spin(1);$('tl').onclick=()=>spin(-1);
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();seen=true;frames()}},{rootMargin:'300px'}).observe(turn);
+
+/* ---------- budget ---------- */
+const sorted=[...CARS].sort((a,b)=>a.p-b.p);
+$('cars').innerHTML=sorted.map(c=>`<li><button type="button" data-i="${c.id}"><span class="r"><img src="assets/thumb/${c.id}.webp" alt="" width="300" height="128" loading="lazy"></span><b>${usd(c.p)}</b><span class="n">${full(c)}</span></button></li>`).join('');
+$('cars').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=CARS.find(c=>c.id===b.dataset.i);if(c.id!==picked)choose(c);$('walk').scrollIntoView({behavior:RM?'auto':'smooth'})});
+function bud(){const b=$('bud'),x=+b.value;b.style.setProperty('--f',(x-14000)/170+'%');$('amt').textContent=usd(x);let n=0;[...$('cars').children].forEach((l,i)=>{const ok=sorted[i].p<=x;n+=ok;l.classList.toggle('no',!ok)});$('cnt').textContent=n?`${n} of ${CARS.length} cars at or under`:'Nothing listed at or under'}
+$('bud').addEventListener('input',bud);bud();
+$('f').addEventListener('submit',e=>{e.preventDefault();$('st').textContent='This is a design preview. Please contact Coast Motors at (910) 899-4020.'});
+
+/* ---------- start ---------- */
+const topset=()=>document.documentElement.style.setProperty('--top',document.querySelector('.bar').offsetHeight+document.querySelector('header').offsetHeight+'px');
+topset();carEl.style.opacity=0;let ow=innerWidth,oh=innerHeight;
+addEventListener('resize',()=>{if(innerWidth===ow&&(ow<=640||innerHeight===oh))return;ow=innerWidth;oh=innerHeight;topset();mode='idle';v=0;build();s=rest;place();paint(0)});
+document.fonts.ready.then(()=>{topset();choose(CARS[0],true)});
+</script>
+</body>
+</html>
