@@ -6,136 +6,198 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Attention to Detailing | Detailing, ceramic coatings, tint and PPF in Leland, NC</title>
 <meta name="description" content="Detailing, ceramic coatings, window tint and paint protection film in Leland, NC. By appointment, drop-off service. Call or text 910-200-2385.">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="assets/logo.webp">
 <style>
 @font-face{font-family:Archivo;font-style:normal;font-weight:400 800;font-stretch:62% 125%;font-display:swap;src:url(assets/archivo.woff2) format("woff2")}
 @font-face{font-family:Archivo;font-style:italic;font-weight:400 800;font-stretch:62% 125%;font-display:swap;src:url(assets/archivo-i.woff2) format("woff2")}
-:root{--ink:#04252c;--aqua:#62d2d8;--sun:#ffda4f;--mist:#e9eff1;--white:#fff;--soft:#3d5b62;--pad:clamp(1.25rem,5vw,5rem)}
+:root{--ink:#04252c;--aqua:#62d2d8;--sun:#ffda4f;--mist:#eef3f4;--soft:#46626a;
+ --edge:clamp(1.25rem,5vw,5rem);--gap:clamp(4rem,6.6vw,6rem);--in:4rem;--out:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1)}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:1rem}
-body{font:400 1.0625rem/1.6 Archivo,Arial,sans-serif;color:var(--ink);background:var(--mist)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.0625rem/1.5 Archivo,"Segoe UI",sans-serif;color:var(--ink);background:#000;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-underline-offset:.3em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--sun);outline-offset:4px}
+.big{font-style:italic;font-weight:800;font-stretch:125%;line-height:.98;letter-spacing:-.025em;text-wrap:balance}
+.concept{background:#fff;font-size:.8125rem;line-height:1.35;padding:.6rem var(--edge);text-align:center;text-wrap:balance}
+.concept a{white-space:nowrap}
+
+/* the one action shape: the logo's slant */
+.go{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:0 1.75rem;color:var(--ink);font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .16s var(--out)}
+.go::before{content:"";position:absolute;inset:0;background:var(--sun);transform:skewX(-12deg);transition:background-color .2s}
+.go>span{position:relative}
+.go:active{transform:scale(.97)}
+
+/* first screen */
+.hero{position:relative;height:calc(100svh - 2.3rem);min-height:40rem;max-height:62rem;background:#000;color:#fff;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+.stage{position:absolute;inset:0 0 5.25rem;overflow:hidden;cursor:crosshair}
+.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.stage img{object-fit:cover;object-position:50% 62%}
+.stage canvas{opacity:0;transition:opacity .5s;touch-action:pan-y}
+.stage canvas.on{opacity:1}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.82) 0,transparent 20%),linear-gradient(0deg,#000 0,rgba(0,0,0,.62) 22%,transparent 50%)}
+.tag{position:absolute;z-index:3;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .18s;font-weight:600;font-size:.9375rem;white-space:nowrap;text-shadow:0 1px 10px #000,0 0 2px #000}
+.tag.on{opacity:1}
+.cue{position:absolute;z-index:3;right:var(--edge);bottom:3.4rem;pointer-events:none;font-weight:600;white-space:nowrap;transition:opacity .4s;text-shadow:0 1px 12px #000,0 0 3px #000}
+.used .cue{opacity:0}
+.cue .t{display:none}
+.top{position:absolute;z-index:4;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:1.25rem var(--edge);pointer-events:none}
+.top>*{pointer-events:auto}
+.top .logo{width:9.5rem}
+.top nav{display:flex;align-items:center;gap:2.25rem;font-weight:600}
+.top nav a:not(.go){text-decoration:none;padding:.5rem 0;background:linear-gradient(var(--sun),var(--sun)) 0 100%/0 2px no-repeat;transition:background-size .3s var(--out)}
+.top .go{min-height:2.75rem;padding:0 1.35rem}
+
+.say{position:relative;z-index:2;align-self:end;display:grid;padding:0 var(--edge) 2.5rem;pointer-events:none}
+.say>div{grid-area:1/1;align-self:end;max-width:56rem;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .18s,transform .18s,visibility 0s .18s}
+.say>.on{opacity:1;visibility:visible;transform:none;transition:opacity .38s .12s,transform .5s .12s var(--out)}
+.say .on a{pointer-events:auto}
+.say .big{font-size:clamp(2.2rem,4.1vw,4.25rem);margin-bottom:1rem}
+.say p{font-size:1.125rem;max-width:31rem;text-wrap:pretty}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem;margin-top:1.5rem}
+.row .go{margin-left:.35rem}
+.row b{font-size:1.125rem;font-weight:700}
+
+.pick{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);height:5.25rem;padding:0 var(--edge);background:#000}
+.pick button{position:relative;text-align:left;font-weight:600;font-size:1.0625rem;color:#c3d0d3;transition:color .2s,transform .16s var(--out)}
+.pick button::before,.pick button::after{content:"";position:absolute;left:0;right:1.5rem;top:0;height:2px;background:#37474b}
+.pick button:last-child::before,.pick button:last-child::after{right:0}
+.pick button::after{background:var(--sun);transform:scaleX(0);transform-origin:0 0;transition:transform .5s var(--out)}
+.pick button.near::after{transform:scaleX(.18)}
+.pick button[aria-pressed=true]::after{transform:scaleX(1)}
+.pick button[aria-pressed=true],.pick button.near{color:#fff}
+.pick button:active{transform:scale(.98)}
+.pick .s{display:none}
+.pick :focus-visible{outline-offset:-4px}
+
+/* prices: controls on the left, one big number on the right */
+.price,.shop header,.book{display:grid;grid-template-columns:58.333% minmax(0,1fr)}
+.price{;background:var(--mist)}
+.ask{padding:var(--gap) clamp(2rem,6vw,6rem) var(--gap) var(--edge)}
+h2.big{font-size:clamp(2.1rem,4.1vw,4.25rem)}
+fieldset{border:0;padding:0;margin-top:2.5rem;min-width:0}
+legend{padding:0;margin-bottom:.875rem;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:.625rem}
+.opts label{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.opts input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.opts span{display:flex;align-items:center;min-height:3rem;padding:.4rem 1.15rem;background:#fff;font-weight:600;transition:background-color .2s,color .2s,transform .16s var(--out)}
+.opts input:checked+span{background:var(--ink);color:#fff}
+.opts label:active span{transform:scale(.97)}
+.opts input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+.lvl{min-height:6.1rem}
+.sum{background:var(--aqua);padding:var(--gap) var(--edge) var(--gap) var(--in);display:flex;flex-direction:column;align-items:flex-start}
+.sum .what{font-weight:700;font-size:1.125rem}
+.num{display:flex;font-size:clamp(3.5rem,7.4vw,7.75rem);line-height:1;margin:.5rem 0 .75rem -.04em;font-variant-numeric:tabular-nums}
+.num i{display:block;font-style:inherit;height:1em;overflow:hidden}
+.num i u{display:block;text-decoration:none;transition:transform .5s var(--out)}
+.num i u em{display:block;height:1em;font-style:inherit}
+.sum ul{list-style:none;padding:0;margin:1.75rem 0 0;font-size:1.0625rem}
+.sum li{padding:.5rem 0}
+.sum li+li{border-top:1px solid rgba(4,37,44,.22)}
+.inc{min-height:13.4rem;width:100%}
+.swap{transition:opacity .16s}.swap.out{opacity:0}
+.sum .go{color:#fff;margin:1.5rem 0 1.25rem .35rem}.sum .go::before{background:var(--ink)}
+.fine{font-size:.9375rem;max-width:27rem}
+.sum .go{margin-bottom:1rem}
 .light :focus-visible{outline-color:var(--ink)}
-.concept{background:var(--white);color:var(--ink);font-size:.8125rem;line-height:1.4;padding:.55rem var(--pad);text-align:center}
-.concept a{text-underline-offset:2px;white-space:nowrap}
-h1,h2{font-style:italic;font-weight:800;font-stretch:125%;line-height:1;letter-spacing:-.02em;text-wrap:balance}
-h2{font-size:clamp(1.8rem,4.4vw,3.5rem)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.75rem 1.5rem;background:var(--sun);color:var(--ink);font-weight:700;text-decoration:none;border:0;font-family:inherit;font-size:1.0625rem;cursor:pointer;transform:skewX(-12deg)}
-.btn>span{transform:skewX(12deg)}
-.btn:hover{background:#ffe88d}
 
-/* hero */
-.hero{position:relative;background:#000;color:var(--white);display:grid;min-height:min(54rem,calc(100svh - 2.4rem));grid-template-rows:auto 1fr;overflow:hidden}
-.top{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:1rem var(--pad)}
-.top .logo{width:11rem}
-.top nav{display:flex;gap:2rem;align-items:center}
-.top nav a{text-decoration:none;font-weight:600}
-.top nav a:hover{text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:3px;text-underline-offset:6px}
-.bay{position:absolute;inset:0;--x:66%;--y:52%;--r:34rem}
-.bay img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-.bay .dim{filter:brightness(.3) saturate(.75)}
-.bay .lit{filter:brightness(1.4) contrast(1.04);-webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 0,#000 45%,transparent 100%);mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 0,#000 45%,transparent 100%)}
-.bay::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,10,13,.9) 0,rgba(0,10,13,.66) 32%,transparent 54%),linear-gradient(180deg,rgba(0,0,0,.85) 0,transparent 24%)}
-.say{position:relative;z-index:2;align-self:end;padding:0 var(--pad) clamp(2rem,6vh,4.5rem);max-width:54rem;pointer-events:none}
-.say>*{pointer-events:auto}
-h1{font-size:clamp(2.35rem,6.1vw,5.4rem);margin-bottom:1.25rem}
-.say p{max-width:33rem;font-size:1.1875rem;margin-bottom:1.75rem}
-.acts{display:flex;flex-wrap:wrap;gap:1rem 1.75rem;align-items:center}
-.acts .txt{font-weight:600;text-underline-offset:5px}
+/* the shop */
+.shop{background:#fff;padding:var(--gap) 0}
+.shop header{align-items:end;gap:1.5rem 0;margin-bottom:3rem}
+.shop header h2{padding-left:var(--edge)}
+.shop header p{padding:0 var(--edge) 0 var(--in);text-wrap:pretty}
+.strip{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--edge);padding:0 var(--edge);scrollbar-width:none;cursor:grab}
+.strip::-webkit-scrollbar{display:none}
+.strip.drag{cursor:grabbing;scroll-snap-type:none}.strip.drag button{pointer-events:none}
+.strip button{flex:none;height:clamp(19rem,34vw,32rem);aspect-ratio:var(--r);scroll-snap-align:start;overflow:hidden;background:#dfe7e9;cursor:zoom-in}
+.strip img{width:100%;height:100%;object-fit:cover;object-position:var(--p,50% 50%);transition:transform .7s var(--out);-webkit-user-drag:none;user-select:none}
+.strip button:focus-visible{outline-offset:-6px;outline:3px solid var(--sun)}
+.strip button:active img{transform:scale(.985)}
 
-/* services */
-.svc{padding:clamp(4rem,9vw,8rem) 0 0}
-.svc header{padding:0 var(--pad);display:grid;grid-template-columns:1.3fr 1fr;gap:1.5rem 4rem;align-items:end;margin-bottom:2.5rem}
-.svc header p{max-width:36rem;color:var(--soft)}
-.panels{display:flex;height:36rem;gap:6px;background:var(--mist)}
-.panel{position:relative;flex:0 0 15%;min-width:0;border:0;padding:0;overflow:hidden;color:var(--white);background:#000;text-align:left;font:inherit;cursor:pointer;transition:flex-basis .55s cubic-bezier(.2,.8,.2,1)}
-.panel[aria-expanded=true]{flex-basis:calc(55% - 18px);cursor:default}
-.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,14,18,.94) 0,rgba(0,14,18,.68) 34%,transparent 66%)}
-.panel .in{position:absolute;z-index:1;left:1.4rem;right:1rem;bottom:1.6rem}
-.panel b{display:block;font-size:clamp(1.15rem,1.65vw,1.6rem);font-style:italic;font-weight:800;font-stretch:110%;line-height:1.1}
-.panel .more{display:block;width:min(33rem,48vw);max-height:0;opacity:0;overflow:hidden;transition:opacity .3s,max-height .4s}
-.panel[aria-expanded=true] .more{max-height:14rem;opacity:1;padding-top:.75rem;transition:opacity .4s .25s,max-height .4s}
-.panel:focus-visible{outline-offset:-6px}
-
-/* prices */
-.price{background:var(--aqua);padding:clamp(4rem,8vw,7rem) var(--pad)}
-.price .lead{max-width:40rem;margin:1rem 0 2rem;font-size:1.125rem}
-fieldset{border:0;padding:0}
-legend{font-weight:700;margin-bottom:.75rem;padding:0}
-.sizes{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:2.5rem}
-.sizes label{position:relative;cursor:pointer}
-.sizes input{position:absolute;opacity:0;inset:0}
-.sizes span{display:block;padding:.8rem 1.4rem;border:2px solid var(--ink);font-weight:700;transform:skewX(-12deg)}
-.sizes input:checked+span{background:var(--ink);color:var(--white)}
-.sizes input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:1.1rem 1rem 1.1rem 0;vertical-align:top;border-top:2px solid var(--ink)}
-thead th{border:0;padding-top:0;font-size:1rem;font-weight:700}
-tbody th{width:46%;font-weight:700;font-size:1.25rem}
-tbody th small{display:block;font-size:1rem;font-weight:400;line-height:1.45;margin-top:.25rem;max-width:32rem}
-td{font-weight:800;font-style:italic;font-stretch:118%;font-size:clamp(1.25rem,2.5vw,2.1rem);line-height:1.2;font-variant-numeric:tabular-nums}
-.fine{margin-top:1.5rem;max-width:46rem}
-.price .btn{background:var(--ink);color:var(--white);margin-top:1.75rem}
-.price .btn:hover{background:#0b3c46}
-
-/* shop */
-.shop{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:var(--mist)}
-.shop .pic{min-height:44rem;background:url(assets/detailer.webp) 82% 50%/cover}
-.shop .tx{padding:clamp(3.5rem,8vw,7.5rem) var(--pad);align-self:center}
-.shop p{max-width:36rem;margin-top:1.25rem}
-.jobs{display:grid;grid-template-columns:9.5rem 1fr;gap:1.5rem;align-items:end;margin-top:3rem}
-.jobs img{height:15rem;width:100%;object-fit:cover}
-.jobs ul{list-style:none;padding:0}
-.jobs li+li{margin-top:1rem}
-.jobs strong{display:block;font-size:1.2rem;line-height:1.3}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#000;color:#fff;overflow:hidden}
+dialog::backdrop{background:#000}
+dialog[open]{animation:in .28s var(--out)}@keyframes in{from{opacity:0;transform:scale(.985)}}
+.reel{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.reel::-webkit-scrollbar{display:none}
+.reel figure{flex:none;width:100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;padding:4.5rem var(--edge) 6rem;display:grid;place-items:center}
+.reel img{max-width:100%;max-height:calc(100dvh - 10.5rem);width:auto;height:auto;object-fit:contain}
+.bar{position:absolute;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:1rem;height:6rem;padding:0 var(--edge);pointer-events:none}
+.bar p{font-weight:600}
+.ctl{display:flex;gap:.5rem;pointer-events:auto}
+.ib{width:3rem;height:3rem;display:grid;place-items:center;background:#1c2b2f;transition:background-color .2s,transform .16s var(--out),opacity .2s}
+.ib:active{transform:scale(.94)}.ib:disabled{opacity:.35;cursor:default}
+.ib svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.5}
+.x{position:absolute;top:1rem;right:var(--edge)}
 
 /* contact */
-.book{background:#000;color:var(--white);padding:clamp(4rem,8vw,7rem) var(--pad);display:grid;grid-template-columns:1fr 1.1fr;gap:3.5rem clamp(2rem,7vw,7rem)}
-.tel{display:inline-block;margin:1.5rem 0 2rem;font-size:clamp(1.9rem,4vw,3rem);font-weight:800;font-style:italic;font-stretch:118%;color:var(--sun);text-decoration:none;line-height:1}
-.tel:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
-dl{display:grid;grid-template-columns:6.5rem 1fr;gap:.6rem 1rem}
-dt{color:var(--aqua);font-weight:600}dd{margin:0}
-form{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;align-content:start}
-form label{font-weight:600;display:grid;gap:.4rem}
-form .w{grid-column:1/-1}
-input[type=text],input[type=email],textarea{width:100%;font:inherit;color:var(--ink);background:var(--white);border:0;padding:.85rem 1rem;border-radius:0}
-form .btn{justify-self:start;margin-left:.4rem}
-.note{grid-column:1/-1;background:var(--aqua);color:var(--ink);padding:1rem;font-weight:600}
-footer{background:#000;color:#b9cacd;padding:1.5rem var(--pad) 2rem;font-size:.9375rem;display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
+.book{background:#000;color:#fff;padding:var(--gap) 0 2rem;gap:3rem 0}
+.book>div{padding:0 2rem 0 var(--edge)}
+.book>form{padding:0 var(--edge) 0 var(--in)}
+.tel{display:inline-block;margin:1.75rem 0 2.5rem;font-size:clamp(1.9rem,3.3vw,3.25rem);color:var(--sun);text-decoration:none;font-variant-numeric:tabular-nums}
+dl{display:grid;grid-template-columns:5rem 1fr;gap:.875rem 1rem}
+dt{font-weight:700}dd{margin:0;color:#c9d5d8}
+form{display:grid;gap:1.25rem;align-content:start}
+form label{display:grid;gap:.4rem;font-weight:600}
+form input,form textarea{width:100%;color:#fff;background:#142226;border:0;border-bottom:2px solid #5f767c;border-radius:0;padding:.8rem 1rem;transition:border-color .2s,background-color .2s;resize:vertical}
+form input:focus,form textarea:focus{outline:0;border-color:var(--sun);background:#1a2c31}
+form .go{justify-self:start;margin-left:.35rem}
+.note{background:var(--aqua);color:var(--ink);padding:1rem 1.15rem;font-weight:600}
+footer{grid-column:1/-1;margin:1rem var(--edge) 0;padding-top:1.5rem;border-top:1px solid #2b3a3e;color:#a9babe;font-size:.9375rem;display:flex;flex-wrap:wrap;gap:.35rem 2rem;justify-content:space-between}
 
+@media(hover:hover) and (pointer:fine){
+ .go:hover::before{background:#ffe88d}
+ .top nav a:not(.go):hover{background-size:100% 2px}
+ .pick button:hover{color:#fff}
+ .opts label:hover input:not(:checked)+span{background:#d5e1e4}
+ .sum .go:hover::before{background:#0c414c}
+ .strip button:hover img{transform:scale(1.025)}
+ .ib:not(:disabled):hover{background:#33474d}
+ .tel:hover{text-decoration:underline;text-decoration-thickness:2px}
+}
 @media(max-width:860px){
- .top nav a:not(.btn){display:none}
- .top{padding-block:.6rem}.top .logo{width:7.4rem}
- .top .btn{min-height:2.75rem;padding:.4rem 1rem}
- .hero{min-height:0;grid-template-rows:auto auto auto}
- .bay{position:relative;grid-row:2;height:40svh;min-height:16rem;--r:17rem;--x:50%;--y:55%}
- .bay::after{background:linear-gradient(0deg,#000 0,transparent 22%)}
- .say{grid-row:3;padding-top:.5rem;padding-bottom:2.25rem}
- .say p{font-size:1.0625rem;margin-bottom:1.35rem}h1{margin-bottom:.9rem}
- .svc header,.shop,.book{grid-template-columns:minmax(0,1fr)}
- .panels{flex-direction:column;height:auto}
- .panel{flex:none;height:5.6rem;transition:height .45s cubic-bezier(.2,.8,.2,1)}
- .panel[aria-expanded=true]{height:24rem;flex-basis:auto}
- .panel b{font-size:1.5rem}.panel .in{left:var(--pad);right:var(--pad)}.panel .more{width:auto}
- .panel:not([aria-expanded=true])::after{background:rgba(0,14,18,.62)}
- .shop .pic{min-height:30rem}
+ .top nav a:not(.go){display:none}
+ .top{padding-block:.75rem}.top .logo{width:7.25rem}
+ .hero{height:auto;min-height:0;max-height:none;display:flex;flex-direction:column}
+ .stage{position:relative;inset:auto;height:clamp(17rem,49svh,27rem)}
+ .stage::after{background:linear-gradient(180deg,rgba(0,0,0,.75) 0,transparent 26%),linear-gradient(0deg,#000 0,transparent 22%)}
+ .cue{right:0;left:0;text-align:center;bottom:1rem;font-size:.9375rem}.cue .m{display:none}.cue .t{display:inline}
+ .tag{display:none}
+ .pick{order:1;height:3.25rem}
+ .say{order:2}
+ .pick button{font-size:1rem;text-align:center}
+ .pick button::before,.pick button::after{right:0;left:0}
+ .pick .l{display:none}.pick .s{display:inline}
+ .say{align-self:stretch;padding:1.75rem var(--edge) 3rem}
+ .say>div{align-self:start}
+ .say .big{font-size:clamp(1.5rem,7.35vw,3.2rem)}
+ .say p{font-size:1.0625rem}
 }
-@media(max-width:560px){
- .sizes{flex-direction:column}
- .sizes span{transform:none}
- thead{display:none}
- tbody tr{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink);padding:1rem 0}
- tbody th{grid-column:1/-1;width:auto;border:0;padding:0 0 .6rem}
- td{border:0;padding:0;font-size:1.5rem}
- td::before{content:attr(data-l);display:block;font:600 1rem/1.4 Archivo,Arial,sans-serif;font-stretch:100%}
- form{grid-template-columns:1fr}
- .jobs{grid-template-columns:7.5rem 1fr}
- dl{grid-template-columns:5rem 1fr}
+@media(max-width:860px){
+ .price,.shop header,.book{grid-template-columns:minmax(0,1fr)}
+ :root{--in:var(--edge)}
+ .price{display:flex;flex-direction:column}
+ .ask,.sum{display:contents}
+ .ask>*{margin-left:var(--edge);margin-right:var(--edge)}
+ .ask h2{padding-top:4.5rem;margin-bottom:1.75rem}
+ .sum>*{order:3}
+ .read{order:0;position:sticky;top:0;z-index:5;background:var(--aqua);padding:.9rem var(--edge) 1rem;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 1rem}
+ .read .num{font-size:2.75rem;margin:0;grid-area:1/2/3/3}.read .time{font-size:.9375rem;line-height:1.35;min-height:2.7em;margin-top:.15rem}
+ .sum .what{font-size:1.0625rem;line-height:1.25}
+ fieldset{order:1;margin-top:1.75rem}.opts{gap:.5rem}.opts span{padding-inline:1rem}
+ .lvl{min-height:0}
+ .inc{min-height:0;width:auto;margin:1.75rem var(--edge) 0}.sum ul{margin:0}.sum li{max-width:none}
+ .sum .go{align-self:flex-start;margin:1.5rem calc(var(--edge) + .35rem) 1.25rem}.fine{margin:0 var(--edge) 4.5rem}
+ .shop header h2{padding-right:var(--edge)}.shop header{margin-bottom:2rem}
+ .strip{gap:.625rem}.strip button{height:21rem;max-width:84vw}
+ .reel figure{padding-inline:0}
+ .book>div{padding-right:var(--edge)}
+ dl{grid-template-columns:4rem 1fr;gap:.875rem .75rem}
+ .book dd a{font-size:clamp(.875rem,4.1vw,1.0625rem)}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -144,110 +206,119 @@ footer{background:#000;color:#b9cacd;padding:1.5rem var(--pad) 2rem;font-size:.9
 <section class="hero" id="top">
   <header class="top">
     <a href="#top"><img class="logo" src="assets/logo.webp" width="366" height="170" alt="Attention to Detailing"></a>
-    <nav aria-label="Main">
-      <a href="#services">Services</a><a href="#prices">Prices</a><a href="#shop">Our shop</a><a href="#contact">Contact</a>
-      <a class="btn" href="tel:+19102002385"><span>910-200-2385</span></a>
-    </nav>
+    <nav aria-label="Main"><a href="#prices">Prices</a><a href="#shop">The shop</a><a href="#contact">Contact</a><a class="go" href="tel:+19102002385"><span>910-200-2385</span></a></nav>
   </header>
-  <div class="bay" id="bay">
-    <img class="dim" src="assets/bay.webp" srcset="assets/bay-m.webp 900w, assets/bay.webp 1900w" sizes="100vw" alt="Deep blue wagon with a mirror finish parked in the Attention to Detailing garage">
-    <img class="lit" src="assets/bay.webp" srcset="assets/bay-m.webp 900w, assets/bay.webp 1900w" sizes="100vw" alt="">
+  <div class="stage" id="stage">
+    <img src="assets/poster.webp" width="1400" height="825" alt="Deep blue wagon with a mirror finish parked in the Attention to Detailing garage" fetchpriority="high">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <span class="cue" aria-hidden="true"><span class="m">Move the light. Click any part of the car.</span><span class="t">Drag to walk along the car</span></span>
+    <span class="tag" id="tag" aria-hidden="true"></span>
   </div>
-  <div class="say">
-    <h1>Exceptional detail. Lasting protection.</h1>
-    <p>Detailing, ceramic coatings, window tint and paint protection film at our Leland shop, serving the Wilmington area.</p>
-    <div class="acts"><a class="btn" href="tel:+19102002385"><span>Call or text 910-200-2385</span></a><a class="txt" href="#prices">See prices for your vehicle</a></div>
+  <div class="say" id="say" aria-live="polite">
+    <div class="on" data-k="">
+      <h1 class="big">Exceptional detail.<br>Lasting protection.</h1>
+      <p>Detailing, ceramic coating, tint and paint protection film in Leland. By appointment.</p>
+      <div class="row"><a class="go" href="tel:+19102002385"><span>Call or text</span></a><a href="#prices">See starting prices</a></div>
+    </div>
+    <div data-k="film">
+      <h2 class="big">Paint protection film</h2>
+      <p>SunTek Ultra film helps guard against rock chips and road debris, from partial front to full vehicle. Backed by a 10 year manufacturer warranty.</p>
+      <div class="row"><a class="go" href="tel:+19102002385"><span>Call for a price</span></a></div>
+    </div>
+    <div data-k="coating">
+      <h2 class="big">Ceramic coating</h2>
+      <p>Paint correction reduces swirls first. Then Armour PRO Quartz protects the finish for up to 5 years with proper maintenance.</p>
+      <div class="row"><a class="go" href="#prices" data-svc="coating"><span>Price my vehicle</span></a><b>From $1,700</b></div>
+    </div>
+    <div data-k="tint">
+      <h2 class="big">Window tint</h2>
+      <p>Kepler ceramic films. The IR Plus line rejects up to 98% of infrared heat, in five shades from 5% to 70%.</p>
+      <div class="row"><a class="go" href="#prices" data-svc="tint"><span>Price my vehicle</span></a><b>From $360</b></div>
+    </div>
+    <div data-k="detail">
+      <h2 class="big">Full detail</h2>
+      <p>Washed by hand outside, cleaned through inside. Choose Beginner, Intermediate or PRO.</p>
+      <div class="row"><a class="go" href="#prices" data-svc="full"><span>Price my vehicle</span></a><b>From $250</b></div>
+    </div>
+  </div>
+  <div class="pick" id="pick" role="group" aria-label="Light up a service on the car">
+    <button aria-pressed="false" data-k="film"><span class="l">Paint protection film</span><span class="s">Film</span></button>
+    <button aria-pressed="false" data-k="coating"><span class="l">Ceramic coating</span><span class="s">Coating</span></button>
+    <button aria-pressed="false" data-k="tint"><span class="l">Window tint</span><span class="s">Tint</span></button>
+    <button aria-pressed="false" data-k="detail"><span class="l">Full detail</span><span class="s">Detail</span></button>
   </div>
 </section>
 
 <main class="light">
-<section class="svc" id="services">
-  <header>
-    <h2>Thorough, careful attention for your vehicle</h2>
-    <p>Our equipped workspace lets us work in a controlled environment. Every service is by appointment and drop-off only. We also take care of motorcycles, bicycles and golf carts.</p>
-  </header>
-  <div class="panels">
-    <button class="panel" aria-expanded="true"><img src="assets/wash.webp" alt="Detailer scrubbing a foamy wheel by hand"><span class="in"><b>Detailing</b><span class="more">Safe hand washing, clay bar, wax and sealant outside. Vacuuming, steam cleaning and conditioned leather inside. Choose one or book both together.</span></span></button>
-    <button class="panel" aria-expanded="false"><img src="assets/polish.webp" alt="Detailer machine polishing the front of a car"><span class="in"><b>Ceramic coatings</b><span class="more">Multi-stage paint correction reduces swirls and restores gloss, then Armour PRO Quartz coating protects it for up to 5 years with proper maintenance.</span></span></button>
-    <button class="panel" aria-expanded="false"><img src="assets/ppf.webp" alt="Installer trimming protection film along a body panel"><span class="in"><b>Paint protection film</b><span class="more">SunTek Ultra film helps protect against rock chips, road debris and light scratches. Partial front to full vehicle, backed by a 10 year manufacturer warranty.</span></span></button>
-    <button class="panel" aria-expanded="false"><img src="assets/film.webp" alt="Roll of film on the cutting machine in the shop"><span class="in"><b>Window tint</b><span class="more">Kepler Carbon Ceramic and Ceramic IR Plus films for cars, trucks, SUVs and vans.</span></span></button>
-  </div>
-</section>
-
 <section class="price" id="prices">
-  <h2>What will it cost for yours?</h2>
-  <p class="lead">Pick your vehicle and the starting prices update.</p>
-  <fieldset><legend>Vehicle size</legend>
-    <div class="sizes">
-      <label><input type="radio" name="size" value="0" checked><span>Sedan or hatch</span></label>
-      <label><input type="radio" name="size" value="1"><span>Small SUV, crossover or wagon</span></label>
-      <label><input type="radio" name="size" value="2"><span>Large SUV, truck or van</span></label>
+  <div class="ask">
+    <h2 class="big">Price it for your vehicle</h2>
+    <fieldset><legend>Vehicle</legend><div class="opts">
+      <label><input type="radio" name="car" value="0" checked><span>Sedan or hatch</span></label>
+      <label><input type="radio" name="car" value="1"><span>Small SUV, crossover or wagon</span></label>
+      <label><input type="radio" name="car" value="2"><span>Large SUV, truck or van</span></label>
+    </div></fieldset>
+    <fieldset><legend>Service</legend><div class="opts">
+      <label><input type="radio" name="svc" value="full" checked><span>Inside and out</span></label>
+      <label><input type="radio" name="svc" value="ext"><span>Exterior</span></label>
+      <label><input type="radio" name="svc" value="int"><span>Interior</span></label>
+      <label><input type="radio" name="svc" value="coating"><span>Ceramic coating</span></label>
+      <label><input type="radio" name="svc" value="tint"><span>Window tint</span></label>
+    </div></fieldset>
+    <fieldset class="lvl" id="lvl"><legend>Level</legend><div class="opts" id="lvls"></div></fieldset>
+  </div>
+  <div class="sum">
+    <div class="read">
+      <p class="what" id="what"></p>
+      <div class="num big" id="num" aria-hidden="true"></div>
+      <p class="time" id="time"></p>
     </div>
-  </fieldset>
-  <table aria-live="polite">
-    <thead><tr><th scope="col">Service</th><th scope="col">Beginner</th><th scope="col">Intermediate</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Exterior wash<small>Hand wash, paint protection, wheels and tires. Intermediate adds clay bar decontamination and a longer lasting sealant.</small></th><td data-l="Beginner" data-p="125,140,200">$125</td><td data-l="Intermediate" data-p="290,350,425">$290</td></tr>
-      <tr><th scope="row">Interior detail<small>Vacuum, windows and wipe-down. Intermediate adds steam cleaning, deep cleaned seats and leather conditioning.</small></th><td data-l="Beginner" data-p="125,140,200">$125</td><td data-l="Intermediate" data-p="290,350,425">$290</td></tr>
-      <tr><th scope="row">Full detail package<small>Exterior and interior together.</small></th><td data-l="Beginner" data-p="250,280,400">$250</td><td data-l="Intermediate" data-p="580,850,1200">$580</td></tr>
-    </tbody>
-  </table>
-  <p class="fine">Multi-stage paint correction with ceramic coating is priced at <strong data-p="1700,2000,2400">$1,700</strong> for this size. Pricing may vary depending on your vehicle's condition. Call for paint protection film pricing.</p>
-  <a class="btn" href="#contact"><span>Ask about your vehicle</span></a>
+    <p id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+    <div class="inc swap" id="inc"><ul id="list"></ul></div>
+    <a class="go" href="#contact" id="use"><span>Ask about this service</span></a>
+    <p class="fine">Starting prices. Yours may vary with the condition of your vehicle.</p>
+  </div>
 </section>
 
 <section class="shop" id="shop">
-  <div class="pic" role="img" aria-label="Detailer in an Attention to Detailing shirt brushing clean the fuel door of a grey car"></div>
-  <div class="tx">
-    <h2>Over 20 years of detailing, now in Leland</h2>
-    <p>We're certified and insured, and we recently moved to North Carolina. Since the move we've upgraded the garage and enjoyed meeting our local community and servicing their cars.</p>
-    <div class="jobs">
-      <img src="assets/integra.webp" alt="Orange Acura Integra being finished in the shop" loading="lazy">
-      <ul>
-        <li><strong>2024 Acura Integra Type S</strong>In for paint protection film and paint correction</li>
-        <li><strong>2023 Mercedes-Benz E-Class 450</strong>In for paint protection film</li>
-      </ul>
-    </div>
-  </div>
+  <header>
+    <h2 class="big">Over 20 years of detailing. Now in Leland.</h2>
+    <p>Certified and insured. Drop your vehicle off by appointment at our own equipped shop, built for working in a controlled environment.</p>
+  </header>
+  <div class="strip" id="strip" role="group" aria-label="Photos from the shop"></div>
 </section>
 </main>
 
+<dialog id="dlg" aria-label="Shop photos">
+  <div class="reel" id="reel" tabindex="-1"></div>
+  <button class="ib x" id="shut" aria-label="Close photos"><svg viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></svg></button>
+  <div class="bar"><p id="cap" aria-live="polite"></p><div class="ctl">
+    <button class="ib" id="prev" aria-label="Previous photo"><svg viewBox="0 0 20 20"><path d="M12.5 3.5L6 10l6.500 6.500"/></svg></button>
+    <button class="ib" id="next" aria-label="Next photo"><svg viewBox="0 0 20 20"><path d="M7.500 3.500L14 10l-6.500 6.500"/></svg></button></div></div>
+</dialog>
+
 <section class="book" id="contact">
   <div>
-    <h2>Tell us what you drive</h2>
-    <a class="tel" href="tel:+19102002385">910-200-2385</a>
+    <h2 class="big">Tell us what you drive</h2>
+    <a class="tel big" href="tel:+19102002385">910-200-2385</a>
     <dl>
-      <dt>Shop</dt><dd>580 Avington Ln NE<br>Leland, NC 28451</dd>
-      <dt>Hours</dt><dd>Monday to Friday, 8am to 5pm<br>Saturday, 8am to 1pm<br>Closed Sunday</dd>
-      <dt>Visits</dt><dd>By appointment, drop-off only</dd>
-      <dt>Email</dt><dd><a href="mailto:Attention_to_detailing@yahoo.com">Attention_to_detailing<wbr>@yahoo.com</a></dd>
+      <dt>Shop</dt><dd>580 Avington Ln NE, Leland, NC 28451</dd>
+      <dt>Hours</dt><dd>Monday to Friday, 8am to 5pm<br>Saturday, 8am to 1pm</dd>
+      <dt>Email</dt><dd><a href="mailto:Attention_to_detailing@yahoo.com">Attention_to_detailing@yahoo.com</a></dd>
     </dl>
   </div>
   <form id="f">
     <label>Name<input type="text" autocomplete="off" required></label>
     <label>Email<input type="email" autocomplete="off" required></label>
-    <label class="w">Vehicle<input type="text" autocomplete="off" placeholder="Year, make and model"></label>
-    <label class="w">What are you looking for?<textarea rows="4" required></textarea></label>
-    <button class="btn"><span>Send message</span></button>
+    <label>Message<textarea id="msg" rows="5" required></textarea></label>
+    <button class="go"><span>Send message</span></button>
     <div class="note" id="n" role="status" hidden>This is a design preview. Please contact Attention to Detailing at <a href="tel:+19102002385">910-200-2385</a>.</div>
   </form>
+  <footer><span>Attention to Detailing LLC, Leland, NC</span><span>Inquiries are answered within 24 hours</span></footer>
 </section>
-<footer><span>Attention to Detailing LLC, Leland, NC</span><span>Inquiries are answered within 24 hours</span></footer>
 
-<script>
-(function(){
-  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches,bay=document.getElementById('bay'),hero=document.getElementById('top'),busy=false;
-  function lamp(x,y){bay.style.setProperty('--x',x+'%');bay.style.setProperty('--y',y+'%')}
-  if(!calm){
-    busy=true;var t0,small=innerWidth<861,a=small?-10:18,b=small?50:66;
-    requestAnimationFrame(function go(t){t0=t0||t;var k=Math.min(1,(t-t0)/1700),e=1-Math.pow(1-k,3);if(!busy)return;lamp(a+(b-a)*e,52);if(k<1)requestAnimationFrame(go);else busy=false});
-    hero.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;busy=false;var r=bay.getBoundingClientRect();lamp((e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100)});
-  }
-  var ps=[].slice.call(document.querySelectorAll('.panel'));
-  ps.forEach(function(p){function open(){ps.forEach(function(q){q.setAttribute('aria-expanded',q===p)})}p.addEventListener('click',open);p.addEventListener('focus',function(){if(p.matches(':focus-visible'))open()})});
-  document.querySelectorAll('input[name=size]').forEach(function(r){r.addEventListener('change',function(){document.querySelectorAll('[data-p]').forEach(function(c){c.textContent='$'+(+c.dataset.p.split(',')[r.value]).toLocaleString('en-US')})})});
-  document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('n').hidden=false});
-})();
-</script>
+<script src="assets/car.js"></script>
+<script src="assets/light.js"></script>
+<script src="assets/page.js"></script>
 </body>
 </html>
