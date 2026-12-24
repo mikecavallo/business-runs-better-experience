@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Compass Auto Sales | Homepage concept</title>
+<meta name="description" content="Homepage concept for Compass Auto Sales, used cars at 6304 Market St, Wilmington, NC.">
+<meta name="theme-color" content="#02004c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Ccircle r='50' fill='%23007f7d'/%3E%3Cpath d='M0-46 9-9 46 0 9 9 0 46-9 9-46 0-9-9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/sofia-xc.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:SofiaXC;src:url(assets/sofia-xc.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+@font-face{font-family:Sofia;src:url(assets/sofia.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+:root{--teal:#007674;--deep:#006361;--navy:#02004c;--pale:#dff0ee;--ink:#12103f;--mute:#4b4a70;--line:#d5dbe2;--g:max(24px,calc((100vw - 1280px)/2));--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.55 Sofia,Arial,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+h1,h2,h3{font-family:SofiaXC,Impact,sans-serif;font-weight:800;line-height:.94;letter-spacing:-.005em;text-wrap:balance}
+h2{font-size:clamp(48px,6vw,80px)}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:4px}
+td.num{font-variant-numeric:tabular-nums}
+.bar{background:var(--navy);color:#fff;font-size:14px;line-height:17px;padding:8px 24px;text-align:center;position:relative;z-index:5}
+.bar a{text-underline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:4px;font-weight:700;text-decoration:none;transition:background .2s,color .2s,transform .2s var(--e);white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.b1{background:var(--navy);color:#fff}.b1:hover{background:#17157a}
+.b2{background:#fff;color:var(--navy)}.b2:hover{background:var(--pale)}
+.b3{box-shadow:inset 0 0 0 2px currentColor}.b3:hover{background:var(--navy);color:#fff}
+/* map hero */
+.hero{position:relative;background:var(--teal);color:#fff;height:calc(100svh - 33px);min-height:640px;max-height:940px;overflow:hidden}
+.hero :focus-visible{outline-color:#fff}
+.logo{position:absolute;left:var(--g);top:0;z-index:4;background:#fff;padding:16px 16px 16px;border-radius:0 0 4px 4px;display:block}
+.logo img{display:block;width:176px;height:auto}
+nav{position:absolute;right:var(--g);top:20px;z-index:4;display:flex;gap:32px;align-items:center;font-weight:600}
+nav a:not(.btn){text-decoration:none;padding:12px 0;background:linear-gradient(currentColor,currentColor) 0 80%/0 2px no-repeat;transition:background-size .25s var(--e)}
+nav a:not(.btn):hover{background-size:100% 2px}
+#map{position:absolute;inset:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline-offset:-6px}
+#map.drag{cursor:grabbing}
+#map>*{position:absolute;left:0;top:0;will-change:transform}#map{z-index:0;overflow:hidden}#fade{z-index:3}.gl{z-index:2}
+.gx,.gy{background:rgba(255,255,255,.3)}
+.gx{width:1px;height:100%}.gy{height:1px;width:100%}
+.gl{transition:opacity .2s;font-size:14px;font-weight:600;line-height:20px;white-space:nowrap;color:#fff;background:var(--teal);padding:0 6px}
+.car{pointer-events:none;transform-origin:0 0;transition:opacity .3s}
+.car.dim{opacity:.14}
+#rose{pointer-events:none;overflow:visible}
+#fade{inset:0;pointer-events:none;background:linear-gradient(90deg,var(--teal) 0,var(--teal) 32%,rgba(0,118,116,0) 43%),linear-gradient(180deg,var(--teal) 0,var(--teal) 90px,rgba(0,118,116,0) 106px)}
+.dir{position:absolute;z-index:3;min-height:44px;min-width:44px;padding:0 12px;font-weight:700;font-size:17px;line-height:1.1;color:#fff;background:var(--navy);border-radius:4px;transition:background .2s,transform .2s var(--e),opacity .2s;white-space:nowrap}
+.dir:hover{background:#17157a}.dir:active{background:#fff;color:var(--navy)}
+.dir[disabled]{opacity:.45;cursor:default}
+.panel{position:absolute;left:var(--g);z-index:3;bottom:48px;width:400px;pointer-events:none}
+.panel>*{pointer-events:auto}
+h1{font-size:82px;margin-bottom:32px}
+#info{min-height:150px}
+#price{font:800 72px/.9 SofiaXC,Impact,sans-serif}
+#name{font-weight:700;font-size:20px;line-height:1.3;margin-top:8px}
+#miles{font-size:18px;opacity:.95}
+#info.sw>*{animation:up .35s var(--e) both}#info.sw>:nth-child(2){animation-delay:.03s}#info.sw>:nth-child(3){animation-delay:.06s}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.act{display:flex;gap:12px;margin-top:20px}
+.show{position:absolute;right:var(--g);bottom:48px;z-index:3;display:flex;gap:4px;background:var(--deep);border-radius:4px;padding:4px}
+.show button,.seg button{min-height:44px;padding:0 14px;border-radius:3px;font-weight:600;transition:background .2s,color .2s}
+.show button:hover{background:rgba(255,255,255,.16)}
+.show button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.hint{margin:-12px 0 32px;font-size:18px}
+/* list */
+section{padding:112px var(--g)}
+.lh{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-bottom:40px}
+.lh p{color:var(--mute);margin-top:16px;max-width:52ch}
+.seg{display:flex;gap:4px;background:#eef2f5;border-radius:4px;padding:4px}
+.seg button:hover{background:#fff}.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.lot{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:start}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{padding:0;text-align:left;border-bottom:2px solid var(--navy)}
+th button{font-weight:700;min-height:48px;width:100%;text-align:inherit}
+th button{display:flex;align-items:center}th.r button{flex-direction:row-reverse}th.r button i{margin:0 6px 0 0!important}th button i{display:inline-block;width:14px;margin-left:6px;transition:transform .25s var(--e);font-style:normal;opacity:0}
+th[aria-sort] button i{opacity:1}th[aria-sort=descending] button i{transform:rotate(180deg)}
+.r{text-align:right}
+td{border-bottom:1px solid var(--line);padding:0 0;height:56px;transition:background .15s}
+td:first-child button{width:100%;text-align:left;min-height:55px;padding-left:12px;font-weight:600;line-height:1.25}
+td:first-child small{font-weight:400;font-size:16px;color:var(--mute)}
+td.r{padding-left:8px}td:last-child{padding-right:12px;font-weight:700}
+tbody tr{cursor:pointer}tbody tr:hover td{background:#f1f6f7}tbody tr.on td{background:var(--pale)}
+#more{margin-top:24px}
+.view{position:sticky;top:32px}
+.pic{background:var(--pale);border-radius:4px;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden}
+.pic img{width:92%;height:auto;display:block}
+.pic p{color:var(--mute);padding:32px;text-align:center}
+.view h3{font-size:36px;line-height:1;margin-top:24px}.view .m{color:var(--mute);margin-top:6px}
+.view .act{margin-top:20px}
+tr.det td{height:auto;background:var(--pale)!important;padding:0 0 20px}
+/* way */
+.way{background:var(--navy);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.way :focus-visible{outline-color:#fff}
+.towns{display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 40px}
+.towns button{min-height:44px;padding:0 16px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);font-weight:600;transition:background .2s,color .2s}
+.towns button:hover{background:rgba(255,255,255,.14)}.towns button[aria-pressed=true]{background:#fff;color:var(--navy);box-shadow:none}
+#head{font:800 38px/1.05 SofiaXC,Impact,sans-serif;white-space:nowrap}
+.way .s{margin-top:12px;opacity:.85}
+.way .act{margin-top:32px;flex-wrap:wrap}
+#dial{width:100%;max-width:560px;justify-self:end;display:block}
+#dial text{font:800 40px SofiaXC,Impact,sans-serif;fill:#fff;text-anchor:middle}
+#dial .far{font-size:76px}#dial .unit{font:600 18px Sofia,Arial,sans-serif}
+/* visit */
+.visit{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:center}
+.visit img{width:100%;height:auto;display:block;border-radius:4px}
+dl{display:grid;grid-template-columns:auto auto;justify-content:start;gap:4px 32px;margin:24px 0 0}
+dd{margin:0}
+.visit h2{margin-bottom:24px}
+.fin{background:var(--pale);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:end;padding-block:80px}
+.fin p{margin-top:16px;max-width:46ch}.fin .act{margin:0;flex-wrap:wrap}
+/* form */
+.ask{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}
+.ask p{margin-top:24px;max-width:36ch;color:var(--mute)}
+.ask .tel{font:800 56px/1 SofiaXC,Impact,sans-serif;color:var(--teal);text-decoration:none;display:inline-block;margin-top:24px}
+.ask .tel:hover{color:var(--navy)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+label{font-weight:600;display:grid;gap:8px}.w{grid-column:1/-1}
+input,textarea{font:inherit;color:inherit;width:100%;border:1px solid #7d8399;border-radius:4px;padding:12px 14px;min-height:52px;background:#fff;transition:border-color .2s,box-shadow .2s}
+input:hover,textarea:hover{border-color:var(--navy)}
+input:focus,textarea:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,118,116,.25)}
+#note{font-weight:600;align-self:center;min-height:28px}
+footer{background:var(--navy);color:#fff;padding:40px var(--g);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:16px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:1100px){nav a:not(.btn){display:none}.lot,.way,.visit,.fin,.ask{gap:40px}h1{font-size:68px}.panel{width:320px}}
+@media(max-width:820px){
+ body{font-size:17px}
+ :root{--g:20px}
+ .bar{padding:6px 12px;font-size:13px;line-height:16px}
+ .hero{height:auto;min-height:0;max-height:none;display:grid;grid-template-columns:minmax(0,1fr);padding-bottom:20px}
+ .logo{left:20px;padding:8px}.logo img{width:88px}
+ nav{top:10px;right:20px}nav .btn{min-height:44px;padding:0 16px}
+ #top{height:72px}
+ .panel{position:static;width:auto;padding:0 20px;display:contents}
+ h1{order:1;font-size:min(43px,10.7vw);margin:0;padding:0 20px;white-space:nowrap;line-height:44px}
+ #map{order:2;position:relative;inset:auto;height:clamp(296px,calc(100svh - 336px),460px);width:100%}
+ #fade{display:none}
+ #low{order:3;padding:0 20px}
+ #info{min-height:64px;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}
+ #price{font-size:52px;grid-row:1/3;min-width:134px}#name{font-size:17px;margin:0;align-self:end;line-height:1.2}#miles{font-size:16px;align-self:start;line-height:1.3}
+ .act{margin-top:12px}.act .btn{flex:1;padding:0 12px}
+ .show{order:4;position:static;margin:20px 20px 0}.show button{flex:1;padding:0 4px}
+ .hint{display:none}
+ .dir{font-size:15px;padding:0 10px}
+ .gl{font-size:12px;line-height:16px;background:none}
+ section{padding-block:72px}
+ .lh,.lot,.way,.visit,.fin,.ask{grid-template-columns:minmax(0,1fr)}
+ .lh{margin-bottom:24px}.seg button{flex:1;padding:0 4px}
+ .view{display:none}
+ th.y,td.y,col.y{display:none}
+ td:first-child button{padding-left:12px}
+ .cm{width:84px!important}.cp{width:92px!important}
+ #dial{order:-1;justify-self:center;max-width:320px}
+ #head{font-size:34px;white-space:normal;min-height:2.1em}
+ form{grid-template-columns:minmax(0,1fr)}
+ footer{flex-direction:column;gap:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar">Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official Compass Auto Sales website. <a href="https://compassautos.com/">Visit the current official site</a></div>
+<header class="hero" id="lot-map">
+  <div id="top"></div>
+  <a class="logo" href="#lot-map" aria-label="Compass Auto Sales, top of page"><img src="assets/logo.webp" width="621" height="335" alt="Compass Auto Sales"></a>
+  <nav aria-label="Main"><a href="#list">The list</a><a href="#way">Find us</a><a href="#finance">Financing</a><a href="#ask">Contact</a><a class="btn b2" href="tel:+19107693626">(910) 769-3626</a></nav>
+  <div id="map" tabindex="0" role="group" aria-label="Map of the lot. Arrow keys: up for fewer miles, down for more miles, left for a lower price, right for a higher price.">
+    <svg id="rose" width="0" height="0" viewBox="-300 -300 600 600" aria-hidden="true">
+      <circle r="196" fill="#cfe8e5"/>
+      <g id="star" fill="#b3d9d5"><path d="M0-172 22-53 122-122 53-22 172 0 53 22 122 122 22 53 0 172-22 53-122 122-53 22-172 0-53-22-122-122-22-53z"/><path d="M0-172 22-53-22-53z" fill="#007674"/></g>
+      <g fill="none" stroke="#02004c" stroke-width="38"><path id="arcs"/></g>
+      <g fill="#02004c" id="tips"><path d="M0-266 27-196H-27z"/><path d="M0-294 27-196H-27z" transform="rotate(90)"/><path d="M0-266 27-196H-27z" transform="rotate(180)"/><path d="M0-294 27-196H-27z" transform="rotate(270)"/></g>
+    </svg>
+    <div id="fade"></div>
+    <button class="dir" data-d="n">Fewer miles</button><button class="dir" data-d="w">Lower price</button><button class="dir" data-d="e">Higher price</button><button class="dir" data-d="s">More miles</button>
+  </div>
+  <div class="panel">
+    <h1>Which way are you headed?</h1>
+    <p class="hint" id="hint">Drag the map, tap a car or pick a direction.</p>
+    <div id="low">
+      <div id="info" aria-live="polite"><p id="price" class="num"></p><p id="name"></p><p id="miles" class="num"></p></div>
+      <div class="act"><a class="btn b1" id="askb" href="#ask">Ask about this one</a></div>
+    </div>
+  </div>
+  <div class="show" role="group" aria-label="Show on the map"></div>
+</header>
+<main>
+<section id="list">
+  <div class="lh"><div><h2>All 66 on one list</h2><p>Tap a heading to sort. Prices and miles are from the Compass Auto Sales website on December 24, 2026. The map shows the 52 that have both a photo and a price. Tax, tag and title fees are extra.</p></div>
+  <div class="seg" role="group" aria-label="Show in the list"></div></div>
+  <div class="lot"><div><table><colgroup><col><col class="y" style="width:72px"><col class="cm" style="width:116px"><col class="cp" style="width:128px"></colgroup><thead><tr>
+    <th data-k="2"><button style="padding-left:12px">Vehicle<i>↑</i></button></th><th class="y r" data-k="1"><button>Year<i>↑</i></button></th><th class="r" data-k="7"><button>Miles<i>↑</i></button></th><th class="r" data-k="6"><button style="padding-right:12px">Price<i>↑</i></button></th></tr></thead><tbody id="rows"></tbody></table>
+    <button class="btn b3" id="more"></button></div>
+    <div class="view" id="view"></div></div>
+</section>
+<section class="way" id="way">
+  <div><h2>It’s this way</h2>
+  <div class="towns" role="group" aria-label="Where are you starting from?"></div>
+  <p id="head" aria-live="polite"></p>
+  <p class="s">In a straight line, from the middle of town.</p>
+  <div class="act"><a class="btn b2" id="gmap" href="https://www.google.com/maps/dir/?api=1&amp;destination=6304+Market+St+Wilmington+NC+28405">Directions by road</a></div></div>
+  <svg id="dial" viewBox="-300 -300 600 600" role="img" aria-label="Compass pointing toward the lot"></svg>
+</section>
+<section class="visit" id="visit">
+  <img src="assets/lot.webp" width="1024" height="768" loading="lazy" alt="A black Ram 1500 on the lot beside the Compass Auto Sales sign">
+  <div><h2>6304 Market Street</h2><p>Wilmington, NC 28405</p>
+  <dl class="num"><dt>Monday to Friday</dt><dd>9 am to 6 pm</dd><dt>Saturday</dt><dd>9 am to 4 pm</dd><dt>Sunday</dt><dd>Closed</dd></dl></div>
+</section>
+<section class="fin" id="finance">
+  <div><h2>Know what you can spend first</h2><p>Get pre-qualified with Capital One. It has no impact on your credit score.</p></div>
+  <div class="act"><a class="btn b1" href="https://compassautos.com/get-pre-qualified">Get pre-qualified</a><a class="btn b3" href="https://compassautos.com/credit">Credit application</a></div>
+</section>
+<section class="ask" id="ask">
+  <div><h2>Ask us anything</h2><a class="tel" href="tel:+19107693626">(910) 769-3626</a><p>Looking for something you don’t see here? Tell us what you need.</p></div>
+  <form id="f" novalidate><label>Name<input name="n" autocomplete="name"></label><label>Phone<input name="p" type="tel" autocomplete="tel"></label><label class="w">Email<input name="e" type="email" autocomplete="email"></label><label class="w">Message<textarea name="m" id="msg" rows="4"></textarea></label><button class="btn b1">Send message</button><p id="note" role="status"></p></form>
+</section>
+</main>
+<footer><span>Compass Auto Sales, 6304 Market St, Wilmington, NC 28405</span><span><a href="tel:+19107693626">(910) 769-3626</a></span><a href="https://www.facebook.com/compassautos/">Facebook</a></footer>
+<script>
+const D={"cars":[["1752",2014,"Acura","MDX","SH-AWD","SUV",11450,136794,0.4019,548.5,848.1],["1768",2018,"BMW","3-Series","330i","Car",14950,78528,0.3596,1097.4,307.9],["1717",2018,"BMW","X3","xDrive30i","SUV",16950,85089,0.405,1328.7,318.2],["1747",2018,"Buick","Envision","Preferred","SUV",9950,159410,0.412,229.7,1024.3],["1605",2013,"Cadillac","Escalade","Premium","SUV",24550,140069,0.3766,2204.4,875.0],["1659",2014,"Chevrolet","Camaro","LS","Car",12950,126885,0.3386,778.4,742.1],["1712",2018,"Chevrolet","Colorado","Z71","Truck",22950,75744,0.405,2204.4,213.0],["1738",2021,"Chevrolet","Equinox","LT","SUV",11950,140847,0.4192,765.0,954.2],["1650-A",2019,"Chevrolet","Silverado 1500","LT","Truck",24950,101430,0.3787,2204.5,425.1],["1715",2020,"Chevrolet","Silverado 1500","LT","Truck",23950,165442,0.3733,2204.4,1130.1],["1757",2011,"Chevrolet","Tahoe","LT","SUV",11950,137925,0.4246,778.2,848.1],["1736",2015,"Chevrolet","Tahoe","LTZ","SUV",14540,184728,0.4251,995.0,1236.4],["1765",2020,"Chevrolet","Traverse","Premier","SUV",14950,161678,0.4087,1086.3,1130.1],["1753",2008,"Dodge","Charger","R/T","Car",7950,199291,0.3533,135.0,1236.4],["1676",2022,"Dodge","Durango","SXT","SUV",17950,144829,0.4055,1382.9,954.3],["1636",2016,"Dodge","Grand Caravan","SE","Van",7450,174441,0.3898,0.0,1130.1],["1727",2020,"Dodge","Grand Caravan","SE","Van",11650,123371,0.3942,570.3,637.3],["1665",2021,"Ford","Bronco Sport","Big Bend","SUV",18950,85802,0.4669,1577.4,318.4],["1766",2021,"Ford","Explorer","XLT","SUV",17750,118451,0.3998,1346.6,637.3],["1588",2014,"Ford","F-150","FX2","Truck",14950,156445,0.391,995.1,1024.3],["1702",2017,"Ford","F-150","XLT","Truck",13450,216470,0.3619,778.4,1236.4],["1739",2018,"Ford","F-150","XLT","Truck",17950,144448,0.3801,1577.4,954.3],["1751",2019,"Ford","F-150","XL-STX","Truck",14950,156462,0.3716,1188.5,1024.3],["1735",2018,"Ford","Flex","SEL","SUV",12450,111662,0.3849,778.3,637.3],["1748",2019,"Ford","Fusion","SEL","Car",11650,103059,0.3642,764.9,425.1],["1709",2021,"Ford","Ranger","XLT","Truck",21950,75985,0.3972,1933.6,214.2],["1699",2017,"GMC","Sierra 1500","Denali","Truck",27350,134193,0.3649,2435.2,848.0],["1754",2012,"GMC","Terrain","SLT","SUV",8950,109202,0.4228,135.0,576.3],["1570",2021,"GMC","Yukon","Denali","SUV",38950,132675,0.4208,2435.4,742.2],["1767",2014,"Honda","CR-V","LX","SUV",13450,107400,0.4151,994.9,531.4],["1701",2019,"Honda","Ridgeline","Sport","Truck",19950,95160,0.374,1803.5,319.1],["1734",2019,"Hyundai","Elantra","SE","Car",11950,75724,0.3678,778.3,213.0],["1746",2023,"Hyundai","Elantra","SEL","Car",0,64108,0.3564],["1669",2018,"Infiniti","QX80","","SUV",20950,105687,0.4152,1933.6,426.7],["1745",2016,"Jeep","Cherokee","Limited","SUV",0,112027,0.4247],["1696",2018,"Jeep","Grand Cherokee","Limited","SUV",18950,67606,0.4188,1577.4,107.5],["1654",2013,"Jeep","Wrangler","Unlimited Sport","SUV",14450,102878,0.4579,995.0,425.1],["1716",2013,"Mazda","CX-5","Touring","SUV",12750,107349,0.4257,778.3,531.3],["1759",2019,"Mazda","CX-5","Touring","SUV",15950,103316,0.4277,1318.6,425.9],["1744",2014,"Mazda","3","Grand Touring","Car",9450,159878,0.3955,229.7,1130.0],["1697",2008,"Mercedes-Benz","E Class","E350","Car",7950,138149,0.3483,135.0,848.7],["1713",2018,"Mercedes-Benz","E-Class","E300","Car",18950,49811,0.3455,1577.7,0.7],["1693",2015,"Mercedes-Benz","GLA Class","GLA250","SUV",10450,113622,0.4132,359.7,637.3],["1703",2017,"Mercedes-Benz","GLS","GLS450","SUV",21950,64092,0.404,1993.5,106.9],["1720",2016,"Mercedes-Benz","Sprinter 2500","","Van",23750,98050,0.4442,2204.4,319.1],["1614",2024,"Nissan","Altima","SR","Car",19950,71166,0.3498,1784.5,107.5],["1742",2025,"Nissan","Altima","SR","Car",21950,51310,0.3524,2204.3,106.0],["1749",2023,"Nissan","Titan","S","Truck",21950,133147,0.4146,1933.7,762.2],["1741",2018,"Ram","1500","SLT","Truck",20950,106200,0.3702,1933.6,531.3],["1656",2022,"Ram","1500 DS","Warlock","Truck",24950,114858,0.3812,2204.5,637.3],["1737",2016,"Toyota","4Runner","Limited","SUV",23950,133965,0.4225,2204.4,767.9],["1525",2016,"Toyota","Camry","XLE","Car",20450,40201,0.3565,1933.6,0.0],["1729",2019,"Toyota","C-HR","XLE","SUV",17950,71035,0.4151,1346.8,107.5],["1661",2017,"Volvo","XC90","T6 Inscription","SUV",17950,101430,0.4113,1548.8,424.8],["1769",2016,"Buick","Regal","","Car",12450,91000,0],["1762",2002,"Chevrolet","Camaro","Z28","Car",9950,138473,0],["1755",2018,"Chevrolet","Tahoe","LT","SUV",0,137856,0],["1764",2019,"Ford","Explorer","XLT","SUV",15950,99859,0],["1705",2019,"Ford","Explorer","Limited","SUV",0,91058,0],["1763",2019,"Ford","Fusion","SEL","Car",10950,101161,0],["1756",2011,"Honda","CR-V","LX","SUV",8650,153985,0],["1761",2013,"Honda","CR-V","EX","SUV",8950,202130,0],["1760",2018,"Honda","CR-V","Touring","SUV",16450,121490,0],["1743",2016,"Honda","Pilot","EX-L","SUV",13950,129239,0],["1750",2020,"Jeep","Gladiator","Rubicon","Truck",25750,119805,0],["1770",2022,"Kia","Telluride","EX","SUV",15850,165281,0]],"gx":{"10000":294.7,"15000":1253.6,"20000":1868.5,"25000":2319.9},"gy":{"75000":160.2,"100000":372.0,"125000":689.7,"150000":989.3}};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const [K,Y,MK,MD,TR,TY,PR,MI,AR,X,Z]=[0,1,2,3,4,5,6,7,8,9,10];
+const fm=n=>n.toLocaleString('en-US'),money=c=>c[PR]?'$'+fm(c[PR]):'Call for price',title=c=>[c[Y],c[MK],c[MD],c[TR]].filter(Boolean).join(' ');
+const cars=D.cars.filter(c=>c.length>9),map=$('#map'),rose=$('#rose'),fade=$('#fade');
+/* logo ring */
+$('#arcs').setAttribute('d',[0,1].map(q=>{const a=(q*180+13)*Math.PI/180,b=(q*180+167)*Math.PI/180,R=215;return`M${R*Math.cos(a)} ${R*Math.sin(a)}A${R} ${R} 0 0 1 ${R*Math.cos(b)} ${R*Math.sin(b)}`}).join(''));
+/* map elements */
+const mk=(t,c,x)=>{const e=document.createElement(t);e.className=c;if(x)e.textContent=x;return e};
+const GX=Object.entries(D.gx).map(([t,x])=>({x,l:mk('div','gx'),t:mk('div','gl num','$'+fm(+t))})),GY=Object.entries(D.gy).map(([t,x])=>({x,l:mk('div','gy'),t:mk('div','gl num',fm(+t)+' miles')}));
+GX.concat(GY).forEach(g=>map.insertBefore(g.l,rose));
+const els=cars.map(c=>{const i=new Image;i.className='car';i.alt='';i.draggable=false;i.decoding='async';i.src=`assets/s/${c[K]}.webp`;i.width=100;i.height=Math.round(100*c[AR]);map.insertBefore(i,fade);return i});
+GX.concat(GY).forEach(g=>map.insertBefore(g.t,fade));
+let W,H,ox,oy,k,sw,bw,ax,ay,RS,phone;const size=c=>c[TY]=='Truck'||c[TY]=='Van'||/Tahoe|Yukon|Escalade|QX80|GLS|Traverse|Flex/.test(c[MD])?1.05:/C-HR|GLA|^3$|Elantra|CX-5|CR-V|Bronco/.test(c[MD])?.93:1;
+function layout(){W=map.clientWidth;H=map.clientHeight;phone=innerWidth<=820;
+ ox=phone?W/2:W<1100?W*.68:W*.615;oy=phone?H*.5:H*.5+36;k=phone?.47:Math.min(.95,Math.max(.7,H/1000));sw=phone?100:216*k;
+ RS=phone?Math.min(H*.86,W*.86):Math.min(H*.66,600,W<1100?W*.38:600);bw=phone?Math.min(W*.76,RS*1.02):RS*.86;
+ ax=(bw-sw)/2+(phone?14:128);ay=RS*(phone?.335:.37);
+ rose.setAttribute('width',RS);rose.setAttribute('height',RS);rose.style.transform=`translate(${ox-RS/2}px,${oy-RS/2}px)`;
+ const p={n:[ox,oy-RS*.357],s:[ox,oy+RS*.357],w:[ox-RS*.5,oy],e:[ox+RS*.5,oy]};
+ $$('.dir').forEach(b=>{const d=b.dataset.d,h=b.offsetHeight;let w=b.offsetWidth,[x,y]=p[d];if(d=='n'||d=='s'){b.style.translate='-50%';w=0}if(phone){if(d=='w'){x=10;y=oy+RS*.357-h/2}else if(d=='e'){x=W-10-w;y=oy+RS*.357-h/2}else{x-=w/2;y-=h/2}}else{if(d=='n'||d=='s'){x-=w/2;y-=h/2}else{const q=RS*.5+4;x=d=='w'?ox-q-w:ox+q;y-=h/2}}b.style.transform='';if(phone&&d=='e'){b.style.left='auto';b.style.right='10px'}else{b.style.right='auto';b.style.left=x+'px'}if(d=='w'&&!phone){b.style.left='auto';b.style.right=W-(ox-RS*.5-4)+'px'}b.style.top=y+'px'});
+ draw()}
+const ss=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
+let cx=0,cy=0,vx=0,vy=0,tx=0,ty=0,cur=-1,filt='All',raf=0,mode='idle',rot=0,rv=0,rt=0,last=0;
+const ok=i=>filt=='All'||cars[i][TY]==filt;
+const px=(d)=>d*k+Math.sign(d)*ax*ss(Math.abs(d)*k/(236*k*(phone?.95:1.1))),py=(d)=>d*k+Math.sign(d)*ay*ss(Math.abs(d)*k/(112*k*1.0));
+function draw(){
+ cars.forEach((c,i)=>{const dx=c[X]-cx,dy=c[Z]-cy,e=els[i],r=Math.max(Math.abs(dx)/236,Math.abs(dy)/112),f=1-ss(r/.95),sx=ox+px(dx),sy=oy+py(dy),w=(sw+(bw-sw)*f)*size(c),h=w*c[AR];
+  if(sx+w<-60||sx-w>W+60||sy+h<-60||sy-h>H+60){if(e.style.visibility!='hidden')e.style.visibility='hidden';return}
+  e.style.visibility='';e.style.zIndex=f>.02?2:1;e.style.transform=`translate(${sx-w/2}px,${sy-h/2}px) scale(${w/100})`});
+ GX.forEach(g=>{const x=ox+px(g.x-cx);g.l.style.transform=`translateX(${x}px)`;g.t.style.transform=`translate(${x+(-g.t._w/2||-28)}px,${phone?2:H-32}px)`});
+ GY.forEach(g=>{const y=oy+py(g.x-cy);g.l.style.transform=`translateY(${y}px)`;g.t.style.opacity=y>H-14||y<(phone?8:100)?0:1;g.t.style.transform=`translate(${W-(g.t._w||90)-(phone?4:12)}px,${y-(phone?8:10)}px)`});
+ $('#star').setAttribute('transform',`rotate(${rot})`)}
+const big={};
+function hi(i){if(i<0)return;const c=cars[i];if(big[i])return;big[i]=1;const m=new Image;m.src=`assets/b/${c[K]}.webp`;(m.decode?m.decode():Promise.resolve()).then(()=>{els[i].src=m.src}).catch(()=>{big[i]=0})}
+function info(i){const c=cars[i];$('#price').textContent=money(c);$('#name').textContent=title(c);$('#miles').textContent=fm(c[MI])+' miles';const n=$('#info');n.classList.remove('sw');void n.offsetWidth;n.classList.add('sw');$('#askb').dataset.i=c[K];
+ $$('.dir').forEach(b=>b.disabled=step(i,b.dataset.d)<0)}
+/* nearest car that really has fewer miles, a lower price and so on */
+function step(i,d){const c=cars[i],T={n:j=>cars[j][MI]<c[MI],s:j=>cars[j][MI]>c[MI],w:j=>cars[j][PR]<c[PR],e:j=>cars[j][PR]>c[PR]}[d],v=d=='n'||d=='s';let b=-1,bd=1e9;
+ cars.forEach((q,j)=>{if(j==i||!ok(j)||!T(j))return;const a=Math.abs(v?(q[Z]-c[Z])*2.1:q[X]-c[X]),s=Math.abs(v?q[X]-c[X]:(q[Z]-c[Z])*2.1),m=a+s*2.2+(a<1?300:0);if(m<bd){bd=m;b=j}});return b}
+function near(x,y){let b=-1,bd=1e18;cars.forEach((c,i)=>{if(!ok(i))return;const d=(c[X]-x)**2+((c[Z]-y)*2.1)**2;if(d<bd){bd=d;b=i}});return b}
+function go(i,quiet){if(i<0)return;const c=cars[i];hi(i);if(i!=cur){const a=Math.atan2(c[X]-cx,-(c[Z]-cy))*180/Math.PI;if(!RM&&Math.hypot(c[X]-cx,c[Z]-cy)>30){rt=a;setTimeout(()=>rt=0,460)}cur=i;info(i)}
+ tx=c[X];ty=c[Z];if(RM){cx=tx;cy=ty;draw();return}mode='go';kick()}
+function kick(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
+function tick(t){raf=0;const dt=Math.min(.032,(t-last)/1000||.016);last=t;let live=false;
+ if(mode=='go'){for(let n=0;n<4;n++){const h=dt/4;vx+=((tx-cx)*95-vx*18.5)*h;vy+=((ty-cy)*95-vy*18.5)*h;cx+=vx*h;cy+=vy*h}
+  if(Math.abs(tx-cx)+Math.abs(ty-cy)<.3&&Math.abs(vx)+Math.abs(vy)<4){cx=tx;cy=ty;vx=vy=0;mode='idle'}else live=true}
+ let e=((rt-rot+540)%360+360)%360-180;for(let n=0;n<4;n++){const h=dt/4;rv+=(e*60-rv*7)*h;rot+=rv*h;e-=rv*h}
+ if(Math.abs(e)>.2||Math.abs(rv)>1)live=true;else{rot=rt;rv=0}
+ draw();if(live||mode=='drag')raf=requestAnimationFrame(tick)}
+/* drag */
+let P=null;
+map.addEventListener('pointerdown',e=>{if(e.target.closest('.dir')||e.button)return;P={id:e.pointerId,x:e.clientX,y:e.clientY,cx,cy,m:0,lx:e.clientX,ly:e.clientY,t:e.timeStamp,vx:0,vy:0}});
+map.addEventListener('pointermove',e=>{if(!P||e.pointerId!=P.id)return;const dx=e.clientX-P.x,dy=e.clientY-P.y;if(!P.m){if(Math.hypot(dx,dy)<6)return;P.m=1;map.setPointerCapture(P.id);map.classList.add('drag');mode='drag';vx=vy=0}
+ const g=.62/k,dt=Math.max(1,e.timeStamp-P.t);P.vx=.6*P.vx+.4*(e.clientX-P.lx)/dt;P.vy=.6*P.vy+.4*(e.clientY-P.ly)/dt;P.lx=e.clientX;P.ly=e.clientY;P.t=e.timeStamp;
+ cx=Math.max(D.x0-120,Math.min(D.x1+120,P.cx-dx*g));cy=Math.max(D.y0-70,Math.min(D.y1+70,P.cy-dy*g));if(Math.hypot(dx,dy)>14)rt=Math.atan2(-dx,dy)*180/Math.PI;const n=near(cx,cy);if(n!=cur){cur=n;hi(n);info(n)}kick()});
+const up=e=>{if(!P||e.pointerId!=P.id)return;const p=P;P=null;map.classList.remove('drag');rt=0;
+ if(p.m){const idle=e.timeStamp-p.t>90,g=.62/k,q=RM||idle?0:170;const i=near(cx-p.vx*q*g,cy-p.vy*q*g);vx=RM||idle?0:-p.vx*1000*g;vy=RM||idle?0:-p.vy*1000*g;const lim=2600;vx=Math.max(-lim,Math.min(lim,vx));vy=Math.max(-lim,Math.min(lim,vy));go(i)}
+ else if(e.type=='pointerup'){const r=map.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=-1,bd=1e9;els.forEach((m,i)=>{if(m.style.visibility=='hidden'||!ok(i))return;const q=m.getBoundingClientRect(),mx=q.left-r.left,my=q.top-r.top;if(x>mx-6&&x<mx+q.width+6&&y>my-8&&y<my+q.height+8){const d=Math.hypot(x-mx-q.width/2,y-my-q.height/2);if(d<bd){bd=d;b=i}}});if(b>=0)go(b)}};
+map.addEventListener('pointerup',up);map.addEventListener('pointercancel',up);
+$$('.dir').forEach(b=>b.addEventListener('click',()=>go(step(cur,b.dataset.d))));
+map.addEventListener('keydown',e=>{const d={ArrowUp:'n',ArrowDown:'s',ArrowLeft:'w',ArrowRight:'e'}[e.key];if(!d||e.altKey||e.ctrlKey||e.metaKey)return;e.preventDefault();go(step(cur,d))});
+const TS=['All','Truck','SUV','Car','Van'],pl=t=>t=='All'?t:t+'s';
+TS.forEach(t=>{const b=mk('button','',pl(t));b.setAttribute('aria-pressed',t=='All');b.onclick=()=>{filt=t;$$('.show button').forEach(x=>x.setAttribute('aria-pressed',x==b));els.forEach((e,i)=>e.classList.toggle('dim',!ok(i)));if(!ok(cur))go(near(cx,cy));else info(cur)};$('.show').append(b)});
+$('#askb').addEventListener('click',e=>ask(D.cars.find(c=>c[K]==e.currentTarget.dataset.i)));
+function ask(c){$('#msg').value=`I’m interested in the ${title(c)}, stock number ${c[K]}. Is it still available?`}
+/* list */
+let lf='All',sk=PR,dir=1,all=false,sel=null;const nar=()=>innerWidth<=820;
+const xs=c=>c[AR]?`<img src="assets/b/${c[K]}.webp" width="800" height="${Math.round(800*c[AR])}" alt="${title(c)}">`:`<p>The photos of this one aren’t on their website yet.</p>`;
+const det=c=>`<div class="pic">${xs(c)}</div>`,acts=c=>`<div class="act"><a class="btn b1" href="#ask" data-ask="${c[K]}">Ask about this one</a>${c.length>9?`<a class="btn b3" href="#lot-map" data-map="${c[K]}">See it on the map</a>`:''}</div>`;
+function view(){const c=sel;$('#view').innerHTML=det(c)+`<h3>${title(c)}</h3><p class="m num">${money(c)}, ${fm(c[MI])} miles</p>`+acts(c)}
+function rows(){const v=D.cars.filter(c=>lf=='All'||c[TY]==lf).sort((a,b)=>{if(sk==PR&&(!a[PR]||!b[PR]))return(!a[PR])-(!b[PR]);const p=a[sk],q=b[sk];return(p<q?-1:p>q?1:0)*dir||a[PR]-b[PR]}),n=all?v.length:Math.min(12,v.length);
+ if(!v.includes(sel))sel=nar()?null:v.find(c=>c[AR])||v[0];
+ $('#rows').innerHTML=v.slice(0,n).map(c=>`<tr data-k="${c[K]}" class="${c==sel?'on':''}"><td><button aria-pressed="${c==sel}">${nar()?c[Y]+' ':''}${c[MK]} ${c[MD]} <small>${c[TR]}</small></button></td><td class="y r num">${c[Y]}</td><td class="r num">${fm(c[MI])}</td><td class="r num">${c[PR]?'$'+fm(c[PR]):'Call'}</td></tr>${nar()&&c==sel?`<tr class="det"><td colspan="3">${det(c)}${acts(c)}</td></tr>`:''}`).join('');
+ $('#more').hidden=n==v.length;$('#more').style.display=n==v.length?'none':'';$('#more').textContent=`Show all ${v.length}`;
+ $$('th').forEach(t=>+t.dataset.k==sk?t.setAttribute('aria-sort',dir>0?'ascending':'descending'):t.removeAttribute('aria-sort'));if(sel&&!nar())view()}
+$$('th button').forEach(b=>b.onclick=()=>{const q=+b.parentNode.dataset.k;if(q==sk)dir=-dir;else{sk=q;dir=q==Y?-1:1}rows()});
+$('#more').onclick=()=>{all=true;rows()};
+$('#rows').addEventListener('click',e=>{if(e.target.closest('a'))return;const r=e.target.closest('tr[data-k]');if(!r)return;const c=D.cars.find(c=>c[K]==r.dataset.k);sel=nar()&&sel==c?null:c;const foc=document.activeElement.closest&&document.activeElement.closest('#rows');rows();if(foc)$(`tr[data-k="${c[K]}"] button`).focus({preventScroll:true})});
+TS.forEach(t=>{const b=mk('button','',pl(t));b.setAttribute('aria-pressed',t=='All');b.onclick=()=>{lf=t;all=false;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x==b));rows()};$('.seg').append(b)});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ask],[data-map]');if(!a)return;if(a.dataset.ask)ask(D.cars.find(c=>c[K]==a.dataset.ask));else{filt!='All'&&$('.show button').click();go(cars.findIndex(c=>c[K]==a.dataset.map))}});
+/* town to lot: great-circle bearing and distance, Census coordinates */
+const LOT=[34.254267,-77.846915],TW=[['Leland',34.213736,-78.043181],['Carolina Beach',34.041874,-77.899788],['Wrightsville Beach',34.212991,-77.797924],['Hampstead',34.36246,-77.754305],['Burgaw',34.551466,-77.923012],['Southport',33.933326,-78.008458],['Shallotte',33.978243,-78.380813],['Whiteville',34.330456,-78.701435],['Jacksonville',34.72973,-77.393661]];
+const R=Math.PI/180,PT=['north','north-northeast','northeast','east-northeast','east','east-southeast','southeast','south-southeast','south','south-southwest','southwest','west-southwest','west','west-northwest','northwest','north-northwest'];
+const dial=$('#dial');dial.innerHTML=`<g fill="none" stroke="#fff"><circle r="214" stroke-width="2" opacity=".5"/>${[...Array(72)].map((_,i)=>`<path d="M0-214V-${i%6?204:194}" stroke-width="2" opacity="${i%6?.45:.9}" transform="rotate(${i*5})"/>`).join('')}</g><text y="-238">N</text><text y="266">S</text><text x="252" y="14">E</text><text x="-252" y="14">W</text><g id="ndl"><path d="M0-186 17-90H-17z" fill="#fff"/></g><circle r="104" fill="#007674"/><text class="far num" y="20"></text><text class="unit" y="50">miles</text>`;
+let na=0,nv=0,nt=0,nr=0,nl=0;
+function town(i){const[t,a,o]=TW[i],p=a*R,q=LOT[0]*R,l=(LOT[1]-o)*R,b=(Math.atan2(Math.sin(l)*Math.cos(q),Math.cos(p)*Math.sin(q)-Math.sin(p)*Math.cos(q)*Math.cos(l))/R+360)%360,m=3958.76*Math.acos(Math.sin(p)*Math.sin(q)+Math.cos(p)*Math.cos(q)*Math.cos(l));
+ $$('.towns button').forEach((x,j)=>x.setAttribute('aria-pressed',j==i));$('#head').textContent=`From ${t}, head ${PT[Math.round(b/22.5)%16]}.`;$('.far').textContent=m.toFixed(m<10?1:0);dial.setAttribute('aria-label',`Compass pointing ${PT[Math.round(b/22.5)%16]}, ${m.toFixed(1)} miles`);
+ nt=na+(((b-na)%360+540)%360-180);if(RM){na=nt;$('#ndl').setAttribute('transform',`rotate(${na})`)}else if(!nr){nl=performance.now();nr=requestAnimationFrame(sw2)}}
+function sw2(t){const dt=Math.min(.032,(t-nl)/1000||.016);nl=t;for(let n=0;n<4;n++){nv+=((nt-na)*34-nv*4.6)*dt/4;na+=nv*dt/4}$('#ndl').setAttribute('transform',`rotate(${na})`);nr=Math.abs(nt-na)>.1||Math.abs(nv)>.5?requestAnimationFrame(sw2):0}
+TW.forEach((t,i)=>{const b=mk('button','',t[0]);b.onclick=()=>town(i);$('.towns').append(b)});
+$('#f').addEventListener('submit',e=>{e.preventDefault();$('#note').textContent='This is a design preview. Please contact Compass Auto Sales at (910) 769-3626.'});
+/* start */
+D.x0=Math.min(...cars.map(c=>c[X]));D.x1=Math.max(...cars.map(c=>c[X]));D.y0=Math.min(...cars.map(c=>c[Z]));D.y1=Math.max(...cars.map(c=>c[Z]));
+rows();let seen=0;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();town(0)}},{threshold:.35}).observe(dial);$('#head').textContent='From Leland, head east-northeast.';
+const S=cars.findIndex(c=>c[K]=='1659');cx=cars[S][X]+(RM?0:330);cy=cars[S][Z]+(RM?0:150);cur=S;info(S);hi(S);tx=cars[S][X];ty=cars[S][Z];
+const meas=()=>{GX.concat(GY).forEach(g=>g.t._w=g.t.offsetWidth);layout()};meas();(document.fonts?document.fonts.ready:Promise.resolve()).then(meas);
+let rw=innerWidth;addEventListener('resize',()=>{const n=innerWidth;meas();if((n<=820)!=(rw<=820)){if(n>820&&!sel)sel=D.cars[0];rows()}rw=n});
+if(!RM)setTimeout(()=>{if(mode=='idle')go(S,1)},350);
+</script>
+</body></html>
