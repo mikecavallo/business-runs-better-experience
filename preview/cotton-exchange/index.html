@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>The Cotton Exchange, downtown Wilmington (homepage concept)</title>
+<meta name="description" content="A homepage concept for The Cotton Exchange in historic downtown Wilmington, NC.">
+<meta name="theme-color" content="#f0b33e">
+<link rel="icon" href="data:,">
+<link rel="preload" href="assets/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className='js'</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bar"><p>Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official The Cotton Exchange website. <a href="http://shopcottonexchange.com/">Visit the current site</a></p></div>
+<main id="main">
+<section class="hero" id="map" aria-labelledby="h1">
+  <header>
+    <a class="logo" href="#map"><img src="assets/logo.webp" width="400" height="168" alt="The Cotton Exchange: local shopping, dining and entertainment"></a>
+    <nav aria-label="Main"><a href="#eat">Eat</a><a href="#history">History</a><a href="#parking">Parking</a><a href="#visit">Visit</a></nav>
+    <a class="tel" href="tel:+19103439896">910-343-9896</a>
+  </header>
+  <canvas id="model" role="img" aria-label="A turnable 3D model of The Cotton Exchange floor plan, with 29 numbered spaces on three levels. The directory lists the same shops as text."></canvas>
+  <div class="intro">
+    <h1 id="h1">Eight old buildings, thirty places to wander into.</h1>
+    <p>Locally owned shops, restaurants and services in historic downtown Wilmington.</p>
+    <button type="button" class="btn" id="open">Find a shop by name</button>
+  </div>
+  <div class="dock">
+    <fieldset class="chips"><legend>Lift the roofs on</legend>
+      <label><input type="radio" name="kind" value="a" checked><span>Everything</span></label><label><input type="radio" name="kind" value="s"><span>Shops</span></label><label><input type="radio" name="kind" value="f"><span>Food and drink</span></label><label><input type="radio" name="kind" value="v"><span>Services</span></label>
+    </fieldset>
+    <p class="hint" id="hint">Drag to turn it. Tap a room to see who’s inside. Not to scale.</p>
+  </div>
+  <div class="plate" id="plate" hidden><b id="pn"></b><div><h2 id="pt"></h2><p id="pl"></p><p id="pd"></p></div><button type="button" id="pc" aria-label="Close and show the whole building"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
+  <div class="tip" id="tip" aria-hidden="true"></div>
+  <p class="sr" id="say" aria-live="polite"></p>
+  <noscript><div class="printed"><img src="assets/printed-map.webp" width="1400" height="1250" alt="Printed floor plan of The Cotton Exchange with 29 numbered spaces"><h3>Front Street level</h3><ol start="1"><li>Java Dog</li><li>Elizabeth’s Tres Chic</li><li>Port City Pottery &amp; Fine Crafts</li><li>Keeping It Glam</li><li>Occasions… Just Write!</li><li>The Golden Gallery</li><li>Cape Fear Footwear</li><li>Down To Earth</li><li>Pure Life Health Food &amp; Vitamins</li><li>The Olive Shoppe</li><li>Urban Goods and Garden</li><li>Fantabulous Flamingo</li><li>Archie’s Coin</li><li>The Basics</li><li>Gnome Nom Nom</li><li>88 Munshin</li></ol><h3>Intermediate level</h3><ol start="17"><li>Paddy’s Hollow</li><li>The Painted Gnome</li><li>Jerk My Sauce</li><li>Coastal Bliss</li><li>Wilmington Nail Salon</li><li>Gems4U</li><li>Top Toad</li></ol><h3>Parking lot level</h3><ol start="24"><li>Fidler’s Gallery &amp; Wrigley’s Clocks</li><li>Fun Cuts</li><li>Olde Wilmington Toy &amp; Candy Co</li><li>C-Suite Lounge</li><li>The German Café</li><li>Gnome Garden ILM</li></ol></div></noscript>
+</section>
+
+<section class="walk" aria-labelledby="h-walk">
+  <div class="wrap"><h2 id="h-walk">Cobblestones, courtyards and a city block of front doors.</h2></div>
+  <div class="strip" id="strip" tabindex="0" role="region" aria-label="Photos from Front Street to the dining rooms. Scroll sideways."><figure><img src="assets/walk-front.webp" width="1920" height="500" alt="The brick storefronts on North Front Street, with The Cotton Exchange name in gold over the gate" draggable="false"><figcaption>In from Front Street</figcaption></figure><figure><img src="assets/walk-court.webp" width="1920" height="500" alt="Brick courtyard passage with café tables, wooden stairs and the Olive Shoppe’s hanging sign" draggable="false"><figcaption>Past the Olive Shoppe</figcaption></figure><figure><img src="assets/walk-apothecary.webp" width="1920" height="500" alt="A shop lined with dark wood shelves, bottles and tables of boxed goods" loading=lazy draggable="false"><figcaption>Shelves to get lost in</figcaption></figure><figure><img src="assets/walk-candy.webp" width="1920" height="500" alt="Glass jars of colored candy on a wooden counter against a brick wall" loading=lazy draggable="false"><figcaption>Candy by the jar</figcaption></figure><figure><img src="assets/walk-patio.webp" width="1920" height="500" alt="Covered wooden deck with green tables beside the brick buildings" loading=lazy draggable="false"><figcaption>A table outside</figcaption></figure><figure><img src="assets/walk-counter.webp" width="1920" height="500" alt="Warm wood counter under hanging glasses in a brick and timber dining room" loading=lazy draggable="false"><figcaption>Or one inside</figcaption></figure></div>
+</section>
+
+<section class="eat" id="eat" aria-labelledby="h-eat">
+  <img class="plates" src="assets/food-plates.webp" width="1500" height="1128" loading="lazy" alt="Two plates seen from above on a wooden table: a loaded sandwich, and roast chicken with greens and rice">
+  <div class="menu"><h2 id="h-eat">You won’t leave hungry.</h2><p>A quick bite, a cup of coffee or a three-course dinner. Pick one and the map takes you to its door.</p><ul><li><a href="#map" data-go="1"><span>Java Dog</span><small>Front Street level</small></a></li><li><a href="#map" data-go="14"><span>The Basics</span><small>Front Street level</small></a></li><li><a href="#map" data-go="15"><span>Gnome Nom Nom</span><small>Front Street level</small></a></li><li><a href="#map" data-go="17"><span>Paddy’s Hollow</span><small>Intermediate level</small></a></li><li><a href="#map" data-go="28"><span>The German Café</span><small>Parking lot level</small></a></li></ul></div>
+</section>
+
+<section class="wall" id="history" aria-labelledby="h-wall">
+  <div class="paint"><p class="sign" data-i="0" aria-hidden="true"><span>Cape Fear</span><strong>Flour</strong><span>&amp; Pearl Hominy Mill</span></p><p class="sign" data-i="1" aria-hidden="true"><span>W.B. Cooper</span><strong>Peanuts</strong><span>&amp; Wholesale Grocery</span></p><p class="sign" data-i="2" aria-hidden="true"><span>Boney &amp; Harper</span><strong>Grits</strong><span>Milling Company</span></p><p class="sign" data-i="3" aria-hidden="true"><strong>Laundry</strong></p><p class="sign" data-i="4" aria-hidden="true"><span>Alexander Sprunt &amp; Sons</span><strong>Cotton</strong><span>to Europe, England &amp; America</span></p><p class="sign" data-i="5" aria-hidden="true"><strong>Sears</strong><span>Roebuck &amp; Company</span></p><p class="sign" data-i="6" aria-hidden="true"><span>T.W. Wood &amp; Son’s</span><strong>Seeds</strong></p><p class="sign" data-i="7" aria-hidden="true"><span>The</span><strong class=long>Cotton Exchange</strong><span>Shops &amp; Restaurants</span></p></div>
+  <div class="wrap"><h2 id="h-wall">These walls have had other names on them.</h2>
+  <div class="notes" aria-live="polite"><div class="note" data-i="0" hidden><h3>Sprunt Building, 1884</h3><p>The Cape Fear Flour and Pearl Hominy Mill ran here, the largest mill in the South at its time.</p></div><div class="note" data-i="1" hidden><h3>Dahnhardt Building, 1900</h3><p>A three-story mariner’s saloon until fire destroyed much of it. W.B. Cooper took over and sold groceries wholesale and cleaned peanuts.</p></div><div class="note" data-i="2" hidden><h3>Granary Building, 1912</h3><p>On Nutt Street, Boney &amp; Harper could mill 4,000 bushels a day of pearl hominy, grits and cornmeal.</p></div><div class="note" data-i="3" hidden><h3>Wood Seed Building, 1917</h3><p>A Chinese laundry, years before E.C. Moore’s sewing supplies and the seed company that gave the building its name.</p></div><div class="note" data-i="4"><h3>Sprunt Building, 1919</h3><p>Alexander Sprunt &amp; Sons moved in and became the biggest cotton company in the world. That is where the name comes from.</p></div><div class="note" data-i="5" hidden><h3>O’Brien Building, 1930s</h3><p>Home to the popular Sears, Roebuck &amp; Company.</p></div><div class="note" data-i="6" hidden><h3>Wood Seed Building, 1938</h3><p>T.W. Wood &amp; Son’s sold seed to local farmers and shared the space with a barber, Winslow Merrick.</p></div><div class="note" data-i="7" hidden><h3>All eight buildings, 1976</h3><p>Two years earlier they were scheduled for demolition. J.R. Reaves and M.T. Murray bought them, restored them and opened the doors.</p></div></div>
+  <fieldset class="years"><legend class="sr">Choose a year to see what was painted on the wall</legend><label><input type="radio" name="year" value="0"><span>1884</span></label><label><input type="radio" name="year" value="1"><span>1900</span></label><label><input type="radio" name="year" value="2"><span>1912</span></label><label><input type="radio" name="year" value="3"><span>1917</span></label><label><input type="radio" name="year" value="4" checked><span>1919</span></label><label><input type="radio" name="year" value="5"><span>1930s</span></label><label><input type="radio" name="year" value="6"><span>1938</span></label><label><input type="radio" name="year" value="7"><span>1976</span></label></fieldset>
+  <p class="aside">The lettering is imagined for this page. The businesses and dates are from The Cotton Exchange’s own history.</p></div>
+</section>
+
+<section class="park" id="parking" aria-labelledby="h-park">
+  <div class="wrap">
+    <div class="say"><h2 id="h-park">Park free. Just get your ticket stamped.</h2><p>Take your parking ticket with you. Shops and restaurants validate it for three free hours.</p>
+      <div class="when"><label for="t">Pulled in at <output id="to" for="t">11:00 am</output></label><input id="t" type="range" min="600" max="1020" step="15" value="660"></div></div>
+    <div class="desk"><div class="ticket"><div class="stub"><span>Cotton Exchange parking</span></div><div class="face"><p>In<b id="ti">11:00 am</b></p><p>Free until<b id="tf" class="off">Not stamped yet</b></p><small>321 N. Front Street, Wilmington</small></div><div class="ink" id="ink" aria-hidden="true"><i>Validated</i><u>3 hours free</u></div></div>
+      <button type="button" class="stamper" id="stamp"><svg viewBox="0 0 120 150" aria-hidden="true"><path class="k" d="M60 4c17 0 27 11 27 25 0 13-9 19-12 30-2 9-1 17 3 25H42c4-8 5-16 3-25-3-11-12-17-12-30C33 15 43 4 60 4Z"/><path class="g" d="M44 14c-5 5-6 12-4 19"/><rect class="b" x="22" y="84" width="76" height="22" rx="5"/><rect class="p" x="14" y="106" width="92" height="20" rx="3"/><rect class="r" x="20" y="126" width="80" height="8" rx="2"/></svg><span id="sl">Stamp it</span></button></div>
+  </div>
+</section>
+
+<section class="visit" id="visit" aria-labelledby="h-visit">
+  <div class="wrap">
+    <div class="facts"><h2 id="h-visit">Come and see what’s behind each door.</h2>
+      <dl><div><dt>Monday to Saturday</dt><dd>10 am to 5:30 pm</dd></div><div><dt>Sunday, most shops</dt><dd>12 pm to 4 pm</dd></div><div><dt>Address</dt><dd>321 N. Front Street<br>Wilmington, NC 28401</dd></div><div><dt>Office</dt><dd><a href="tel:+19103439896">910-343-9896</a></dd></div></dl></div>
+    <form id="form" novalidate><h3>Ask us something</h3>
+      <p class="f"><label for="n">Name</label><input id="n" autocomplete="name" required></p><p class="f"><label for="em">Email</label><input id="em" type="email" autocomplete="email" required></p><p class="f w"><label for="m">Message</label><textarea id="m" rows="4" required></textarea></p>
+      <button class="btn">Send message</button><p class="done" id="done" role="status"></p></form>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><img src="assets/logo.webp" width="400" height="168" alt="" loading="lazy"><p>In downtown Wilmington since 1976. Free parking for customers with a validated ticket.</p><nav aria-label="Footer"><a href="#map">Map</a><a href="#eat">Eat</a><a href="#history">History</a><a href="#parking">Parking</a><a href="#visit">Visit</a></nav></div></footer>
+
+<dialog id="board" aria-labelledby="h-board"><div class="head"><h2 id="h-board">Directory</h2><button type="button" id="shut" aria-label="Close directory"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
+<input id="q" type="search" placeholder="Type a name" aria-label="Find a shop by name" autocomplete="off"><div class="list"><section><h3>Front Street level</h3><ul><li><button type="button" data-n="1" data-k="f"><b>1</b><span>Java Dog</span></button></li><li><button type="button" data-n="2" data-k="s"><b>2</b><span>Elizabeth’s Tres Chic</span></button></li><li><button type="button" data-n="3" data-k="s"><b>3</b><span>Port City Pottery &amp; Fine Crafts</span></button></li><li><button type="button" data-n="4" data-k="v"><b>4</b><span>Keeping It Glam</span></button></li><li><button type="button" data-n="5" data-k="s"><b>5</b><span>Occasions… Just Write!</span></button></li><li><button type="button" data-n="6" data-k="s"><b>6</b><span>The Golden Gallery</span></button></li><li><button type="button" data-n="7" data-k="s"><b>7</b><span>Cape Fear Footwear</span></button></li><li><button type="button" data-n="8" data-k="s"><b>8</b><span>Down To Earth</span></button></li><li><button type="button" data-n="9" data-k="s"><b>9</b><span>Pure Life Health Food &amp; Vitamins</span></button></li><li><button type="button" data-n="10" data-k="s"><b>10</b><span>The Olive Shoppe</span></button></li><li><button type="button" data-n="11" data-k="s"><b>11</b><span>Urban Goods and Garden</span></button></li><li><button type="button" data-n="12" data-k="s"><b>12</b><span>Fantabulous Flamingo</span></button></li><li><button type="button" data-n="13" data-k="s"><b>13</b><span>Archie’s Coin</span></button></li><li><button type="button" data-n="14" data-k="f"><b>14</b><span>The Basics</span></button></li><li><button type="button" data-n="15" data-k="f"><b>15</b><span>Gnome Nom Nom</span></button></li><li><button type="button" data-n="16" data-k="v"><b>16</b><span>88 Munshin</span></button></li></ul></section><section><h3>Intermediate level</h3><ul><li><button type="button" data-n="17" data-k="f"><b>17</b><span>Paddy’s Hollow</span></button></li><li><button type="button" data-n="18" data-k="s"><b>18</b><span>The Painted Gnome</span></button></li><li><button type="button" data-n="19" data-k="s"><b>19</b><span>Jerk My Sauce</span></button></li><li><button type="button" data-n="20" data-k="s"><b>20</b><span>Coastal Bliss</span></button></li><li><button type="button" data-n="21" data-k="v"><b>21</b><span>Wilmington Nail Salon</span></button></li><li><button type="button" data-n="22" data-k="s"><b>22</b><span>Gems4U</span></button></li><li><button type="button" data-n="23" data-k="s"><b>23</b><span>Top Toad</span></button></li></ul></section><section><h3>Parking lot level</h3><ul><li><button type="button" data-n="24" data-k="s"><b>24</b><span>Fidler’s Gallery &amp; Wrigley’s Clocks</span></button></li><li><button type="button" data-n="25" data-k="v"><b>25</b><span>Fun Cuts</span></button></li><li><button type="button" data-n="26" data-k="s"><b>26</b><span>Olde Wilmington Toy &amp; Candy Co</span></button></li><li><button type="button" data-n="27" data-k="v"><b>27</b><span>C-Suite Lounge</span></button></li><li><button type="button" data-n="28" data-k="f"><b>28</b><span>The German Café</span></button></li><li><button type="button" data-n="29" data-k="s"><b>29</b><span>Gnome Garden ILM</span></button></li></ul></section><p id="none" hidden>No shop by that name. Call the office at 910-343-9896 and ask.</p></div></dialog>
+<script src="assets/three.min.js"></script><script src="model.js"></script><script src="app.js"></script>
+</body>
+</html>
