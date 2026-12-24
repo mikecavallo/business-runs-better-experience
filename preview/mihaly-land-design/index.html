@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive"><title>Mihaly Land Design | Landscape architecture in Wilmington, NC</title><meta name="description" content="Homepage concept for Mihaly Land Design, landscape architects and land planners in Wilmington, NC."><link rel="preload" href="assets/kumbh.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/plan.webp" as="image"><style>
+@font-face{font-family:"Kumbh Sans";src:url(assets/kumbh.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{--ink:#161a14;--soft:#565d52;--green:#2f6f2c;--deep:#1f4f1e;--line:#cfd4ca;--wash:#eef2ea;--out:cubic-bezier(.22,.8,.24,1);--g:clamp(20px,5vw,80px)}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{font:400 18px/1.55 "Kumbh Sans",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit}button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+h1,h2{font-weight:300;letter-spacing:-.035em;line-height:.98;text-wrap:balance}h2{font-size:clamp(40px,5.6vw,84px)}
+.bar{background:var(--ink);color:#fff;font-size:14px;line-height:1.4;padding:9px var(--g);text-align:center}.bar a{text-underline-offset:3px}
+header{position:absolute;z-index:5;left:0;right:0;display:flex;align-items:center;gap:32px;padding:20px var(--g)}header img{width:195px;height:auto}
+nav{margin-left:auto;display:flex;gap:28px;align-items:center;font-size:16px}nav a{text-decoration:none;padding:12px 0;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:3px;background:var(--green);color:#fff;font-weight:600;font-size:17px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .16s var(--out),background-color .2s}.btn:active{transform:scale(.97)}header .btn{min-height:46px;padding:0 20px;font-size:16px}
+.lnk{background:none;border:0;padding:12px 0;font-weight:500;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;transition:transform .16s var(--out)}.lnk:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{background:var(--deep)}nav a:not(.btn):hover,.lnk:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}}
+/* plan */
+.hero{position:relative;height:calc(100svh - var(--bar,38px));min-height:560px;max-height:1100px;overflow:clip;background:#fff;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#plan{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s;cursor:crosshair}.ready #plan{opacity:1}.up #plan{cursor:grab}.held #plan{cursor:grabbing}
+.nogl #plan{display:none}.flat{position:absolute;left:0;right:0;bottom:0;width:100%;height:62%;object-fit:cover}
+.say{position:absolute;left:var(--g);top:118px;pointer-events:none;max-width:960px}h1{font-size:clamp(52px,8.2vw,124px)}
+.say p{margin-top:18px;font-size:clamp(17px,1.5vw,21px);max-width:29em;color:var(--soft);line-height:1.45;text-wrap:pretty}
+.ctl{position:absolute;right:var(--g);bottom:26px;display:flex;align-items:center;gap:22px;background:#fff;border-radius:3px;padding:8px 8px 8px 22px}.ctl p{font-size:16px;line-height:1.35}.ctl .btn{min-width:150px}
+/* walk */
+.walk{position:relative;height:min(100svh,1000px);min-height:560px;overflow:clip;background:#10140e;color:#fff;touch-action:pan-y}
+.ph{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transform:scale(1);transform-origin:50% 62%;transition:opacity .7s linear,transform 1.15s var(--out),visibility 0s 1.15s}.ph img{width:100%;height:100%;object-fit:cover}
+.ph.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}.ph.past{transform:scale(1.32)}.ph.next{transform:scale(.94);inset:-4%}
+.walk:after{content:"";position:absolute;inset:0;background:radial-gradient(75% 62% at 6% 6%,rgba(8,12,6,.86),rgba(8,12,6,.66) 42%,rgba(8,12,6,0) 100%),linear-gradient(0deg,rgba(8,12,6,.55),rgba(8,12,6,0) 30%);pointer-events:none}
+.wt{position:absolute;z-index:2;left:var(--g);right:var(--g);top:clamp(36px,6vw,80px);pointer-events:none}.wt p{margin-top:16px;max-width:27em;text-wrap:balance}
+.path{position:absolute;z-index:3;left:var(--g);right:var(--g);bottom:30px;display:flex;gap:10px;align-items:flex-end}
+.st{position:relative;flex:1 1 0;max-width:240px;height:92px;border:0;background:none;padding:0;cursor:pointer;color:#fff;transition:transform .3s var(--out)}.st i{position:absolute;inset:0;background:url(assets/slab.webp) center/cover;clip-path:var(--c);filter:brightness(.62) saturate(.7);transition:filter .3s}.st i:after{content:"";position:absolute;inset:0;background:rgba(18,24,22,.34);transition:opacity .3s}
+.st span{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;font-size:16px;line-height:1.2;padding:0 16px;text-align:center}
+.st:nth-child(1){--c:polygon(3% 14%,96% 4%,99% 82%,8% 97%)}.st:nth-child(2){--c:polygon(2% 5%,93% 12%,98% 96%,5% 88%)}.st:nth-child(3){--c:polygon(6% 10%,98% 3%,94% 92%,1% 95%)}.st:nth-child(4){--c:polygon(1% 4%,97% 10%,99% 88%,4% 98%)}
+.st:nth-child(even){transform:translateY(-14px)}.st[aria-pressed=true]{color:var(--ink)}.st[aria-pressed=true] i{filter:brightness(1.9) saturate(.5)}.st[aria-pressed=true] i:after{background:#dfe6e2;opacity:.42}.st:active{transform:translateY(4px)}.st:focus-visible{outline-color:#fff}
+@media(hover:hover){.st:hover i{filter:brightness(.85) saturate(.7)}.st[aria-pressed=true]:hover i{filter:brightness(1.9) saturate(.5)}}
+/* set */
+.set{padding:clamp(72px,9vw,136px) var(--g);display:grid;grid-template-columns:minmax(300px,4fr) 8fr;gap:clamp(32px,5vw,88px);align-items:center;overflow:clip}
+.tabs{display:grid;margin-top:36px;border-top:1px solid var(--ink)}.tab{border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:18px 0;font-size:clamp(21px,1.9vw,27px);letter-spacing:-.015em;cursor:pointer;color:var(--soft);transition:color .2s}.tab span{display:block;transition:transform .3s var(--out)}.tab[aria-selected=true]{color:var(--green);font-weight:600}.tab[aria-selected=true] span{transform:translateX(14px)}.tab:active{color:var(--ink)}@media(hover:hover){.tab:hover{color:var(--ink)}.tab[aria-selected=true]:hover{color:var(--green)}}
+.about{display:grid;margin-top:26px}.about>div{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}.about>.on{opacity:1;visibility:visible;transition:opacity .4s .25s,visibility 0s}.about p+p{margin-top:10px;color:var(--soft);font-size:16px}
+.book{position:relative;aspect-ratio:1.4;perspective:2400px;perspective-origin:50% 40%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.book:active{cursor:grabbing}
+.sheet{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:0 50%;visibility:hidden}.sheet.see{visibility:visible}
+.sl{position:absolute;top:0;height:100%;transform-style:preserve-3d;transform-origin:0 50%}
+.sl b{position:absolute;inset:0 -1px 0 0;background-color:#fff;background-repeat:no-repeat;backface-visibility:hidden}.sl b:after{content:"";position:absolute;inset:0;background:#1a2116;opacity:var(--sh,0)}.sl u{position:absolute;inset:0 -1px 0 0;background:#e9ece5;transform:rotateY(180deg);backface-visibility:hidden}
+.under{position:absolute;inset:0;border:1px solid var(--line);background:#fff}.under:nth-child(1){transform:translate(12px,12px)}.under:nth-child(2){transform:translate(6px,6px)}
+.bind{position:absolute;left:-5px;top:-6px;bottom:-16px;width:10px;background:var(--ink);z-index:5}
+/* josh */
+.josh{display:grid;grid-template-columns:7fr 5fr;align-items:stretch;background:var(--wash)}.josh>img{width:100%;height:100%;object-fit:cover;min-height:420px}.josh>div{padding:clamp(56px,7vw,112px) var(--g) clamp(56px,7vw,112px) clamp(28px,5vw,80px);align-self:center}.josh h2{font-size:clamp(38px,4.2vw,64px)}.josh p{margin-top:24px;max-width:31em}
+.q{padding:clamp(80px,10vw,150px) var(--g);max-width:1240px}.q blockquote{font-size:clamp(27px,3.5vw,52px);font-weight:300;letter-spacing:-.025em;line-height:1.16;text-wrap:pretty}.q p{margin-top:28px;color:var(--soft)}
+/* title block */
+.ask{padding:0 var(--g) clamp(72px,9vw,136px)}.tb{border:2px solid var(--ink);display:grid;grid-template-columns:5fr 7fr}.tb .who{padding:clamp(28px,4vw,60px);border-right:2px solid var(--ink);display:flex;flex-direction:column;justify-content:space-between;gap:48px}.tb dl{display:grid;gap:18px;font-size:17px}.tb dt{color:var(--soft);font-size:15px}.tb dd{margin:0;font-size:20px}.tb dd a{display:inline-block;padding:6px 0;text-underline-offset:5px;text-decoration-thickness:1px}
+form{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto}.f{display:block;padding:18px clamp(20px,2.4vw,34px);border-bottom:1px solid var(--ink);transition:background-color .2s}.f:first-child{border-right:1px solid var(--ink)}.f:focus-within{background:var(--wash)}.f span{display:block;font-size:15px;color:var(--soft)}.f input,.f textarea{width:100%;border:0;background:none;padding:6px 0 4px;font-size:20px;outline:0;border-radius:0;resize:none}.w{grid-column:1/-1}.w{display:flex;flex-direction:column}.w textarea{flex:1;min-height:150px}.sub{grid-column:1/-1;display:flex;align-items:center;gap:24px;padding:20px clamp(20px,2.4vw,34px);min-height:92px}.sub p{font-size:16px;line-height:1.4}
+footer{border-top:1px solid var(--line);padding:32px var(--g) 40px;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;font-size:16px;color:var(--soft)}
+@media(max-width:900px){.set{grid-template-columns:1fr}.book{order:-1;margin:0 4px 14px 7px}.josh,.tb{grid-template-columns:1fr}.josh>img{min-height:0;aspect-ratio:1.35}.josh>div{padding-left:var(--g)}.tb .who{border-right:0;border-bottom:2px solid var(--ink)}nav a:not(.btn){display:none}.set h2{order:-2}.set>.txt{display:contents}.set .tabs{margin-top:0}.set .about{margin-top:-10px}.set{gap:28px}}
+@media(max-width:600px){.walk:after{background:linear-gradient(180deg,rgba(8,12,6,.84),rgba(8,12,6,.6) 22%,rgba(8,12,6,0) 44%,rgba(8,12,6,0) 66%,rgba(8,12,6,.6))}.bar{font-size:13px;padding:8px 16px}header{padding:14px 20px;gap:12px}header img{width:150px}.hero{min-height:0}h1{font-size:min(52px,13.4vw)}.say{top:88px;right:20px}.say p{margin-top:12px}.ctl{left:20px;right:20px;bottom:18px;justify-content:space-between;padding:8px 8px 8px 16px;gap:12px}.ctl .btn{min-width:128px;padding:0 16px}.ctl p{font-size:15px}
+.path{gap:6px;bottom:22px}.st{height:78px}.st span{font-size:14px;padding:0 6px}.st:nth-child(even){transform:translateY(-10px)}form{grid-template-columns:1fr;grid-template-rows:none}.f:first-child{border-right:0}.sub{flex-direction:column;align-items:stretch}}
+@media(max-height:480px){.say{top:78px}h1{font-size:44px}.say p{margin-top:8px;font-size:15px;max-width:min(17em,36vw)}.hero{min-height:330px}.ctl{bottom:12px}.walk{min-height:340px}.wt h2{font-size:36px}.wt{top:20px}.wt p{margin-top:8px;font-size:16px}.st{height:60px}.path{bottom:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01s!important;transition-delay:0s!important}}
+</style></head><body>
+<div class="bar" role="region" aria-label="About this preview">Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official Mihaly Land Design website. <a href="https://www.mihalylanddesign.com/">Visit the official site</a></div>
+<main>
+<section class="hero" id="top" aria-label="Site plan">
+<header><a href="#top" aria-label="Mihaly Land Design, top of page"><img src="assets/logo.webp" width="390" height="103" alt="Mihaly Land Design, planning and landscape architecture"></a><nav><a href="#work">Ellison Residence</a><a href="#services">Services</a><a href="#josh">Josh Mihaly</a><a class="btn" href="tel:+19103924355">910-392-4355</a></nav></header>
+<canvas id="plan" role="img" aria-label="A hand-drawn site plan by Mihaly Land Design that stands up into trees, roofs and cars as you sweep across it"></canvas>
+<div class="say"><h1>Grow the plan.</h1><p>Landscape architecture and land planning in Wilmington, NC. This is one of our drawings. Sweep across it.</p></div>
+<div class="ctl"><p id="hint" aria-live="polite">Sweep the drawing.</p><button class="btn" id="all" type="button">Grow it all</button></div>
+</section>
+<section class="walk" id="work" aria-label="Ellison Residence photos">
+<figure class="ph on"><img src="assets/oak.webp" width="1920" height="1202" alt="A low modern house beneath a huge live oak hung with Spanish moss" loading="lazy" style="object-position:38% 60%"></figure>
+<figure class="ph next"><img src="assets/trees.webp" width="1600" height="1066" alt="Sun through the trees over new ferns and grasses in front of the house" loading="lazy" style="object-position:55% 50%"></figure>
+<figure class="ph next"><img src="assets/stones.webp" width="1500" height="1562" alt="Wet slate stepping stones set in black pebbles leading to the door" loading="lazy" style="object-position:50% 70%"></figure>
+<figure class="ph next"><img src="assets/wall.webp" width="1500" height="1642" alt="A low concrete wall holding back flowering liriope beside a clipped lawn" loading="lazy" style="object-position:50% 55%"></figure>
+<div class="wt"><h2>Ellison Residence</h2><p>A modern passive home on the banks of Hewlett’s Creek in Wilmington. Take the path.</p></div>
+<div class="path"><button class="st" type="button" aria-pressed="true"><i></i><span>Under the oak</span></button><button class="st" type="button" aria-pressed="false"><i></i><span>Through the trees</span></button><button class="st" type="button" aria-pressed="false"><i></i><span>Across the stones</span></button><button class="st" type="button" aria-pressed="false"><i></i><span>Along the wall</span></button></div>
+</section>
+<section class="set" id="services">
+<div class="txt"><h2>Turn the sheets.</h2>
+<div class="tabs" role="tablist" aria-label="Services"><button class="tab" role="tab" type="button" aria-selected="true"><span>Land planning</span></button><button class="tab" role="tab" type="button" aria-selected="false" tabindex="-1"><span>Landscape architecture</span></button><button class="tab" role="tab" type="button" aria-selected="false" tabindex="-1"><span>Community visioning</span></button></div>
+<div class="about"><div class="on"><p>We keep as much of what’s already there as we can: the trees, the landforms, the way it drains.</p><p>Commercial, master planning, zoning compliance</p></div><div><p>We see a project through, from first concepts to construction documents and oversight on site.</p><p>Residential, commercial, institutional</p></div><div><p>We plan neighborhoods that reflect local character and heritage.</p><p>Design guidelines, architectural concepts</p></div></div></div>
+<div class="book" id="book" role="img" aria-label="Land planning drawing"><div class="under"></div><div class="under"></div><div class="bind"></div></div>
+</section>
+<section class="josh" id="josh"><img src="assets/desk.webp" width="1500" height="1000" alt="A man drawing at a wide drafting table by a window, with a guitar on the wall" loading="lazy"><div><h2>Josh works on every project.</h2><p>Joshua W. Mihaly is a Registered Landscape Architect who started the firm in 2004. Josh takes an active role from the first sketch until construction is finished.</p><p>We’re a small company, so every client gets our personal attention.</p></div></section>
+<section class="q"><blockquote>“Josh thoughtfully thinks through every element of the design to ensure its useable, sustainable and leaves a vivid impact to those that use the space.”</blockquote><p>From a client, about parks at Autumn Hall and commercial sites</p></section>
+<section class="ask" id="ask"><div class="tb"><div class="who"><h2>Tell us about your site.</h2><dl><div><dt>Office</dt><dd><a href="tel:+19103924355">910-392-4355</a></dd></div><div><dt>Cell</dt><dd><a href="tel:+19105473222">910-547-3222</a></dd></div><div><dt>Address</dt><dd>330 Military Cutoff Road, Suite&nbsp;A-3<br>Wilmington, NC 28405</dd></div></dl></div>
+<form id="form" novalidate><label class="f"><span>Name</span><input name="name" autocomplete="off"></label><label class="f"><span>Email</span><input name="email" type="email" autocomplete="off"></label><label class="f w"><span>Questions or comments</span><textarea name="msg"></textarea></label><div class="sub"><button class="btn">Send</button><p id="sent" role="status"></p></div></form></div></section>
+</main>
+<footer><span>Mihaly Land Design, PLLC</span><span>In the plan at the top, the drawing is theirs. The heights, walls and windows are a guess, made for this preview.</span></footer>
+<script>
+// plan coordinates: 3400 x 2309, measured off the drawing
+const SC=(()=>{const T=[],C=[],R=58,q=[[0,0],[1700,0],[0,1154],[1700,1154]];
+const t=(k,s,r,ty)=>s.split(' ').forEach(p=>{const a=p.split(',').map(Number);T.push([a[0]+q[k][0],a[1]+q[k][1],a[2]||r||R,ty||0])});
+t(0,'240,58 455,58 640,58 243,286 1102,268 1662,414 1635,882 790,1118 1435,1114');
+t(1,'25,270 170,393 70,510 170,690 62,810 60,1075 415,275 385,610 392,745 392,940 910,283 1140,282 1348,328 1560,340 1187,720 1378,1164 582,525 565,612 672,563 755,603 822,530 890,612');
+t(2,'277,198 275,362 277,533 277,697 260,906 262,1108 1105,203 955,710 1085,870 1300,1072 1430,686 1430,870 1638,677 1148,1172');
+t(3,'50,155 50,335 55,520 178,703 372,168 433,507 583,576 687,718 373,755 1306,180 1228,357 1157,523 1070,707 970,860 806,1020 590,1060 390,1080 172,1110 10,1018');
+t(0,'1152,888,166 1418,822,164',0,1);t(1,'1043,548,108 1528,640,186',0,1);t(2,'595,200,166 908,162,110 1350,193,110 1112,507,110 665,760,162 510,872,160',0,1);
+t(0,'255,1045,70',0,2);t(1,'1345,655,60 1512,905,76',0,2);t(2,'1328,470,72',0,2);
+for(let x=835,i=0;x<3400;x+=104,i++)T.push([x,34,64,3]);
+const c=(k,s)=>s.split(' ').forEach(p=>{const a=p.split(',');C.push([+a[0]+q[k][0],+a[1]+q[k][1],a[2]=='v'?90:a[2]=='h'?0:+a[2],'wgr'.indexOf(a[3])])});
+c(0,'524,286,v,w 675,284,v,g 729,280,v,r 889,286,v,g 983,286,v,w 1273,280,v,r 1482,285,v,g 1587,282,v,w 1191,205,h,g 246,494,h,g 244,556,h,w 241,662,h,w 242,760,h,r 246,871,h,g 248,921,h,w 156,610,v,r 380,1113,v,g 475,1113,v,w 627,1113,v,w 682,1113,v,g 957,1110,v,r 1013,1113,v,g 1225,1113,v,g 1660,990,h,g 1655,1095,h,w 1660,1143,h,r');
+c(1,'906,133,h,w 1585,262,h,g 402,355,h,w 398,455,h,g 404,510,h,r 906,395,h,g 170,556,h,w 1190,542,62,w 1247,542,62,r 1362,535,62,g 158,952,-25,r 157,1018,-25,g 244,1078,v,r 395,1124,25,w 750,935,3,w 1393,1014,22,w');
+c(2,'100,67,v,w 60,813,98,w 414,302,v,w 1180,35,h,w 1652,146,h,g 1655,413,h,w 1093,333,h,r 1098,640,h,g 1096,736,h,w 1335,702,h,r 1334,762,h,g 1336,908,h,w 1247,798,v,r 855,903,87,w 955,888,87,g 1002,882,87,r 882,1138,87,g 1025,1120,87,r 1085,1114,87,w');
+c(3,'157,43,-27,w 149,228,-27,g 157,282,-27,w 152,467,-27,w 385,80,25,r 520,60,112,g 863,268,53,w 795,428,53,g 771,484,53,w 721,590,53,r 1007,365,112,r 1096,423,-3,w 1186,202,-3,g 1029,579,-3,g 287,885,-3,g 292,996,60,g 526,955,60,w 590,952,60,r 708,936,60,w');
+// hip roofs [x0,y0,x1,y1,eave,slope,building]; flat roofs [corners...,height,building]
+const H=[[315,350,790,1040,1.35,.42,0],[543,360,782,598,2.15,.5,0],[867,350,1345,833,1.35,.42,1],[1100,350,1603,762,1.35,.42,1],[875,360,1322,598,2.15,.5,1],[2215,262,2495,470,1.25,.5,2],[578,1459,972,1806,1.35,.48,3]];
+const F=[[[378,1489],[578,1489],[578,1776],[378,1776],1.25,3],[[2335,1035],[2580,1145],[2350,1661],[2110,1539],1.7,4]];
+return{T,C,H,F,W:3400,D:2309}})();
+// The plan: their flat drawing, able to stand up where you touch it.
+function Plan(cv,opt){
+const gl=cv.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'});if(!gl)return null;
+const {T,C,H,F,W,D}=SC,ox=W/200,oz=D/200,still=opt.still;
+const wx=x=>x/100-ox,wz=y=>y/100-oz;
+const TN=T.length,CN=C.length,BN=5,N=TN+CN+BN;
+const cx=new Float32Array(N),cz=new Float32Array(N),t=new Float32Array(N),v=new Float32Array(N),goal=new Float32Array(N),wait=new Float32Array(N).fill(-1);
+T.forEach((a,i)=>{cx[i]=wx(a[0]);cz[i]=wz(a[1])});C.forEach((a,i)=>{cx[TN+i]=wx(a[0]);cz[TN+i]=wz(a[1])});
+[[552,695],[1235,592],[2355,366],[675,1632],[2345,1345]].forEach((a,i)=>{cx[TN+CN+i]=wx(a[0]);cz[TN+CN+i]=wz(a[1])});
+const HD=`#version 300 es
+precision highp float;precision highp int;
+`,NOI=`float h1(vec2 p){p=fract(p*vec2(.1031,.1130));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+`;
+const FSH=HD+NOI+`uniform sampler2D plan,bare;uniform highp sampler2DShadow sm;uniform vec3 L;uniform vec2 half_;
+in vec3 P,Nn;in vec2 uv;in float gr,idn;flat in float kind;in vec4 ex;
+layout(location=0) out vec4 o;layout(location=1) out vec4 d;in vec4 S;
+float shade(){vec3 q=S.xyz/S.w*.5+.5;if(q.x<0.||q.x>1.||q.y<0.||q.y>1.)return 1.;q.z-=.0022;float s=0.;for(int i=0;i<4;i++){vec2 k=vec2(i&1,i>>1)-.5;s+=texture(sm,vec3(q.xy+k*.0009,q.z));}return s*.25;}
+void main(){vec3 c;float a=1.;vec3 n=normalize(Nn);float g=clamp(gr,0.,1.),sh=shade();float lit=dot(n,L);
+// marker strokes: blocky, a little uneven, like the drawing
+vec2 bp=vec2(P.x*.8+P.z*.6,P.y*1.7+P.z*.5)*3.6;float blk=h1(floor(vec2(bp.x*.55+h1(vec2(floor(bp.y*1.6),3.))*3.,bp.y*1.6)));
+int k=int(kind+.5);
+if(k==0||k==1){c=texture(plan,uv).rgb;if(k==1){vec4 b=texture(bare,uv);vec2 r=P.xz-ex.xy;float u=clamp(dot(r,vec2(.7071))/max(ex.w,.001),0.,1.);float e=length(r-vec2(.7071)*ex.w*u)-ex.z;if(ex.z<0.)e=-1.;a=b.a*(1.-smoothstep(-.06,.03,e))*smoothstep(0.,.35,g);c=b.rgb;}
+ float l=dot(c,vec3(.33));c*=mix(vec3(1.),mix(vec3(.94),vec3(.60,.62,.66),smoothstep(.18,.62,l)),1.-sh);
+ vec2 e=half_-abs(P.xz);float w=min(e.x,e.y);float jag=(h1(floor(P.xz*vec2(2.2,5.)))*.35+vn(P.xz*1.4)*.7+vn(P.xz*5.)*.25);float f=smoothstep(.0,.35,w-jag*.75);c=mix(vec3(1.),c,f);n=vec3(0,1,0);}
+else if(k==2){// canopy
+ vec3 p0=texture(plan,uv).rgb,pl=mix(p0,textureLod(plan,uv,4.6).rgb,g);float th=ex.x;bool con=th>1.5&&th<2.5;
+ vec3 dk=con?vec3(.20,.28,.17):vec3(.35,.45,.24),lt=con?vec3(.40,.51,.30):vec3(.72,.80,.52);dk=mix(dk,pl*.62,.35);lt=mix(lt,pl*1.25,.35);
+ float q=lit*.60+.36+(blk-.5)*.36;q=mix(q,q*(.5+.5*sh),.85);vec3 mk=q<.20?dk*.70:q<.40?dk:q<.64?mix(dk,lt,.5):q<.88?lt:lt*1.10;
+ // short leaf ticks in ink, thicker in shade
+ vec2 lp=vec2(P.x+P.z*.35,P.y*1.25+P.z*.55)*5.2;vec2 li=floor(lp),lf=fract(lp)-.5;float rn=h1(li+7.);lf+=(vec2(h1(li+1.),h1(li+3.))-.5)*.45;float arc=abs(length(lf*vec2(1.,1.35)+vec2(0,.12))-.24);float tk=(1.-smoothstep(.025,.06,arc))*step(lf.y,.04)*step(rn,.62-.42*q);mk=mix(mk,vec3(.10,.13,.08),tk*.72);
+ c=mix(p0,mk,g);}
+else if(k==3){c=texture(plan,uv).rgb;vec4 b=texture(bare,uv);c=mix(c,b.rgb,b.a*smoothstep(.0,.3,g)*ex.x);float q=.80+.34*lit+(blk-.5)*.07;c*=mix(1.,q*mix(.66,1.,sh),g);}
+else if(k==4){// walls
+ float u=ex.x,h=ex.y,ht=ex.z;vec3 wall=ex.w<.5?vec3(.93,.90,.83):ex.w<1.5?vec3(.90,.86,.78):ex.w<2.5?vec3(.74,.48,.40):ex.w<3.5?vec3(.91,.90,.86):vec3(.80,.74,.66);
+ c=wall;float cell=.46,fu=fract(u/cell),cu=floor(u/cell);float fl=h>1.45?1.:0.;float y0=fl>.5?1.62:.12,y1=fl>.5?1.98:.86;float wn=step(.14,fu)*step(fu,.86)*step(y0,h)*step(h,y1);
+ vec3 gls=mix(vec3(.33,.41,.46),vec3(.62,.70,.73),step(.5,fract(u*1.6+h*1.1+cu*.37)));c=mix(c,gls,wn);
+ float mu=min(min(abs(fu-.14),abs(fu-.86))*cell,min(abs(h-y0),abs(h-y1)));float ln=(1.-smoothstep(.008,.02,mu))*step(.1,fu)*step(fu,.9)*step(y0-.03,h)*step(h,y1+.03);float mm=(1.-smoothstep(.006,.014,abs(fu-.5)*cell))*wn;c=mix(c,vec3(.12,.13,.12),max(ln,mm*.7));
+ float aw=step(.90,h)*step(h,1.04)*step(fl,.5);c=mix(c,mix(vec3(.33,.44,.30),vec3(.95),step(.5,fract(u*7.))),aw*step(ex.w,1.5));
+ c*=(.80+.30*max(lit,0.)+(blk-.5)*.06)*mix(.68,1.,sh);}
+else if(k==5){c=vec3(.95,.94,.90)*(.82+.2*max(lit,0.))*mix(.7,1.,sh);}
+else if(k==6){c=ex.rgb;if(n.y>.7&&ex.a<.5)c=mix(texture(plan,uv).rgb,c,.55*g);c*=mix(1.,(.72+.36*max(lit,0.)+(blk-.5)*.08)*mix(.66,1.,sh),g);}
+else{c=vec3(.24,.20,.15)*(.8+.5*max(lit,0.));}
+o=vec4(c,a);float on=step(.04,gr);d=vec4(mix(vec2(.5),n.xz*.5+.5,on),k<2?0.:idn*on,a);}`;
+const COM=HD+`uniform mat4 VP,LM;uniform vec2 half_;out vec3 P,Nn;out vec2 uv;out float gr,idn;flat out float kind;out vec4 ex,S;
+void fin(){S=LM*vec4(P,1.);gl_Position=VP*vec4(P,1.);}
+vec2 U(vec2 p){return (p+half_)/(2.*half_);}
+`;
+const V={
+ground:COM+`in vec2 a;void main(){P=vec3(a.x*half_.x,0.,a.y*half_.y);uv=U(P.xz);Nn=vec3(0,1,0);gr=0.;idn=0.;kind=0.;ex=vec4(0);fin();}`,
+patch:COM+`in vec2 a;in vec4 i0;in vec2 i1;void main(){float r=i0.z,off=i0.w;vec2 m=i0.xy+vec2(.7071)*off*.5;P=vec3(m.x+a.x*(abs(r)+off),.004,m.y+a.y*(abs(r)+off));uv=U(P.xz);Nn=vec3(0,1,0);gr=i1.x;idn=0.;kind=1.;ex=vec4(i0.xy,r,off);fin();}`,
+tree:COM+`in vec3 a;in vec4 i0;in vec2 i1;in vec4 i2;void main(){float r=i0.z,ty=i0.w,g=i1.x,sd=i1.y,k=clamp(g,0.,1.),gg=max(g,0.);bool con=ty>1.5&&ty<2.5,big=r>.95&&ty<1.5;float th=atan(a.z,a.x);vec2 p;float y;vec3 n;
+ float tr=ty>2.5?.10:big?.85+.14*r:.58,sq=big?.62:ty>2.5?.85:.98;
+ if(con){float tier=i2.x,cr=i2.w;float sp=1.+.13*sin(th*9.+tier*4.);p=a.xz*cr*mix(1.,sp,k);y=.22+r*(i2.y+(a.y>0.?a.y*1.15:a.y*.12));n=normalize(vec3(a.x*1.3,.35,a.z*1.3));}
+ else{float cr=i2.w,bump=1.+k*(.07*sin(th*5.+i2.x*31.+a.y*4.)+.05*sin(th*9.+i2.z*47.-a.y*7.));p=i2.xz+a.xz*cr*bump;float l=length(p);p*=mix(min(1.,1./max(l,.001)),1.,k);y=tr+r*sq*(1.+i2.y+a.y*cr*bump);n=normalize(a+i2.xyz*vec3(1.1,.9,1.1));}
+ float w=mix(1.,.80+.20*min(gg,1.3),step(.001,gg)*step(gg,.985));
+ P=vec3(i0.x+p.x*r*w,.012+.004*a.y+y*gg,i0.y+p.y*r*w);uv=U(i0.xy+p*r*mix(1.,.78,k));Nn=normalize(mix(vec3(0,1,0),n,k));gr=g;idn=(3.+mod(sd*997.,1.)*240.)/255.;kind=2.;ex=vec4(ty,p,r);fin();}`,
+trunk:COM+`in vec3 a;in vec4 i0;in vec2 i1;void main(){float r=i0.z,g=max(i1.x,0.);float w=(.035+.075*r)*(1.25-.4*a.y);P=vec3(i0.x+a.x*w*g,a.y*g*(r>.95?1.9:1.0),i0.y+a.z*w*g);uv=vec2(0);Nn=normalize(vec3(a.x,0.,a.z));gr=g;idn=.99;kind=7.;ex=vec4(0);fin();}`,
+bld:COM+`uniform float bt[5];in vec4 a;in vec4 b;in vec3 c;void main(){int i=int(a.w);float g=bt[i];P=vec3(a.x,a.y*max(g,0.)+.006,a.z);uv=U(a.xz);kind=b.x;Nn=normalize(mix(vec3(0,1,0),c,clamp(g,0.,1.)));gr=g;idn=(float(i)*2.+1.+(kind>3.5?1.:0.))/255.;ex=vec4(b.x<3.5?1.:b.y,b.z,b.w,a.w);fin();}`,
+car:COM+`in vec4 a;in vec3 c;in vec4 i0;in vec2 i1;void main(){float g=max(i1.x,0.),s=sin(i0.z),k=cos(i0.z);vec2 q=a.xz;P=vec3(i0.x+q.x*k-q.y*s,.010+a.y*g,i0.y+q.x*s+q.y*k);uv=U(P.xz);Nn=normalize(mix(vec3(0,1,0),vec3(c.x*k-c.z*s,c.y,c.x*s+c.z*k),clamp(g,0.,1.)));gr=g;idn=(8.+mod(i1.y*613.,1.)*200.+a.w*9.)/255.;kind=6.;vec3 col=i0.w<.5?vec3(.97):i0.w<1.5?vec3(.50,.55,.60):vec3(.78,.40,.41);if(a.w>.5&&c.y<.5)col=vec3(.25,.30,.34);ex=vec4(col,a.w);fin();}`};
+const FD=HD+`void main(){}`;
+const FP=HD+NOI+`uniform sampler2D c,d;uniform vec2 px;uniform float lw,fr;in vec2 q;out vec4 o;
+void main(){vec2 w=q+(vec2(vn(q/px*.045),vn(q/px*.045+40.))-.5)*px*1.6;vec4 m=texture(d,w);float e=0.;for(int i=0;i<8;i++){float a=float(i)*.7854;vec2 k=vec2(cos(a),sin(a))*px*lw;vec4 s=texture(d,w+k);e+=max(step(.0025,abs(s.z-m.z)),smoothstep(.36,.72,distance(s.xy,m.xy)*step(.001,m.z)));}
+e=smoothstep(.5,3.6,e)*(.72+.45*vn(q/px*.07));vec3 col=texture(c,q).rgb;o=vec4(mix(col,vec3(.075,.085,.07),clamp(e,0.,.94)),1.);}`;
+const VP=HD+`in vec2 a;out vec2 q;void main(){q=a*.5+.5;gl_Position=vec4(a,0,1);}`;
+const mk=(vs,fs)=>{const p=gl.createProgram();for(const[y,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(y);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h)+s.slice(0,80));gl.attachShader(p,h)}['a','b','c','i0','i1','i2'].forEach((n,i)=>gl.bindAttribLocation(p,i,n));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i).name.replace('[0]','');u[a]=gl.getUniformLocation(p,a)}return{p,u}};
+const pr={},ps={};for(const k in V){pr[k]=mk(V[k],FSH);if(k!='ground'&&k!='patch')ps[k]=mk(V[k],FD)}const post=mk(VP,FP);
+// ---- geometry
+const vao=(at,idx)=>{const o=gl.createVertexArray();gl.bindVertexArray(o);for(const[loc,data,size,div,dyn,buf]of at){const b=buf||gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);if(data)gl.bufferData(gl.ARRAY_BUFFER,data,dyn?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,gl.FLOAT,false,0,0);if(div)gl.vertexAttribDivisor(loc,div)}if(idx){gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx),gl.STATIC_DRAW)}gl.bindVertexArray(null);return o};
+const quad=new Float32Array([-1,-1,1,-1,-1,1,1,1]);
+const tb=gl.createBuffer(),cb=gl.createBuffer(),pb=gl.createBuffer();
+const tD=new Float32Array(TN*2),cD=new Float32Array(CN*2),pD=new Float32Array((TN+CN+BN)*2);
+T.forEach((a,i)=>tD[i*2+1]=(i*.6180339)%1);C.forEach((a,i)=>cD[i*2+1]=(i*.6180339)%1);
+const t0=new Float32Array(T.flatMap(a=>[wx(a[0]),wz(a[1]),(a[2]+3)/100,a[3]]));
+const p0=new Float32Array([...T.flatMap(a=>[wx(a[0]),wz(a[1]),(a[2]+9)/100,a[2]*.0034]),...C.flatMap(a=>[wx(a[0]),wz(a[1]),.50,.12]),...[[620,720,-560],[1290,620,-560],[2400,390,-260],[700,1640,-440],[2390,1370,-500]].flatMap(a=>[wx(a[0]),wz(a[1]),a[2]/100,0])]);
+const CL=[];T.forEach((a,i)=>{const r=a[2]/100,ty=a[3],b=r>.95&&ty<2,sd=i*2.399;const add=(x,y,z,c)=>CL.push([i,x,y,z,c]);
+if(ty==2){add(0,0,0,1);add(1,.55,0,.80);add(2,1.05,0,.58);add(3,1.5,0,.36)}
+else if(b){const n=r>1.4?9:7;add(0,.42,0,.62);for(let k=0;k<n;k++){const h=sd+k/n*6.283;add(Math.cos(h)*.60,-.10+.14*Math.sin(k*2.1+sd),Math.sin(h)*.60,.40+.05*Math.sin(k*3.7))}for(let k=0;k<5;k++){const h=sd+.6+k/5*6.283;add(Math.cos(h)*.34,.36+.10*Math.sin(k*4.),Math.sin(h)*.34,.40)}}
+else if(ty==3){add(0,0,0,.86);add(.35,.05,.3,.62);add(-.4,-.06,.25,.6)}
+else{add(0,.22,0,.72);for(let k=0;k<5;k++){const h=sd+k/5*6.283;add(Math.cos(h)*.46,-.18+.16*Math.sin(k*2.3+sd),Math.sin(h)*.46,.54)}add(Math.cos(sd)*.2,.48,Math.sin(sd)*.2,.44)}});
+const LN=CL.length,l0=new Float32Array(LN*4),l2=new Float32Array(CL.flatMap(c=>c.slice(1))),lD=new Float32Array(LN*2),lb=gl.createBuffer();CL.forEach((c,i)=>{l0.set(t0.subarray(c[0]*4,c[0]*4+4),i*4);lD[i*2+1]=tD[c[0]*2+1]});
+const sp=[],si=[],SG=18,RG=10;for(let j=0;j<=RG;j++)for(let i=0;i<=SG;i++){const f=j/RG*Math.PI,h=i/SG*Math.PI*2;sp.push(Math.sin(f)*Math.cos(h),Math.cos(f),Math.sin(f)*Math.sin(h))}for(let j=0;j<RG;j++)for(let i=0;i<SG;i++){const a=j*(SG+1)+i,b=a+SG+1;si.push(a,a+1,b,b,a+1,b+1)}
+const kp=[],ki=[];for(let i=0;i<=7;i++){const h=i/7*Math.PI*2;kp.push(Math.cos(h),0,Math.sin(h),Math.cos(h),1,Math.sin(h));if(i<7){const a=i*2;ki.push(a,a+1,a+2,a+2,a+1,a+3)}}
+const ga=[],gb=[],gc=[];const tri=(p,n,bi,kd,ew)=>{for(const q of p){ga.push(q[0],q[1],q[2],bi);gb.push(kd,q[3]||0,q[1],ew||0);gc.push(...n)}};
+const nrm=(a,b,c)=>{const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],w=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];const l=Math.hypot(...n)||1;n=n.map(x=>x/l);return n[1]<0?n.map(x=>-x):n};
+const walls=(q,h,bi,ins,lip)=>{// q: corners clockwise from above
+const m=q.reduce((a,b)=>[a[0]+b[0]/q.length,a[1]+b[1]/q.length],[0,0]);const f=(k)=>q.map(a=>{const dx=a[0]-m[0],dz=a[1]-m[1],l=Math.hypot(dx,dz);return[a[0]-dx/l*k,a[1]-dz/l*k]});const w=f(ins);
+for(let i=0;i<q.length;i++){const a=w[i],b=w[(i+1)%q.length],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);let n=[dz/l,0,-dx/l];if(n[0]*((a[0]+b[0])/2-m[0])+n[2]*((a[1]+b[1])/2-m[1])<0)n=n.map(x=>-x);const cells=Math.max(1,Math.round(l/.46))*.46;tri([[a[0],0,a[1],0],[b[0],0,b[1],cells],[a[0],h,a[1],0],[a[0],h,a[1],0],[b[0],0,b[1],cells],[b[0],h,b[1],cells]],n,bi,4);
+const c=q[i],e=q[(i+1)%q.length];tri([[c[0],h-.09,c[1]],[e[0],h-.09,e[1]],[c[0],h+lip,c[1]],[c[0],h+lip,c[1]],[e[0],h-.09,e[1]],[e[0],h+lip,e[1]]],n,bi,5);tri([[c[0],h-.09,c[1]],[e[0],h-.09,e[1]],[a[0],h-.09,a[1]],[a[0],h-.09,a[1]],[e[0],h-.09,e[1]],[b[0],h-.09,b[1]]],[0,-1,0],bi,5)}};
+for(const[x0,y0,x1,y1,e,s,bi]of H){const a=wx(x0),b=wx(x1),c=wz(y0),d=wz(y1),m=Math.min(b-a,d-c)/2,h=e+m*s;let r0,r1;if(b-a>d-c){r0=[a+m,h,(c+d)/2];r1=[b-m,h,(c+d)/2]}else{r0=[(a+b)/2,h,c+m];r1=[(a+b)/2,h,d-m]}const A=[a,e,c],B=[b,e,c],Cc=[b,e,d],Dd=[a,e,d];
+const fc=b-a>d-c?[[A,B,r1],[A,r1,r0],[Cc,Dd,r0],[Cc,r0,r1],[A,r0,Dd],[B,Cc,r1]]:[[A,Dd,r1],[A,r1,r0],[B,r0,r1],[B,r1,Cc],[A,r0,B],[Dd,Cc,r1]];for(const f of fc)tri(f,nrm(...f),bi,3);walls([[a,c],[b,c],[b,d],[a,d]],e,bi,.13,0)}
+for(const f of F){const q=f.slice(0,4).map(p=>[wx(p[0]),wz(p[1])]),h=f[4],bi=f[5];tri([[q[0][0],h,q[0][1]],[q[1][0],h,q[1][1]],[q[2][0],h,q[2][1]],[q[0][0],h,q[0][1]],[q[2][0],h,q[2][1]],[q[3][0],h,q[3][1]]],[0,1,0],bi,3);walls(q,h,bi,.08,.0)}
+const qa=[],qc=[];const box=(x0,x1,y0,y1,z,cab,sl)=>{const X=(s,y)=>s<0?x0+(y>y0?sl:0):x1-(y>y0?sl*1.2:0),Z=(s,y)=>s*(z-(y>y0?sl*.35:0));const f=[[[0,1,0],[-1,-1,1],[1,-1,1],[-1,1,1],[1,1,1]],[[1,.2,0],[1,-1,0],[1,1,0],[1,-1,1],[1,1,1]],[[-1,.2,0],[-1,-1,0],[-1,1,0],[-1,-1,1],[-1,1,1]],[[0,.2,1],[-1,1,0],[1,1,0],[-1,1,1],[1,1,1]],[[0,.2,-1],[-1,-1,0],[1,-1,0],[-1,-1,1],[1,-1,1]]];for(const[n,...p]of f)for(const i of[0,1,2,2,1,3]){const[s,w,h]=p[i],y=h?y1:y0;qa.push(X(s,y),y,Z(w,y),cab);qc.push(...n)}};box(-.40,.40,.05,.21,.19,0,.015);box(-.21,.25,.21,.36,.16,1,.07);
+const G={ground:vao([[0,quad,2]]),patch:vao([[0,quad,2],[3,p0,4,1],[4,pD,2,1,1,pb]]),tree:vao([[0,new Float32Array(sp),3],[3,l0,4,1],[4,lD,2,1,1,lb],[5,l2,4,1]],si),trunk:vao([[0,new Float32Array(kp),3],[3,t0,4,1],[4,tD,2,1,1,tb]],ki),bld:vao([[0,new Float32Array(ga),4],[1,new Float32Array(gb),4],[2,new Float32Array(gc),3]]),car:vao([[0,new Float32Array(qa),4],[2,new Float32Array(qc),3],[3,new Float32Array(C.flatMap(a=>[wx(a[0]),wz(a[1]),a[2]*Math.PI/180,a[3]])),4,1],[4,cD,2,1,1,cb]])};
+const nB=ga.length/4,nC=qa.length/4;
+// ---- textures and targets
+const tex=(im,u)=>{const x=gl.createTexture();gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,x);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);const e=gl.getExtension('EXT_texture_filter_anisotropic');if(e)gl.texParameterf(gl.TEXTURE_2D,e.TEXTURE_MAX_ANISOTROPY_EXT,8)};
+tex(opt.plan,0);tex(opt.bare,1);
+const SZ=2048,sT=gl.createTexture();gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,sT);gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,SZ,SZ);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);
+const sF=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,sF);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,sT,0);
+let fb,tc,td,rd,rw=0,rh=0,dpr=1,cw=0,ch=0;
+const size=()=>{const r=cv.getBoundingClientRect();if(!r.width)return;dpr=Math.min(window.devicePixelRatio||1,2);cw=r.width;ch=r.height;cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);let ss=dpr<1.5?1.6:1.15;ss=Math.min(ss,Math.sqrt(4.6e6/(cv.width*cv.height)));const w=Math.round(cv.width*ss),h=Math.round(cv.height*ss);if(w==rw&&h==rh)return;rw=w;rh=h;if(fb){gl.deleteFramebuffer(fb);gl.deleteTexture(tc);gl.deleteTexture(td);gl.deleteRenderbuffer(rd)}fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);const m=(u,f,at)=>{const x=gl.createTexture();gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,x);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,rw,rh);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.framebufferTexture2D(gl.FRAMEBUFFER,at,gl.TEXTURE_2D,x,0);return x};tc=m(3,gl.LINEAR,gl.COLOR_ATTACHMENT0);td=m(4,gl.NEAREST,gl.COLOR_ATTACHMENT1);rd=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,rd);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,rw,rh);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,rd);gl.drawBuffers([gl.COLOR_ATTACHMENT0,gl.COLOR_ATTACHMENT1])};
+// ---- maths
+const mul=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o};
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nz=a=>{const l=Math.hypot(...a);return a.map(x=>x/l)};
+const look=(e,c,u)=>{const f=nz([e[0]-c[0],e[1]-c[1],e[2]-c[2]]),s=nz(cross(u,f)),w=cross(f,s);return{m:new Float32Array([s[0],w[0],f[0],0,s[1],w[1],f[1],0,s[2],w[2],f[2],0,-dot(s,e),-dot(w,e),-dot(f,e),1]),s,w,f}};
+const L=nz([-.62,.80,-.50]);const lm=(()=>{const e=L.map(x=>x*30),v=look(e,[0,0,0],[0,0,-1]).m,r=21,n=5,f=56;return mul(new Float32Array([1/r,0,0,0,0,1/16.5,0,0,0,0,-2/(f-n),0,0,0,-(f+n)/(f-n),1]),v)})();
+let yaw=0,yawV=0,yawT=0,g=0,cam=null,VPm,drew=0;
+const mix=(a,b,k)=>a+(b-a)*k,ez=k=>k*k*(3-2*k);
+const view=()=>{const o=opt.view(cw,ch),k=ez(g);const pitch=mix(o.p0,o.p1,k),y=mix(o.y0,o.y1,k)+yaw,ds=mix(o.d0,o.d1,k),tx=mix(o.x0,o.x1,k),tz=mix(o.z0,o.z1,k),c=[tx,o.ty*k,tz],e=[c[0]+ds*Math.cos(pitch)*Math.sin(y),c[1]+ds*Math.sin(pitch),c[2]+ds*Math.cos(pitch)*Math.cos(y)];const f=1/Math.tan(o.fov/2),a=cw/ch,n=4,q=140;const V=look(e,c,[0,1,0]);const sx=mix(o.sx0,o.sx,k),sy=mix(o.sy0,o.sy,k);cam={e,V,f,a,sx,sy};VPm=mul(new Float32Array([f/a,0,0,0,0,f,0,0,-sx,-sy,(q+n)/(n-q),-1,0,0,2*q*n/(n-q),0]),V.m)};
+const hit=(px,py,h)=>{if(!cam)return null;const x=(px/cw*2-1-cam.sx)*cam.a/cam.f,y=(1-py/ch*2-cam.sy)/cam.f,{s,w,f}=cam.V,d=[0,1,2].map(i=>s[i]*x+w[i]*y-f[i]);if(d[1]>-.02)return null;const k=(h-cam.e[1])/d[1];return[cam.e[0]+d[0]*k,cam.e[2]+d[2]*k]};
+const uni=(P,vp)=>{gl.useProgram(P.p);const u=P.u;gl.uniformMatrix4fv(u.VP,false,vp);if(u.LM)gl.uniformMatrix4fv(u.LM,false,lm);if(u.half_)gl.uniform2f(u.half_,ox,oz);if(u.plan)gl.uniform1i(u.plan,0);if(u.bare)gl.uniform1i(u.bare,1);if(u.sm)gl.uniform1i(u.sm,2);if(u.L)gl.uniform3f(u.L,...L);if(u.bt)gl.uniform1fv(u.bt,t.subarray(TN+CN))};
+const objs=(set,vp)=>{uni(set.bld,vp);gl.bindVertexArray(G.bld);gl.drawArrays(gl.TRIANGLES,0,nB);uni(set.car,vp);gl.bindVertexArray(G.car);gl.drawArraysInstanced(gl.TRIANGLES,0,nC,CN);uni(set.trunk,vp);gl.bindVertexArray(G.trunk);gl.drawElementsInstanced(gl.TRIANGLES,ki.length,gl.UNSIGNED_SHORT,0,TN);uni(set.tree,vp);gl.bindVertexArray(G.tree);gl.drawElementsInstanced(gl.TRIANGLES,si.length,gl.UNSIGNED_SHORT,0,LN)};
+const draw=()=>{if(!rw)return;view();for(let i=0;i<TN;i++)pD[i*2]=tD[i*2]=t[i];for(let i=0;i<CN;i++)pD[(TN+i)*2]=cD[i*2]=t[TN+i];for(let i=0;i<BN;i++)pD[(TN+CN+i)*2]=t[TN+CN+i];
+for(let i=0;i<LN;i++)lD[i*2]=t[CL[i][0]];
+for(const[b,d]of[[lb,lD],[tb,tD],[cb,cD],[pb,pD]]){gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferSubData(gl.ARRAY_BUFFER,0,d)}
+gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,null);gl.bindFramebuffer(gl.FRAMEBUFFER,sF);gl.viewport(0,0,SZ,SZ);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,2);objs(ps,lm);gl.disable(gl.POLYGON_OFFSET_FILL);gl.bindTexture(gl.TEXTURE_2D,sT);
+gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,null);gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,null);
+gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,rw,rh);gl.clearBufferfv(gl.COLOR,0,[1,1,1,1]);gl.clearBufferfv(gl.COLOR,1,[.5,.5,0,1]);gl.clearBufferfv(gl.DEPTH,0,[1]);
+uni(pr.ground,VPm);gl.bindVertexArray(G.ground);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);uni(pr.patch,VPm);gl.bindVertexArray(G.patch);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,TN+CN+BN);gl.depthMask(true);gl.disable(gl.BLEND);objs(pr,VPm);
+gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.disable(gl.DEPTH_TEST);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,tc);gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,td);gl.useProgram(post.p);gl.uniform1i(post.u.c,3);gl.uniform1i(post.u.d,4);gl.uniform2f(post.u.px,1/rw,1/rh);gl.uniform1f(post.u.lw,(opt.ink||.95)*rw/cw*.62);gl.bindVertexArray(G.ground);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.bindVertexArray(null);drew++};
+// ---- life
+let raf=0,last=0,vis=true,dirty=true,full=false;
+const tick=now=>{raf=0;let dt=Math.min((now-last)/1000,.04);last=now;let mv=false,sum=0;for(let i=0;i<N;i++){if(wait[i]>=0){wait[i]-=dt;mv=true;if(wait[i]<=0){goal[i]=wait[i+0]===-9?0:tgt[i];wait[i]=-1}}const G0=goal[i];if(still){t[i]=G0;v[i]=0}else if(t[i]!==G0||v[i]){const K=G0?70:120,Cc=G0?(i<TN?8.2:10):21;for(let s=0;s<2;s++){v[i]+=((G0-t[i])*K-v[i]*Cc)*dt/2;t[i]+=v[i]*dt/2}if(t[i]<0){t[i]=0;v[i]=0}if(Math.abs(t[i]-G0)<.0015&&Math.abs(v[i])<.01){t[i]=G0;v[i]=0}else mv=true}if(i<TN||i>=TN+CN)sum+=wait[i]>=0?0:goal[i]}
+const g1=opt.lift(sum/(TN+BN));if(Math.abs(g1-g)>.0005){g=still?g1:g+(g1-g)*(1-Math.exp(-dt*1.9));mv=true}else g=g1;
+if(Math.abs(yawT-yaw)>.0003){yaw=still?yawT:yaw+(yawT-yaw)*(1-Math.exp(-dt*7));mv=true}
+draw();if(mv&&vis)kick()};
+const kick=()=>{if(!raf&&vis){raf=requestAnimationFrame(tick)}};const wake=()=>{if(!raf)last=performance.now()-16;kick()};
+const tgt=new Float32Array(N);
+const count=()=>{let n=0;for(let i=0;i<N;i++)n+=tgt[i];return n/N};
+const set=(i,to,d)=>{if(tgt[i]===to)return false;tgt[i]=to;if(d>0)wait[i]=d;else{wait[i]=-1;goal[i]=to}return true};
+const api={
+sweep(px,py,r){const h=hit(px,py,.5*g);if(!h)return 0;let n=0;for(let i=0;i<N;i++){const e=i>=TN+CN?2.2:0,d=Math.hypot(cx[i]-h[0],cz[i]-h[1]);if(d<r+e&&set(i,1,still?0:d*.05))n++}if(n)wake();return n},
+region(x,z,r,sp){for(let i=0;i<N;i++){const d=Math.hypot(cx[i]-x,cz[i]-z);if(d<r)set(i,1,still?0:.02+d*sp)}wake()},
+all(to,x=-17,z=8){for(let i=0;i<N;i++){const d=Math.hypot(cx[i]-x,cz[i]-z);set(i,to,still?0:.01+d*(to?.05:.018))}wake()},
+turn(a){yawT=Math.max(opt.minYaw,Math.min(opt.maxYaw,yawT+a));wake()},home(){yawT=0;wake()},
+count,resize(){size();wake()},see(b){vis=b;if(b)wake()},draws:()=>drew,wake,hit,busy:()=>!!raf,state:()=>({g,yaw,n:count()})};
+size();wake();return api}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const bar=()=>document.documentElement.style.setProperty('--bar',$('.bar').offsetHeight+'px');bar();addEventListener('resize',bar);
+// ---- the plan
+(async()=>{const hero=$('.hero'),cv=$('#plan'),btn=$('#all'),hint=$('#hint');const li=s=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src=s});let P=null;
+try{const[a,b]=await Promise.all([li('assets/plan.webp'),li('assets/bare.webp')]);P=Plan(cv,{plan:a,bare:b,still:calm,minYaw:-.42,maxYaw:.62,ink:innerWidth<700?.8:.95,lift:n=>Math.max(0,(n-.24)/.76),
+view:(w,h)=>{const r=w/h;if(r>1.15){const k=Math.max(0,Math.min(1,(1.9-r)/.75));return{p0:1.02,p1:.46,y0:-.30,y1:-.50,d0:56+k*12,d1:h<480?(w<760?62:50):38+k*9,x0:0,x1:1.5,z0:.5,z1:-.5,ty:.8,fov:.5,sx0:h<480?.46:.20,sx:h<480?(w<760?.50:.40):.10,sy0:h<480?-.22:-.42,sy:h<480?-.12:-.26}}
+const sb=$('.say'),t=-2*Math.max(0,Math.min(.2,(sb.offsetTop+sb.offsetHeight)/h-.285));return{p0:1.08,p1:.56,y0:-.34,y1:-.62,d0:58,d1:49,x0:-4.5,x1:-3.5,z0:0,z1:-1,ty:1,fov:.62,sx0:0,sx:0,sy0:-.30+t,sy:-.20+t*.8}}})}catch(e){console.warn(e)}
+if(!P){hero.classList.add('nogl');const i=new Image;i.src='assets/plan.webp';i.alt='Hand-drawn site plan by Mihaly Land Design';i.className='flat';cv.after(i);$('.say p').textContent='Landscape architecture and land planning in Wilmington, NC. This is one of our drawings.';$('.ctl').hidden=true;return}
+hero.classList.add('ready');window.__plan=P;let up=false,held=null,moved=0;
+const say=()=>{const n=P.count();const u=n>.86;if(u&&n<1)P.all(1,0,0);if(u!==up){up=u;hero.classList.toggle('up',u);btn.textContent=u?'Lay it flat':'Grow it all';hint.textContent=u?'Drag to look around.':'Sweep the drawing.'}};
+P.region(-10.5,-5.5,8.2,.05);
+const rad=()=>innerWidth<700?3.1:2.7,xy=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+const go=e=>{const[x,y]=xy(e);P.sweep(x,y,rad());say()};
+cv.addEventListener('pointerdown',e=>{held=e.clientX;moved=0;hero.classList.add('held');if(!up)go(e);try{cv.setPointerCapture(e.pointerId)}catch{}});
+cv.addEventListener('pointermove',e=>{if(up){if(held!==null){P.turn(-(e.clientX-held)*(innerWidth<700?.005:.0028));held=e.clientX}}else if(e.pointerType==='mouse'||held!==null){for(const k of(e.getCoalescedEvents?.()||[e]))go(k)}});
+const rel=()=>{held=null;hero.classList.remove('held')};cv.addEventListener('pointerup',rel);cv.addEventListener('pointercancel',rel);
+btn.addEventListener('click',()=>{if(up){P.all(0);P.home()}else P.all(1);say()});
+btn.addEventListener('keydown',e=>{const d={ArrowLeft:-.18,ArrowRight:.18}[e.key];if(d&&up){P.turn(d);e.preventDefault()}});
+new ResizeObserver(()=>P.resize()).observe(cv);new IntersectionObserver(e=>P.see(e[0].isIntersecting)).observe(hero)})();
+// ---- the walk
+(()=>{const w=$('.walk'),ph=$$('.ph'),st=$$('.st');let at=0;const to=n=>{if(n<0||n>=ph.length||n===at)return;at=n;ph.forEach((p,i)=>{p.classList.toggle('on',i===n);p.classList.toggle('past',i<n);p.classList.toggle('next',i>n)});st.forEach((b,i)=>b.setAttribute('aria-pressed',i===n))};
+st.forEach((b,i)=>b.addEventListener('click',()=>to(i)));$('.path').addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();to(at+d);st[at].focus()}});
+let x=null;w.addEventListener('pointerdown',e=>{if(!e.target.closest('button'))x=e.clientX});w.addEventListener('dragstart',e=>e.preventDefault());w.addEventListener('pointerup',e=>{if(x!==null){const d=e.clientX-x;if(Math.abs(d)>40)to(at+(d<0?1:-1))}x=null});w.addEventListener('pointercancel',()=>x=null)})();
+// ---- the drawing set: each sheet is a chain of strips, so it bends like paper
+(()=>{const book=$('#book'),tabs=$$('.tab'),txt=$$('.about>div'),names=['Land planning','Landscape architecture','Community visioning'];const im=[['site','auto 100%'],['green','cover'],['street','cover']],M=18;
+const sh=im.map(([f],k)=>{const s=document.createElement('div');s.className='sheet';let par=s;const parts=[];for(let i=0;i<M;i++){const d=document.createElement('div');d.className='sl';d.style.width=i?'100%':100/M+'%';d.style.left=i?'100%':0;const b=document.createElement('b'),u=document.createElement('u');d.append(b,u);par.append(d);parts.push([d,b]);par=d}book.append(s);return{s,parts,p:0,v:0,to:0,f}});
+let W=0,H=0,z=0,at=0,raf=0,last=0;const lay=()=>{W=book.clientWidth;H=book.clientHeight;const c=W/M;sh.forEach((o,k)=>{const port=k===0,iw=port?H*.97*1240/1204:Math.max(W,H*1500/1070),ih=port?H*.97:iw*1070/1500,ox=(W-iw)/2,oy=(H-ih)/2;o.parts.forEach(([d,b],i)=>{b.style.backgroundImage=`url(assets/${o.f}.webp)`;b.style.backgroundSize=`${iw}px ${ih}px`;b.style.backgroundPosition=`${ox-i*c}px ${oy}px`})});paint()};
+const paint=()=>{sh.forEach((o,k)=>{const p=Math.max(0,Math.min(1,o.p)),bend=Math.sin(p*Math.PI),vis=p<.995&&(k===0||sh[k-1].p>.002);o.s.classList.toggle('see',vis);if(!vis)return;o.s.style.zIndex=4-k;o.s.style.transform=`rotateY(${-p*118}deg)`;o.s.style.opacity=p>.6?Math.max(0,1-(p-.6)/.24):1;const each=-bend*5.2;o.parts.forEach(([d,b],i)=>{if(i)d.style.transform=each?`rotateY(${each*(.35+1.3*i/M)}deg)`:'none';b.style.setProperty('--sh',(bend*.34*Math.sin(i/M*3.1)).toFixed(3))})})};
+const tick=n=>{raf=0;const dt=Math.min((n-last)/1000,.04);last=n;let mv=false;sh.forEach(o=>{if(o.held)return;if(calm){o.p=o.to;return}o.v+=((o.to-o.p)*44-o.v*12.5)*dt;o.p+=o.v*dt;if(Math.abs(o.p-o.to)<.001&&Math.abs(o.v)<.01){o.p=o.to;o.v=0}else mv=true});paint();if(mv)kick()};const kick=()=>{if(!raf){raf=requestAnimationFrame(tick)}};
+const to=n=>{n=Math.max(0,Math.min(2,n));at=n;sh.forEach((o,k)=>o.to=k<n?1:0);tabs.forEach((t,i)=>{t.setAttribute('aria-selected',i===n);t.tabIndex=i===n?0:-1});txt.forEach((t,i)=>t.classList.toggle('on',i===n));book.setAttribute('aria-label',names[n]+' drawing');last=performance.now()-16;kick()};
+tabs.forEach((t,i)=>t.addEventListener('click',()=>to(i)));$('.tabs').addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();to(at+d);tabs[at].focus()}});
+let g=null;book.addEventListener('pointerdown',e=>{g={x:e.clientX,o:null,m:0};});book.addEventListener('pointermove',e=>{if(!g)return;const d=e.clientX-g.x;g.m=Math.max(g.m,Math.abs(d));if(!g.o&&Math.abs(d)>6){const o=d<0?sh[at]:sh[at-1];if(!o||(d<0&&at===2)){return}g.o=o;g.p=o.p;o.held=true;try{book.setPointerCapture(e.pointerId)}catch{}}if(g.o){g.o.p=Math.max(0,Math.min(1,g.p-d/(W*1.05)));g.o.v=0;paint()}});
+const end=()=>{if(!g)return;const o=g.o;if(o){o.held=false;const k=sh.indexOf(o),fw=g.p<.5;to(fw?(o.p>.16?k+1:k):(o.p<.84?k:k+1))}else if(g.m<6)to(at===2?0:at+1);g=null};book.addEventListener('pointerup',end);book.addEventListener('pointercancel',()=>{if(g&&g.o){g.o.held=false;to(at)}g=null});
+new ResizeObserver(lay).observe(book);lay()})();
+$('#form').addEventListener('submit',e=>{e.preventDefault();$('#sent').textContent='This is a design preview. Please contact Mihaly Land Design at 910-392-4355.'});
+</script></body></html>
