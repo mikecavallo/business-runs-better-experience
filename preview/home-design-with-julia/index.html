@@ -4,299 +4,282 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Home Design with Julia | Cabinet painting, interior design and furniture refinishing in Leland, NC</title>
-<meta name="description" content="Cabinet transformation, full room renovations and furniture refinishing from Julia Vosler and her team in Leland, NC.">
-<link rel="icon" href="assets/logo.webp">
+<title>Home Design with Julia | Cabinet painting and interior design in Leland, NC</title>
+<meta name="description" content="Cabinet painting, room makeovers and furniture refinishing by Julia Vosler and team in Leland, North Carolina.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23b0222d'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" href="assets/BodoniModa-400-600.woff2" crossorigin>
 <style>
-@font-face{font-family:Marcellus;src:url(assets/Marcellus-400.woff2) format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:Figtree;src:url(assets/Figtree-400.woff2) format('woff2');font-weight:300 900;font-display:swap}
-:root{--cherry:#4b2018;--paint:#2d4752;--plaster:#edf0ef;--ink:#1f2a2f;--soft:#4c5a60;--red:#b0222d;--redd:#8f1922;--mist:#c9d5d8;--p:0}
+@font-face{font-family:'Bodoni Moda';font-weight:400 600;font-display:swap;src:url(assets/BodoniModa-400-600.woff2) format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-weight:400 700;font-display:swap;src:url(assets/HankenGrotesk-400-700.woff2) format('woff2')}
+
+:root{--wide:min(58vw,calc((100svh - 115px)*1.16),960px);--ink:#1d2326;--soft:#596267;--red:#b0222d;--redd:#8f1922;--pale:#eceff0;--wall:#682e0c;--m:max(24px,calc((100vw - 1280px)/2));--out:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:#fff;color:var(--ink);font:400 1.0625rem/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%;height:auto}
-h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
-h2{font-size:clamp(2.1rem,4.6vw,3.7rem);letter-spacing:-.01em}
-h3{font-size:1.55rem}
-p{margin:0;text-wrap:pretty}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.0625rem/1.6 'Hanken Grotesk',sans-serif;-webkit-font-smoothing:antialiased}
+img,canvas{display:block;max-width:100%}
+h1,h2,h3,p,ul,figure,blockquote{margin:0;padding:0}ul{list-style:none}
+h1,h2{font:400 clamp(2.5rem,5vw,4rem)/1.02 'Bodoni Moda',serif;letter-spacing:-.025em;text-wrap:balance;font-variation-settings:'opsz' 30}
+p{text-wrap:pretty}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
-.concept{background:#fff;color:#1f2a2f;font-size:.8125rem;line-height:1.4;padding:8px 20px;text-align:center;border-bottom:1px solid var(--mist)}
-.concept a{font-weight:600}
-.top{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 1px 0 var(--mist)}
-.top .wrap{display:flex;align-items:center;gap:30px;height:82px}
-.top img{height:70px;width:auto}
-.top nav{display:flex;gap:28px;margin-left:auto}
-.top nav a{text-decoration:none;padding:8px 0}
-.top nav a:hover{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:6px}
-.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:600;padding:15px 26px;border:0;border-radius:3px;font:600 1.0625rem/1.2 Figtree,sans-serif;cursor:pointer}
-.btn:hover{background:var(--redd)}
-.top .tel{font-weight:700;text-decoration:none;white-space:nowrap;color:var(--red);padding:10px 0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.concept{font-size:.8125rem;line-height:1.35;text-align:center;padding:8px 24px;background:#fff;text-wrap:balance}
+.concept a{text-underline-offset:2px}
+header{position:sticky;top:0;z-index:20;background:#fff}
+header>div{height:80px;padding-inline:var(--m);display:flex;align-items:center;gap:32px}
+header img{height:64px;width:auto}
+header nav{margin-left:auto;display:flex;gap:32px}
+header nav a{text-decoration:none;padding:12px 0;background:linear-gradient(var(--red),var(--red)) 0 calc(100% - 9px)/100% 1.5px no-repeat;background-size:0 1.5px;transition:background-size .3s var(--out)}
+.tel{font-weight:600;text-decoration:none;white-space:nowrap;color:var(--red);padding:12px 0}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 32px;border-radius:2px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;transition:background-color .2s ease,transform .16s var(--out)}
+.btn:active{transform:scale(.97)}
 
-.hero{background:color-mix(in oklab,var(--paint) calc(var(--p)*100%),var(--cherry));color:#fff}
-.hero .grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);align-items:stretch}
-.hero .say{padding:56px 48px 56px max(20px,calc((100vw - 1240px)/2));display:flex;flex-direction:column;justify-content:center;gap:24px}
-.hero h1{font-size:clamp(2.9rem,5.4vw,5.1rem);line-height:.98;letter-spacing:-.02em}
-.hero .say p{font-size:1.2rem;max-width:30ch}
-.hero .act{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
-.hero .act .t{font-weight:700;font-size:1.15rem;text-underline-offset:5px}
-.hero .hint{font-size:1rem!important;opacity:.92}
-
-.ba{position:relative;overflow:hidden;--x:50;touch-action:pan-y;background:var(--mist)}
-.ba img{width:100%;height:100%;object-fit:cover;user-select:none;pointer-events:none}
-.ba .after{position:absolute;inset:0;clip-path:inset(0 0 0 calc(var(--x)*1%))}
-.ba .bar{position:absolute;top:0;bottom:0;left:calc(var(--x)*1%);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
-.ba .bar::after{content:"";position:absolute;top:50%;left:50%;width:54px;height:54px;transform:translate(-50%,-50%);border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 7l-5 5 5 5M16 7l5 5-5 5'/%3E%3C/svg%3E") center/28px no-repeat;border:4px solid #fff}
-.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
-.ba:has(input:focus-visible){outline:4px solid var(--red);outline-offset:3px}
-.ba span{position:absolute;bottom:14px;background:#fff;color:var(--ink);font-weight:600;font-size:.95rem;line-height:1;padding:8px 12px;border-radius:3px;pointer-events:none}
-.ba .l{left:14px}.ba .r{right:14px}
-.hero .ba{min-height:min(660px,calc(100vh - 118px))}
-.hero .ba>img,.hero .ba .after img{position:absolute;inset:0;object-position:50% 42%}
-
-.cab{padding:110px 0 100px}
-.cab .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px;align-items:end}
-.cab .ba{aspect-ratio:1170/874}
-.cab .txt{display:grid;gap:24px;padding-bottom:12px}
-.lead{font-size:1.3rem;line-height:1.5}
-.cab dl{margin:0;border-top:2px solid var(--ink)}
-.cab dl div{padding:14px 0;border-bottom:1px solid var(--mist);display:grid;grid-template-columns:11.5rem 1fr;gap:16px}
-.cab dt{font-weight:700}.cab dd{margin:0;color:var(--soft)}
-.txt .btn{justify-self:start}
-
-.rooms{background:var(--paint);color:#fff}
-.rooms .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.rooms .txt{padding:100px 72px 100px max(20px,calc((100vw - 1240px)/2));display:grid;gap:26px;align-content:center}
-.rooms ul{list-style:none;padding:0;margin:0;font-family:Marcellus,serif;font-size:clamp(1.4rem,2.3vw,1.95rem);line-height:1.45}
-.rooms .ba{min-height:760px}
-.rooms .ba>img,.rooms .ba .after img{position:absolute;inset:0}
-
-.furn{padding:110px 0;background:var(--plaster)}
-.furn .head{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:60px;align-items:end;margin-bottom:52px}
-.furn .pair{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:28px;align-items:end}
-.furn .hutch{aspect-ratio:874/1170}.furn .dress{aspect-ratio:1170/874}
-.furn figure{margin:0}.furn figcaption{padding-top:12px;color:var(--soft)}
-
-.words{padding:110px 0}
-.words .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px}
-blockquote{margin:0}
-.words .big{font-family:Marcellus,serif;font-size:clamp(1.6rem,3vw,2.5rem);line-height:1.25}
-.words cite{display:block;font:600 1rem/1.5 Figtree,sans-serif;margin-top:18px;color:var(--red)}
-.words .side{display:grid;gap:44px;align-content:end}
-.words .side blockquote{font-size:1.15rem}
-
-.julia{background:var(--plaster)}
-.julia .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:center}
-.julia .pic{align-self:end}
-.julia .txt{display:grid;gap:20px;padding:96px 0}
-.julia .txt p{max-width:58ch}
-.crew{padding:100px 0 40px}
-.crew ul{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
-.crew li{line-height:1.35}
-.crew img{aspect-ratio:4/5;object-fit:cover;width:100%;margin-bottom:12px}
-.crew b{display:block}.crew li span{color:var(--soft);font-size:.98rem}
-.rec{padding:50px 0 100px}
-.rec .wrap{display:flex;flex-wrap:wrap;gap:30px 60px;align-items:center;border-top:1px solid var(--mist);padding-top:44px}
-.rec h3{max-width:9ch;margin-right:auto}
-.rec img{height:120px;width:auto}
-
-.steps{background:var(--cherry);color:#fff;padding:100px 0}
-.steps ol{list-style:none;counter-reset:s;margin:54px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:36px}
-.steps li{counter-increment:s;display:grid;gap:10px;align-content:start}
-.steps li::before{content:counter(s);font:400 4.4rem/1 Marcellus,serif}
-.steps li p{color:#f1dfda}
-
-.ask{padding:110px 0}
-.ask .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:80px}
-.ask .info{display:grid;gap:22px;align-content:start}
-.ask address{font-style:normal;font-size:1.2rem}
-.ask .num{font-family:Marcellus,serif;font-size:clamp(2.2rem,4vw,3.1rem);line-height:1;color:var(--red);text-decoration:none;white-space:nowrap}
-form{display:grid;gap:18px;background:var(--plaster);padding:38px}
-label{display:grid;gap:7px;font-weight:600}
-input[type=text],input[type=email],textarea{font:400 1.05rem/1.4 Figtree,sans-serif;padding:13px 14px;border:1px solid #6f7e84;border-radius:3px;background:#fff;color:var(--ink);width:100%}
-form .btn{justify-self:start}
-[role=status]{font-weight:600;color:var(--redd)}
-[role=status]:empty{display:none}
-footer{background:var(--ink);color:#e6ecee;padding:44px 0;font-size:1rem}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
-
+.hero{position:relative;background:var(--wall);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) var(--wide);min-height:540px;height:min(calc(100svh - 115px),860px);transition:background-color .5s ease}
+.say{padding:clamp(32px,6.2vh,64px) 32px clamp(32px,6.2vh,64px) var(--m);display:flex;flex-direction:column;min-width:0}
+.say h1{font-size:clamp(3rem,min(6.1vw,11.2vh),5.75rem);line-height:.95}
+.jobs{margin-top:auto;padding-block:24px clamp(20px,4vh,40px)}
+.jobs button{display:block;position:relative;font:400 clamp(1.2rem,2.75vh,1.5rem)/1 'Bodoni Moda',serif;font-variation-settings:'opsz' 11;padding:clamp(6px,1.05vh,10px) 0;opacity:.82;transition:opacity .2s ease,transform .3s var(--out)}
+.jobs button::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:currentColor;transform:scaleX(var(--f,0));transform-origin:0 50%;transition:transform .25s var(--out)}
+.jobs [aria-pressed=true]{opacity:1;transform:translateX(0)}
+.jobs [aria-pressed=true]::before{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:rgba(255,255,255,.3)}
+.say .btn{align-self:flex-start;background:#fff;color:var(--red)}
+.booth{position:relative;overflow:hidden}
+.stage{position:absolute;inset:0;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#222;cursor:none;isolation:isolate}
+.stage:focus-visible{outline:4px solid #fff;outline-offset:-10px}
+.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;max-width:none}
+.stage .af{opacity:0;transition:opacity .45s ease}
+.stage.done .af{opacity:1}.stage.done.hold .af{opacity:0;transition-duration:.18s}
+.stage.done.hold canvas{opacity:0}
+.stage .wet{opacity:.95;transition:opacity .3s ease}
+.stage.done .wet{opacity:0}
+.roller{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .2s ease;will-change:transform}
+.roller.on{opacity:1}
+.roller svg{position:absolute;overflow:visible;filter:drop-shadow(0 8px 10px rgba(0,0,0,.28))}
+.coat{position:absolute;inset:0;transform:scaleY(0);transform-origin:50% 100%;transition:transform .35s var(--out),background-color .4s ease}
+.hero>:not(.coat){z-index:1}.say{position:relative}
+.bar{position:absolute;left:24px;right:24px;bottom:24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;pointer-events:none}
+.bar>*{pointer-events:auto}
+.sw{display:flex;background:#fff;color:var(--ink);border-radius:2px;padding:4px;position:relative}
+.sw button{position:relative;z-index:1;min-width:76px;height:40px;font-weight:600;font-size:.9375rem;transition:color .25s ease}
+.sw i{position:absolute;top:4px;bottom:4px;left:4px;width:76px;background:var(--ink);border-radius:1px;transition:transform .35s var(--out),opacity .2s ease}
+.sw[data-s="1"] i{transform:translateX(76px)}.sw[data-s=""] i{opacity:0}
+.sw[data-s="0"] button:nth-of-type(1),.sw[data-s="1"] button:nth-of-type(2){color:#fff}
+.hint{position:absolute;left:24px;top:24px;background:#fff;color:var(--ink);font-weight:600;font-size:.9375rem;line-height:1;padding:12px 16px;border-radius:2px;pointer-events:none;transition:opacity .3s ease,transform .3s var(--out)}
+.hint.off{opacity:0;transform:translateY(-6px)}
+.next{display:flex;align-items:center;gap:12px;height:48px;padding:0 20px;background:#fff;color:var(--ink);font-weight:600;font-size:.9375rem;border-radius:2px;transition:background-color .25s ease,color .25s ease,transform .16s var(--out)}
+.next svg{width:18px;height:10px;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .3s var(--out)}
+.next:active{transform:scale(.97)}
+.done+.hint+.bar .next{background:var(--red);color:#fff}
+@media(hover:hover) and (pointer:fine){header nav a:hover{background-size:100% 1.5px}.btn:hover{background:var(--redd)}.say .btn:hover{background:var(--pale)}.jobs button:hover{opacity:1}.next:hover svg{transform:translateX(4px)}}
 @media(max-width:900px){
- .top nav{display:none}.top .wrap{height:68px;justify-content:space-between}.top img{height:56px}
- .top .tel{background:var(--red);color:#fff;padding:12px 18px;border-radius:3px}
- .hero .grid,.cab .wrap,.rooms .grid,.furn .head,.furn .pair,.words .wrap,.julia .wrap,.ask .wrap{grid-template-columns:minmax(0,1fr)}
- .hero .say{padding:30px 20px 32px;gap:16px;order:0}
- .hero .ba{min-height:0;aspect-ratio:1170/900}
- .hero h1{font-size:clamp(2.7rem,12.6vw,3.6rem)}
- .hero .say p{font-size:1.1rem;max-width:36ch}
- .cab,.furn,.words,.ask,.steps{padding:72px 0}.cab .wrap,.words .wrap,.ask .wrap{gap:40px}
- .cab dl div{grid-template-columns:1fr;gap:2px}
- .rooms .txt{padding:72px 20px 40px}.rooms .ba{min-height:0;aspect-ratio:874/1100}
- .furn .head{gap:20px;margin-bottom:32px}
- .julia .wrap{gap:0}.julia .pic{order:2;margin-inline:-20px}.julia .pic img{width:100%;max-height:520px;object-fit:cover;object-position:50% 20%}.julia .txt{padding:72px 0 40px}
- .crew{padding:72px 0 30px}.crew ul{grid-template-columns:repeat(2,1fr);gap:28px 16px}
- .rec{padding:30px 0 72px}.rec h3{flex-basis:100%;max-width:none}.rec img{height:92px}.rec .wrap{gap:24px 28px}
- .steps ol{grid-template-columns:1fr;gap:30px}.steps li{grid-template-columns:64px 1fr}.steps li::before{grid-row:span 2;font-size:3.4rem}
- form{padding:26px 20px}
+ :root{--m:24px}html{scroll-padding-top:68px}
+ header nav{display:none}header>div{height:68px;justify-content:space-between}header img{height:56px}
+ .tel{background:var(--red);color:#fff;padding:0 18px;height:44px;display:flex;align-items:center;border-radius:2px}
+ .hero{display:flex;flex-direction:column;height:auto;min-height:0}
+ .booth{order:-1;height:min(43svh,400px);min-height:320px;flex:none}
+ .say{display:contents}.say>*{position:relative;z-index:1}.coat{top:min(43svh,400px)}
+ .jobs{order:0;margin:0;padding:16px 24px 0;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+ .jobs::-webkit-scrollbar{display:none}
+ .jobs ul{display:flex;gap:24px;width:max-content;padding-right:40px}
+ .jobs button{font-size:1.25rem;padding:10px 0;white-space:nowrap}
+ .say h1{order:1;padding:18px 24px 0;font-size:clamp(2.5rem,11.4vw,3.2rem)}
+ .say .btn{order:2;margin:22px 24px 32px}
+ .bar{left:16px;right:16px;bottom:16px}.hint{left:16px;top:16px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
-</head>
-<body>
+.sec{padding-block:128px}
+.change{display:grid;grid-template-columns:minmax(0,1fr) var(--wide);align-items:stretch}
+.change .tx{padding:0 32px 0 var(--m);display:flex;flex-direction:column;justify-content:center}
+.change h2{margin-bottom:16px}
+.pick button{display:block;text-align:left;font:400 clamp(2.5rem,5vw,4rem)/1.02 'Bodoni Moda',serif;font-variation-settings:'opsz' 30;letter-spacing:-.025em;color:#868e92;padding:8px 0;transition:color .25s ease,transform .16s var(--out)}
+.pick button:active{transform:scale(.985);transform-origin:0 50%}
+.pick span{background:linear-gradient(var(--red),var(--red)) 0 96%/0 3px no-repeat;transition:background-size .4s var(--out)}
+.pick [aria-pressed=true]{color:var(--ink)}.pick [aria-pressed=true] span{background-size:100% 3px}
+.info{margin-top:40px;display:grid}
+.info p{grid-area:1/1;max-width:36ch;font-size:1.125rem;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}
+.info .on{opacity:1;visibility:visible;transition:opacity .35s ease .1s,visibility 0s}
+.change .btn{align-self:flex-start;margin-top:32px}
+.frame{position:relative;aspect-ratio:835/640;overflow:hidden;background:var(--pale)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 0 100%);z-index:0}
+.frame .was{clip-path:none;z-index:1}
+.frame .on{clip-path:inset(0);z-index:2;transition:clip-path .6s var(--io)}
+.team{background:var(--red);color:#fff}
+.team>div{display:grid;grid-template-columns:50% 50%;min-height:min(calc(100svh - 80px),840px)}
+.face{position:relative;overflow:hidden;background:#7c1620}
+.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;clip-path:inset(100% 0 0 0);z-index:0}
+.face .was{clip-path:none;z-index:1}
+.face .on{clip-path:inset(0);z-index:2;transition:clip-path .55s var(--io)}
+.who{display:flex;flex-direction:column;padding:64px var(--m) 56px 64px}
+.bio{display:grid}
+.bio>div{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .15s ease,visibility 0s .15s}
+.bio .on{opacity:1;visibility:visible;transition:opacity .35s ease .12s,visibility 0s}
+.bio h2{font-size:clamp(3.5rem,min(7.4vw,13.5vh),7.25rem);line-height:.9;letter-spacing:-.035em;margin:0 0 32px -.04em}
+.bio h2 span{display:block}
+.bio b{display:block;font-weight:600;margin-bottom:12px}
+.bio p{font-size:1.25rem;line-height:1.5;max-width:40ch}
+.names{margin-top:auto;padding-top:40px;display:grid;grid-template-columns:repeat(2,max-content);gap:0 56px}
+.names button{min-height:44px;text-align:left;opacity:.82;transition:opacity .2s ease}
+.names span{background:linear-gradient(#fff,#fff) 0 100%/0 2px no-repeat;padding-bottom:4px;transition:background-size .35s var(--out)}
+.names [aria-pressed=true]{opacity:1;font-weight:600}.names [aria-pressed=true] span{background-size:100% 2px}
+.words{position:relative}
+.words img{width:100%;height:min(54.2vw,calc(100svh - 80px),900px);object-fit:cover;object-position:50% 100%}
+.words figure{position:relative;margin:-104px 0 0;background:#fff;padding:64px 64px 0 var(--m);width:min(100%,calc(var(--m) + 1010px))}
+.words blockquote{font:400 clamp(1.75rem,3.9vw,3.25rem)/1.14 'Bodoni Moda',serif;font-variation-settings:'opsz' 26;letter-spacing:-.018em;text-wrap:pretty}
+.words figcaption{margin-top:32px;font-weight:600}
+.words p{color:var(--soft);padding:8px var(--m) 112px}
+.start>div{padding-left:var(--m);display:grid;grid-template-columns:minmax(0,1fr) var(--wide)}
+.start form{padding-right:var(--m)}.start .l{padding-right:32px}
+.start{background:var(--coat,#56584a);color:#fff;transition:background-color .5s ease}
+.start .l{display:flex;flex-direction:column;gap:24px}
+.start .l p{max-width:34ch;font-size:1.125rem}
+.start address{font-style:normal;margin-top:auto;font-size:1.125rem}
+.start .num{font:400 clamp(2.5rem,3.6vw,3.25rem)/1 'Bodoni Moda',serif;font-variation-settings:'opsz' 20;letter-spacing:-.015em;text-decoration:none;white-space:nowrap}
+form{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+label{display:block;font-weight:600}
+label.f,form .btn,form [role=status]{grid-column:1/-1}
+input[type=text],input[type=email],textarea{display:block;width:100%;font:400 1.25rem/1.4 'Hanken Grotesk',sans-serif;color:#fff;background:none;border:0;border-bottom:1.5px solid rgba(255,255,255,.65);border-radius:0;padding:12px 0;transition:border-color .2s ease;resize:none}
+input:focus,textarea:focus{outline:none;border-color:#fff;box-shadow:0 1.5px 0 #fff}
+form .btn{justify-self:start;align-self:start;background:#fff;color:var(--red)}
+[role=status]{font-weight:600}[role=status]:empty{display:none}
+footer{background:var(--coat,#56584a);color:#fff;transition:background-color .5s ease}
+footer>div{margin-inline:var(--m);padding-block:24px 32px;border-top:1px solid rgba(255,255,255,.35);display:flex;justify-content:space-between;gap:24px}
+@media(hover:hover) and (pointer:fine){.pick button:hover{color:var(--ink)}.names button:hover{opacity:1}form .btn:hover{background:var(--pale)}}
+@media(max-width:900px){
+ .sec{padding-block:72px}
+ .change{display:flex;flex-direction:column;padding-top:56px}
+ .change .tx{display:contents}
+ .change h2,.pick{padding-inline:24px}.change h2{margin-bottom:8px}
+ .change h2,.pick button{font-size:clamp(2.1rem,9.6vw,2.6rem)}.pick button{padding:6px 0}
+ .frame{order:1;margin-top:24px;aspect-ratio:4/3}
+ .info{order:2;padding:24px 24px 0;margin:0}.change .btn{order:3;margin:24px 24px 0}
+ .team>div{display:flex;flex-direction:column;min-height:0;padding-bottom:48px}
+ .face{aspect-ratio:390/420}
+ .names{order:1;padding:8px 24px 0;display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;margin:0}.names::-webkit-scrollbar{display:none}.names button{white-space:nowrap}
+ .who{display:contents}.bio{order:2;padding:20px 24px 0}.bio h2{font-size:clamp(3.4rem,17vw,5rem);margin-bottom:20px}.bio b{margin-bottom:8px}.bio p{font-size:1.125rem}
+ .words img{height:92vw;object-position:62% 100%}.words figure{margin:0;padding:48px 24px 0;width:auto}.words figcaption{margin-top:24px}.words p{padding:8px 24px 72px}
+ .start>div{grid-template-columns:minmax(0,1fr);row-gap:48px}.start address{margin-top:0}form{grid-template-columns:1fr;gap:24px}
+ footer>div{flex-direction:column;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important}}
+</style></head><body>
 <div class="concept">Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official Home Design with Julia website. <a href="https://homedesignwithjulia.com/">Visit the official site</a></div>
-<header class="top"><div class="wrap">
- <a href="#home"><img src="assets/logo.webp" width="256" height="240" alt="Home Design with Julia"></a>
- <nav aria-label="Main"><a href="#cabinets">Cabinets</a><a href="#rooms">Rooms</a><a href="#furniture">Furniture</a><a href="#julia">Julia and team</a><a href="#consultation">Contact</a></nav>
+<header><div>
+ <a href="#top" aria-label="Home Design with Julia, top of page"><img src="assets/logo.webp" width="256" height="240" alt="Home Design with Julia"></a>
+ <nav aria-label="Main"><a href="#change">What we change</a><a href="#team">Julia and team</a><a href="#start">Contact</a></nav>
  <a class="tel" href="tel:+19104081148">910-408-1148</a>
 </div></header>
-
-<main id="home">
+<main id="top">
 <section class="hero" id="hero">
- <div class="grid">
-  <div class="say">
-   <h1>Distinctive design done right</h1>
-   <p>For those who want to build or transform the home of their dreams.</p>
-   <div class="act"><a class="btn" href="#consultation">Book a consultation</a></div>
-   <p class="hint">Same kitchen, same layout. Drag the handle to see the cabinets change.</p>
-  </div>
-  <div class="ba" data-hero>
-   <img src="assets/k2-before.webp" width="874" height="1170" alt="Kitchen before: dark cherry-stained cabinets">
-   <div class="after"><img src="assets/k2-after.webp" width="874" height="1170" alt="The same kitchen after: cabinets painted a soft light grey"></div>
-   <div class="bar"></div><span class="l">Before</span><span class="r">After</span>
-   <input type="range" min="0" max="100" value="50" aria-label="Compare the kitchen before and after">
-  </div>
+ <div class="coat"></div>
+ <div class="say">
+  <h1>Distinctive design done right</h1>
+  <div class="jobs" role="group" aria-label="Choose a project to paint"><ul></ul></div>
+  <a class="btn" href="#start">Book a consultation</a>
  </div>
+ <div class="booth"><div class="stage" id="stage" tabindex="0" role="slider" aria-label="Paint the room" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <img class="be" src="assets/hutch-before.webp" alt="" fetchpriority="high"><canvas class="pt"></canvas><canvas class="wet"></canvas><img class="af" src="assets/hutch-after.webp" alt="">
+  <div class="roller" aria-hidden="true"><svg width="1" height="1"><g></g></svg></div>
+ </div><p class="hint">Drag to paint this cabinet</p>
+  <div class="bar"><div class="sw" data-s=""><i></i><button type="button">Before</button><button type="button">After</button></div>
+  <button type="button" class="next"><span>Next</span><svg viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h16.5M12.5 1l4 4-4 4"/></svg></button></div></div>
 </section>
-
-<section class="cab" id="cabinets"><div class="wrap">
- <div class="ba">
-  <img src="assets/k3-before.webp" width="1170" height="874" loading="lazy" alt="Kitchen wall with worn dark brown cabinets before painting">
-  <div class="after"><img src="assets/k3-after.webp" width="1170" height="874" loading="lazy" alt="The same cabinets after painting, in a soft off-white with black handles"></div>
-  <div class="bar"></div><span class="l">Before</span><span class="r">After</span>
-  <input type="range" min="0" max="100" value="50" aria-label="Compare the cabinets before and after">
+<section class="change sec" id="change">
+ <div class="tx">
+  <h2>I’d like to change</h2>
+  <div class="pick" role="group" aria-label="What would you like to change?"><button type="button" aria-pressed="true"><span>my cabinets</span></button><button type="button" aria-pressed="false"><span>a whole room</span></button><button type="button" aria-pressed="false"><span>my furniture</span></button></div>
+  <div class="info" aria-live="polite">
+   <p class="on">We paint them for less than 1/5 the cost of refacing. Odorless, environmentally safe, and made to resist peeling and chipping.</p>
+   <p>We revamp your space without major structural alterations. We help you choose, then our contractors make it happen.</p>
+   <p>We re-imagine dated pieces as new artistic creations, typically within 2 days.</p>
+  </div>
+  <a class="btn" href="#start" id="ask">Talk about my cabinets</a>
  </div>
- <div class="txt">
-  <h2>Paint, don’t faint</h2>
-  <p class="lead">For less than 1/5 the cost of refacing your existing kitchen and bathroom cabinets, we can help you save money that can be used for future projects.</p>
-  <dl>
-   <div><dt>Odorless</dt><dd>A comfortable home during and after painting.</dd></div>
-   <div><dt>Environmentally safe</dt><dd>Protecting both your home and the planet.</dd></div>
-   <div><dt>Durable</dt><dd>Made for kitchens and bathrooms, with a finish that resists peeling and chipping for years to come.</dd></div>
-  </dl>
-  <a class="btn" href="#consultation">Paint my cabinetry</a>
- </div>
+ <div class="frame"><img class="on" src="assets/d-cabinets.webp" width="1110" height="800" loading="lazy" alt="Off-white painted kitchen cabinets with black handles"><img src="assets/d-room.webp" width="830" height="640" loading="lazy" alt="Finished bathroom with a freestanding tub and marble-look shower"><img src="assets/d-furniture.webp" width="1140" height="874" loading="lazy" alt="Coffee table refinished with a marble-look top"></div>
+</section>
+<section class="team" id="team"><div>
+ <div class="face"></div>
+ <div class="who"><div class="bio" aria-live="polite"></div><div class="names" role="group" aria-label="Meet the team"></div></div>
 </div></section>
-
-<section class="rooms" id="rooms"><div class="grid">
- <div class="txt">
-  <h2>Change your scene, not your structure</h2>
-  <p class="lead">We revamp your space without the hassle and cost of major structural alterations. We help you choose, then our contractors make it happen.</p>
-  <ul><li>New countertops</li><li>New lighting</li><li>New cabinetry and hardware</li><li>New furnishings</li><li>New paint, wall treatments or wallpaper</li></ul>
-  <a class="btn" href="#consultation">Schedule a consultation</a>
- </div>
- <div class="ba">
-  <img src="assets/bath-before.webp" width="760" height="1016" loading="lazy" alt="Bathroom before: built-in corner tub and dated tile">
-  <div class="after"><img src="assets/bath-after.webp" width="760" height="1016" loading="lazy" alt="The same bathroom after: freestanding tub, glass shower and marble-look tile"></div>
-  <div class="bar"></div><span class="l">Before</span><span class="r">After</span>
-  <input type="range" min="0" max="100" value="50" aria-label="Compare the bathroom before and after">
- </div>
-</div></section>
-
-<section class="furn" id="furniture"><div class="wrap">
- <div class="head"><h2>Furniture as art</h2><p class="lead">Your dated furniture, re-imagined as new artistic creations. Our team gets to work, and typically within 2 days your pieces are complete.</p></div>
- <div class="pair">
-  <figure><div class="ba hutch">
-   <img src="assets/hutch-before.webp" width="760" height="1016" loading="lazy" alt="Carved oak cabinet before refinishing">
-   <div class="after"><img src="assets/hutch-after.webp" width="760" height="1016" loading="lazy" alt="The same carved cabinet refinished in blue-grey"></div>
-   <div class="bar"></div><span class="l">Before</span><span class="r">After</span>
-   <input type="range" min="0" max="100" value="50" aria-label="Compare the carved cabinet before and after">
-  </div><figcaption>Carved cabinet, refinished in blue-grey</figcaption></figure>
-  <figure><div class="ba dress">
-   <img src="assets/dresser-before.webp" width="900" height="672" loading="lazy" alt="Dark wood dresser before refinishing">
-   <div class="after"><img src="assets/dresser-after.webp" width="900" height="672" loading="lazy" alt="The same dresser refinished in antique white"></div>
-   <div class="bar"></div><span class="l">Before</span><span class="r">After</span>
-   <input type="range" min="0" max="100" value="50" aria-label="Compare the dresser before and after">
-  </div><figcaption>Dresser, refinished in antique white</figcaption></figure>
- </div>
-</div></section>
-
-<section class="words" aria-label="Client reviews"><div class="wrap">
- <blockquote class="big">“We loved our house when we bought it but I had a serious dislike for the kitchen cabinets… the color. Having these painted is one of the best things we have done in our home. With Julia, the process was short and painless.”<cite>Regina, Leland NC</cite></blockquote>
- <div class="side">
-  <blockquote>“I shared a picture of a French antique bedroom set from a high-end magazine with Julia. She used the picture as her inspiration to transform my traditional bedroom furniture into my ‘dream’ bedroom furniture through her creativity and artistry. Thank you Julia. You are amazing!”<cite>Holly, Leland NC</cite></blockquote>
-  <blockquote>“I am over the top pleased. The difference is unbelievable! Julia is FABULOUS!!”<cite>Pam, Winnabow NC</cite></blockquote>
- </div>
-</div></section>
-
-<section class="julia" id="julia"><div class="wrap">
- <div class="pic"><img src="assets/julia.webp" width="800" height="1067" loading="lazy" alt="Julia Vosler"></div>
- <div class="txt">
-  <h2>We will never let you make a bad decision</h2>
-  <p class="lead">I’m Julia Vosler, lead designer and owner at Home Design with Julia.</p>
-  <p>For over 30 years I’ve been serving the design needs of my clients, from NYC to Miami, Florida. We specialize in full interior design in Wilmington, Wrightsville Beach, Leland and Figure Eight Island.</p>
-  <p>If you’re starting from scratch, you’re not sure why your room isn’t working or you don’t know where to start, invite us out for a consultation. We love seeing your space. That’s why we always start with an on-site consultation.</p>
- </div>
-</div></section>
-
-<section class="crew"><div class="wrap">
- <h2>The team behind the brushes</h2>
- <ul>
-  <li><img src="assets/p1.webp" width="360" height="450" loading="lazy" alt="Stephanie Marulli"><b>Stephanie Marulli</b><span>Team leader</span></li>
-  <li><img src="assets/p2.webp" width="360" height="450" loading="lazy" alt="Joyce Sassoon"><b>Joyce Sassoon</b><span>Interior designer</span></li>
-  <li><img src="assets/p3.webp" width="360" height="450" loading="lazy" alt="Lisa Sahanas"><b>Lisa Sahanas</b><span>Paint specialist</span></li>
-  <li><img src="assets/p4.webp" width="360" height="450" loading="lazy" alt="Tiffany Blickenstaff"><b>Tiffany Blickenstaff</b><span>Prep, painting and restoration</span></li>
-  <li><img src="assets/p5.webp" width="360" height="450" loading="lazy" alt="Sidney Woodie"><b>Sidney Woodie</b><span>Paint specialist</span></li>
-  <li><img src="assets/p6.webp" width="360" height="450" loading="lazy" alt="Lauren Forames"><b>Lauren Forames</b><span>Executive assistant and paint crew</span></li>
- </ul>
-</div></section>
-<section class="rec"><div class="wrap">
- <h3>Local recognition</h3>
- <img src="assets/award-wect.webp" width="300" height="238" loading="lazy" alt="WECT Best of the Cape Fear">
- <img src="assets/award-restore.webp" width="260" height="260" loading="lazy" alt="Cape Fear Habitat for Humanity ReStore Upscale Resale Design Challenge">
- <img src="assets/award-nextdoor.webp" width="274" height="184" loading="lazy" alt="Nextdoor 2024 Neighborhood Faves Winner">
-</div></section>
-
-<section class="steps"><div class="wrap">
- <h2>How simple it is to get started</h2>
- <ol>
-  <li><h3>Book your consultation</h3><p>We’ll talk and gather all the details of your project.</p></li>
-  <li><h3>Plan and scope</h3><p>We’ll create the perfect plan to transform your space.</p></li>
-  <li><h3>Final approval</h3><p>You’ll approve all ideas before we begin. No surprises here.</p></li>
-  <li><h3>Sit back and relax</h3><p>Let us do all the work and you can wait for your reveal.</p></li>
- </ol>
-</div></section>
-
-<section class="ask" id="consultation"><div class="wrap">
- <div class="info">
-  <h2>Start your transformation</h2>
-  <a class="num" href="tel:+19104081148">910-408-1148</a>
-  <address>112Q Village Rd NE<br>Leland, NC 28451</address>
-  <p><a href="https://www.google.com/maps/search/?api=1&query=112Q+Village+Rd+NE+Leland+NC+28451">Get directions to the studio</a></p>
-  <p>“We strive to return all inquiries within 48 hours, thank you for your patience!”<br>Julia</p>
- </div>
- <form>
-  <label>Your name<input type="text" autocomplete="off" required></label>
-  <label>Your email<input type="email" autocomplete="off" required></label>
-  <label>What would you like to transform?<textarea rows="5"></textarea></label>
-  <button class="btn" type="submit">Book a consultation</button>
-  <p role="status"></p>
- </form>
+<section class="words">
+ <img src="assets/tile.webp" width="1920" height="1212" loading="lazy" alt="A brush in yellow paint, with a pattern being stencilled by hand onto floor tiles">
+ <figure><blockquote>“We loved our house when we bought it but I had a serious dislike for the kitchen cabinets… the color. Having these painted is one of the best things we have done in our home. With Julia, the process was short and painless.”</blockquote><figcaption>Regina, Leland NC</figcaption></figure>
+ <p>Recognition: WECT Best of the Cape Fear, Nextdoor Neighborhood Faves 2024, ReStore Upscale Resale Design Challenge</p>
+</section>
+<section class="start sec" id="start"><div>
+ <div class="l"><h2>Start your transformation</h2><p>We talk through your project, plan the scope, and you approve all ideas before we begin.</p>
+ <address><a class="num" href="tel:+19104081148">910-408-1148</a><br><br>112Q Village Rd NE<br>Leland, NC 28451</address></div>
+ <form><label>Your name<input type="text" autocomplete="off" required></label><label>Your email<input type="email" autocomplete="off" required></label><label class="f">What would you like to transform?<textarea rows="3"></textarea></label><button class="btn" type="submit">Book a consultation</button><p role="status"></p></form>
 </div></section>
 </main>
-<footer><div class="wrap"><span>Home Design with Julia, 112Q Village Rd NE, Leland, NC 28451</span><a href="tel:+19104081148">910-408-1148</a></div></footer>
+<footer><div><span>Home Design with Julia</span><a href="https://homedesignwithjulia.com/">homedesignwithjulia.com</a></div></footer>
 <script>
-const hero=document.getElementById('hero');
-document.querySelectorAll('.ba').forEach(b=>{
- const r=b.querySelector('input'),h='hero' in b.dataset;
- const set=x=>{b.style.setProperty('--x',x);if(h)hero.style.setProperty('--p',Math.min(1,(1-x/100)*1.4).toFixed(3))};
- r.addEventListener('input',()=>{b.stop=true;set(+r.value)});
- const go=x=>{r.value=x;set(x)};
- if(!h){go(50);return}
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){go(30);return}
- go(100);
- setTimeout(()=>{const t0=performance.now(),d=2200;(function f(t){if(b.stop)return;const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);go(100-72*e);if(k<1)requestAnimationFrame(f)})(t0)},700);
-});
-document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();e.target.querySelector('[role=status]').textContent='This is a design preview. Please contact Home Design with Julia at 910-408-1148.'});
-</script>
-</body>
-</html>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+(()=>{
+ const J=[
+  {k:'hutch',n:'Carved cabinet',t:'cabinet',b:[104,46,12],a:[38,76,104],x:.5,y:.3,d:'Carved oak cabinet, refinished in blue-grey'},
+  {k:'k2',n:'Kitchen',t:'kitchen',b:[92,26,18],a:[52,82,46],x:.5,y:.3,d:'Kitchen with dark cherry cabinets, painted light grey'},
+  {k:'bath',n:'Bathroom',t:'bathroom',b:[96,78,48],a:[28,86,98],x:.5,y:.5,d:'Beige bathroom with a built-in tub, redone in soft blue with a freestanding tub'},
+  {k:'k3',n:'Cabinet wall',t:'cabinet wall',b:[62,30,20],a:[142,68,26],x:.42,y:.5,d:'Worn dark brown kitchen cabinets, painted off-white'},
+  {k:'dresser',n:'Dresser',t:'dresser',b:[82,32,20],a:[122,86,14],x:.6,y:.5,d:'Dark wood dresser, refinished in antique white'}];
+ const st=$('#stage'),hero=$('#hero'),be=$('.be',st),af=$('.af',st),cv=$('.pt',st),cx=cv.getContext('2d'),ro=$('.roller'),hint=$('.hint'),sw=$('.sw'),nx=$('.next'),ul=$('.jobs ul'),coat=$('.coat');const rgb=c=>`rgb(${c})`;
+ const mk=document.createElement('canvas'),mx=mk.getContext('2d'),sm=document.createElement('canvas');sm.width=sm.height=24;const sx=sm.getContext('2d',{willReadFrequently:true});
+ const pic=J.map(()=>null);let i=0,W=0,H=0,R=0,D=1,cov=0,done=false,drag=null,run=0,touched=false,keyN=0;
+ const load=n=>pic[n]||(pic[n]=['before','after'].map(s=>{const m=new Image();m.src=`assets/${J[n].k}-${s}.webp`;return m}));
+ J.forEach((j,n)=>{const l=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=j.n;b.onclick=()=>go(n,true);l.append(b);ul.append(l)});
+ const btn=$$('button',ul);
+ const tint=()=>{const j=J[i],p=done?1:innerWidth<901?Math.pow(cov,1.25):Math.min(1,cov*1.32);coat.style.transform=`scaleY(${p.toFixed(3)})`;btn[i].style.setProperty('--f',done?1:cov);st.setAttribute('aria-valuenow',Math.round((done?1:cov)*100));st.setAttribute('aria-valuetext',done?'Painted':Math.round(cov*100)+'% painted');sw.dataset.s=done?'1':cov<.01?'0':''};
+ const size=()=>{const r=st.getBoundingClientRect();if(!r.width||(Math.abs(r.width-W)<1&&Math.abs(r.height-H)<1))return;const old=W&&mk.width?(()=>{const c=document.createElement('canvas');c.width=mk.width;c.height=mk.height;c.getContext('2d').drawImage(mk,0,0);return c})():null;W=r.width;H=r.height;R=Math.max(54,Math.min(W,H)*.155);D=Math.min(devicePixelRatio||1,1.75);cv.width=W*D;cv.height=H*D;mk.width=W;mk.height=H;wet.width=Math.ceil(W/3);wet.height=Math.ceil(H/3);if(old)mx.drawImage(old,0,0,W,H);art();naps();paint()};
+ const art=()=>{const w=Math.min(44,R*.5),h=R,g=Math.max(20,R*.3),l=Math.max(84,R*1.15);ro._w=w;$('svg',ro).innerHTML=`<defs><linearGradient id="nap"><stop offset="0" stop-color="#c9ced0"/><stop offset=".28" stop-color="#fff"/><stop offset=".62" stop-color="#f1f3f3"/><stop offset="1" stop-color="#a9b0b3"/></linearGradient><linearGradient id="grip" x2="0" y2="1"><stop offset="0" stop-color="#d5444f"/><stop offset=".35" stop-color="#b0222d"/><stop offset="1" stop-color="#73121b"/></linearGradient><linearGradient id="rod" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#8d979b"/></linearGradient></defs><g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M0 ${h+3}V${h+10}H${w/2+g}V0H${w/2+g+26}" stroke="#5d676b" stroke-width="6.5"/><path d="M0 ${h+3}V${h+10}H${w/2+g}V0H${w/2+g+26}" stroke="#dfe4e6" stroke-width="3.6"/></g><path d="M${w/2+g+20} -7h14l${l*.3} -3q${l*.35} -3 ${l*.62} 0a10 10 0 0 1 0 20q${-l*.27} 3 ${-l*.62} 0l${-l*.3} -3h-14z" fill="url(#grip)"/><rect x="${-w/2}" y="${-h}" width="${w}" height="${2*h}" rx="4" fill="url(#nap)"/><clipPath id="nc"><rect x="${-w/2}" y="${-h}" width="${w}" height="${2*h}" rx="4"/></clipPath><g clip-path="url(#nc)"><g class="spin">${Array.from({length:Math.round(w*h/11)},()=>{const a=rnd()*22,y=-h+rnd()*2*h,o=(.05+rnd()*.13).toFixed(2),l=(2+rnd()*5).toFixed(1);return[-44,-22,0,22].map(d=>`<path d="M${(a+d).toFixed(1)} ${y.toFixed(1)}v${l}" stroke="#4c565a" stroke-opacity="${o}"/>`).join('')}).join('')}</g></g><path d="M${-w/2} ${-h+5}a${w/2} 5 0 0 0 ${w} 0M${-w/2} ${h-5}a${w/2} 5 0 0 0 ${w} 0" fill="none" stroke="#98a1a4" stroke-width="1"/>`;ro._s=$(".spin",ro)};
+ const paint=()=>{const m=pic[i]&&pic[i][1];cx.globalCompositeOperation='copy';cx.drawImage(mk,0,0,cv.width,cv.height);if(!m||!m.naturalWidth)return;const s=Math.max(W/m.naturalWidth,H/m.naturalHeight),w=m.naturalWidth*s,h=m.naturalHeight*s;cx.globalCompositeOperation='source-in';cx.drawImage(m,(W-w)*J[i].x*D,(H-h)*J[i].y*D,w*D,h*D)};
+ const rnd=(n=>()=>((n=n*16807%2147483647)-1)/2147483646)(77);const wob=Array.from({length:256},()=>rnd());const nz=v=>{const f=Math.floor(v),t=v-f,u=t*t*(3-2*t);return wob[f&255]*(1-u)+wob[(f+1)&255]*u};
+ let nap=[],wet=document.createElement('canvas'),wx=wet.getContext('2d'),wn=0,dist=0,tilt=0,tl=0,px=null;
+ $('.wet',st).replaceWith(wet);wet.className='wet';const F=16;const naps=()=>{const w=Math.round(ro._w)+2*F,h=Math.round(2*R)+2*F;nap=Array.from({length:6},()=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');for(let y=F-7;y<h-F+7;y+=1.5){const e=Math.min(y-F,h-F-y),p=e>9?1:Math.max(0,(e+7)/16);if(rnd()<p){const l=rnd()*rnd()*F,q=rnd()*rnd()*F;g.fillStyle=`rgba(0,0,0,${e>9?1:.45+.5*rnd()})`;g.fillRect(F-l,y,w-2*F+l+q,1.8)}}for(let k=0;k<h*1.3;k++){const o=rnd()*rnd()*F,x=rnd()<.5?F-o:w-F+o;g.fillStyle=`rgba(0,0,0,${.25+.5*rnd()})`;g.fillRect(x,F+rnd()*(h-2*F),1+rnd()*2.4,1+rnd()*2)}return c})};
+ const roll=(x0,y0,x1,y1)=>{const L=Math.hypot(x1-x0,y1-y0),n=Math.max(1,Math.ceil(L/6)),w=ro._w;for(let k=1;k<=n;k++){const x=x0+(x1-x0)*k/n,y=y0+(y1-y0)*k/n,j=(nz(x/19+y/31)-.5)*9;mx.drawImage(nap[Math.floor(rnd()*6)],Math.round(x-w/2-F),Math.round(y-R-F+j));if(!RM){const q=wx.createLinearGradient(0,(y-R)/3,0,(y+R)/3);q.addColorStop(0,'rgba(255,255,255,0)');q.addColorStop(.12,'rgba(255,255,255,.5)');q.addColorStop(.3,'rgba(255,255,255,.14)');q.addColorStop(.62,'rgba(255,255,255,.42)');q.addColorStop(.8,'rgba(255,255,255,.1)');q.addColorStop(1,'rgba(255,255,255,0)');wx.fillStyle=q;wx.clearRect((x-w/2)/3,(y-R)/3,w/3,2*R/3);wx.fillRect((x-w/2)/3,(y-R)/3,w/3,2*R/3)}}dist+=L;if(!RM){wn=72;dry()}};
+ let dq=0;const dry=()=>{if(dq)return;dq=requestAnimationFrame(()=>{dq=0;wx.globalCompositeOperation='destination-out';wx.fillStyle=`rgba(0,0,0,${wn<12?.3:.042})`;wx.fillRect(0,0,wet.width,wet.height);wx.globalCompositeOperation='source-over';tl+=(tilt-tl)*.2;tilt*=.86;pose();if(--wn>0)dry();else wx.clearRect(0,0,wet.width,wet.height)})};
+ const pose=()=>{if(!px)return;ro.style.transform=`translate(${px[0]}px,${px[1]}px) rotate(${tl.toFixed(2)}deg)`;if(ro._s)ro._s.style.transform=`translateX(${(dist%22).toFixed(1)}px)`};
+ const strip=(x0,x1)=>{mx.fillStyle='#000';mx.fillRect(x0-1,0,x1-x0+1,H);for(let y=0;y<H;y+=2){const l=rnd()*rnd()*F+nz(y/17)*5;mx.fillStyle=`rgba(0,0,0,${.5+.5*rnd()})`;mx.fillRect(x1,y,l,2)}};
+ const count=()=>{sx.clearRect(0,0,24,24);sx.drawImage(mk,0,0,24,24);const d=sx.getImageData(0,0,24,24).data;let n=0;for(let k=3;k<d.length;k+=4)n+=d[k];cov=n/(255*576)};
+ let q=0;const frame=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;paint();count();tint()})};
+ const at=(x,y)=>{if(px&&!RM)tilt=Math.max(-7,Math.min(7,tilt*.7+(x-px[0])*.16+(y-px[1])*.05));px=[x,y];if(!wn){tl=0;pose()}else pose()};
+ const say=t=>{hint.textContent=t;hint.classList.toggle('off',!t)};
+ const finish=()=>{if(done)return;done=true;st.classList.add('done');ro.classList.remove('on');say('Press and hold to see it before');tint();load((i+1)%J.length)};
+ const wipe=()=>{wx.clearRect(0,0,wet.width,wet.height);done=false;keyN=0;st.classList.remove('done','hold');mx.clearRect(0,0,mk.width,mk.height);cov=0;paint();tint()};
+ const demo=pts=>{const id=++run;const L=pts.slice(1).map((p,k)=>Math.hypot((p[0]-pts[k][0])*W,(p[1]-pts[k][1])*H)),T=L.reduce((a,b)=>a+b,0);const pos=e=>{let d=e*T,k=0;while(k<L.length-1&&d>L[k])d-=L[k++];const f=Math.min(1,d/L[k]);return[(pts[k][0]+(pts[k+1][0]-pts[k][0])*f)*W,(pts[k][1]+(pts[k+1][1]-pts[k][1])*f)*H]};
+  let l=pos(0);ro.classList.add('on');at(...l);if(RM){for(let e=0;e<=1;e+=.01){const p=pos(e);roll(...l,...p);l=p}at(...l);frame();return}
+  const dur=T*1.15+250,t0=performance.now();(function f(t){if(id!==run)return;const k=Math.min(1,Math.max(0,(t-t0)/dur)),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,p=pos(e);roll(...l,...p);l=p;at(...p);frame();if(k<1)requestAnimationFrame(f)})(t0)};
+ const ready=m=>m.complete&&m.naturalWidth?Promise.resolve():new Promise(r=>{m.onload=m.onerror=r});
+ async function go(n,user){run++;i=n;const j=J[n],p=load(n);btn.forEach((b,k)=>{b.setAttribute('aria-pressed',k===n);if(k!==n)b.style.setProperty('--f',0)});if(innerWidth<901&&user)btn[n].scrollIntoView({block:'nearest',inline:'center',behavior:RM?'auto':'smooth'});
+  st.setAttribute('aria-label',`Paint this ${j.t}. ${j.d}. Use the arrow keys to roll the paint on.`);$('span',nx).textContent=J[(n+1)%J.length].n;ro.classList.remove('on');
+  await Promise.all(p.map(ready));if(i!==n)return;
+  if(user&&!RM){const g=(done?af:be).cloneNode();g.className='gh';g.style.cssText=`opacity:1;transition:opacity .4s ease;object-position:${be.style.objectPosition}`;st.insertBefore(g,ro);requestAnimationFrame(()=>requestAnimationFrame(()=>g.style.opacity=0));setTimeout(()=>g.remove(),450)}
+  af.style.transition='none';wipe();hero.style.backgroundColor=rgb(j.b);coat.style.backgroundColor=rgb(j.a);document.documentElement.style.setProperty('--coat',rgb(j.a));for(const[m,s]of[[be,p[0]],[af,p[1]]]){m.src=s.src;m.style.objectPosition=`${j.x*100}% ${j.y*100}%`}af.offsetWidth;af.style.transition='';
+  say(`Drag to paint this ${j.t}`);
+  if(!user)demo([[-.06,.15],[.8,.15],[.8,.44],[.38,.44]]);else demo([[-.06,.15],[.46,.15]])}
+ st.addEventListener('pointerdown',e=>{if(drag!==null||e.button)return;run++;drag=e.pointerId;const r=st.getBoundingClientRect();st._r=r;const x=e.clientX-r.left,y=e.clientY-r.top;st.setPointerCapture(drag);if(done){st.classList.add('hold');sw.dataset.s='0'}else{ro.classList.add('on');at(x,y);roll(x,y,x,y);st._l=[x,y];frame();touched=true}});
+ st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(drag===e.pointerId&&!done){const ev=e.getCoalescedEvents?e.getCoalescedEvents():[];(ev.length?ev:[e]).forEach(c=>{const p=[c.clientX-r.left,c.clientY-r.top];roll(...st._l,...p);st._l=p});at(x,y);frame();if(cov>.12)hint.classList.add('off')}else if(e.pointerType==='mouse'&&!done&&touched){at(x,y);ro.classList.add('on')}});
+ const up=e=>{if(drag!==e.pointerId)return;drag=null;if(done){st.classList.remove('hold');tint();return}count();if(cov>.6)finish();else if(e.pointerType!=='mouse')ro.classList.remove('on')};
+ st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);st.addEventListener('contextmenu',e=>{if(done)e.preventDefault()});
+ st.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!done&&drag===null){run++;touched=true;ro.classList.add('on')}});
+ st.addEventListener('pointerleave',e=>{if(drag===null)ro.classList.remove('on')});
+ st.addEventListener('keydown',e=>{if(e.target!==st)return;const N=6;if(['ArrowRight','ArrowUp'].includes(e.key)){e.preventDefault();if(done)return;run++;keyN++;const w=W/N;strip(w*(keyN-1),w*keyN);at(w*keyN,H/2);frame();if(keyN>=N)finish()}else if(['ArrowLeft','ArrowDown'].includes(e.key)){e.preventDefault();run++;const n=done?N-1:Math.max(0,keyN-1);wipe();keyN=n;if(n)strip(0,W/N*n);frame()}else if(e.key==='End'){e.preventDefault();run++;finish()}else if(e.key==='Home'){e.preventDefault();run++;wipe()}});
+ const[b0,b1]=$$('button',sw);b0.onclick=()=>{run++;ro.classList.remove('on');wipe();say(`Drag to paint this ${J[i].t}`)};b1.onclick=()=>{run++;finish()};
+ nx.onclick=()=>go((i+1)%J.length,true);
+ load(0);load(1);size();new ResizeObserver(size).observe(st);go(0,false);
+ window.__stage={get cov(){return cov},get done(){return done}};
+})();
+(()=>{
+ const pk=$$('.pick button'),im=$$('.frame img'),tx=$$('.info p'),ask=$('#ask'),W=['my cabinets','a whole room','my furniture'],ta=$('textarea');let c=0,own=false;ta.addEventListener('input',()=>own=true);
+ pk.forEach((b,n)=>b.onclick=()=>{if(n===c)return;im.forEach(x=>x.classList.remove('was'));im[c].classList.replace('on','was');c=n;im[n].offsetWidth;im[n].classList.add('on');pk.forEach((x,k)=>x.setAttribute('aria-pressed',k===n));tx.forEach((x,k)=>x.classList.toggle('on',k===n));ask.textContent='Talk about '+W[n]});
+ ask.addEventListener('click',()=>{if(!own||!ta.value.trim()){ta.value=`I’d like to change ${W[c]}. `;own=false}});
+ const T=[['Julia Vosler','Lead designer and owner','For over 30 years I’ve been serving the design needs of my clients, from NYC to Miami, Florida. We will never let you make a bad decision.'],
+ ['Stephanie Marulli','Team leader','A former high school Biology teacher. She met Julia in 2016 while looking for someone to refinish an antique dresser.'],
+ ['Joyce Sassoon','Interior designer','Originally a New Yorker, she spent many years in fashion, including as president of the North American division of a designer swimwear company.'],
+ ['Lisa Sahanas','Paint specialist','A faux and decorative painter who transforms cabinets and furniture. She has worked for Julia since 2018.'],
+ ['Tiffany Blickenstaff','Prep, painting and restoration','Her precise repairs earned her the nickname Dr. Blickenstaff. She is an Army combat veteran.'],
+ ['Sidney Woodie','Paint specialist',''],
+ ['Lauren Forames','Executive assistant and paint crew','She recently relocated from New York, and took the team to the next level of organization.']];
+ const f=$('.face'),bi=$('.bio'),nm=$('.names');
+ T.forEach(([n,r,t],k)=>{const i=new Image();i.alt=n;i.loading='lazy';i.src=`assets/t${k}.webp`;f.append(i);const d=document.createElement('div');d.innerHTML='<h2></h2><b></b><p></p>';n.split(' ').forEach((w,z)=>{const s=document.createElement('span');s.textContent=w+(z?'':' ');d.children[0].append(s)});d.children[1].textContent=r;d.children[2].textContent=t;bi.append(d);const b=document.createElement('button');b.type='button';b.innerHTML='<span></span>';b.firstChild.textContent=n;b.onclick=()=>set(k,true);nm.append(b)});
+ const set=(k,u)=>{if(f.children[k].classList.contains('on'))return;[...f.children].forEach(x=>{x.classList.remove('was');if(x.classList.contains('on'))x.classList.replace('on','was')});f.children[k].classList.remove('was');f.offsetWidth;f.children[k].classList.add('on');[...bi.children].forEach((x,j)=>x.classList.toggle('on',j===k));[...nm.children].forEach((x,j)=>x.setAttribute('aria-pressed',j===k));if(u&&innerWidth<901)nm.scrollTo({left:nm.children[k].offsetLeft-24,behavior:RM?'auto':'smooth'})};set(0);
+ $('form').addEventListener('submit',e=>{e.preventDefault();$('[role=status]').textContent='This is a design preview. Please contact Home Design with Julia at 910-408-1148.'});
+})();
+</script></body></html>
