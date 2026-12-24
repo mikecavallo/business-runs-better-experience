@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inlet Watch Yacht Club | Marina in Wilmington, NC (homepage concept)</title>
+<meta name="description" content="Homepage concept for Inlet Watch Yacht Club, a marina beside the Intracoastal Waterway in Wilmington, NC.">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' fill='%23ffd400'/%3E%3Ccircle cx='5' cy='5' r='2.5' fill='%23111'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/geologica.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/marina.webp" as="image">
+<style>
+@font-face{font-family:Geologica;src:url(assets/geologica.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{--navy:#0b2a52;--ink:#0a1f3c;--deep:#071a33;--pale:#e9eff3;--line:#c9d5de;--mute:#4a5d75;--sun:#ffd400;--m:48px;--ease:cubic-bezier(.22,.8,.26,1)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 17px/1.55 Geologica,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}
+h1,h2{font-weight:700;letter-spacing:-.035em;line-height:.98;text-wrap:balance}
+h2{font-size:clamp(38px,5vw,72px)}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+.w{max-width:1440px;margin:0 auto;padding:0 var(--m)}
+.bar{background:var(--deep);color:#dbe5ee;font-size:13px;line-height:1.4}.bar .w{display:flex;justify-content:space-between;gap:4px 24px;padding-top:9px;padding-bottom:9px}
+.bar a{color:#fff;text-underline-offset:3px;white-space:nowrap}.bar span+span{display:flex;gap:20px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;height:72px;gap:32px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.02em;margin-right:auto;white-space:nowrap}
+.flags{display:flex;gap:3px}.flags svg{width:22px;height:22px;display:block}
+nav{display:flex;gap:28px;font-size:16px}nav a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparent;transition:border-color .2s}nav a:hover{border-color:var(--sun)}
+.tel{font-weight:600;text-decoration:none;white-space:nowrap}.tel:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:0;border-radius:4px;font-weight:600;font-size:17px;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,transform .2s var(--ease)}
+.b:active{transform:translateY(2px)}
+.y{background:var(--sun);color:#0a1f3c}.y:hover{background:#ffe352}
+.o{background:rgba(7,26,51,.55);color:#fff;box-shadow:inset 0 0 0 2px #fff}.o:hover{background:#fff;color:var(--ink)}
+/* stage */
+#top{position:relative;background:var(--deep);color:#fff;overflow:hidden}
+#stage{position:relative;height:clamp(560px,calc(100svh - 112px),900px);touch-action:pan-y;cursor:crosshair;overflow:hidden;user-select:none;-webkit-user-select:none}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#top .copy{position:absolute;z-index:3;left:max(var(--m),calc(50vw - 672px));bottom:48px;width:min(560px,40vw);pointer-events:none;transition:opacity .4s,transform .5s var(--ease)}
+#top .copy .b{pointer-events:auto}
+#top::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 50% 82% at 0% 100%,rgba(5,18,34,.94) 0%,rgba(5,18,34,.84) 50%,rgba(5,18,34,0) 100%);transition:opacity .5s}
+#top.under::after{opacity:0}#top.under .copy{opacity:0;transform:translateY(16px);visibility:hidden;transition:opacity .4s,transform .5s,visibility 0s .4s}
+h1{font-size:clamp(52px,6.6vw,100px);white-space:nowrap}
+#top .copy p{margin:20px 0 28px;font-size:19px;line-height:1.5;color:#e3ebf2;max-width:min(460px,38vw)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+#helm{position:absolute;z-index:4;left:0;top:0;width:112px;height:88px;margin:-58px 0 0 -56px;border:0;background:none;padding:0;touch-action:none;cursor:grab;border-radius:50%}#helm:active{cursor:grabbing}#helm.ptr{outline:0;box-shadow:none}
+.tag{position:absolute;z-index:4;left:0;top:0;background:#fff;color:var(--ink);font-weight:600;font-size:15px;line-height:1.3;padding:8px 12px;border-radius:4px;pointer-events:none;white-space:nowrap;transition:opacity .3s}
+.tag.sl{background:var(--sun)}
+.tag::after{content:"";position:absolute;width:10px;height:10px;background:inherit;transform:rotate(45deg)}
+#hint::after{left:-4px;top:12px}#slab::after{left:20px;bottom:-4px}
+.off{opacity:0}
+#dock{position:absolute;z-index:5;left:max(var(--m),calc(50vw - 672px));bottom:48px;background:#fff;color:var(--ink);border-radius:6px;padding:32px;width:min(440px,calc(100vw - 2*var(--m)));cursor:default;transition:opacity .45s,transform .5s var(--ease),visibility 0s}
+#dock.off{transform:translateY(20px);visibility:hidden;transition:opacity .3s,transform .3s,visibility 0s .3s}
+#dock strong{display:block;font-size:44px;line-height:1;letter-spacing:-.035em}#dock p{margin:14px 0 24px}
+#dock .o{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}#dock .o:hover{background:var(--ink);color:#fff}
+.note{position:absolute;z-index:3;right:max(var(--m),calc(50vw - 672px));bottom:16px;font-size:13px;line-height:1.4;color:#fff;background:rgba(5,18,34,.72);padding:5px 10px;border-radius:3px;pointer-events:none}
+/* intro */
+.intro{padding:96px 0}
+.intro .w,.two{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px}
+.intro h2{grid-column:1/-1;font-size:clamp(38px,6.6vw,96px)}
+.intro dl{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px}
+.intro dt{font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-.025em}.intro dd{color:var(--mute);margin-top:10px;max-width:34ch}
+.intro dl>div{border-top:3px solid var(--navy);padding-top:20px}
+/* slips */
+.slips{background:var(--pale);padding:96px 0}
+.slips .hd{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:end}
+.slips h2{grid-column:1/8}.slips .hd p{grid-column:9/-1;color:var(--mute)}
+#rule{position:relative;height:396px;margin-top:32px;--f:18px;touch-action:pan-y}
+#sea{position:absolute;left:calc(50% - 50vw);right:calc(50% - 50vw);bottom:0;height:104px;background:var(--navy)}
+#ship{position:absolute;left:0;bottom:92px;transform-origin:0 100%;pointer-events:none;will-change:width}
+#tick{position:absolute;left:0;right:0;bottom:0;height:88px;color:#fff;font-size:14px}
+#tick i{position:absolute;top:0;width:2px;height:12px;background:#7f95b0;font-style:normal}#tick i.t{height:20px;background:#fff}#tick b{position:absolute;top:26px;transform:translateX(-50%);font-weight:500;white-space:nowrap}
+#len{position:absolute;right:0;top:0;text-align:right;font-weight:700;font-size:clamp(88px,11vw,160px);line-height:.9;letter-spacing:-.05em;color:var(--navy);font-variant-numeric:tabular-nums}
+#len small{display:block;font-size:16px;font-weight:500;letter-spacing:0;line-height:1.4;color:var(--mute);margin-top:8px}
+#rng{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+#grip{position:absolute;left:0;bottom:92px;width:3px;height:220px;background:var(--navy);pointer-events:none}
+#grip::before{content:"";position:absolute;left:50%;top:-28px;width:56px;height:56px;margin-left:-28px;border-radius:50%;background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56' fill='none' stroke='%230a1f3c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 20l-8 8 8 8M35 20l8 8-8 8'/%3E%3C/svg%3E");transition:transform .2s var(--ease)}
+#rng:hover~#grip::before{transform:scale(1.08)}#rng:active~#grip::before{transform:scale(.94)}#rng:focus-visible~#grip::before{outline:3px solid var(--navy);outline-offset:3px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.pair figure{background:#fff;border-radius:6px;overflow:hidden}.pair img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.pair figcaption{padding:24px 28px 28px}.pair h3{font-size:30px;letter-spacing:-.025em;line-height:1.1}
+.sz{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 16px}.sz li{min-width:72px;text-align:center;padding:10px 8px;border-radius:4px;font-weight:600;font-size:20px;line-height:1.3;background:var(--sun);color:var(--ink);transition:background .3s,color .3s}.sz li.no{background:var(--pale);color:#5b6c81}
+.pair p{color:var(--mute)}
+.slips .ft{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:32px}.slips .ft p{color:var(--mute);max-width:62ch;font-size:16px}
+/* grounds */
+.gr{padding:96px 0}
+.gr .two{align-items:end;margin-bottom:40px}.gr h2{grid-column:1/8}.gr .two p{grid-column:9/-1;color:var(--mute)}
+.walk{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.view{grid-column:1/9;position:relative;aspect-ratio:4/3;max-height:660px;width:100%;overflow:hidden;border-radius:6px;background:var(--deep)}
+.view>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.035);transition:opacity .45s,transform .5s var(--ease)}.view>img.on{opacity:1;transform:none}
+.side{grid-column:9/-1;display:flex;flex-direction:column}
+.side button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:15px 0;font-weight:600;font-size:24px;line-height:1.2;letter-spacing:-.02em;color:var(--mute);transition:color .2s,padding .3s var(--ease);position:relative}
+.side button::before{content:"";position:absolute;left:0;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 2px var(--navy);transform:scale(0);transition:transform .3s var(--ease)}
+.side button:hover{color:var(--ink)}.side button[aria-pressed=true]{color:var(--ink);padding-left:28px}.side button[aria-pressed=true]::before{transform:none}
+.map{position:relative;margin-top:auto;border-radius:6px;overflow:hidden}.map img{width:100%;height:auto}
+#pin{position:absolute;left:0;top:0;width:22px;height:22px;margin:-11px;border-radius:50%;background:var(--sun);border:3px solid var(--ink);box-shadow:0 0 0 3px #fff;transition:left .5s var(--ease),top .5s var(--ease),opacity .3s}
+#pt{min-height:52px;margin:16px 0;color:var(--mute);font-size:16px}
+.am{columns:4;column-gap:24px;margin-top:64px;border-top:3px solid var(--navy);padding-top:24px}.am li{padding:7px 0;break-inside:avoid}
+/* out */
+.out{position:relative;color:#fff;background:var(--deep);min-height:780px;display:flex;align-items:flex-end;overflow:hidden}
+.out>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}.out::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,18,34,.88),rgba(5,18,34,.62) 46%,rgba(5,18,34,0) 78%)}
+.out .w{position:relative;z-index:1;width:100%;padding-top:96px;padding-bottom:80px}
+.out p{font-size:19px;max-width:40ch;margin-bottom:28px}
+.out li{font-weight:700;font-size:clamp(34px,5vw,72px);line-height:1.12;letter-spacing:-.035em}
+/* history */
+.hist{padding:96px 0}.hist .two{align-items:end}
+.hist .a{grid-column:1/5}.hist .c{grid-column:5/-1}.hist img{width:100%;border-radius:4px}
+.hist img{height:clamp(320px,39vw,560px);object-fit:cover}
+.hist h2{grid-column:1/8;margin-bottom:40px}.hist .two>p{grid-column:9/-1;margin-bottom:40px;color:var(--mute)}
+.hist figcaption{margin-top:14px;color:var(--mute)}.hist figcaption b{display:block;color:var(--ink);font-size:30px;line-height:1.1;letter-spacing:-.025em;margin-bottom:4px}
+/* contact */
+.con{position:relative;background:var(--deep);color:#fff}
+.con>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.con::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(5,18,34,.84),rgba(5,18,34,.5) 50%,rgba(5,18,34,.12))}
+.con .w{position:relative;z-index:2;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding-top:96px;padding-bottom:96px;align-items:start}
+.con .l{grid-column:1/7}.con .big{display:inline-block;font-weight:700;font-size:clamp(34px,4vw,56px);letter-spacing:-.035em;text-decoration:none;margin:28px 0 4px;line-height:1.1}.con .big:hover{color:var(--sun)}
+.hrs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px;max-width:560px}.hrs h3{font-size:20px;margin-bottom:10px}.hrs dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:16px}.hrs dd{white-space:nowrap}
+form{grid-column:8/-1;background:#fff;color:var(--ink);border-radius:6px;padding:32px}
+form h3{font-size:30px;letter-spacing:-.025em;line-height:1.1;margin-bottom:20px}
+label{display:block;font-weight:500;font-size:16px;margin-bottom:16px}label input,label textarea{display:block;width:100%;margin-top:6px;border:1px solid #74869b;border-radius:4px;padding:12px 14px;background:#fff;font-size:17px}label textarea{min-height:112px;resize:vertical}
+form .b{width:100%}#sent{margin-top:16px;font-weight:500}
+footer{background:var(--deep);color:#c6d3e0;font-size:15px}footer .w{display:flex;justify-content:space-between;gap:16px 32px;padding-top:28px;padding-bottom:28px;flex-wrap:wrap;align-items:center}footer .flags svg{width:18px;height:18px}
+.call{display:none}
+@media(max-width:1180px){nav{display:none}}
+@media(max-width:1023px){:root{--m:32px}#top .copy p{max-width:31vw;font-size:17px}#top .copy{width:46vw}h1{font-size:56px}.walk .view{grid-column:1/-1}.side{grid-column:1/-1;margin-top:0}.map{margin-top:8px}.am{columns:3}.con .l,form{grid-column:1/-1}form{margin-top:48px}.gr h2,.slips h2,.hist h2,.intro h2{grid-column:1/-1}.gr .two p,.slips .hd p,.hist .two>p{grid-column:1/-1;margin-top:16px;max-width:60ch}.hist .two>p{margin-top:0}#rule{--f:16px}}
+@media(max-width:700px){
+:root{--m:20px}body{font-size:16px}html{scroll-padding-top:60px}
+.bar .w{flex-direction:column;padding-top:7px;padding-bottom:7px}.bar{font-size:12px}
+header .w{height:60px;gap:12px}.brand{font-size:16px;gap:10px}.flags svg{width:16px;height:16px}.flags{gap:2px}header .y:not(.call),header .tel{display:none}
+.call{display:inline-flex;min-height:44px;padding:0 14px;font-size:15px}
+#top{display:flex;flex-direction:column}#top::after{display:none}
+#top .copy{position:static;width:auto;padding:24px 20px 20px;order:0}#top.under .copy{opacity:1;transform:none;visibility:visible}
+h1{font-size:50px}#top .copy p{font-size:16px;margin:12px 0 18px;max-width:none}.acts{gap:8px;flex-wrap:nowrap}.acts .b{flex:1;padding:0 10px;font-size:16px}
+#stage{height:clamp(380px,56svh,520px);order:1}
+#dock{left:12px;right:12px;bottom:12px;width:auto;padding:20px}#dock strong{font-size:32px}#dock p{margin:8px 0 16px;font-size:15px}
+.note{position:static;order:2;padding:10px 20px;background:var(--deep);font-size:12px}
+.intro,.slips,.gr,.hist{padding:64px 0}.intro h2{font-size:38px}
+.intro dl{grid-template-columns:1fr;margin-top:40px}.intro dt{font-size:26px}
+#rule{--f:7px;height:336px;margin-top:24px}#sea{height:84px}#ship,#grip{bottom:72px}#grip{height:96px}#tick{height:68px;font-size:12px}#len{font-size:88px}
+.pair{grid-template-columns:1fr}.pair figcaption{padding:20px}.sz li{min-width:0;flex:1;padding:10px 4px;font-size:18px}.slips .ft{flex-direction:column;align-items:stretch}
+.side button{font-size:20px;padding:13px 0}.am{columns:2;font-size:15px;margin-top:40px}
+.out{min-height:640px}.out::after{background:linear-gradient(0deg,rgba(5,18,34,.92),rgba(5,18,34,.6) 55%,rgba(5,18,34,0))}.out .w{padding-bottom:48px}.out>img{object-position:26% 0;height:62%}.out::after{background:linear-gradient(0deg,#071a33 44%,rgba(7,26,51,0) 78%)}
+.hist .a,.hist .c{grid-column:1/-1}.hist .c{margin-top:32px}.hist .a img{height:350px}.hist .c img{height:260px}
+.con .w{padding-top:64px;padding-bottom:64px}form{padding:24px 20px}.hrs{gap:32px 16px}.hrs dl{grid-template-columns:1fr;gap:0}.hrs dd{margin-bottom:8px}
+}
+@media(max-width:380px){.brand{font-size:14px}.hide-xs{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="fI" viewBox="0 0 10 10"><path fill="#ffd400" d="M0 0h10v10H0z"/><circle cx="5" cy="5" r="2.4" fill="#111"/></symbol>
+<symbol id="fW" viewBox="0 0 10 10"><path fill="#0b3b7d" d="M0 0h10v10H0z"/><path fill="#fff" d="M2 2h6v6H2z"/><path fill="#d3202f" d="M3.7 3.7h2.6v2.6H3.7z"/></symbol>
+<symbol id="fY" viewBox="0 0 10 10"><path fill="#ffd400" d="M0 0h10v10H0z"/><path stroke="#d3202f" stroke-width="1.42" d="M-1 7l4 4M-1 3l8 8M-1-1l12 12M3-1l8 8M7-1l4 4"/></symbol>
+<symbol id="fC" viewBox="0 0 10 10"><path fill="#0b3b7d" d="M0 0h10v10H0z"/><path fill="#fff" d="M0 2h10v6H0z"/><path fill="#d3202f" d="M0 4h10v2H0z"/></symbol></defs></svg>
+
+<div class="bar"><div class="w"><span>Homepage concept by Business Runs Better. Not the official Inlet Watch Yacht Club website.</span><span><a href="https://www.inletwatch.com/">Current official site</a><a href="https://businessrunsbetter.com">businessrunsbetter.com</a></span></div></div>
+<header><div class="w">
+<a class="brand" href="#top"><span class="flags" aria-hidden="true"><svg><use href="#fI"/></svg><svg><use href="#fW"/></svg><svg><use href="#fY"/></svg><svg><use href="#fC"/></svg></span>Inlet Watch Yacht Club</a>
+<nav aria-label="Main"><a href="#slips">Slips</a><a href="#grounds">Grounds</a><a href="#history">History</a><a href="#contact">Hours</a></nav>
+<a class="tel" href="tel:+19103927106">910-392-7106</a><a class="b y" href="#contact">Ask about a slip</a><a class="b y call" href="tel:+19103927106" aria-label="Call 910-392-7106">Call</a>
+</div></header>
+
+<main>
+<section id="top" aria-label="Welcome">
+<div class="copy"><h1>Bring her&nbsp;in.</h1><p>Inlet Watch Yacht Club, Wilmington. Right beside the Intracoastal Waterway, with direct ocean access. Since 1974.</p>
+<div class="acts"><a class="b y" href="#contact">Ask about a slip</a><button class="b o" type="button" id="auto">Dock it for me</button></div></div>
+<div id="stage">
+<canvas id="cv" role="img" aria-label="Aerial photo of the marina with an illustrated boat waiting in the channel"></canvas>
+<button id="helm" type="button" aria-label="The boat. Arrow keys steer. Enter docks it for you."></button>
+<div class="tag" id="hint" aria-hidden="true">Drag the boat</div><div class="tag sl" id="slab" aria-hidden="true">Tie up here</div>
+<div id="dock" class="off" role="status"><strong>Made fast.</strong><p>Nicely done. Ask the office which slips could suit your boat.</p><div class="acts"><a class="b y" href="#contact">Ask about a slip</a><button class="b o" type="button" id="again">Cast off</button></div></div>
+</div>
+<p class="note">Their aerial photo. The boat is an illustration, not a slip assignment.</p>
+</section>
+
+<section class="intro"><div class="w">
+<h2>The launching point for boating and fishing in southeastern North Carolina.</h2>
+<dl><div><dt>Since 1974</dt><dd>Serving recreational boaters and private anglers on this stretch of coast.</dd></div>
+<div><dt>“Now the largest marina in North Carolina”</dt><dd>In the club’s own words.</dd></div>
+<div><dt>Best Marina of the Cape Fear Region</dt><dd>ShorePicks, Wilmington Star News: 2016, 2017, 2019 and 2021.</dd></div></dl>
+</div></section>
+
+<section class="slips" id="slips"><div class="w">
+<div class="hd"><h2>How long is your&nbsp;boat?</h2><p>Drag the bow. The slip sizes the club lists light up when they are at least that long.</p></div>
+<div id="rule"><div id="sea"></div><img id="ship" src="assets/boat-side.webp" alt="" width="1250" height="480"><div id="tick" aria-hidden="true"></div>
+<div id="len"><span id="lv">24</span>′<small>illustration, drawn to length</small></div>
+<input id="rng" type="range" min="16" max="45" step="1" value="24" aria-label="Boat length in feet" aria-valuetext="24 feet"><div id="grip" aria-hidden="true"></div></div>
+<div class="pair">
+<figure><img src="assets/dry.webp" alt="Boats on covered dry storage racks either side of a wide lane" loading="lazy"><figcaption><h3>Dry slips</h3><ul class="sz" id="dry"><li data-f="20">20′</li><li data-f="22">22′</li><li data-f="25">25′</li><li data-f="30">30′</li><li data-f="32">32′</li></ul><p id="dryt" aria-live="polite"></p></figcaption></figure>
+<figure><img src="assets/wet.webp" alt="Sportfishing boats and a sailboat in the wet slips, seen over the dock and palms" loading="lazy"><figcaption><h3>Wet slips</h3><ul class="sz" id="wet"><li data-f="25">25′</li><li data-f="35">35′</li><li data-f="45">45′</li></ul><p id="wett" aria-live="polite"></p></figcaption></figure>
+</div>
+<div class="ft"><p>Slips are leased and sold, with brokers on site. Ask the office to confirm the fit and what is open.</p><a class="b y" href="#contact">Ask about a slip</a></div>
+</div></section>
+
+<section class="gr" id="grounds"><div class="w">
+<div class="two"><h2>Stay a while after you tie&nbsp;up.</h2><p>Pick a place to see it, and where it sits on the property.</p></div>
+<div class="walk"><div class="view" id="view">
+<img class="on" src="assets/clubhouse.webp" alt="The clubhouse porch and stairs, with the club’s signal flags flying"><img src="assets/pool.webp" alt="The swimming pool, with palms behind" loading="lazy"><img src="assets/docks.webp" alt="Boats at the docks from above" loading="lazy"><img src="assets/dry.webp" alt="The lane between the dry storage racks" loading="lazy"><img src="assets/beach.webp" alt="White sand and sea grass at the club beach" loading="lazy"></div>
+<div class="side" id="side"><button type="button" aria-pressed="true">Clubhouse</button><button type="button" aria-pressed="false">Pool and tennis court</button><button type="button" aria-pressed="false">The docks</button><button type="button" aria-pressed="false">Dry storage</button><button type="button" aria-pressed="false">The club beach</button>
+<p id="pt" aria-live="polite"></p><div class="map"><img src="assets/locator.webp" alt="Aerial photo of the whole property" width="640" height="359" loading="lazy"><span id="pin"></span></div></div></div>
+<ul class="am" aria-label="Amenities"><li>Three marina forklifts</li><li>Work racks for members</li><li>Mechanics welcomed</li><li>Boat detailing</li><li>Mobile pumpout station</li><li>Lighted fish cleaning stations</li><li>Common area docks</li><li>Picnic area with grill</li><li>Men’s and women’s bathhouses</li><li>WiFi</li><li>Closed circuit cameras</li><li>Multiple parking areas</li><li>Fishing tournaments</li><li>Clubhouse for private events</li></ul>
+</div></section>
+
+<section class="out"><img src="assets/ocean.webp" alt="Live oak on the shore, looking across the water toward the inlet" loading="lazy"><div class="w"><p>Direct ocean access when you want blue water. When you don’t, all of this is close by.</p><ul><li>Masonboro Island</li><li>Wrightsville Beach</li><li>Pleasure Island</li><li>Southport</li><li>Downtown Wilmington</li></ul></div></section>
+
+<section class="hist" id="history"><div class="w two">
+<h2>The start of it&nbsp;all.</h2><p>Two people started what is now Inlet Watch. These pictures are from the club’s own album.</p>
+<figure class="a"><img src="assets/y1974.webp" alt="Faded aerial print of an undeveloped creek, marsh and woods" loading="lazy"><figcaption><b>1974</b>Before construction began.</figcaption></figure>
+<figure class="c"><img src="assets/y1984.webp" alt="Aerial print of the marina with its long side basin, sheds and tennis court" loading="lazy"><figcaption><b>After 1984</b>With the side basin created that year.</figcaption></figure>
+</div></section>
+
+<section class="con" id="contact"><img src="assets/sunrise.webp" alt="" loading="lazy"><div class="w">
+<div class="l"><h2>Come see the water.</h2><a class="big" href="tel:+19103927106">910-392-7106</a><p>801 Paoli Court, Wilmington, NC 28409</p>
+<div class="hrs"><div><h3>Off-season</h3><dl><dt>Mon to Sun</dt><dd>8am to 5pm</dd></dl></div><div><h3>Summer</h3><dl><dt>Mon to Thu</dt><dd>8am to 6pm</dd><dt>Friday</dt><dd>8am to 7pm</dd><dt>Sat and Sun</dt><dd>7am to 7pm</dd></dl></div></div></div>
+<form id="f"><h3>Send the office a note</h3><label>Name<input name="n" autocomplete="name" required></label><label>Email<input name="e" type="email" autocomplete="email" required></label><label>Phone (optional)<input name="p" type="tel" autocomplete="tel"></label><label>Comments<textarea name="c" id="cm"></textarea></label><button class="b y">Send</button><p id="sent" role="status" hidden>This is a design preview. Please contact Inlet Watch Yacht Club at 910-392-7106.</p></form>
+</div></section>
+</main>
+<footer><div class="w"><span class="flags" aria-hidden="true"><svg><use href="#fI"/></svg><svg><use href="#fW"/></svg><svg><use href="#fY"/></svg><svg><use href="#fC"/></svg></span><span>Inlet Watch Yacht Club, 801 Paoli Court, Wilmington, NC 28409</span><span>Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a></span></div></footer>
+
+<script>
+(()=>{'use strict';
+const $=i=>document.getElementById(i),RM=matchMedia('(prefers-reduced-motion:reduce)');
+/* ---------- bring her in ---------- */
+const st=$('stage'),cv=$('cv'),cx=cv.getContext('2d'),top=$('top'),helm=$('helm'),hint=$('hint'),slab=$('slab'),card=$('dock');
+const IW=2388,IH=1342,T=.31; // T: how much the ground is foreshortened in the photo
+const im=new Image,bt=new Image;let ok=0;const rdy=()=>{if(++ok==2){size();loop(performance.now())}};im.onload=bt.onload=rdy;im.src='assets/marina.webp';bt.src='assets/boat.webp';
+const P=(x,y)=>({x:.66096*x+416.8,y:.66096*y+415.6});
+const START=P(1010,1010),SLIP=P(1745,332),MOUTH=P(1770,440),BEND=P(1020,500);
+const POLY=[[1070,1390],[1010,1180],[900,960],[850,840],[760,690],[790,560],[860,480],[1300,470],[1590,455],[1640,300],[1745,290],[1800,370],[1850,455],[1700,474],[1140,500],[1080,560],[1080,900],[1300,1010],[1330,1390]].map(a=>P(a[0],a[1]));
+const HS=1.75; // final heading, radians, anticlockwise from screen right
+let B,cam={x:0,y:0,s:0},wk=[],tgt=null,auto=null,docked=false,moved=false,held=null,keys={},W=0,H=0,D=1,raf=0,last=0,vis=true,camK=0;
+const reset=()=>{B={x:START.x,y:START.y,h:1.45,v:0};wk=[];tgt=auto=null;docked=false;moved=false};reset();
+const inside=(x,y)=>{let c=false;for(let i=0,j=POLY.length-1;i<POLY.length;j=i++){const a=POLY[i],b=POLY[j];if(a.y>y!=b.y>y&&x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x)c=!c}return c};
+const wet=(x,y)=>{if(inside(x,y))return true;const n=near(x,y);return Math.hypot(n.x-x,n.y-y)<26};
+const near=(x,y)=>{let m=1e9,r={x,y};for(let i=0,j=POLY.length-1;i<POLY.length;j=i++){const a=POLY[j],b=POLY[i],dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((x-a.x)*dx+(y-a.y)*dy)/(dx*dx+dy*dy))),px=a.x+dx*t,py=a.y+dy*t,d=Math.hypot(px-x,py-y);if(d<m){m=d;r={x:px,y:py}}}return r};
+const clear=(a,b)=>{for(let i=1;i<24;i++){const t=i/24,x=a.x+(b.x-a.x)*t,y=a.y+(b.y-a.y)*t;if(!inside(x,y)){const n=near(x,y);if(Math.hypot(n.x-x,n.y-y)>14)return false}}return true};
+const spl=p=>{const o=[];for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],d=p[i+2]||c;for(let k=0;k<30;k++){const t=k/30,t2=t*t,t3=t2*t,f=(q,w,e,r)=>.5*(2*w+(e-q)*t+(2*q-5*w+4*e-r)*t2+(3*w-q-3*e+r)*t3);o.push({x:f(a.x,b.x,c.x,d.x),y:f(a.y,b.y,c.y,d.y)})}}o.push(p[p.length-1]);return o};
+const dockIt=()=>{if(docked||auto)return;moved=true;tgt=null;if(RM.matches){B.x=SLIP.x;B.y=SLIP.y;B.h=HS;wk=[];land();return}
+ const p=[{x:B.x,y:B.y}];if(B.y>P(0,700).y)p.push(P(1000,690));if(B.x<P(1080,0).x)p.push(P(1055,512));if(B.x<P(1450,0).x)p.push(P(1360,472));if(B.x<P(1600,0).x&&B.y>P(0,400).y)p.push(P(1640,462));if(B.y>P(0,400).y)p.push(P(1772,425));p.push(SLIP);
+ const pts=spl(p);let L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y));auto={pts,L,d:0};top.classList.add('under')};
+const land=()=>{docked=true;auto=null;tgt=null;B.v=0;top.classList.add('under');card.classList.remove('off')};
+const cast=()=>{card.classList.add('off');reset();top.classList.remove('under');if(RM.matches)draw()};
+const wrap=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a};
+const turn=(to,mx)=>{const d=wrap(to-B.h);B.h+=Math.max(-mx,Math.min(mx,d));return Math.abs(d)};
+const PPF=y=>5.7+(y-600)*.0034; // photo pixels per foot at that depth
+function step(dt){
+ let sp=0;
+ if(auto){const a=auto,E=a.L[a.L.length-1],r=E-a.d;sp=Math.min(150,Math.max(14,r*1.5));B.v+=(sp-B.v)*Math.min(1,dt*2.6);a.d=Math.min(E,a.d+B.v*dt);let i=1;while(i<a.L.length-1&&a.L[i]<a.d)i++;const q=a.pts[i-1],w=a.pts[i],t=(a.d-a.L[i-1])/((a.L[i]-a.L[i-1])||1);B.x=q.x+(w.x-q.x)*t;B.y=q.y+(w.y-q.y)*t;
+  const z=a.pts[Math.min(a.pts.length-1,i+5)],h=r<46?HS:Math.atan2(-(z.y-B.y)/T,z.x-B.x);const e=turn(h,dt*2.3);if(r<1.2&&e<.04)land();
+ }else if(!docked){
+  let k=null;const kx=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0),ky=(keys.ArrowDown?1:0)-(keys.ArrowUp?1:0);if(kx||ky)k={x:B.x+kx*90,y:B.y+ky*70};
+  let g=k||tgt;if(g&&!k){if(!inside(g.x,g.y))g=near(g.x,g.y);if(!clear(B,g)){g=BEND}}
+  if(g){const dx=g.x-B.x,dy=g.y-B.y,d=Math.hypot(dx,dy);if(d<8){if(!held)tgt=null;sp=0}else{const e=turn(Math.atan2(-dy/T,dx),dt*(1.5+B.v*.008));sp=Math.min(150,d*2)*Math.max(.12,Math.cos(Math.min(e,1.5)))}}
+  B.v+=(sp-B.v)*Math.min(1,dt*2.4);
+  if(B.v>.4){const c=Math.cos(B.h),s=-Math.sin(B.h)*T,n=Math.hypot(c,s);let x=B.x+c/n*B.v*dt,y=B.y+s/n*B.v*dt;if(!inside(x,y)){const q=near(x,y);x=q.x;y=q.y;B.v*=.94}B.x=x;B.y=y}
+  if(moved&&Math.hypot(B.x-MOUTH.x,(B.y-MOUTH.y)*1.6)<62){held=null;dockIt()}
+ }
+ const w0=wk[wk.length-1];if(B.v>12){const L=11*PPF(B.y),x=B.x-Math.cos(B.h)*L,y=B.y+Math.sin(B.h)*L*T;if(!w0||Math.hypot(w0.x-x,(w0.y-y)/T)>13)wk.push({x,y,h:B.h,a:0,v:B.v})}
+ for(const w of wk)w.a+=dt;while(wk.length&&wk[0].a>3.4)wk.shift();
+}
+function frame(dt){
+ const ph=W<700,fit=Math.max(W/IW,H/IH);let s,x,y;
+ const go=(moved||docked)&&!RM.matches;
+ if(ph){s=Math.max(fit,H/IH)*(go?1.4:1.02);x=go?B.x:1330;y=go?B.y+40:860}
+ else{s=fit*(docked?1.8:go?1.5:1);x=go?B.x+(docked?-W*.14/s:W*-.02/s):IW/2;y=go?B.y:IH/2+30}
+ const hw=W/2/s,hh=H/2/s;x=Math.max(hw,Math.min(IW-hw,x));y=Math.max(hh,Math.min(IH-hh,y));
+ const k=dt&&!RM.matches?1-Math.exp(-dt*1.9):1;if(!cam.s||!dt){cam={x,y,s}}else{cam.x+=(x-cam.x)*k;cam.y+=(y-cam.y)*k;cam.s+=(s-cam.s)*k}
+ const a=W/2/cam.s,b=H/2/cam.s;cam.x=Math.max(a,Math.min(IW-a,cam.x));cam.y=Math.max(b,Math.min(IH-b,cam.y));
+}
+const scr=(x,y)=>[(x-cam.x)*cam.s+W/2,(y-cam.y)*cam.s+H/2];
+function draw(){
+ const s=cam.s*D;cx.setTransform(1,0,0,1,0,0);cx.imageSmoothingQuality='high';
+ cx.setTransform(s,0,0,s,(W/2-cam.x*cam.s)*D,(H/2-cam.y*cam.s)*D);cx.drawImage(im,0,0);
+ const now=performance.now();
+ // slip marker
+ if(!docked){const f=PPF(SLIP.y),q=(l,b)=>{const c=Math.cos(HS+.1),n=Math.sin(HS+.1);return[SLIP.x+(c*l-n*b)*f,SLIP.y-(n*l+c*b)*f*T]};
+  const pu=RM.matches?1:.72+.28*Math.sin(now/420);cx.beginPath();[[15,5.6],[15,-5.6],[-16,-5.6],[-16,5.6]].forEach((p,i)=>{const c=q(...p);i?cx.lineTo(...c):cx.moveTo(...c)});cx.closePath();cx.fillStyle=`rgba(255,212,0,${.34*pu})`;cx.fill();cx.strokeStyle=`rgba(255,212,0,${pu})`;cx.lineWidth=3/Math.max(.7,cam.s);cx.setLineDash([9,6]);cx.stroke();cx.setLineDash([])}
+ // wake: two soft ridges opening out, and churned water between
+ cx.lineCap='butt';for(let side=-1;side<2;side+=2)for(const [wd,op] of [[9,.07],[4.5,.12],[1.6,.2]]){for(let i=1;i<wk.length;i++){const p=wk[i-1],w=wk[i],f=PPF(w.y),al=Math.pow(Math.max(0,1-w.a/2.1),1.4)*Math.min(1,w.v/90);if(al<.02)continue;const o=m=>{const r=(3.4+m.a*4.6)*f*side;return[m.x-Math.sin(m.h)*r,m.y-Math.cos(m.h)*r*T]},q=o(w);if(!wet(q[0],q[1]))continue;cx.strokeStyle=`rgba(222,233,243,${al*op})`;cx.lineWidth=wd*(.7+w.a*.5);cx.beginPath();cx.moveTo(...o(p));cx.lineTo(...q);cx.stroke()}}
+ for(const w of wk){const al=Math.max(0,1-w.a/1.7)*Math.min(1,w.v/90)*.3;if(al<=0)continue;const r=(1.6+w.a*2.2)*PPF(w.y);cx.save();cx.translate(w.x,w.y);cx.scale(1,T);const g=cx.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,`rgba(235,242,247,${al})`);g.addColorStop(1,'rgba(235,242,247,0)');cx.fillStyle=g;cx.fillRect(-r,-r,2*r,2*r);cx.restore()}
+ const f=PPF(B.y),bob=RM.matches?0:Math.sin(now/900)*.5;
+ // shadow on the water, falling right and forward like the others in the photo
+ cx.save();cx.translate(B.x+f*1.1,B.y+f*.7);cx.scale(1,T);cx.rotate(-B.h);cx.scale(14.5*f,6.4*f);const sh=cx.createRadialGradient(0,0,.55,0,0,1);sh.addColorStop(0,'rgba(8,12,26,.55)');sh.addColorStop(1,'rgba(8,12,26,0)');cx.fillStyle=sh;cx.fillRect(-1,-1,2,2);cx.restore();
+ if(docked){cx.strokeStyle='rgba(240,236,220,.95)';cx.lineWidth=1.5;for(const l of [8,-9]){const c=Math.cos(B.h),n=Math.sin(B.h),x=B.x+(c*l+n*3.6)*f,y=B.y-(n*l-c*3.6)*f*T-f*2.6;cx.beginPath();cx.moveTo(x,y);cx.quadraticCurveTo(x+f*2.4,y+f*2.6,x+f*4.6,y+f*1.7);cx.stroke()}}
+ const n=((Math.round(B.h/(Math.PI*2)*72)%72)+72)%72,z=f/6.4;cx.drawImage(bt,(n%9)*200,(n/9|0)*150,200,150,B.x-100*z,B.y-116*z+bob,200*z,150*z);
+ let[p,q]=scr(B.x,B.y);helm.style.transform=`translate(${p}px,${q}px)`;hint.style.transform=`translate(${p+Math.max(26,40*cam.s)}px,${q-44}px)`;hint.classList.toggle('off',moved||docked);
+ [p,q]=scr(SLIP.x,SLIP.y);slab.style.transform=`translate(${Math.min(W-118,p-26)}px,${q-(30*cam.s+50)}px)`;slab.classList.toggle('off',docked||!!auto&&Math.hypot(B.x-SLIP.x,B.y-SLIP.y)<150);
+}
+function size(){W=st.clientWidth;H=st.clientHeight;D=Math.min(2,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;frame(0);draw()}
+function loop(t){raf=0;if(t-last<46&&!auto&&!tgt&&B.v<.5&&!wk.length&&still()){raf=requestAnimationFrame(loop);return}const dt=Math.min(.05,(t-last)/1000||0);last=t;step(dt);if(dt)frame(dt);draw();if(vis)raf=requestAnimationFrame(loop)}
+new ResizeObserver(()=>{if(ok==2)size()}).observe(st);
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!raf&&ok==2){last=performance.now();raf=requestAnimationFrame(loop)}}).observe(st);
+let cs='';const still=()=>{const c=[cam.x,cam.y,cam.s*900].map(Math.round).join()+Object.keys(keys);const r=c===cs;cs=c;return r};
+const at=e=>{const r=st.getBoundingClientRect();return{x:(e.clientX-r.left-W/2)/cam.s+cam.x,y:(e.clientY-r.top-H/2)/cam.s+cam.y}};
+const take=()=>{moved=true;top.classList.add('under')};
+helm.addEventListener('pointerdown',e=>{if(docked||auto)return;helm.classList.add('ptr');helm.setPointerCapture(e.pointerId);held={id:e.pointerId,x:e.clientX,y:e.clientY,go:false}});
+helm.addEventListener('pointermove',e=>{if(!held||held.id!==e.pointerId)return;if(!held.go&&Math.hypot(e.clientX-held.x,e.clientY-held.y)<8)return;held.go=true;take();held.c=[e.clientX,e.clientY];tgt=at(e)});
+const up=()=>{held=null};helm.addEventListener('pointerup',up);helm.addEventListener('pointercancel',up);
+setInterval(()=>{if(held&&held.go&&held.c)tgt=at({clientX:held.c[0],clientY:held.c[1]})},60);
+st.addEventListener('click',e=>{if(docked||auto||e.target.closest('#helm,#dock'))return;take();tgt=at(e);if(Math.hypot(tgt.x-SLIP.x,tgt.y-SLIP.y)<90)dockIt()});
+helm.addEventListener('keydown',e=>{helm.classList.remove('ptr');if(e.key.startsWith('Arrow')){e.preventDefault();if(docked||auto)return;take();tgt=null;keys[e.key]=1}else if(e.key==='Enter'||e.key===' '){e.preventDefault();dockIt()}});
+addEventListener('keyup',e=>{delete keys[e.key]});helm.addEventListener('blur',()=>{keys={}});
+$('auto').onclick=()=>{if(docked)cast();dockIt();if(W<700)st.scrollIntoView({block:'center',behavior:RM.matches?'auto':'smooth'})};
+$('again').onclick=()=>{cast();helm.focus({preventScroll:true})};
+window.__iw={get b(){return B},get docked(){return docked}};
+/* ---------- how long ---------- */
+const rule=$('rule'),rng=$('rng'),ship=$('ship'),grip=$('grip');let shown=24,goal=24,rr=0;
+const ppf=()=>parseFloat(getComputedStyle(rule).getPropertyValue('--f'));
+function ticks(){const f=ppf();let h='';for(let i=0;i<=45;i++){const t=i%5==0;h+=`<i class="${t?'t':''}" style="left:${i*f}px"></i>`;if(t&&i&&(f>10||i%10==0||i==45)&&!(f<10&&i==40))h+=`<b style="left:${i*f}px">${i}′</b>`}$('tick').innerHTML=h;paint()}
+function paint(){const f=ppf(),k=shown*f/1086;// hull spans 1086 of the image's 1250 px, starting 116 px in
+ ship.style.width=1250*k+'px';ship.style.height=480*k+'px';ship.style.transform=`translate(${-116*k}px,${36*k}px)`;grip.style.transform=`translateX(${shown*f-1.5}px)`}
+const say=(id,out,name)=>{let ok=[];$(id).querySelectorAll('li').forEach(l=>{const y=+l.dataset.f>=goal;l.classList.toggle('no',!y);if(y)ok.push(l.dataset.f+'′')});$(out).textContent=ok.length?`Listed ${name} sizes at least ${goal}′ long: ${ok.join(', ')}.`:`No listed ${name} size is that long. Ask the office.`};
+function tick(){rr=0;const d=goal-shown;shown=RM.matches||Math.abs(d)<.03?goal:shown+d*.22;paint();if(shown!==goal)rr=requestAnimationFrame(tick)}
+const setL=v=>{goal=v;$('lv').textContent=v;rng.setAttribute('aria-valuetext',v+' feet');say('dry','dryt','dry');say('wet','wett','wet');if(!rr)rr=requestAnimationFrame(tick)};
+rng.addEventListener('input',()=>setL(+rng.value));
+// map the pointer to feet on the ruler, not to the browser's own slider track
+let sl=null;const toF=e=>Math.max(16,Math.min(45,Math.round((e.clientX-rule.getBoundingClientRect().left)/ppf())));
+rng.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){e.preventDefault();rng.focus({preventScroll:true})}sl=e.pointerId;rng.setPointerCapture(sl);rng.value=toF(e);setL(+rng.value)});
+rng.addEventListener('pointermove',e=>{if(sl===e.pointerId){rng.value=toF(e);setL(+rng.value)}});['pointerup','pointercancel'].forEach(n=>rng.addEventListener(n,e=>{if(sl===e.pointerId&&n==='pointerup'){rng.value=toF(e);setL(+rng.value)}sl=null}));
+rng.addEventListener('change',()=>{if(+rng.value!==goal)rng.value=goal});
+addEventListener('resize',ticks);ticks();setL(24);
+/* ---------- grounds ---------- */
+const PL=[[87.7,57.9,'A covered porch over the yard. Leased for weddings, receptions, parties and meetings.'],[75.4,30.2,'A swimming pool, with the tennis court next door.'],[88.5,92,'Boats at the docks by the parking area.'],[39.5,38,'Covered racks on both sides of the lane, stacked with boats.'],[null,null,'Sand and sea grass on the club’s own beach. It sits outside this aerial.']];
+const bs=[...$('side').querySelectorAll('button')],vs=[...$('view').children];
+const pick=i=>{bs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));vs.forEach((v,k)=>v.classList.toggle('on',k===i));const p=PL[i];$('pt').textContent=p[2];$('pin').style.opacity=p[0]==null?0:1;if(p[0]!=null){$('pin').style.left=p[0]+'%';$('pin').style.top=p[1]+'%'}};
+bs.forEach((b,i)=>b.onclick=()=>pick(i));pick(0);
+$('f').onsubmit=e=>{e.preventDefault();$('sent').hidden=false};
+})();
+</script>
+</body>
+</html>
