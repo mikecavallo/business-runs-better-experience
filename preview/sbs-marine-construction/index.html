@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>SBS Marine Construction, homepage concept</title>
+<meta name="description" content="Homepage concept for SBS Marine Construction in Wilmington, NC.">
+<link rel="preload" href="assets/rethink.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="bar"><p>Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official SBS Marine Construction website. <a href="https://signaturebuildnc.com/">See their current site</a></p></div>
+
+<header class="hero" id="top">
+  <div class="scene" id="scene">
+    <img src="assets/river.webp" width="2200" height="1376" alt="New floating dock with an aluminum gangway leading up to a long wooden pier" fetchpriority="high">
+    <canvas id="tide" aria-hidden="true"></canvas>
+  </div>
+  <div class="top wrap">
+    <a class="name" href="#top">SBS Marine Construction</a>
+    <nav aria-label="Main"><a href="#pier">Our work</a><a href="#details">Details</a><a href="#repairs">Repairs</a></nav>
+    <a class="btn light" href="tel:+19102627148">910-262-7148</a>
+  </div>
+  <div class="float" id="float" role="slider" tabindex="0" aria-label="Tide" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Low water">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v18M7.5 7.5 12 3l4.5 4.5M7.5 16.5 12 21l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Drag the tide</span>
+  </div>
+  <div class="say wrap">
+    <div><h1>The tide comes up.<br>So does your dock.</h1>
+    <p>Piers, floating docks, bulkheads and boat lifts, built in the Wilmington area.</p></div>
+    <div class="go"><a class="btn" href="#contact">Get a free estimate</a><a class="btn ghost call" href="tel:+19102627148">Call 910-262-7148</a></div>
+    <small>The dock and pier are real SBS work. The moving tide is an illustration.</small>
+  </div>
+</header>
+
+<main>
+<section class="pier" id="pier">
+  <div class="wrap pgrid">
+    <div class="stage" id="stage">
+      <img src="assets/b1.webp" width="480" height="640" alt="Pier with most of its old decking gone and the pilings standing">
+      <img src="assets/b2.webp" width="480" height="640" alt="The same pier stripped to its pilings at high water">
+      <img src="assets/b3.webp" width="480" height="640" alt="New framing with the first new boards laid">
+      <img src="assets/b4.webp" width="480" height="640" alt="New boards running further toward the water">
+      <img src="assets/b5.webp" width="480" height="640" alt="Finished pier decking running out to the water">
+    </div>
+    <div class="ptext">
+      <h2>One pier, board by board</h2>
+      <p class="lead">Slide along the boards. These are progress photos from the same pier.</p>
+      <div class="boards" id="boards" role="slider" tabindex="0" aria-label="Pier progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-valuetext="Old boards come off"></div>
+      <p class="now" id="now" aria-live="polite">Old boards come off</p>
+    </div>
+  </div>
+</section>
+
+<section class="details" id="details">
+  <div class="wrap">
+    <h2>What goes on the end of it</h2>
+    <div class="panels" id="panels">
+      <button aria-pressed="true"><img src="assets/gazebo.webp" width="1100" height="826" loading="lazy" alt="Inside a wooden gazebo over the marsh, with built-in benches"><b>Gazebos</b></button>
+      <button aria-pressed="false"><img src="assets/bench.webp" width="1100" height="826" loading="lazy" alt="Corner bench built into a new pier"><b>Benches</b></button>
+      <button aria-pressed="false"><img src="assets/table.webp" width="1100" height="826" loading="lazy" alt="Fish cleaning table with a double steel sink over the water"><b>Fish cleaning tables</b></button>
+      <button aria-pressed="false"><img src="assets/lift.webp" width="640" height="480" loading="lazy" alt="Boat held above the water on a lift"><b>Boat lifts</b></button>
+    </div>
+  </div>
+</section>
+
+<section class="repairs" id="repairs">
+  <div class="wrap rgrid">
+    <div>
+      <h2>See rust on the hardware? Have it looked at.</h2>
+      <p class="lead">Salt water is hard on what holds a dock together. SBS inspects, reinforces and repairs piers and docks for homes, HOAs and marinas.</p>
+      <dl>
+        <div><dt>Permits</dt><dd>Local, CAMA and federal permits, managed from start to finish</dd></div>
+        <div><dt>Licensed</dt><dd>NC General Contractor, license 86679</dd></div>
+        <div><dt>Insured</dt><dd>Fully insured</dd></div>
+      </dl>
+    </div>
+    <img src="assets/old.webp" width="480" height="640" loading="lazy" alt="Pier partway through repair, with new boards beyond the old gray ones">
+  </div>
+</section>
+</main>
+
+<section class="contact" id="contact">
+  <img class="dusk" src="assets/dusk.webp" width="1700" height="1276" loading="lazy" alt="Lit pier leading to a gazebo on the water at dusk">
+  <div class="wrap cgrid">
+    <div class="who">
+      <h2>Schedule a free estimate</h2>
+      <a class="tel" href="tel:+19102627148">910-262-7148</a>
+      <p>PO Box 12024<br>Wilmington, NC 28405</p>
+      <p>Serving Wilmington, NC and surrounding areas</p>
+    </div>
+    <form id="form" novalidate>
+      <h3>Tell us about your dock</h3>
+      <label>Name<input type="text" autocomplete="name"></label>
+      <label>Phone or email<input type="text"></label>
+      <fieldset><legend>What do you need?</legend><div class="chips"><label><input type="radio" name="n"><span>New dock or pier</span></label><label><input type="radio" name="n"><span>Repair</span></label><label><input type="radio" name="n"><span>Boat lift</span></label><label><input type="radio" name="n"><span>Bulkhead</span></label></div></fieldset>
+      <label>Anything else<textarea rows="3"></textarea></label>
+      <button class="btn" type="submit">Request an estimate</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+<footer><div class="wrap"><span>SBS Marine Construction, Wilmington, NC</span><span>Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a></span></div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
