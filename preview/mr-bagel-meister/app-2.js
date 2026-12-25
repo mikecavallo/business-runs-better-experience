@@ -8,7 +8,16 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); burger.focus(); } });
 
   // ---- the bagel: a real mesh, with real seeds that fall and stick ----
-  const hero = $('.hero'), cv = $('canvas', hero), gl = cv.getContext('webgl2', { antialias: true, alpha: false });
+  // frames are drawn off screen and copied to the page: without graphics acceleration Chrome loses parts of a WebGL canvas on scroll
+  const flat = cv => {
+    const off = document.createElement('canvas'), gl = off.getContext('webgl2', { antialias: true, alpha: false }); if (!gl) return null;
+    const out = cv.getContext('2d'); if (!out) return null;
+    gl.fit = () => { if (off.width !== cv.width || off.height !== cv.height) { off.width = cv.width; off.height = cv.height; } gl.viewport(0, 0, cv.width, cv.height); };
+    gl.copy = () => { if (cv.width && cv.height) out.drawImage(off, 0, 0); };
+    off.addEventListener('webglcontextlost', e => { e.preventDefault(); cv.dispatchEvent(new Event('webglcontextlost')); });
+    return gl;
+  };
+  const hero = $('.hero'), cv = $('canvas', hero), gl = flat(cv);
   const TAU = Math.PI * 2, MAX = 4200, F = 9;
   // ring shape: R = distance to tube centre, A = tube width, H = height
   const R = u => 1 + .02 * Math.sin(u * 2 + 1) + .018 * Math.sin(u * 3 + 4), A = u => .63 + .03 * Math.sin(u * 2 + .4) + .02 * Math.sin(u * 5 + 2), H = u => .58 + .035 * Math.sin(u * 3 + 2) + .02 * Math.sin(u * 4);
@@ -71,11 +80,11 @@ void main(){k=im.y;vec3 n=normalize(iq),t=normalize(cross(n,abs(n.z)<.9?vec3(0,0
     const hit = (x, y) => { const v = cam || view(), a = (x - G.cx) / G.f, b = -(y - G.cy) / G.f, d = [0, 1, 2].map(i => v.z[i] + v.X[i] * a + v.Y[i] * b), t = (.6 - v.e[1]) / d[1]; return [v.e[0] + d[0] * t, v.e[2] + d[2] * t]; };
     const draw = () => {
       cam = view(); const v = cam, c = [G.cx / W * 2 - 1, 1 - G.cy / HH * 2, 2 * G.f / W, 2 * G.f / HH], set = q => { gl.useProgram(q.p); gl.uniform4f(q.u.cam, ...c); gl.uniform3f(q.u.eye, ...v.e); gl.uniform3f(q.u.rx, ...v.X); gl.uniform3f(q.u.ry, ...v.Y); gl.uniform3f(q.u.rz, ...v.z); if (q.u.rot) gl.uniform2f(q.u.rot, Math.cos(th), Math.sin(th)); };
-      gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(.663, .796, .902, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.fit(); gl.clearColor(.663, .796, .902, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       set(cloth); gl.bindVertexArray(v0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       set(crust); gl.bindVertexArray(v1); gl.drawElements(gl.TRIANGLES, bi.length, gl.UNSIGNED_SHORT, 0);
       if (n) { set(seed); gl.bindBuffer(gl.ARRAY_BUFFER, sb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, seeds, 0, n * F); gl.bindVertexArray(v2); gl.enable(gl.BLEND); gl.depthMask(false); gl.uniform1f(seed.u.sh, 1); gl.drawElementsInstanced(gl.TRIANGLES, si.length, gl.UNSIGNED_SHORT, 0, n); gl.disable(gl.BLEND); gl.depthMask(true); gl.uniform1f(seed.u.sh, 0); gl.drawElementsInstanced(gl.TRIANGLES, si.length, gl.UNSIGNED_SHORT, 0, n); }
-      gl.bindVertexArray(null);
+      gl.bindVertexArray(null); gl.copy();
     };
     let spin = .22, auto = calm ? 0 : 1.5;
     const step = t => {
