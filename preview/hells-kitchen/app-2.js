@@ -15,7 +15,15 @@
 
   // the burner: tattoo flames, one shader
   const hero = $('.hero'), cv = $('canvas', hero), knob = $('#knob'), out = $('#lv'), stove = $('.stove'), NAMES = ['Off', 'Low', 'Medium', 'High', 'Hell'], ticks = $$('.dial>span');
-  const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
+  // frames are drawn off screen and copied to the page: without graphics acceleration Chrome loses parts of a WebGL canvas on scroll
+  const flat = cv => {
+    const off = document.createElement('canvas'), gl = off.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false }); if (!gl) return null;
+    const out = cv.getContext('2d'); if (!out) return null;
+    gl.fit = () => { if (off.width !== cv.width || off.height !== cv.height) { off.width = cv.width; off.height = cv.height; } gl.viewport(0, 0, cv.width, cv.height); };
+    gl.copy = () => { if (cv.width && cv.height) { out.globalCompositeOperation = 'copy'; out.drawImage(off, 0, 0); } };
+    return gl;
+  };
+  const gl = flat(cv);
   let level = 1, turn = 1, heat = 0, id = 0, last = 0, clock = 3, seen = true, px = -1, blow = 0, pr;
   const uni = {};
   if (gl) {
@@ -47,12 +55,12 @@ void main(){vec2 q=gl_FragCoord.xy/d;if(h<.02){gl_FragColor=vec4(0.);return;}
     for (const k of ['r', 't', 'h', 'd', 'm', 'b', 'cell', 'side']) uni[k] = gl.getUniformLocation(pr, k);
   }
   const TALL = [0, .2, .4, .66, 1.02];
-  const size = () => { if (!gl) return; const r = hero.getBoundingClientRect(), d = Math.min(1.75, devicePixelRatio || 1), H = r.height - stove.offsetHeight + 4; cv.style.height = H + 'px'; cv.width = Math.round(r.width * d); cv.height = Math.round(H * d); gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(uni.r, cv.width, cv.height); gl.uniform1f(uni.d, d); gl.uniform1f(uni.cell, innerWidth <= 700 ? 58 : 92); gl.uniform1f(uni.side, innerWidth <= 700 ? .0 : 1); };
+  const size = () => { if (!gl) return; const r = hero.getBoundingClientRect(), d = Math.min(1.75, devicePixelRatio || 1), H = r.height - stove.offsetHeight + 4; cv.style.height = H + 'px'; cv.width = Math.round(r.width * d); cv.height = Math.round(H * d); gl.fit(); gl.uniform2f(uni.r, cv.width, cv.height); gl.uniform1f(uni.d, d); gl.uniform1f(uni.cell, innerWidth <= 700 ? 58 : 92); gl.uniform1f(uni.side, innerWidth <= 700 ? .0 : 1); };
   const draw = ms => {
     const dt = Math.min(.04, (ms - last) / 1000 || .016); last = ms;
     const i = Math.min(3, Math.floor(turn)), goal = TALL[i] + (TALL[i + 1] - TALL[i]) * (turn - i);
     heat = calm ? goal : heat + (goal - heat) * (1 - Math.exp(-dt * 4.2)); clock += dt * (.75 + heat * .6); blow *= Math.exp(-dt * 2.4);
-    if (gl) { gl.uniform1f(uni.h, heat * (innerWidth <= 700 ? .62 : .86)); gl.uniform1f(uni.t, clock); gl.uniform1f(uni.m, px); gl.uniform1f(uni.b, blow); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+    if (gl) { gl.uniform1f(uni.h, heat * (innerWidth <= 700 ? .62 : .86)); gl.uniform1f(uni.t, clock); gl.uniform1f(uni.m, px); gl.uniform1f(uni.b, blow); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.copy(); }
     id = seen && gl && !calm ? requestAnimationFrame(draw) : 0;
   };
   const kick = () => { if (!gl) return; if (calm) draw(performance.now()); else if (!id) { last = performance.now(); id = requestAnimationFrame(draw); } };
