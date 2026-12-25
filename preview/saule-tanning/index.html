@@ -18,8 +18,9 @@
 
 <header class="top wrap">
   <a class="brand" href="#main"><img src="assets/mark.webp" width="110" height="110" alt=""><span>Saulë <span class="brand-rest">Tanning Salon</span></span></a>
-  <nav aria-label="Main"><a href="#beds">Beds and prices</a><a href="#vip">VIP club</a><a href="#visit">Visit</a></nav>
+  <nav id="nav" aria-label="Main"><a href="#main">Home</a><a href="#beds">Tanning beds</a><a href="#beds" data-bed="6">Sunless tanning</a><a href="#" data-x>Packages and pricing</a><a href="#" data-x>VIP club</a><a href="#visit">Contact us</a><a href="#" data-x>Links</a></nav>
   <a class="call" href="tel:+19107949104">910.794.9104</a>
+  <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
 
 <main id="main">
@@ -33,7 +34,7 @@
   <div class="hero-in wrap">
     <div class="hero-copy">
       <h1 id="h1">Your dark little secret.</h1>
-      <p>Six kinds of tanning bed and an airbrush room, on Carolina Beach Road since 2000.</p>
+      <p>Wilmington’s premier tanning salon. Since October 2000, we’ve provided a tanning salon that is worthy of your time and money.</p>
       <div class="acts"><a class="btn" href="#beds">Find your bed</a><a class="txt" href="tel:+19107949104">Call 910.794.9104</a></div>
     </div>
     <div class="dimmer">
@@ -46,35 +47,46 @@
 <section class="beds" id="beds" aria-labelledby="bedsh">
   <div class="amb" id="amb" aria-hidden="true"></div>
   <div class="wrap">
-    <h2 id="bedsh">Every bed throws its own light.</h2>
+    <h2 id="bedsh">7 levels of tanning</h2>
     <div class="room">
       <div class="names" role="tablist" aria-label="Choose a bed" id="names"></div>
       <div class="shot" id="shot"></div>
       <div class="info" id="info" role="tabpanel" tabindex="0" aria-live="polite"></div>
     </div>
-    <p class="fine">Add $5 for rapids. All sessions expire in one year. Prices subject to change without notice.</p>
-  </div>
-</section>
-
-<section class="vip" id="vip" aria-labelledby="viph">
-  <div class="wrap">
-    <div class="vip-head">
-      <h2 id="viph">Join VIP and pick how many lights come on.</h2>
-      <p id="vipsay" aria-live="polite"></p>
-    </div>
-    <div class="plans" role="radiogroup" aria-label="VIP plan" id="plans"></div>
-    <ul class="rack" id="rack"></ul>
-    <p class="fine">One time $20 enrollment, then billed monthly. Cancel any time after one full month with 30 days’ written notice. No cancellation fees.</p>
   </div>
 </section>
 
 <section class="who" aria-labelledby="whoh">
-  <div class="wrap who-in">
-    <figure><img src="assets/frontdesk.webp" width="300" height="197" loading="lazy" alt="Owners David and Misa smiling behind the copper front desk"></figure>
+  <div class="wrap">
+    <h2 id="whoh" class="say">With the latest in tanning technology and a full line of skin care products, our knowledgeable staff will provide you with the best service possible in an ultra clean, spa-like environment.</h2>
+    <div class="who-in">
+      <figure><img src="assets/frontdesk.webp" width="300" height="197" loading="lazy" alt="Owners David and Misa smiling behind the copper front desk"></figure>
+      <div>
+        <p>Owners David and Misa strive to deliver the best salon experience possible, with knowledgeable staff and the best tanning systems in Wilmington!</p>
+        <p class="deal2">Hospital and PPD discounts</p>
+      </div>
+    </div>
+    <div class="top250">
+      <p>Ranked among the top 250 salons in the entire U.S.</p>
+      <ul><li>2004</li><li>2005</li><li>2006</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="gear" id="gear" aria-labelledby="gearh">
+  <div class="wrap gear-in">
     <div>
-      <h2 id="whoh">David and Misa own the place.</h2>
-      <p>They keep it ultra clean and spa-like, with knowledgeable staff. They stock Swedish Beauty, Australian Gold and Designer Skin. Need goggles? They’ve got those too.</p>
-      <p>Hospital and PPD discounts available.</p>
+      <h2 id="gearh">Enhance your experience</h2>
+      <p>We offer the best products available to help you get a deep, dark tan and keep it longer, and to prepare your skin for optimal tanning in our beds.</p>
+      <ul class="brands"><li>Swedish Beauty</li><li>Australian Gold</li><li><a href="#" data-x>Designer Skin</a></li></ul>
+    </div>
+    <div class="gog">
+      <div class="look" id="look" tabindex="0" role="group" aria-label="A lit tanning bed seen through goggles. Drag, or use the arrow keys, to look around.">
+        <img class="glare" src="assets/kbl-red.webp" width="1134" height="2016" alt="A KBL 8000 bed with its magenta lamps on" loading="lazy">
+        <img class="calm" id="calm" src="assets/kbl-red.webp" width="1134" height="2016" alt="" loading="lazy">
+        <svg id="gsvg" viewBox="-200 -80 400 160" aria-hidden="true"><path class="strap" d="M-184 0C-420 -22-900-34-1600-34M184 0C420-22 900-34 1600-34"/><path class="nose" d="M-26 -6C-10-20 10-20 26-6"/><ellipse cx="-104" cy="0" rx="86" ry="60"/><ellipse cx="104" cy="0" rx="86" ry="60"/><path class="shine" d="M-176 -26A86 60 0 0 1-104 -61M32 -26A86 60 0 0 1 104-61"/></svg>
+      </div>
+      <p><b>Need goggles? We’ve got those too!</b> Move them around the light.</p>
     </div>
   </div>
 </section>
@@ -82,10 +94,13 @@
 <section class="visit" id="visit" aria-labelledby="visith">
   <div class="wrap visit-in">
     <div>
-      <h2 id="visith">Walk in, or call ahead.</h2>
+      <h2 id="visith">Ready to learn more?</h2>
+      <p class="lead">Contact us by phone with any questions, or come by the salon to get started.</p>
       <a class="bigtel" href="tel:+19107949104">910.794.9104</a>
       <address>2877 Carolina Beach Road<br>Wilmington, NC 28412</address>
+      <h3 class="open">We’re open</h3>
       <dl class="hours"><div><dt>Monday to Thursday</dt><dd>9am to 9pm</dd></div><div><dt>Friday and Saturday</dt><dd>9am to 8pm</dd></div><div><dt>Sunday</dt><dd>12pm to 6pm</dd></div></dl>
+      <p class="lead">Call ahead for appointments. Walk-ins always welcome!</p>
       <a class="txt" href="https://www.google.com/maps/dir/?api=1&amp;destination=2877+Carolina+Beach+Road+Wilmington+NC+28412" rel="noopener">Get directions</a>
     </div>
     <form id="form" novalidate>
@@ -100,7 +115,12 @@
 </section>
 </main>
 
-<footer class="wrap foot"><span>Saulë Tanning Salon, 2877 Carolina Beach Road, Wilmington, NC 28412</span><a href="https://www.facebook.com/saule.tanning" rel="noopener">Facebook</a></footer>
+<footer class="wrap foot">
+  <a class="brand" href="#main"><img src="assets/mark.webp" width="110" height="110" alt=""><span>Saulë Tanning Salon</span></a>
+  <nav aria-label="Footer"><a href="#main">Home</a><a href="#beds">Tanning beds</a><a href="#beds" data-bed="6">Sunless tanning</a><a href="#" data-x>Packages and pricing</a><a href="#" data-x>VIP club</a><a href="#visit">Contact us</a><a href="#" data-x>Links</a></nav>
+  <div><a href="#" data-x>Follow us on Facebook</a><a href="#" data-x>Designer Skin</a></div>
+  <p>2877 Carolina Beach Road, Wilmington, NC 28412</p>
+</footer>
 <script src="app.js"></script>
 </body>
 </html>

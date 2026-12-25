@@ -49,15 +49,14 @@ measure(); addEventListener('resize', measure);
 if (!still.matches) setTimeout(() => { if (!touched) { light(.3); dim.value = 300; setTimeout(() => { if (!touched) { light(0); dim.value = 0; } }, 900); } }, 1900);
 
 /* 2. Beds */
-const FIVE = (a, b, c, m, v) => [['1 session', a], ['5 sessions', b], ['10 sessions', c], ['Month unlimited', m], ['VIP monthly', v]];
 const beds = [
- { n: 'Pacifica lie down', h: '12 minutes', img: 'pacifica', w: 425, hgt: 500, c: '#6fe3d6', d: 'Tan America Pacifica, for more tan in less time.', p: [['1 session', 6], ['5 sessions', 25], ['10 sessions', 44], ['3 months unlimited', 100], ['VIP monthly', 25]] },
- { n: 'Sundazzler stand up', h: '9 minutes, standing', img: 'standup', w: 375, hgt: 500, c: '#ffb457', d: '360 degrees of bulbs for total coverage, with a high-powered exhaust system for comfort.', p: FIVE(15, 55, 85, 65, 45) },
- { n: 'Premier', h: '15 minutes', img: 'premier', w: 400, hgt: 308, c: '#ff9a4d', d: 'Two Tan America Premier beds with facials and high-output built-in fans.', p: FIVE(15, 55, 85, 65, 45) },
- { n: 'Ergoline Classic 600', h: 'Four 500 watt facials', img: 'ergoline', w: 281, hgt: 500, c: '#ff7583', d: 'Fifty 170 watt reflector bulbs, plus five more just for the shoulders.', p: FIVE(20, 80, 120, 75, 55) },
- { n: 'Matrix', h: 'Half off your first time', img: 'matrix', w: 400, hgt: 308, c: '#8accff', d: 'More of the browning rays, for your deepest, darkest golden color.', p: [['1 session', 32], ['3 sessions', 84], ['5 sessions', 127], ['10 sessions', 215], ['Month unlimited', 100], ['VIP monthly', 85]] },
- { n: 'KBL 8000 hybrid', h: 'The newest bed', img: 'kbl', w: 760, hgt: 824, c: '#d5b8ff', d: 'Red light therapy, built-in AC, aromatherapy and body mist.', p: FIVE(40, 160, 250, 120, 85) },
- { n: 'Airbrush, no bed', h: 'UV free', img: 'sunless', w: 300, hgt: 450, c: '#d79bff', d: 'Norvell Amber Sun spray. The bronzer shows right away and color develops over 2 to 3 hours.', p: [['1 full body', 50], ['3 full body', 135], ['5 full body', 225], ['10 full body', 445], ['Half body', 45], ['Legs or arms', 22]] }
+ { n: '12 minute luxury beds', img: 'pacifica', w: 425, hgt: 500, c: '#6fe3d6', f: ['12 minutes', 'High intensity', 'Facials'] },
+ { n: 'Stand up booth', img: 'standup', w: 375, hgt: 500, c: '#ffb457', f: ['9 minutes', 'VHR', 'Stand up'] },
+ { n: 'Tan America Premiere', img: 'premier', w: 400, hgt: 308, c: '#ff9a4d', f: ['15 minutes', 'Two beds', 'Facials'] },
+ { n: 'Sun Ergoline Classic 600', img: 'ergoline', w: 281, hgt: 500, c: '#ff7583', f: ['Level 4'] },
+ { n: 'Tan America Matrix', img: 'matrix', w: 400, hgt: 308, c: '#8accff', f: [] },
+ { n: 'KBL 8000 Hybrid Bed', img: 'kbl', w: 760, hgt: 824, c: '#d5b8ff', f: ['Red light therapy', 'Built-in AC', 'Aromatherapy', 'Body mist'] },
+ { n: 'Sunless tanning', img: 'sunless', w: 300, hgt: 450, c: '#d79bff', f: ['UV free'] }
 ];
 const names = $('#names'), shot = $('#shot'), info = $('#info'), amb = $('#amb'), sec = $('#beds'); let cur = -1;
 beds.forEach((b, i) => {
@@ -77,34 +76,40 @@ function pick(i, focus) {
   [names, shot, amb].forEach(p => [...p.children].forEach((k, j) => { k.classList.toggle('on', j === i); if (p === names) { k.setAttribute('aria-selected', j === i); k.tabIndex = j === i ? 0 : -1; } if (p === shot) k.setAttribute('aria-hidden', j !== i); }));
   if (focus) names.children[i].focus();
   info.setAttribute('aria-labelledby', 'b' + i);
-  info.replaceChildren(el('h3', { textContent: b.n }), el('p', {}, el('span', { className: 'deal', textContent: b.h + '. ' }), b.d),
-    el('dl', { className: 'price' }, ...b.p.map(([k, v]) => el('div', { className: /VIP/.test(k) ? 'v' : '' }, el('dt', { textContent: k }), el('dd', { textContent: '$' + v })))),
-    el('a', { className: 'txt ask', href: '#visit', textContent: 'Ask about ' + (i === 6 ? 'airbrush' : 'this bed'), onclick: () => { $('#asking').textContent = `Your question about ${b.n === 'Airbrush, no bed' ? 'airbrush tanning' : 'the ' + b.n}`; $('#fm').value = `I have a question about ${b.n === 'Airbrush, no bed' ? 'airbrush tanning' : 'the ' + b.n}: `; } }));
+  const what = i === 6 ? 'sunless tanning' : 'the ' + b.n;
+  info.replaceChildren(el('h3', { textContent: b.n }), ...(b.f.length ? [el('ul', { className: 'facts' }, ...b.f.map(x => el('li', { textContent: x })))] : []),
+    el('a', { className: 'txt ask', href: '#visit', textContent: 'Ask about ' + (i === 6 ? 'sunless tanning' : i ? 'this one' : 'these beds'), onclick: () => { $('#asking').textContent = `Your question about ${what}`; $('#fm').value = `I have a question about ${what}: `; } }));
 }
 names.addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick(cur + d, true); } });
 let sx = null; shot.addEventListener('pointerdown', e => { sx = e.clientX; shot.setPointerCapture(e.pointerId); });
 shot.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 36) pick(cur + (e.clientX < sx ? 1 : -1)); sx = null; });
 shot.addEventListener('pointercancel', () => sx = null);
-pick(1);
+pick(5);
 
-/* 3. VIP switchboard */
-const plans = [
- { p: 25, n: '12 minute', on: 1, s: 'The 12 minute beds are yours, unlimited. Step up to anything else for half off.' },
- { p: 45, n: 'Premier and stand up', on: 3, s: 'Premier, stand up and the 12 minute beds, unlimited. Upgrades are half off.' },
- { p: 55, n: 'Classic 600', on: 4, s: 'The 600 and every bed below it, unlimited. Upgrades are half off.' },
- { p: 85, n: 'Around the World', on: 6, s: 'Every bed in the building, unlimited.' }];
-const rack = $('#rack'), pl = $('#plans'), pill = el('i'); let plan = -1; pl.append(pill);
-beds.slice(0, 6).forEach((b, i) => { const li = el('li', {}, el('div', { className: 'cell' }, el('img', { src: `assets/${b.img}.webp`, alt: '', loading: 'lazy' }), el('span', { className: 'half', textContent: 'Half off' })), el('h3', { textContent: b.n })); li.style.setProperty('--g', b.c); li.style.setProperty('--d', i * 55 + 'ms'); rack.append(li); });
-plans.forEach((p, i) => { const b = el('button', { type: 'button', onclick: () => choose(i) }, el('b', { textContent: '$' + p.p }), el('span', { textContent: p.n })); b.setAttribute('role', 'radio'); pl.append(b); });
-const place = () => { const n = innerWidth <= 820; pill.style.transform = n ? `translate(${plan % 2 * 100}%,${(plan / 2 | 0) * 100}%)` : `translateX(${plan * 100}%)`; };
-function choose(i, focus) {
-  plan = (i + 4) % 4; const bs = pl.querySelectorAll('button');
-  bs.forEach((b, j) => { b.setAttribute('aria-checked', j === plan); b.tabIndex = j === plan ? 0 : -1; }); if (focus) bs[plan].focus();
-  place(); [...rack.children].forEach((l, j) => l.classList.toggle('on', j < plans[plan].on));
-  $('#vipsay').textContent = `$${plans[plan].p} a month. ${plans[plan].s}`;
+/* 3. Goggles: a calm copy of the photo shows only inside the lenses */
+const look = $('#look'), calm = $('#calm'), gs = $('#gsvg'); let gx = 0, gy = 0, tx = 0, ty = 0, gr = 0, vx = 0, vy = 0;
+const gscale = () => Math.min(look.clientWidth * .8, 520) / 400;
+function lens() {
+  const s = gscale(), r = calm.getBoundingClientRect(), l = look.getBoundingClientRect(), ox = l.left - r.left, oy = l.top - r.top, e = (cx) => { const x = gx + cx * s + ox, y = gy + oy, a = 82 * s, b = 56 * s; return `M${x - a} ${y}a${a} ${b} 0 1 0 ${2 * a} 0a${a} ${b} 0 1 0 ${-2 * a} 0Z`; };
+  calm.style.clipPath = `path("${e(-104)}${e(104)}")`;
+  gs.style.width = 400 * s + 'px'; gs.style.transform = `translate(${gx - 200 * s}px,${gy - 80 * s}px)`;
 }
-pl.addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); choose(plan + d, true); } });
-addEventListener('resize', place); choose(1);
+function glide() {
+  vx = (vx + (tx - gx) * .09) * .72; vy = (vy + (ty - gy) * .09) * .72; gx += vx; gy += vy;
+  if (still.matches || Math.abs(tx - gx) + Math.abs(ty - gy) + Math.abs(vx) + Math.abs(vy) < .3) { gx = tx; gy = ty; vx = vy = 0; gr = 0; lens(); return; }
+  lens(); gr = requestAnimationFrame(glide);
+}
+function to(x, y) { const s = gscale(), w = look.clientWidth, h = look.clientHeight; tx = Math.min(w - 150 * s, Math.max(150 * s, x)); ty = Math.min(h - 50 * s, Math.max(50 * s, y)); if (!gr) gr = requestAnimationFrame(glide); }
+const at = e => { const l = look.getBoundingClientRect(); to(e.clientX - l.left, e.clientY - l.top); };
+look.addEventListener('pointermove', at); look.addEventListener('pointerdown', at);
+look.addEventListener('keydown', e => { const d = { ArrowLeft: [-50, 0], ArrowRight: [50, 0], ArrowUp: [0, -50], ArrowDown: [0, 50] }[e.key]; if (d) { e.preventDefault(); to(tx + d[0], ty + d[1]); } });
+const home = () => { gx = tx = look.clientWidth * .5; gy = ty = look.clientHeight * .42; lens(); }; home(); addEventListener('resize', home); calm.addEventListener('load', home);
+
+/* 4. Menu. Their other pages are shown here but go nowhere. */
+const nav = $('#nav'), mb = $('#mbtn'), menu = o => { nav.classList.toggle('open', o); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Close' : 'Menu'; };
+mb.onclick = () => menu(!nav.classList.contains('open'));
+document.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; if (a.dataset.bed) pick(+a.dataset.bed); if ('x' in a.dataset) e.preventDefault(); else if (nav.contains(a)) menu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); mb.focus(); } });
 
 $('#form').addEventListener('submit', e => { e.preventDefault(); $('#sent').textContent = 'This is a design preview. Please contact Saulë Tanning Salon at 910.794.9104.'; });
 })();
