@@ -12,7 +12,16 @@
   document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (sb.getAttribute('aria-expanded') === 'true') { sub(false); sb.focus(); } else if (nav.classList.contains('open')) { menu(false); burger.focus(); } });
 
   // The veil: a sheet of tulle in WebGL. Each row follows the one above it, and touches ripple across.
-  const hero = $('.hero'), pic = $('.pic'), cv = $('.veil'), lift = $('#lift'), gl = cv.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true });
+  // frames are drawn off screen and copied to the page: without graphics acceleration Chrome loses parts of a WebGL canvas on scroll
+  const flat = cv => {
+    const off = document.createElement('canvas'), gl = off.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true }); if (!gl) return null;
+    const out = cv.getContext('2d'); if (!out) return null;
+    gl.fit = () => { if (off.width !== cv.width || off.height !== cv.height) { off.width = cv.width; off.height = cv.height; } gl.viewport(0, 0, cv.width, cv.height); };
+    gl.copy = () => { if (cv.width && cv.height) { out.globalCompositeOperation = 'copy'; out.drawImage(off, 0, 0); } };
+    off.addEventListener('webglcontextlost', e => { e.preventDefault(); cv.dispatchEvent(new Event('webglcontextlost')); });
+    return gl;
+  };
+  const hero = $('.hero'), pic = $('.pic'), cv = $('.veil'), lift = $('#lift'), gl = flat(cv);
   let open = false;
   if (!gl) lift.hidden = true; else {
     const C = 72, R = 44, n = (C + 1) * (R + 1), pos = new Float32Array(n * 3), uv = new Float32Array(n * 2), nor = new Float32Array(n * 4), idx = [];
@@ -38,7 +47,7 @@ void main(){vec3 N=normalize(k.xyz);float d=k.w;float lit=clamp(dot(N,normalize(
     const buf = (d, name, w, dyn) => { const b = gl.createBuffer(), l = gl.getAttribLocation(pr, name); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, dyn ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, w, gl.FLOAT, false, 0, 0); return b; };
     const bp = buf(pos, 'p', 3, 1), bn = buf(nor, 'm', 4, 1); buf(uv, 't', 2); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     let W, H, X0, VW, VH, D; const small = () => innerWidth <= 760;
-    const size = () => { const p = pic.getBoundingClientRect(), h = hero.getBoundingClientRect(), L = small() ? 0 : Math.min(84, h.width * .055); D = Math.min(2, devicePixelRatio || 1); VW = p.width + L * .55; VH = p.height + (small() ? 24 : -12); W = p.width + L; H = VH + 10; X0 = L * .45; cv.width = W * D; cv.height = H * D; cv.style.width = W + 'px'; cv.style.height = H + 'px'; cv.style.top = p.top - h.top + 'px'; gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(gl.getUniformLocation(pr, 's'), W, H); gl.uniform2f(gl.getUniformLocation(pr, 'z'), VW, VH); };
+    const size = () => { const p = pic.getBoundingClientRect(), h = hero.getBoundingClientRect(), L = small() ? 0 : Math.min(84, h.width * .055); D = Math.min(2, devicePixelRatio || 1); VW = p.width + L * .55; VH = p.height + (small() ? 24 : -12); W = p.width + L; H = VH + 10; X0 = L * .45; cv.width = W * D; cv.height = H * D; cv.style.width = W + 'px'; cv.style.height = H + 'px'; cv.style.top = p.top - h.top + 'px'; gl.fit(); gl.uniform2f(gl.getUniformLocation(pr, 's'), W, H); gl.uniform2f(gl.getUniformLocation(pr, 'z'), VW, VH); };
     const g = new Float32Array(R + 1), gv = new Float32Array(R + 1), hh = new Float32Array(n), hv = new Float32Array(n); let goal = 0, last = 0, id = 0, seen = true, drag = null, intro = calm ? 9 : 0;
     const wave = dt => { for (let j = 1; j <= R; j++) for (let i = 0; i <= C; i++) { const k = j * (C + 1) + i, l = i ? k - 1 : k, r = i < C ? k + 1 : k, u = k - C - 1, d = j < R ? k + C + 1 : k; hv[k] += ((hh[l] + hh[r] + hh[u] + hh[d] - 4 * hh[k]) * 210 - hh[k] * 16) * dt; hv[k] *= 1 - 2.1 * dt; } for (let k = C + 1; k < n; k++) hh[k] += hv[k] * dt; };
     const put = T => {
@@ -46,7 +55,7 @@ void main(){vec3 N=normalize(k.xyz);float d=k.w;float lit=clamp(dot(N,normalize(
         for (let i = 0; i <= C; i++) { const k = j * (C + 1) + i, u = i / C, w = calm ? 0 : T; const fold = Math.sin(u * 38 + Math.sin(u * 17 + 2) * 1.5 + Math.sin(v * 3 + u * 5) * .9 + w * .25) * (9 + a * 8 + 4 * Math.sin(u * 13 + 1)) * (.5 + .5 * v) + Math.sin(u * 15 - v * 2.2 + w * .8) * (13 - a * 7) * (.3 + v);
           pos[k * 3] = X0 + VW * u * keep + sway * (.4 + u * .6) + hh[k] * .16; pos[k * 3 + 1] = VH * v + (j ? 0 : 0) - a * Math.sin(u * 3.1416) * -10 * (1 - v) + Math.sin(u * 9 + w * .7) * 4 * v * (1 - a); pos[k * 3 + 2] = fold + hh[k]; } }
       for (let j = 0; j <= R; j++) for (let i = 0; i <= C; i++) { const k = j * (C + 1) + i, l = i ? k - 1 : k, r = i < C ? k + 1 : k, u = j ? k - C - 1 : k, d = j < R ? k + C + 1 : k, ax = pos[r * 3] - pos[l * 3], az = pos[r * 3 + 2] - pos[l * 3 + 2], by = pos[d * 3 + 1] - pos[u * 3 + 1], bz = pos[d * 3 + 2] - pos[u * 3 + 2]; nor[k * 4] = -az * by; nor[k * 4 + 1] = -ax * bz; nor[k * 4 + 2] = Math.max(.001, ax * by); nor[k * 4 + 3] = Math.min(4.2, VW / C * (r - l) / Math.max(1, ax)); }
-      gl.bindBuffer(gl.ARRAY_BUFFER, bp); gl.bufferSubData(gl.ARRAY_BUFFER, 0, pos); gl.bindBuffer(gl.ARRAY_BUFFER, bn); gl.bufferSubData(gl.ARRAY_BUFFER, 0, nor); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bp); gl.bufferSubData(gl.ARRAY_BUFFER, 0, pos); gl.bindBuffer(gl.ARRAY_BUFFER, bn); gl.bufferSubData(gl.ARRAY_BUFFER, 0, nor); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0); gl.copy();
     };
     const frame = ms => { const dt = Math.min(.03, (ms - last) / 1000 || .016); last = ms; intro += dt; const aim = drag ? goal : !open && intro > 1 && intro < 2.3 ? .34 : goal;
       if (calm) g.fill(goal); else { for (let s = 0; s < 2; s++) for (let j = 0; j <= R; j++) { const t = j ? g[j - 1] * .86 + aim * .14 : aim; gv[j] += ((t - g[j]) * (j ? 900 : 60) - gv[j] * (j ? 34 : 13)) * dt / 2; g[j] += gv[j] * dt / 2; } wave(dt / 2); wave(dt / 2); }
