@@ -68,7 +68,7 @@
     x.strokeStyle = '#b8863b'; x.lineWidth = Math.max(2.4, a * .026); L.forEach(([cx, side]) => { outline(cx, side, a, 1, c, top); x.stroke(); });
     x.lineWidth = Math.max(4, a * .05); x.beginPath(); x.moveTo(pos.x - d + a * .55, pos.y + top); x.quadraticCurveTo(pos.x, pos.y + top - a * .1, pos.x + d - a * .55, pos.y + top); x.stroke();
   }
-  let seen = true, id; const loop = ms => { draw(ms); id = seen && !calm ? requestAnimationFrame(loop) : 0; }; const kick = () => { if (calm) draw(performance.now()); else if (!id) id = requestAnimationFrame(loop); };
+  let seen = true, id; const loop = ms => { draw(ms); id = seen && !calm ? requestAnimationFrame(loop) : 0; }; const kick = () => { if (!B) return; if (calm) draw(performance.now()); else if (!id) id = requestAnimationFrame(loop); };
   new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen) kick(); }).observe(sea);
   const aim = e => { const r = sea.getBoundingClientRect(); if (!to) to = {}; to.x = e.clientX - r.left; to.y = e.clientY - r.top; kick(); };
   sea.addEventListener('pointermove', aim); sea.addEventListener('pointerdown', aim); sea.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && to) kick(); });
@@ -76,7 +76,7 @@
   flip.addEventListener('click', turn); sea.addEventListener('click', e => { if (matchMedia('(hover: hover)').matches) turn(); });
   $$('input[name=shape]').forEach(i => i.addEventListener('change', () => { goal = pts(i.value); if (calm) shape = goal; kick(); }));
   const start = () => { size(); document.documentElement.classList.add('lit'); kick(); };
-  document.fonts.load('800 60px Unb').then(start, start); addEventListener('resize', () => { size(); kick(); });
+  document.fonts.load('800 60px Unb').then(start, start); addEventListener('resize', () => { if (B) { size(); kick(); } });
 
   // shape wall
   const wall = $('#wall'), tabs = $$('.tabs button');
