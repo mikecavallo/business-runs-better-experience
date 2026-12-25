@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive"><title>Millstream Farms, Dunn NC | Homepage concept</title>
+<meta name="description" content="Homepage concept for Millstream Farms, a grower, packer, and shipper of North Carolina sweet potatoes.">
+<link rel="icon" href="assets/icon.png" type="image/png" sizes="64x64"><link rel="preload" href="assets/young.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/jost.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<!-- THESIS: drive the tractor, and the farm's own three words come up out of the ground. WORLD: sun yellow and field green from the logo, words set in the gaps of their own photos. -->
+<a class="skip" href="#main">Skip to content</a>
+<div class="concept">Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official <a href="http://sweetpotatoesnc.com/">Millstream Farms website</a>.</div>
+<header class="top"><a class="logo" href="#main"><img src="assets/logo.webp" width="390" height="300" alt="Millstream Farms, sweet potatoes and yams"></a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav id="menu" aria-label="Main"><a href="#main" aria-current="page">Home</a><a href="#" data-x>Products</a><a href="#" data-x>About Us</a><a href="#" data-x>Affiliations</a><a href="#" data-x>Accreditations</a><a href="#" data-x>Food Safety</a></nav>
+<a class="call" href="tel:+19105676745">910-567-6745</a></header>
+<main id="main">
+<section class="hero">
+<picture><source media="(max-width:760px)" srcset="assets/lift-top-m.webp" width="730" height="258"><img class="up" src="assets/lift-top.webp" width="1240" height="258" alt="Green tractor lifting sweet potatoes, with leafy vines ahead of it and turned soil behind" fetchpriority="high"></picture>
+<div class="band"><h1>Home Grown, Family Owned</h1><div><p>At Millstream Farms, sweet potatoes are our way of life. We are a grower, packer, and shipper of North Carolina sweet potatoes.</p><p class="acts"><a class="btn" href="#field">Lift the rows</a><a class="btn line" href="#contact">Contact Us</a></p></div></div>
+<img class="low" src="assets/lift-low.webp" width="1240" height="258" alt="Freshly lifted sweet potatoes lying on dark soil">
+</section>
+<section class="field" id="field" aria-label="Grower, packer, and shipper">
+<div class="stage" id="stage"><canvas id="view" aria-hidden="true"></canvas>
+<div class="grip" id="grip" role="slider" tabindex="0" aria-label="Drive the tractor" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="Grower row"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15M13 6l6 6-6 6"/></svg></div></div>
+<ol class="rows">
+<li data-r="0"><h2>Grower</h2><button type="button" class="lift">Lift this row</button><p>Millstream Farms is owned and closely managed by the Chancy family in beautiful eastern North Carolina where the soil, temperature, and rainfall is perfect for producing sweet potatoes.</p></li>
+<li data-r="1"><h2>Packer</h2><button type="button" class="lift">Lift this row</button><p>We are <a href="#" data-x>Produce Traceability Initiative Compliant</a> and <a href="#" data-x>Certified for Good Agricultural and Handling Practices</a>.</p></li>
+<li data-r="2"><h2>Shipper</h2><button type="button" class="lift">Lift this row</button><p>Millstream Farms ships sweet potatoes all over the world from its 1,000,000 bushel, storage facility.</p></li></ol>
+<div class="bar"><p><b id="cue">Drag the tractor along the row.</b> This field is an illustration, based on the farm’s own photos.</p><button type="button" id="again" disabled>Start over</button></div>
+<p class="sr" id="say" role="status"></p>
+</section>
+<section class="store">
+<img class="pl" src="assets/plant-l.webp" width="406" height="600" loading="lazy" alt="Millstream Farms packing and storage buildings from the air">
+<div class="gap"><h2><span>1,000,000</span> bushel, storage facility</h2><p>At Millstream Farms we maintain our sweet potatoes in state of the art climate controlled storage facilities enabling us to ship quality sweet potatoes all year long.</p>
+<button type="button" class="btn" id="tip">Tip in a load</button><p class="fine">The pile is a drawing, not to scale.</p><canvas id="pile" aria-hidden="true"></canvas></div>
+<img class="pr" src="assets/plant-r.webp" width="408" height="600" loading="lazy" alt="Long white greenhouses, a pond and a canal at the farm from the air">
+</section>
+<section class="more" aria-label="More from Millstream Farms"><div class="pics"><img src="assets/p1.webp" width="250" height="250" loading="lazy" alt="Sweet potatoes in a basket, some cut to show orange flesh"><img src="assets/p2.webp" width="250" height="250" loading="lazy" alt="Three wrapped sweet potatoes with Millstream Farms labels"><img src="assets/p3.webp" width="250" height="250" loading="lazy" alt="Purple skinned sweet potatoes with white flesh"></div>
+<nav aria-label="Pages"><a href="#" data-x>Products</a><a href="#" data-x>About Us</a><a href="#" data-x>Affiliations</a><a href="#" data-x>Accreditations</a><a href="#" data-x>Food Safety</a></nav></section>
+<img class="aerial" src="assets/aerial.webp" width="1240" height="254" loading="lazy" alt="A tractor working long striped fields, seen from the air">
+<section class="contact" id="contact"><h2 id="ch">Contact Millstream Farms</h2><div class="form" role="group" aria-labelledby="ch">
+<div class="two"><label>Name: *<input type="text" id="f-name" autocomplete="name"></label><label>Email Address: *<input type="email" id="f-email" autocomplete="email"></label></div><label>Subject: *<input type="text" id="f-sub"></label><label>Message: *<textarea id="f-msg" rows="5"></textarea></label>
+<button class="btn" type="button" id="send">Submit</button><p class="said" role="status"></p></div>
+<dl class="reach"><div><dt>Phone</dt><dd><a href="tel:+19105676745">910-567-6745</a></dd><button type="button" data-c="910-567-6745">Copy<span class="sr"> phone number</span></button></div><div><dt>Fax</dt><dd>910-567-6505</dd><button type="button" data-c="910-567-6505">Copy<span class="sr"> fax number</span></button></div><div><dt>Email</dt><dd><a href="mailto:millstreamfarms@gmail.com">millstreamfarms@gmail.com</a></dd><button type="button" data-c="millstreamfarms@gmail.com">Copy<span class="sr"> email address</span></button></div><div><dt>Address</dt><dd>1131 Timothy Road<br>Dunn, NC 28334<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=1131+Timothy+Road%2C+Dunn%2C+NC+28334" target="_blank" rel="noopener">Directions</a></dd><button type="button" data-c="1131 Timothy Road, Dunn, NC 28334">Copy<span class="sr"> address</span></button></div></dl></section>
+</main>
+<footer><img src="assets/logo.webp" width="390" height="300" loading="lazy" alt=""><nav aria-label="Footer"><a href="#" data-x>Products</a><a href="#" data-x>About Us</a><a href="#" data-x>Affiliations</a><a href="#" data-x>Accreditations</a><a href="#" data-x>Food Safety</a><a href="#" data-x>Facebook</a></nav><p>© Millstream Farms, all rights reserved.</p></footer>
+<script src="assets/app.js" type="module"></script></body></html>
