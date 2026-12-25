@@ -10,11 +10,13 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let cur=0,nxt=1,busy=false;
 const say=i=>{line.classList.add('out');cap.classList.add('out');
  setTimeout(()=>{line.textContent=S[i][1];cap.textContent=S[i][2];line.classList.remove('out');line.classList.add('pre');line.offsetWidth;line.classList.remove('pre');cap.classList.remove('out')},still?0:760)};
-const gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'});
+// draw off screen, then copy each frame to the page: a page-level WebGL canvas loses pieces on scroll without graphics acceleration
+const off=document.createElement('canvas'),gl=off.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'});
 const img=hero.querySelector('.hero-img');
 if(!gl){ // no WebGL: the button simply swaps the photo
  const swap=()=>{cur=(cur+1)%S.length;img.src=S[cur][0];say(cur)};
  hero.addEventListener('click',swap);return}
+const out=cv.getContext('2d',{alpha:false});
 const N=14;
 const VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
 const FS=`precision highp float;varying vec2 v;
@@ -64,7 +66,7 @@ let W=0,H=0,ar=1,a=null,b=null,pours=[],raf=0,seed=3.1,visible=true,doneAt=0,fad
 const fit=(m,i)=>{const s=(W/H)/(m.w/m.h);const x=s>1?1:s,y=s>1?1/s:1;const f=S[i][3];
  return[[x,y],[Math.min(1-x/2,Math.max(x/2,f[0])),Math.min(1-y/2,Math.max(y/2,f[1]))]]};
 const size=()=>{const r=hero.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,r.width<820?1.6:1.25);
- W=cv.width=Math.round(r.width*d);H=cv.height=Math.round(r.height*d);ar=W/H;gl.viewport(0,0,W,H);kick()};
+ W=off.width=cv.width=Math.round(r.width*d);H=off.height=cv.height=Math.round(r.height*d);ar=W/H;gl.viewport(0,0,W,H);kick()};
 const T=2700,ease=x=>1-Math.pow(1-x,3);
 const buf=new Float32Array(N*4);
 function draw(now){raf=0;if(!a||!b)return;
@@ -78,7 +80,7 @@ function draw(now){raf=0;if(!a||!b)return;
  gl.uniform2f(u.res,W,H);gl.uniform2fv(u.sa,fa[0]);gl.uniform2fv(u.fa,fa[1]);gl.uniform2fv(u.sb,fb[0]);gl.uniform2fv(u.fb,fb[1]);
  gl.uniform4fv(u.src,buf);gl.uniform1f(u.seed,seed);gl.uniform1f(u.tall,W<H?1:0);
  if(fade>=0){fade=Math.min(1,(now-doneAt+300)/300)}
- gl.uniform1f(u.fade,fade);gl.drawArrays(gl.TRIANGLES,0,3);
+ gl.uniform1f(u.fade,fade);gl.drawArrays(gl.TRIANGLES,0,3);out.drawImage(off,0,0);
  hero.classList.add('gl');
  if(busy&&now>=doneAt){finish();return}
  if((live||busy)&&visible)kick()}
@@ -106,6 +108,6 @@ hero.addEventListener('pointerup',e=>{if(down&&e.pointerType!=='mouse')pour(...p
 ['pointercancel','pointerleave'].forEach(n=>hero.addEventListener(n,()=>down=null));
 document.getElementById('pourBtn').addEventListener('click',()=>{if(!busy)pour(ar<1?.5:.72,.62)});
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)kick()}).observe(hero);
-cv.addEventListener('webglcontextlost',e=>{e.preventDefault();cv.style.display='none';hero.classList.remove('gl')});
+off.addEventListener('webglcontextlost',e=>{e.preventDefault();cv.style.display='none';hero.classList.remove('gl')});
 Promise.all([load(0),load(1)]).then(([x,y])=>{a=x;b=y;size();new ResizeObserver(size).observe(hero);setTimeout(ooze,500);load(2).catch(()=>{})}).catch(()=>{cv.style.display='none'});
 })();
