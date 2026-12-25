@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wahoo Screen Graphix | Screen printing in Wilmington, NC</title>
+<meta name="description" content="Homepage concept for Wahoo Screen Graphix, screen printers in Wilmington, NC.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f8861d'/%3E%3Cg fill='%2310223f'%3E%3Ccircle cx='9' cy='9' r='4'/%3E%3Ccircle cx='23' cy='9' r='3'/%3E%3Ccircle cx='9' cy='23' r='3'/%3E%3Ccircle cx='23' cy='23' r='2'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="assets/rammetto.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/ink-wahoo.webp" as="image">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#say">Skip the ink</a>
+<div class="note"><p>Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official Wahoo Screen Graphix website. <a href="http://wahooscreengraphix.com/">Visit the official site</a></p></div>
+
+<section class="pond" id="pond" data-tone="light" aria-label="Prints by Wahoo Screen Graphix">
+  <canvas id="ink" aria-hidden="true"></canvas>
+  <header><a class="logo" href="#pond"><img src="assets/logo.webp" width="181" height="94" alt="Wahoo Screen Graphix"></a>
+    <nav aria-label="Main"><a href="#say">Try an idea</a><a href="#how">How we work</a><a href="#contact">Contact</a></nav>
+    <a class="btn tel" href="tel:+19102974827">910-297-4827</a></header>
+  <div class="lead">
+    <h1>A small fish in a big pond.</h1>
+    <p data-calm>Screen printed shirts, hoodies and koozies, done the artful way in Wilmington. Small orders are fine with us.</p>
+    <a class="btn big" href="#say">Print an idea</a>
+  </div>
+  <div class="slot" id="slot"><img id="still" src="assets/ink-wahoo.webp" alt="Wahoo Screen Graphix shirt print with a wahoo fish"></div>
+  <div class="press">
+    <p class="cue" data-calm><b id="nm" aria-live="polite">Our own shirt</b><span>Pick a print, then stir the ink.</span></p>
+    <div class="chips" id="chips" role="group" aria-label="Choose one of our prints"></div>
+  </div>
+</section>
+
+<main>
+<section class="say" id="say" data-tone="dark" aria-labelledby="sayh">
+  <canvas id="ink2" aria-hidden="true"></canvas>
+  <div class="top"><h2 id="sayh">You say it. We print&nbsp;it.</h2>
+  <p data-calm>Someone once called us at midnight to pitch a meatball shirt. Your turn.</p></div>
+  <div class="slot" id="slot2"></div>
+  <form class="tools" id="tools" onsubmit="return false">
+    <label class="word"><span>Your words</span><input id="word" maxlength="36" value="Meatball" autocomplete="off" spellcheck="false"></label>
+    <fieldset><legend>Fabric</legend><div class="sw" id="fab"></div></fieldset>
+    <fieldset><legend>Ink</legend><div class="sw" id="inks"></div></fieldset>
+    <fieldset class="things"><legend>Printed on</legend><div class="seg" id="things"></div></fieldset>
+    <a class="btn big" id="carry" href="#contact">Send us this idea</a>
+  </form>
+</section>
+
+<section class="how" id="how"><div class="wrap">
+  <h2>50 years of printing between us. No <span class="nb">fuddy-duddies.</span></h2>
+  <dl>
+    <div><dt>See it and feel it first</dt><dd>Hold the shirt before we print it. There are hundreds of styles, in all sorts of fabrics and colors.</dd></div>
+    <div><dt>We’ve been known to print just one</dt><dd>A single custom shirt, to make sure you’re happy before we let ’er rip with the whole shebang.</dd></div>
+    <div><dt>No logo? We’ll design one</dt><dd>Just getting started is fine. Got art already? Send a .png or .jpeg and we’ll get right on it.</dd></div>
+  </dl>
+</div>
+<ul class="rack" aria-label="More of our prints">
+  <li><img src="assets/ink-puckers.webp" width="280" height="300" alt="Crazy Puckers hockey print" loading="lazy"></li>
+  <li><img src="assets/ink-hook.webp" width="280" height="140" alt="Off the Hook print with a North Carolina map" loading="lazy"></li>
+  <li><img src="assets/ink-sport.webp" width="270" height="210" alt="Sport City Rec print with a skyline" loading="lazy"></li>
+  <li><img src="assets/ink-toucan.webp" width="240" height="120" alt="Ceviche’s print with a toucan" loading="lazy"></li>
+</ul></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <div class="hey"><h2>We can’t wait to hear you shout “Wahoo!”</h2>
+    <p>Call, text or email. We Wahoo pretty much 24/7.</p>
+    <a class="line" href="tel:+19102974827">910-297-4827</a>
+    <a class="line sm" href="mailto:wahooscreengraphix@gmail.com">wahooscreengraphix<wbr>@gmail.com</a>
+    <p class="dog">Coming by the shop? Fair warning: you must like dogs and the smell of fresh ink.</p></div>
+  <form id="form" novalidate>
+    <label>Name<input name="n" autocomplete="name"></label>
+    <label>Email<input name="e" type="email" autocomplete="email"></label>
+    <label>Your idea<textarea name="m" id="msg" rows="5"></textarea></label>
+    <button class="btn big" type="submit">Send it</button>
+    <p id="ok" role="status"></p>
+  </form>
+</div></section>
+</main>
+<footer><div class="wrap"><img src="assets/logo.webp" width="181" height="94" alt="" loading="lazy"><p>Wahoo Screen Graphix, Wilmington, NC</p><p>Every print shown is Wahoo’s own work.</p></div></footer>
+<script src="assets/ink.js"></script>
+</body></html>
