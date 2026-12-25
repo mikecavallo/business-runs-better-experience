@@ -1,5 +1,6 @@
 (() => {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const file = c => `assets/${c === '37988' || c === '37931' ? c + '-2' : c}.webp`;
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const NAMES = {reeds:'reeds or flutes',brass:'brass',guitar:'guitar',strings:'strings',bass:'bass',keys:'piano or keys',drums:'drums',elec:'electronics',voice:'voice',objects:'objects'};
 const fams = new Map(RECORDS.map(r => [r, new Set(r.p.flatMap(p => p[2]))]));
@@ -14,7 +15,7 @@ box.textContent = '';
 all.forEach((r, i) => {
   const d = document.createElement('div'); d.className = 'sleeve';
   const im = new Image(460, 460); im.alt = ''; im.decoding = 'async'; im.draggable = false;
-  if (i < 16) im.src = `assets/${r.c}.webp`; else im.dataset.src = `assets/${r.c}.webp`;
+  if (i < 16) im.src = file(r.c); else im.dataset.src = file(r.c);
   d.append(im); d.addEventListener('click', () => { if (!moved && deck.indexOf(r) > 0) jump(r); });
   box.append(d); els.set(r, d);
 });
@@ -180,7 +181,7 @@ if (new Date() >= new Date(2026, 11, 28)) $('#sale').hidden = true;
 // new in: covers on the wall, one record read at a time
 const byCode = new Map(ALBUMS.map(a => [a.c, a])), covers = $('#covers'), tabBtns = $$('#tabs button'), detail = $('#detail');
 const meta = a => [a.r, a.l].filter(Boolean).join(', ');
-const pic = (a, n) => { const i = new Image(n, n); i.src = `assets/${a.c}.webp`; i.alt = n > 150 ? `Cover of ${a.t} by ${a.a}` : ''; return i; };
+const pic = (a, n) => { const i = new Image(n, n); i.src = file(a.c); i.alt = n > 150 ? `Cover of ${a.t} by ${a.a}` : ''; return i; };
 function read(a) {
   const k = [pic(a, 250), el('h3', '', a.t), el('p', 'by', a.a), el('p', 'mt', meta(a))];
   if (a.d) k.push(el('p', 'ds', a.d)); k.push(inert('See the record')); detail.replaceChildren(...k);
