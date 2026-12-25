@@ -1,6 +1,9 @@
 // Seven fluted stone columns, one for each area of law on the firm's homepage. The camera walks past them as the page scrolls; dragging moves the sun.
 (function(){
-const cv=document.getElementById('stage'),root=document.documentElement,gl=cv.getContext('webgl2',{antialias:true,alpha:false});if(!gl){root.classList.add('nogl');return}
+// Drawn off screen and copied to the page. Computers without a graphics card draw small while things move, then sharpen the picture in narrow strips.
+const cv=document.getElementById('stage'),root=document.documentElement;let off=document.createElement('canvas'),gl=off.getContext('webgl2',{antialias:true,alpha:false}),soft=false;if(!gl){root.classList.add('nogl');return}
+{const x=gl.getExtension('WEBGL_debug_renderer_info');soft=/swiftshader|llvmpipe|softpipe|software|basic render/i.test(x?gl.getParameter(x.UNMASKED_RENDERER_WEBGL):'');if(soft){const l=gl.getExtension('WEBGL_lose_context');if(l)l.loseContext();off=document.createElement('canvas');gl=off.getContext('webgl2',{antialias:false,alpha:false,preserveDrawingBuffer:true});if(!gl){root.classList.add('nogl');return}}}
+const out=cv.getContext('2d',{alpha:false}),px=new Uint8Array(4);
 const NAMES=['CRIMINAL LAW','FAMILY LAW','PERSONAL INJURY','COLLECTIONS','BUSINESS','REAL ESTATE','MILITARY LAW'],calm=matchMedia('(prefers-reduced-motion: reduce)').matches,GAP=3.5,TOP=7.1;
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,nm=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)},cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const mm=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s}return o};
@@ -67,7 +70,7 @@ const tex=gl.createTexture();const letters=()=>{const c=document.createElement('
 NAMES.forEach((s,i)=>{const a=s.split(' ');if(a.length>1&&s.length>9){x.save();x.translate(0,i*128+64);x.scale(1,.76*1024/(1.5*128*8)*1.0*1.0);x.restore();}
 x.save();const r=(1.5/1024)/(.76/128);x.translate(512,i*128+64);x.scale(1,r);x.translate(-512,0);if(a.length>1){put(a[0],-112,190,900);put(a.slice(1).join(' '),112,190,900)}else put(s,8,170,900);x.restore()});
 x.save();const r=(11.4/1024)/(.80/128);x.translate(512,7*128+64);x.scale(1,r);x.translate(-512,0);put('THE BRITT LAW FIRM, P.C.',2,62,980);x.restore();
-gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);kick()};
+gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);tv++;kick()};
 // ---- camera stops, one for each text panel
 const wide=()=>innerWidth>860,at=i=>i*GAP;
 const STOP={hero:()=>wide()?{e:[-4.7,.55,8.2],t:[3.9,3.75,-.6],f:50,sx:0,sy:0}:{e:[-2.7,.5,9.6],t:[1.75,3.3,-.6],f:58,sx:0,sy:-.12},
@@ -77,32 +80,43 @@ STOP.four=()=>wide()?{e:[at(1.6),1.55,8.6],t:[at(3.55),1.75,0],f:44,sx:-.34,sy:-
 STOP.end=()=>wide()?{e:[at(6)+3.4,.6,8.8],t:[at(4.3),3.7,-.5],f:48,sx:-.2,sy:0}:{e:[at(6)+2.4,.5,9.4],t:[at(4.6),3.8,-.5],f:56,sx:0,sy:.1};
 const get=k=>/^\d$/.test(k)?near(+k):STOP[k]();
 const lerp=(a,b,t)=>({e:a.e.map((v,i)=>mix(v,b.e[i],t)),t:a.t.map((v,i)=>mix(v,b.t[i],t)),f:mix(a.f,b.f,t),sx:mix(a.sx,b.sx,t),sy:mix(a.sy,b.sy,t)});
-let W=0,H=0,D=1,cam=null,sun=calm?-.88:-1.3,goal=sun,peek=null,pk=0,dirty=true,raf=0,slow=0,stops=[],vp;
+let W=0,H=0,D=1,cam=null,sun=calm?-.88:-1.3,goal=sun,peek=null,pk=0,dirty=true,raf=0,slow=0,stops=[],vp;if(soft)sun=-.88;
 const A={sun:-.88,on:null};
 const measure=()=>{const y=scrollY,ih=innerHeight;stops=[...document.querySelectorAll('[data-cam]')].map(e=>{const r=e.getBoundingClientRect();return{k:e.dataset.cam,a:r.top+y-ih*(wide()?.42:.50),b:r.bottom+y-ih*(wide()?.62:.85)}});stops.forEach(s=>{if(s.b<s.a)s.b=s.a=(s.a+s.b)/2});if(stops[0])stops[0].a=-1e6,stops[0].b=Math.max(0,stops[0].b*.12);kick()};
 const want=()=>{const y=scrollY;if(!stops.length)return get('hero');for(let i=0;i<stops.length;i++){const s=stops[i];if(y<=s.b||i===stops.length-1)return get(s.k);const n=stops[i+1];if(y<n.a){const t=(y-s.b)/Math.max(1,n.a-s.b);if(calm)return get(t<.5?s.k:n.k);return lerp(get(s.k),get(n.k),t*t*(3-2*t))}}};
-const size=()=>{const r=cv.getBoundingClientRect();W=r.width;H=r.height;D=Math.min(devicePixelRatio||1,W<760?1.75:1.6,slow?.75:9);cv.width=Math.round(W*D);cv.height=Math.round(H*D);kick()};
+const size=()=>{const r=cv.getBoundingClientRect();W=r.width;H=r.height;D=Math.min(devicePixelRatio||1,W<760?1.75:1.6,slow?.75:9);cv.width=off.width=Math.round(W*D);cv.height=off.height=Math.round(H*D);acc=null;key='';kick()};
 const kick=()=>{dirty=true;if(!raf)raf=requestAnimationFrame(frame)};
 function matrix(c){const f=nm(c.t.map((v,i)=>v-c.e[i])),s=nm(cr(f,[0,1,0])),u=cr(s,f),V=[s[0],u[0],-f[0],0,s[1],u[1],-f[1],0,s[2],u[2],-f[2],0,-dot(s,c.e),-dot(u,c.e),dot(f,c.e),1],a=W/H,g=1/Math.tan(c.f*Math.PI/360),n=.2,z=120;return mm([g/a,0,0,0,0,g,0,0,-c.sx,-c.sy,(z+n)/(n-z),-1,0,0,2*z*n/(n-z),0],V)}
-let last=0,seen=true;
-function frame(now){raf=0;if(!W||!seen)return;const dt=Math.min(.05,(now-last)/1000||.016);last=now;let run=false;
+let last=0,seen=true,q=.6,key='',tv=0,acc=null,fine=-1,strips=6,bad=0,light=null,warm=false;const J=[[0,0],[.25,.5],[-.25,-.5],[.5,-.25]];
+// one full drawing; x0 to x1 limits it to a strip of the picture, and columns outside the strip are left out
+function scene(c,w,h,x0,x1){const [S,sc,sk]=light,m=matrix(c);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
+gl.useProgram(P.p);gl.uniformMatrix4fv(P.u.VP,false,m);gl.uniform3fv(P.u.S,S);gl.uniform3fv(P.u.eye,c.e);gl.uniform3fv(P.u.sunC,sc);gl.uniform3fv(P.u.skyC,sk);gl.uniform1i(P.u.tx,0);gl.bindTexture(gl.TEXTURE_2D,tex);
+gl.bindVertexArray(COL.a);for(let i=0;i<7;i++){if(soft){let a=9,b=-9,near=false;for(const dx of[-.85,.85])for(const y of[0,TOP])for(const z of[-.85,.85]){const X=i*GAP+dx,k=m[3]*X+m[7]*y+m[11]*z+m[15],v=(m[0]*X+m[4]*y+m[8]*z+m[12])/k;if(k<.3)near=true;a=Math.min(a,v);b=Math.max(b,v)}if(!near&&(b<x0||a>x1))continue}gl.uniform1f(P.u.id,i);gl.uniform1f(P.u.ox,i*GAP);gl.drawElements(gl.TRIANGLES,COL.n,gl.UNSIGNED_INT,0)}
+gl.bindVertexArray(HALL.a);gl.uniform1f(P.u.id,-1);gl.uniform1f(P.u.ox,0);gl.drawElements(gl.TRIANGLES,HALL.n,gl.UNSIGNED_INT,0);
+const f=nm(c.t.map((v,i)=>v-c.e[i]));gl.useProgram(K.p);gl.uniform3fv(K.u.sunC,sc);gl.uniform3fv(K.u.skyC,sk);gl.uniform1f(K.u.hz,-f[1]/Math.tan(c.f*Math.PI/360)+c.sy);gl.bindVertexArray(SKY.a);gl.drawElements(gl.TRIANGLES,3,gl.UNSIGNED_INT,0)}
+// at rest: the same picture at full size, one strip a frame, then three more passes to smooth the edges
+function sharpen(now){raf=0;if(!W||!seen)return;if(dirty){frame(now);return}const w=cv.width,h=cv.height,p=Math.floor(fine/strips),n=fine%strips,x=Math.round(w*n/strips),x2=Math.round(w*(n+1)/strips);
+gl.enable(gl.SCISSOR_TEST);gl.scissor(x,0,x2-x,h);scene({...cam,sx:cam.sx+2*J[p][0]/w,sy:cam.sy+2*J[p][1]/h},w,h,x/w*2-1,x2/w*2-1);gl.disable(gl.SCISSOR_TEST);gl.readPixels(x,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);A.draws++;
+if(n===strips-1){if(!acc){acc=document.createElement('canvas');acc.width=w;acc.height=h}const g=acc.getContext('2d');g.globalCompositeOperation=p?'lighter':'copy';g.globalAlpha=.25;g.drawImage(off,0,0);if(!p)out.drawImage(off,0,0);if(p===3)out.drawImage(acc,0,0)}
+fine=++fine<strips*4?fine:-1;if(fine>=0)raf=requestAnimationFrame(sharpen);last=performance.now()}
+function frame(now){raf=0;if(!W||!seen)return;const dt=Math.min(soft?.15:.05,(now-last)/1000||.016);last=now;let run=false;
 const T=want();if(peek!==null){const q=near(peek);pk=calm?1:cl(pk+dt*2.2);Object.assign(T,lerp(T,q,pk*pk*(3-2*pk)));if(pk<1)run=true}else pk=0;
 if(!cam||calm)cam=T;else{const k=1-Math.exp(-dt*7),c=lerp(cam,T,k),df=Math.hypot(...c.e.map((v,i)=>v-T.e[i]),...c.t.map((v,i)=>v-T.t[i]))+Math.abs(c.sx-T.sx)+Math.abs(c.sy-T.sy);cam=df<.002?T:c;if(df>=.002)run=true}
 const ds=goal-sun;if(Math.abs(ds)>.0015&&!calm){sun+=ds*(1-Math.exp(-dt*(A.held?14:1.7)));run=true}else sun=goal;A.sun=sun;
 const al=.36+.34*Math.cos(sun*1.15),S=nm([Math.sin(sun)*Math.cos(al),Math.sin(al),Math.cos(sun)*Math.cos(al)]),lo=cl((Math.abs(sun)-.2)/1.0),sc=[mix(2.3,2.62,lo),mix(2.2,2.06,lo),mix(2.04,1.5,lo)],sk=[mix(.52,.46,lo),mix(.64,.54,lo),mix(.78,.68,lo)];
-vp=matrix(cam);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
-gl.useProgram(P.p);gl.uniformMatrix4fv(P.u.VP,false,vp);gl.uniform3fv(P.u.S,S);gl.uniform3fv(P.u.eye,cam.e);gl.uniform3fv(P.u.sunC,sc);gl.uniform3fv(P.u.skyC,sk);gl.uniform1i(P.u.tx,0);gl.bindTexture(gl.TEXTURE_2D,tex);
-gl.bindVertexArray(COL.a);for(let i=0;i<7;i++){gl.uniform1f(P.u.id,i);gl.uniform1f(P.u.ox,i*GAP);gl.drawElements(gl.TRIANGLES,COL.n,gl.UNSIGNED_INT,0)}
-gl.bindVertexArray(HALL.a);gl.uniform1f(P.u.id,-1);gl.uniform1f(P.u.ox,0);gl.drawElements(gl.TRIANGLES,HALL.n,gl.UNSIGNED_INT,0);
-const f=nm(cam.t.map((v,i)=>v-cam.e[i]));gl.useProgram(K.p);gl.uniform3fv(K.u.sunC,sc);gl.uniform3fv(K.u.skyC,sk);gl.uniform1f(K.u.hz,-f[1]/Math.tan(cam.f*Math.PI/360)+cam.sy);gl.bindVertexArray(SKY.a);gl.drawElements(gl.TRIANGLES,3,gl.UNSIGNED_INT,0);
+light=[S,sc,sk];vp=matrix(cam);
+if(!soft){scene(cam,cv.width,cv.height,-1,1);out.drawImage(off,0,0);A.draws++}
+else if(!warm){warm=true;scene(cam,16,16,-1,1);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);kick();return}
+else{const k=[...cam.e,...cam.t,cam.f,cam.sx,cam.sy,sun,cv.width,cv.height,tv].map(v=>v.toFixed(4)).join();if(k!==key){key=k;const w=Math.max(2,Math.round(cv.width*q)),h=Math.max(2,Math.round(cv.height*q)),t0=performance.now();scene(cam,w,h,-1,1);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);const t=performance.now()-t0;out.drawImage(off,0,off.height-h,w,h,0,0,cv.width,cv.height);A.draws++;fine=0;strips=cl(Math.ceil(t/(q*q)/80),3,12);if(t>130)q=Math.max(.3,q*.8);else if(t<45)q=Math.min(.8,q*1.12);bad=t>450&&q<=.3?bad+1:0;if(bad>4){root.classList.add('nogl');document.querySelectorAll('.four button').forEach(b=>b.disabled=true);seen=false;W=0;return}}}
 if(!A.ready){A.ready=true;root.classList.add('lit')}if(A.on)A.on(sun);dirty=false;
+if(soft){if(run)kick();else if(fine>=0&&!raf)raf=requestAnimationFrame(sharpen);return}
 if(run){if(dt>=.05&&!slow&&++A.late>8){slow=1;size()}else if(dt<.05)A.late=0;kick()}}
-A.late=0;A.set=(v,h)=>{goal=cl(v,-1.3,1.3);A.held=!!h;kick()};A.peek=i=>{peek=i;pk=0;kick()};
+A.late=0;A.draws=0;A.soft=soft;A.set=(v,h)=>{goal=cl(v,-1.3,1.3);A.held=!!h;kick()};A.peek=i=>{peek=i;pk=0;kick()};
 A.hit=(x,y)=>{const r=cv.getBoundingClientRect(),px=(x-r.left)/r.width*2-1,py=1-(y-r.top)/r.height*2;let b=-1,bd=1e9;const pj=(X,Y,Z)=>{const o=[0,1,3].map(k=>vp[k]*X+vp[4+k]*Y+vp[8+k]*Z+vp[12+k]);return[o[0]/o[2],o[1]/o[2],o[2]]};for(let i=0;i<7;i++){const a=pj(at(i)-.78,.4,.3),c=pj(at(i)+.78,.4,.3),t=pj(at(i),TOP,0),g=pj(at(i),0,.8);if(a[2]<.3)continue;if(px>=Math.min(a[0],c[0])&&px<=Math.max(a[0],c[0])&&py<=t[1]&&py>=g[1]&&a[2]<bd){bd=a[2];b=i}}return b};
 A.shot=()=>{A.set(A.sun,true);sun=goal;frame(performance.now());return cv.toDataURL('image/webp',.86)};
 window.stage=A;letters();if(document.fonts&&document.fonts.load)document.fonts.load('600 100px Cinzel','LAW').then(letters).catch(()=>{});
 addEventListener('scroll',kick,{passive:true});addEventListener('resize',()=>{size();measure()});new ResizeObserver(()=>{measure()}).observe(document.body);
 new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)kick()}).observe(cv);
-cv.addEventListener('webglcontextlost',e=>{e.preventDefault();root.classList.add('nogl')});
+off.addEventListener('webglcontextlost',e=>{e.preventDefault();root.classList.add('nogl')});
 size();measure();goal=-.88;kick();
 })();
