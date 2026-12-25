@@ -1,9 +1,9 @@
 (()=>{"use strict";
 const $=s=>document.querySelector(s),still=matchMedia("(prefers-reduced-motion:reduce)").matches,phone=matchMedia("(max-width:820px)"),cl=(v,a,b)=>Math.min(b,Math.max(a,v));
 /* ---- the freezer window ---- */
-const temp=$("#temp"),deg=$("#deg"),room=$("#room"),sec=$("#top"),cv=$("#ice"),g=cv.getContext("webgl",{alpha:false,antialias:false});
+const temp=$("#temp"),deg=$("#deg"),sec=$("#top"),cv=$("#ice"),g=cv.getContext("webgl",{alpha:false,antialias:false});
 let want=40,now=40,kick=()=>{};
-const say=()=>{const t=Math.round(now);deg.textContent=(t<0?"−"+-t:t)+"°F";room.textContent=t>32?"Cooler":"Freezer";temp.setAttribute("aria-valuetext",t+" degrees, "+room.textContent)};
+const say=()=>{const s=now>36?"Clear":now>16?"Frosty":now>-5?"Icy":"Frozen";if(deg.textContent!==s)deg.textContent=s;temp.setAttribute("aria-valuetext",s)};
 const FS=`precision highp float;uniform sampler2D ice,pic,soft,wipe;uniform vec2 res,isz,psz,off,mouse;uniform float cold,ph,tt;varying vec2 v;
 vec2 fit(vec2 p,vec2 s,vec2 o){float k=max(res.x/s.x,res.y/s.y);return (p*res-(res-s*k)*o)/(s*k);}
 float T(vec2 u){return texture2D(ice,vec2(u.x,clamp(u.y,.002,.998)*.5)).r;}float H(vec2 u){return texture2D(ice,vec2(u.x,clamp(u.y,.002,.998)*.5+.5)).r;}
@@ -66,22 +66,53 @@ ask.onclick=()=>{$("#msg").value=`I have ${N.toLocaleString("en-US")} ${N===1?"p
 new ResizeObserver(()=>{if(rk.clientWidth!==rw||Math.abs(rk.clientHeight-rh)>70){lay();go()}}).observe(rk);
 let played=still;new IntersectionObserver(([e],o)=>{if(e.isIntersecting&&!played){played=1;o.disconnect();if(pal.value==="0"){pal.value=395;pal.dispatchEvent(new Event("input"))}}},{threshold:.6}).observe(rk);
 
-/* ---- menus and services ---- */
+/* ---- menus ---- */
 const menu=$("#menu"),bg=$(".burger");bg.onclick=()=>{const o=menu.classList.toggle("on");bg.setAttribute("aria-expanded",o)};
 const subs=[...document.querySelectorAll(".sub")],shut=k=>subs.forEach(s=>{if(s!==k){s.classList.remove("on");s.children[1].setAttribute("aria-expanded",false)}});
 subs.forEach(s=>s.children[1].onclick=()=>{shut(s);s.children[1].setAttribute("aria-expanded",s.classList.toggle("on"))});
 const closeAll=()=>{shut();menu.classList.remove("on");bg.setAttribute("aria-expanded",false)};
 document.addEventListener("click",e=>{const a=e.target.closest("a");if(a&&a.hasAttribute("data-x")){e.preventDefault();return}if(a&&a.closest("#menu"))closeAll();else if(!e.target.closest("header"))closeAll()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
-const tabs=[...document.querySelectorAll("[role=tab]")],pick=(n,f)=>tabs.forEach((t,i)=>{const on=i===n;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;$("#p"+i).hidden=!on;if(on&&f)t.focus()});
-tabs.forEach((t,i)=>{t.onclick=()=>{pick(i);if(phone.matches)$(".panels").scrollIntoView({behavior:still?"auto":"smooth",block:"start"})};t.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pick((i+d+tabs.length)%tabs.length,1)}}});
-document.querySelectorAll("[data-s]").forEach(a=>a.addEventListener("click",()=>pick(+a.dataset.s)));
-document.querySelectorAll("[data-ask]").forEach(a=>a.addEventListener("click",()=>$("#subj").value=a.dataset.ask));
 
-/* ---- export and import ---- */
-const S={out:["Going out",[["Arrive by truck or rail","CSX rail service, full truckload and cross docking."],["Blast freeze","From one pallet up, with several start and finish times."],["Inspect and stamp","USDA inspectors on site, export stamping and labeling."],["Hold","Cooler or freezer, −10 to 40 degrees."],["Load the container","Export papers prepared here, reefers plugged in while they wait."]]],
-in:["Coming in",[["Off the ship","We are already on terminal."],["Unload the container","Container drayage and hand unloading."],["Clear customs","Customs approved, bonded warehouse."],["Hold","Cooler or freezer, −10 to 40 degrees."],["Out by road or rail","Orders staged and wrapped, near I-40, I-95 and US 17, 74, 76 and 421."]]]};
-const steps=$("#steps"),put=(k,a)=>{$("#wayh").textContent=S[k][0];steps.className="";steps.innerHTML=S[k][1].map((s,i)=>`<li style="--i:${i}"><b>${s[0]}</b>${s[1]}</li>`).join("");steps.style.setProperty("--from",k==="in"?"28px":"-28px");if(a){void steps.offsetWidth;steps.className="sw"}document.querySelectorAll("[data-w]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.w===k))};
-document.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>put(b.dataset.w,1));put("out");
+/* ---- six freezer doors under one sheet of ice: the open one thaws, the last one freezes over ---- */
+const dr=$("#doors"),li=[...dr.querySelectorAll("li")],fc=$("#frost"),stack=matchMedia("(max-width:1100px)"),FX=[.55,.5,.2,.62,.45,.28],sz=li.map((_,i)=>i?1:3.4),ice=li.map((_,i)=>i?1.16:.0),askS=$("#askS");let open=0,wake=()=>{};
+const pick=n=>{open=n;li.forEach((l,i)=>{l.classList.toggle("on",i===n);l.firstChild.setAttribute("aria-pressed",i===n)});askS.textContent="Ask about "+li[n].textContent;wake()};
+li.forEach((l,n)=>{const b=l.firstChild;b.onclick=()=>pick(n);b.onfocus=()=>{if(b.matches(":focus-visible"))pick(n)};l.onpointerenter=e=>{if(e.pointerType==="mouse")pick(n)};b.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();li[(n+d+6)%6].firstChild.focus()}}});
+document.querySelectorAll("[data-s]").forEach(a=>a.addEventListener("click",()=>pick(+a.dataset.s)));
+askS.onclick=()=>$("#subj").value=li[open].textContent;
+const DS=`precision highp float;uniform sampler2D ice,pic,soft;uniform vec2 res,isz,mouse;uniform float b[7],c[6],fx[6],k,ax;varying vec2 v;
+float T(vec2 u){return texture2D(ice,vec2(u.x,clamp(u.y,.002,.998)*.5)).r;}float H(vec2 u){return texture2D(ice,vec2(u.x,clamp(u.y,.002,.998)*.5+.5)).r;}
+void main(){vec2 p=v*res;float a=mix(p.x,p.y,ax),id=0.,lo=0.,hi=1.,cold=1.,f=.5;for(int i=0;i<6;i++){if(a>=b[i]&&a<b[i+1]){id=float(i);lo=b[i];hi=b[i+1];cold=c[i];f=fx[i];}}
+float s=max(res.x/isz.x,res.y/isz.y);vec2 u=(p-(res-isz*s)*.5)/(isz*s),e=1.2/isz;float h=H(u);vec2 n=vec2(H(u+vec2(e.x,0.))-H(u-vec2(e.x,0.)),H(u+vec2(0.,e.y))-H(u-vec2(0.,e.y)));
+vec2 o=ax>.5?vec2(0.,lo):vec2(lo,0.),d=ax>.5?vec2(res.x,hi-lo):vec2(hi-lo,res.y),q=p-o,im=vec2(940.,379.)*k;vec2 m=min(d*.5/im,vec2(.5));vec2 w=clamp(vec2(f,.5),m,1.-m)+(q-d*.5)/im;w=clamp(w,vec2(.004,.016),vec2(.996,.984));
+float yy=q.y/d.y,band=ax>.5?1.-smoothstep(.58,.88,q.x/d.x+(.5-yy)*.25*step(150.,d.y)):smoothstep(.60,.80,yy);if(ax>.5&&d.y>150.)band=smoothstep(.62,.84,yy);
+float cc=max(cold,band*1.14),t=T(u)-h*.035,g=cc-t,on=smoothstep(0.,.018,g),th=smoothstep(0.,.42,g);
+vec3 cl=texture2D(pic,vec2(w.x,(id+w.y)/6.)).rgb;vec2 r=clamp(w+n*.09,.06,.94);vec3 bl=(texture2D(soft,vec2(r.x,(id+r.y)/6.)).rgb+texture2D(soft,vec2(clamp(r.x+.05,.06,.94),(id+r.y)/6.)).rgb+texture2D(soft,vec2(clamp(r.x-.05,.06,.94),(id+r.y)/6.)).rgb)/3.;
+vec3 tint=mix(vec3(.80,.88,.945),vec3(.955,.98,1.),h);vec2 L=normalize(mouse-v+vec2(.001))*.9+vec2(-.35,-.55);float lit=dot(n,L),sp=pow(clamp(lit*2.4,0.,1.),1.6);
+vec3 body=mix(bl*.62+vec3(.36,.42,.47),tint,.24+.42*th*(.55+.45*band)+.12*h);body+=lit*mix(.55,.28,band)+sp*mix(.32,.1,band);body+=smoothstep(0.,.012,g)*(1.-smoothstep(.012,.05,g))*.16;body=mix(body,mix(body,vec3(.905,.945,.97),.6),band);
+gl_FragColor=vec4(mix(mix(cl,bl*.6+vec3(.37,.40,.42),smoothstep(-.14,.02,g)*.3),clamp(body,0.,1.),on),1.);}`;
+const G=fc.getContext("webgl",{alpha:false,antialias:false});if(G)new IntersectionObserver(async([e],ob)=>{if(!e.isIntersecting)return;ob.disconnect();try{
+ const a=new Image,m=new Image;a.src="assets/doors.webp";m.src=phone.matches?"assets/ice-m.webp":"assets/ice.webp";await Promise.all([pic(a),pic(m)]);
+ const sh=(t,s)=>{const x=G.createShader(t);G.shaderSource(x,s);G.compileShader(x);if(!G.getShaderParameter(x,G.COMPILE_STATUS))throw Error(G.getShaderInfoLog(x));return x},P=G.createProgram();G.attachShader(P,sh(G.VERTEX_SHADER,"attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x,-a.y)*.5+.5;gl_Position=vec4(a,0.,1.);}"));G.attachShader(P,sh(G.FRAGMENT_SHADER,DS));G.bindAttribLocation(P,0,"a");G.linkProgram(P);G.useProgram(P);
+ G.bindBuffer(G.ARRAY_BUFFER,G.createBuffer());G.bufferData(G.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),G.STATIC_DRAW);G.enableVertexAttribArray(0);G.vertexAttribPointer(0,2,G.FLOAT,false,0,0);
+ const U=n=>G.getUniformLocation(P,n),so=document.createElement("canvas");so.width=48;so.height=120;const sx=so.getContext("2d");sx.imageSmoothingQuality="high";for(let i=0;i<6;i++)sx.drawImage(a,0,379*i,940,379,0,20*i,48,20);
+ [m,a,so].forEach((s,i)=>{G.activeTexture(G.TEXTURE0+i);G.bindTexture(G.TEXTURE_2D,G.createTexture());G.texImage2D(G.TEXTURE_2D,0,G.RGB,G.RGB,G.UNSIGNED_BYTE,s);for(const k of[G.TEXTURE_WRAP_S,G.TEXTURE_WRAP_T])G.texParameteri(G.TEXTURE_2D,k,G.CLAMP_TO_EDGE);for(const k of[G.TEXTURE_MIN_FILTER,G.TEXTURE_MAG_FILTER])G.texParameteri(G.TEXTURE_2D,k,G.LINEAR);G.uniform1i(U(["ice","pic","soft"][i]),i)});
+ G.uniform2f(U("isz"),m.naturalWidth,m.naturalHeight/2);G.uniform1fv(U("fx"),FX);const ub=U("b"),uc=U("c"),um=U("mouse");let W,H,ver,run=0,last=0,mx=.6,my=.2,vis=true;
+ const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=fc.clientWidth;H=fc.clientHeight;ver=stack.matches;fc.width=W*d;fc.height=H*d;G.viewport(0,0,fc.width,fc.height);G.uniform2f(U("res"),W,H);G.uniform1f(U("ax"),ver?1:0);G.uniform1f(U("k"),ver?Math.max(W/940,H*3.4/8.4/379):Math.max(H/379,W*3.4/8.4/940));wake()};
+ const fr=t=>{run=0;const dt=Math.min(.05,(t-last)/1000||0);last=t;let mv=0,sum=0;for(let i=0;i<6;i++){const a=i===open?3.4:1,b=i===open?-.12:1.16;for(const[A,to,sp]of[[sz,a,7],[ice,b,i===open?2.6:2]]){const df=to-A[i];if(Math.abs(df)>.003){A[i]+=still?df:df*Math.min(1,dt*sp);mv=1}else A[i]=to}sum+=sz[i]}
+  const L=ver?H:W,B=[0];let x=0;for(let i=0;i<6;i++){x+=sz[i]/sum*L;B.push(i===5?L+1:x);li[i].style.flexGrow=sz[i]}G.uniform1fv(ub,B);G.uniform1fv(uc,ice);G.uniform2f(um,mx,my);G.drawArrays(G.TRIANGLES,0,3);if(mv&&vis)wake()};
+ wake=()=>{if(!run){run=1;if(performance.now()-last>120)last=performance.now();requestAnimationFrame(fr)}};
+ dr.addEventListener("pointermove",e=>{if(still)return;const r=fc.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height;wake()});
+ new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis)wake()}).observe(fc);new ResizeObserver(size).observe(fc);ice[0]=still?-.12:1.16;size();dr.classList.add("gl")}catch(x){console.warn(x)}},{rootMargin:"0px 0px -15% 0px"}).observe(dr);
+
+/* ---- look around the port ---- */
+const pn=$("#pano");pn.querySelector("img").addEventListener("load",()=>pn.scrollLeft=(pn.scrollWidth-pn.clientWidth)*.5);if(pn.firstChild.complete)pn.scrollLeft=(pn.scrollWidth-pn.clientWidth)*.5;
+let gx=null,gs=0;pn.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button)return;gx=e.clientX;gs=pn.scrollLeft;pn.setPointerCapture(e.pointerId);pn.classList.add("drag")});pn.addEventListener("pointermove",e=>{if(gx!==null)pn.scrollLeft=gs-(e.clientX-gx)});for(const t of["pointerup","pointercancel"])pn.addEventListener(t,()=>{gx=null;pn.classList.remove("drag")});
+
+/* ---- water, interstate, and rail ---- */
+const wo=[...document.querySelectorAll(".words button")],vi=[...document.querySelectorAll(".views img")];let wv=0;
+const view=n=>{if(n===wv)return;vi.forEach((m,i)=>{m.classList.toggle("was",i===wv);m.classList.toggle("on",i===n)});wo.forEach((b,i)=>b.setAttribute("aria-pressed",i===n));wv=n};
+wo.forEach((b,n)=>{b.onclick=()=>view(n);b.onpointerenter=e=>{if(e.pointerType==="mouse")view(n)}});
+
 $("#form").addEventListener("submit",e=>{e.preventDefault();$("#ok").textContent="This is a design preview. Please contact Port of Wilmington Cold Storage at 910-726-1174."});
 })();
