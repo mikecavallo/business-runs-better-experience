@@ -2,7 +2,7 @@
 // relit from three light masks: where the sky is, how close each spot is to the sky, and where the van is.
 (()=>{
 const hero=document.getElementById('hero'),cv=document.getElementById('sky'),ph=document.getElementById('van'),sun=document.getElementById('sun'),btn=document.getElementById('flip'),line=document.getElementById('line'),calm=matchMedia('(prefers-reduced-motion:reduce)');
-const LINES=[['We offer services from sun up to sun down.','See it at night'],['Emergency services 24/7 for your comfort.','Bring back the sun']];
+const LINES=[['We offer services from sun up to sun down.','See it at night'],['Emergency services 24/7 for your comfort.','See it by day']];
 let mode=-1;const say=n=>{if(n===mode)return;mode=n;line.textContent=LINES[n][0];btn.textContent=LINES[n][1];hero.classList.toggle('night',!!n);};
 const gl=cv.getContext('webgl',{alpha:false,antialias:false});
 if(!gl){cv.remove();sun.remove();hero.classList.add('flat');let n=0;btn.addEventListener('click',()=>{n=1-n;say(n);});say(0);return;}
@@ -27,7 +27,7 @@ void main(){
  vec2 cp=vec2(px.x/R.y*2.1+T*.006,px.y/R.y*7.5);float c=fb(cp+fb(cp*.7+3.)*1.4);c=smoothstep(.5,.86,c)*smoothstep(0.,.25,y)*smoothstep(1.15,.55,y);
  vec3 cc=mix(vec3(.07,.10,.19),vec3(.86,.93,1.),day);cc=mix(cc,mix(vec3(.62,.30,.42),vec3(1.,.66,.38),near*1.6),low);
  s=mix(s,cc,c*mix(.34,.72,max(low,ni*.3)));
- s*=mix(.84,1.,smoothstep(.1,.5,px.x/R.x));
+ s*=R.x<821.?mix(.8,1.,smoothstep(.2,.52,px.y/R.y)):mix(.84,1.,smoothstep(.1,.5,px.x/R.x));
  // stars and moon
  vec2 g=px/5.;vec2 gi=floor(g);float st=step(.992,h(gi))*smoothstep(.5,.0,length(fract(g)-.5));
  s+=st*ni*(1.-y*.7)*(1.-c)*(.55+.45*sin(T*2.+h(gi+3.)*40.))*vec3(.9,.95,1.);
