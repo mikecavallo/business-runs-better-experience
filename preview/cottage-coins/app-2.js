@@ -8,7 +8,16 @@
 
   // ---- pieces that fly home on the old map ----
   const table = $('.table'), cv = $('canvas', table), send = $('#send'), nm = $('.tag .nm'), pl = $('.tag .pl');
-  const gl = cv.getContext('webgl2', { antialias: true, alpha: false });
+  // frames are drawn off screen and copied to the page: without graphics acceleration Chrome loses parts of a WebGL canvas on scroll
+  const flat = cv => {
+    const off = document.createElement('canvas'), gl = off.getContext('webgl2', { antialias: true, alpha: false }); if (!gl) return null;
+    const out = cv.getContext('2d'); if (!out) return null;
+    gl.fit = () => { if (off.width !== cv.width || off.height !== cv.height) { off.width = cv.width; off.height = cv.height; } gl.viewport(0, 0, cv.width, cv.height); };
+    gl.copy = () => { if (cv.width && cv.height) out.drawImage(off, 0, 0); };
+    off.addEventListener('webglcontextlost', e => { e.preventDefault(); cv.dispatchEvent(new Event('webglcontextlost')); });
+    return gl;
+  };
+  const gl = flat(cv);
   const plain = () => { cv.hidden = true; $('.still').hidden = false; $('.tag').hidden = true; };
   if (!gl) plain(); else scene();
   function scene() {
@@ -53,7 +62,7 @@
     const hit = (x, y) => { const r = ray(x, y), k = -eye[2] / r[2]; return V.add(eye, r, k); };
     const cam = () => { const back = [0, -Math.sin(TILT), Math.cos(TILT)]; eye = V.add(tgt, back, D); fw = V.nrm(V.sub(tgt, eye)); rt = [1, 0, 0]; up = V.cross(rt, fw); };
     const size = () => {
-      const dpr = Math.min(2, devicePixelRatio || 1); W = table.clientWidth; H = table.clientHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); gl.viewport(0, 0, cv.width, cv.height); small = innerWidth <= 880; const asp = W / H, view = small ? 3.7 : 7.5; D = Math.max(view / (2 * tH * asp), small ? 5.2 : 0); let a = small ? .545 : .385, v = small ? .455 : .475;
+      const dpr = Math.min(2, devicePixelRatio || 1); W = table.clientWidth; H = table.clientHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); gl.fit(); small = innerWidth <= 880; const asp = W / H, view = small ? 3.7 : 7.5; D = Math.max(view / (2 * tH * asp), small ? 5.2 : 0); let a = small ? .545 : .385, v = small ? .455 : .475;
       for (let k = 0; k < 40; k++) { tgt = U(a, v); cam(); const c = [[-1, 1], [1, 1], [-1, -1], [1, -1]].map(q => hit(...q)), l = Math.max(-4.93 - Math.min(...c.map(q => q[0])), 0), r = Math.max(Math.max(...c.map(q => q[0])) - 4.93, 0), t = Math.max(Math.max(...c.map(q => q[1])) - 3.3, 0), b = Math.max(-3.3 - Math.min(...c.map(q => q[1])), 0); if (l + r + t + b < .001) break; if ((l && r) || (t && b)) D *= .985; else { a += (l - r) / MW; v += (t - b) / MH; } }
       const n = .1, f = 60, F = 1 / tH, pr = [F / asp, 0, 0, 0, 0, F, 0, 0, 0, 0, -(f + n) / (f - n), -1, 0, 0, -2 * f * n / (f - n), 0], vw = [rt[0], up[0], -fw[0], 0, rt[1], up[1], -fw[1], 0, rt[2], up[2], -fw[2], 0, -V.dot(rt, eye), -V.dot(up, eye), V.dot(fw, eye), 1];
       VP = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) VP[i * 4 + j] += pr[k * 4 + j] * vw[i * 4 + k];
@@ -82,6 +91,7 @@
       gl.uniform4fv(u.S, S); gl.uniform4fv(u.B, B); gl.uniform4fv(u.R, R); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       gl.useProgram(itemP.p); u = itemP.u; gl.uniformMatrix4fv(u.VP, false, VP); gl.uniform1i(u.T, 0); gl.uniform3fv(u.L, L); gl.uniform3fv(u.E, eye);
       for (const p of P) { if (p.st === 'wait' && p.t >= 1) continue; const n = p.now; const tl = V.add(V.add(V.add(n.pos, V.nrm(V.sub(eye, n.pos)), 2.6), rt, -1.1 + ptr.sx * 2.2), up, 1.3 + ptr.sy * 1.5); gl.uniform3fv(u.L, tl); gl.bindTexture(gl.TEXTURE_2D, p.tex.t); gl.uniform1f(u.ready, p.tex.ok); gl.uniform1f(u.note, p.asp ? 1 : 0); gl.uniformMatrix3fv(u.M, false, q3(n.q)); gl.uniform3fv(u.O, n.pos); gl.uniform3fv(u.metal, p.metal); const a = p.asp; gl.uniform3f(u.K, a ? n.s * a / 2 : n.s, a ? n.s / 2 : n.s, a ? 1 : n.s); const fl = p.st === 'home' ? Math.sin(Math.PI * Math.min(1, p.t)) * .10 + .004 : .035 * n.s / .4; gl.uniform4f(u.F, a ? fl * n.s * 1.6 : 0, clock * (p.st === 'home' && p.t >= 1 ? 0 : 3.2), a && p.st === 'home' ? .035 * n.s : 0, 0); const g = a ? note : coin; gl.bindVertexArray(g.o); gl.drawElements(gl.TRIANGLES, g.n, gl.UNSIGNED_SHORT, 0); }
+      gl.copy();
     };
     const frame = n => { raf = 0; const dt = Math.min(.034, (n - last) / 1000 || .016); last = n; step(dt); draw(); if (seen && !document.hidden && !calm) raf = requestAnimationFrame(frame); };
     function wake() { if (!VP) return; if (calm) { step(1); step(0); draw(); return; } if (!raf && seen && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
