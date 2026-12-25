@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drawbridge Designs | 3D renderings in Wilmington, NC</title>
+<meta name="description" content="Homepage concept for Drawbridge Designs in Wilmington, NC.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head><body id="top">
+<div class="note"><p>Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official Drawbridge Designs website. <a href="http://drawbridgedesigns.com/">Visit the official site</a></p></div>
+<header><a class="logo" href="#top"><img src="assets/logo.webp" width="185" height="130" alt="Drawbridge Designs"></a><button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button><nav id="menu" aria-label="Main"><a href="#top">Home</a><a href="#game">Game Asset Creation</a><a href="#arch">Architectural Visualizations</a><a href="#product">Product Renders</a><a href="#contact">Contact</a></nav><a class="btn tel" href="tel:+19103868114">910-386-8114</a></header>
+<section class="hero">
+<div class="stage" id="stage">
+<div class="shots" id="shots"><img data-s="game" src="assets/air-above.webp" width="1200" height="750" alt="3D render of an airport terminal from above, with jets at the gates"><img data-s="arch" class="on" src="assets/house-night.webp" width="1280" height="720" alt="3D render of a house with a wraparound porch at night"><img data-s="product" src="assets/cars.webp" width="1280" height="720" alt="3D render of two blue SUVs in an empty warehouse"></div>
+<svg id="flat" viewBox="0 0 172 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g id="fl"><path fill="#160404" fill-rule="evenodd" d="M0 0H30A53 50 0 0 1 30 100H0ZM20 17V83H30A31 33 0 0 0 30 17Z"/></g><g id="fr"><path fill="#930000" fill-rule="evenodd" d="M172 0H142A53 50 0 0 0 142 100H172ZM152 17V83H142A31 33 0 0 1 142 17Z"/></g></svg>
+<canvas id="gl" aria-hidden="true"></canvas>
+<button id="lift" type="button">Raise the bridge</button>
+</div>
+<div class="band"><h1><button type="button" data-s="game" aria-pressed="false"><span>Game asset creation,</span></button> <button type="button" data-s="arch" aria-pressed="true"><span>architectural visualizations</span></button> <span class="last">and <button type="button" data-s="product" aria-pressed="false"><span>product renders</span></button></span></h1><div class="acts"><a class="btn" href="#contact">Contact</a><a class="btn line only" href="tel:+19103868114">910-386-8114</a></div></div>
+</section>
+<main>
+<section class="game" id="game"><div class="head"><h2>Game asset creation</h2><div class="nav"><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button></div></div>
+<ul class="strip" id="strip" tabindex="0" aria-label="Airport renders">
+<li><img loading="lazy" src="assets/air-above.webp" width="1200" height="750" alt="3D render of an airport terminal from above, with jets at the gates" draggable="false"><p>The terminal from above</p></li>
+<li><img loading="lazy" src="assets/air-sunset.webp" width="1000" height="625" alt="3D render of the Air Wilmington building at sunset" draggable="false"><p>Air Wilmington at sunset</p></li>
+<li><img loading="lazy" src="assets/air-ramp.webp" width="1000" height="625" alt="3D render of jets and baggage carts beside a terminal" draggable="false"><p>Jets and bag carts at the gates</p></li>
+<li><img loading="lazy" src="assets/air-gate.webp" width="1000" height="625" alt="3D render of a jet at the gate in warm evening light" draggable="false"><p>Evening light at the gate</p></li>
+<li><img loading="lazy" src="assets/air-small.webp" width="1000" height="625" alt="3D render of two small planes parked by a fence" draggable="false"><p>Small planes on the ramp</p></li>
+<li><img loading="lazy" src="assets/air-dusk.webp" width="1000" height="625" alt="3D render of the Air Wilmington building at dusk" draggable="false"><p>Air Wilmington at dusk</p></li>
+<li><img loading="lazy" src="assets/air-customs.webp" width="1000" height="625" alt="3D render of a brick customs building" draggable="false"><p>The customs building</p></li>
+<li><img loading="lazy" src="assets/air-field.webp" width="1000" height="625" alt="3D render of a terminal across the grass" draggable="false"><p>The terminal from the airfield</p></li>
+<li><img loading="lazy" src="assets/air-lots.webp" width="1000" height="625" alt="3D render of an airport and its parking lots from the air" draggable="false"><p>The approach over the parking lots</p></li>
+</ul></section>
+<section class="arch" id="arch"><div class="relit" id="relit"><img src="assets/house-sunset.webp" width="1280" height="720" loading="lazy" alt="3D render of a house with a wraparound porch, shown from sunset to night"><img id="dark" src="assets/house-dark.webp" width="1280" height="720" loading="lazy" alt=""><img id="lit" src="assets/house-night.webp" width="1280" height="720" loading="lazy" alt=""></div>
+<div class="sky"><h2>Architectural visualizations</h2><label class="dial"><span>Sunset</span><input id="sun" type="range" min="0" max="100" value="0" aria-label="Time of day, from sunset to night"><span>Night</span></label></div>
+<div class="views"><img loading="lazy" src="assets/house-front.webp" width="1000" height="562" alt="3D render of the front porch of the same house"><img loading="lazy" src="assets/house-side.webp" width="1000" height="562" alt="3D render of the side of the same house"><img loading="lazy" src="assets/house-garage.webp" width="1000" height="562" alt="3D render of the garage end of the same house"></div></section>
+<section class="product" id="product"><h2>Product renders</h2>
+<div class="wipe" id="wipe"><img src="assets/cars.webp" width="1280" height="720" loading="lazy" alt="3D render of two blue SUVs in an empty warehouse"><img id="lines" src="assets/cars-lines.webp" width="1280" height="720" loading="lazy" alt=""><i id="edge" aria-hidden="true"></i><input id="cut" type="range" min="0" max="100" value="50" aria-label="Slide between line view and finished render"></div>
+<p class="cap">Slide from line view to finished render. We made the line view from the render for this preview.</p>
+<div class="trio"><img loading="lazy" src="assets/spa-round.webp" width="684" height="864" alt="3D render of a round hot tub on a boat deck"><img loading="lazy" src="assets/cars-green.webp" width="1000" height="562" alt="3D render of two green sports cars in a brick warehouse"><img loading="lazy" src="assets/spa-square.webp" width="684" height="582" alt="3D render of a square hot tub on a boat deck"></div></section>
+<section class="contact" id="contact"><div><h2>Contact</h2><a class="num" href="tel:+19103868114">910-386-8114</a><p><a href="mailto:hylanf@drawbridgedesigns.com">hylanf@drawbridgedesigns.com</a></p><address>Drawbridge Designs, LLC<br>1900 Eastwood Road, Suite 15<br>Wilmington, NC 28403</address></div>
+<form id="form" novalidate><label>Name<input name="n" autocomplete="name"></label><label>Email<input name="e" type="email" autocomplete="email"></label><label class="wide">Subject<input name="s"></label><label class="wide">Your message<textarea name="m" rows="5"></textarea></label><button class="btn" type="submit">Send message</button><p id="ok" role="status"></p></form></section>
+</main>
+<footer><p>Copyright © 2013 Drawbridge Designs, LLC. All rights reserved.</p><nav aria-label="Footer"><a href="#top">Home</a><a href="#game">Game Asset Creation</a><a href="#arch">Architectural Visualizations</a><a href="#product">Product Renders</a><a href="#contact">Contact</a></nav></footer>
+<script src="assets/main.js"></script></body></html>
