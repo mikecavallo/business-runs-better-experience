@@ -1,7 +1,9 @@
 /* A drawn putting green: sky, pines, pond, turf, flag and ball. */
 (()=>{
 const hero=document.querySelector('.hero'),cv=document.querySelector('#green'),still=matchMedia('(prefers-reduced-motion:reduce)');
-const gl=cv.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});if(!gl){hero.classList.add('flat');return}
+/* drawn off screen, then copied to the page: without graphics acceleration Chrome drops parts of a 3D canvas when the page scrolls */
+const off=document.createElement('canvas'),gl=off.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});if(!gl){hero.classList.add('flat');return}
+const out=cv.getContext('2d',{alpha:false});
 const COMMON=`#version 300 es
 precision highp float;
 uniform vec3 sun,ro;uniform float T,el;
@@ -87,7 +89,9 @@ const quad=buf([-1,-1,1,-1,-1,1,1,1]),vb=vao(bg,[[quad,2,[['p',2,0]]]]),vl=vao(l
 let sd=7;const R=()=>(sd=(sd*16807)%2147483647)/2147483647;
 const edge=(x,z)=>{const a=(x-.15)/2.7,b=(z+2.75)/3.35,t=Math.atan2(b,a);return Math.hypot(a,b)-1-.07*Math.sin(t*3+.6)-.04*Math.sin(t*5+2)};
 const small=innerWidth<760,N=small?15000:34000,G=[];for(let i=0;G.length<N*7&&i<N*30;i++){const x=(R()-.5)*8.4+.15,z=1.1-R()*8.6,e=edge(x,z);if(e<0||e>.42)continue;const near=z>-.6?1:0;const h=(.02+.075*Math.min(1,e/.16))*(.65+.7*R())*(1+.25*near);if(e<.05&&R()>e*16+.35)continue;G.push(x,z,h,R()*6.283,(.0042+.0035*R())*(near?1:1.9),(R()-.5)*.5,R()*R())}
-const nB=G.length/7,vg=vao(bl,[[buf([-1,0,1,0,-1,.35,1,.35,-1,.7,1,.7,0,1]),2,[['q',2,0]]],[buf(G),7,[['a',4,0,1],['b',3,4,1]]]]);
+/* shuffled, so a slower computer can draw only the first part and still cover the whole green */
+const seed=sd;for(let i=G.length/7-1;i>0;i--){const j=Math.floor(R()*(i+1));for(let k=0;k<7;k++){const q=G[i*7+k];G[i*7+k]=G[j*7+k];G[j*7+k]=q}}sd=seed;
+let lv=0;const LEV=[[.45,.05],[.6,.1],[.7,.22],[.85,.5],[1,1]];const nB=G.length/7,vg=vao(bl,[[buf([-1,0,1,0,-1,.35,1,.35,-1,.7,1,.7,0,1]),2,[['q',2,0]]],[buf(G),7,[['a',4,0,1],['b',3,4,1]]]]);
 const F=[];{const H=1.15,w=.0085;const q=(a,b,c,d)=>F.push(...a,...b,...c,...c,...b,...d);q([-w,-.004,0,-1,0],[w,-.004,0,-2,0],[-w,H,0,-1,1],[w,H,0,-2,1]);const X=18,Y=8,fw=.46,fh=.31;for(let i=0;i<X;i++)for(let j=0;j<Y;j++){const P=(i,j)=>[w+fw*i/X,H-.015-fh*(1-j/Y),0,i/X,1-j/Y];q(P(i,j),P(i+1,j),P(i,j+1),P(i+1,j+1))}}
 const vf=vao(fl,[[buf(F),5,[['p',3,0],['t',2,3]]]]),nF=F.length/5;
 const tex=(u,c,flip)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,!!flip);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)};
@@ -104,17 +108,18 @@ const view=()=>{const tall=H/W>1.15;const f=tall?.52:.40;fv=[f*W/H,f];const pitc
 const n=.05,fr=60,A=1/fv[0],B=1/fv[1],C=(fr+n)/(n-fr),D=2*fr*n/(n-fr);const V=[1,0,0,0, 0,c,-s,0, 0,s,c,0, 0,0,0,1];const t=[-(ro[0]),-(c*ro[1]+s*ro[2]),-(-s*ro[1]+c*ro[2])];V[12]=t[0];V[13]=t[1];V[14]=t[2];
 const P=[A,0,0,0,0,B,0,0,0,0,C,-1,0,0,D,0];vp=[];for(let c2=0;c2<4;c2++)for(let r=0;r<4;r++){let q=0;for(let k=0;k<4;k++)q+=P[k*4+r]*V[c2*4+k];vp[c2*4+r]=q}};
 const proj=(x,y,z)=>{const w=vp[3]*x+vp[7]*y+vp[11]*z+vp[15];return[(vp[0]*x+vp[4]*y+vp[8]*z+vp[12])/w*.5*W+W/2,H/2-(vp[1]*x+vp[5]*y+vp[9]*z+vp[13])/w*.5*H]};
-const size=()=>{W=cv.clientWidth;H=cv.clientHeight;dpr=Math.min(devicePixelRatio||1,small?1.75:1.5)*scale;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);view();place()};
+const size=()=>{W=cv.clientWidth;H=cv.clientHeight;dpr=Math.min(devicePixelRatio||1,small?1.75:1.5)*scale;off.width=cv.width=Math.round(W*dpr);off.height=cv.height=Math.round(H*dpr);view();place()};
 const hit=document.querySelector('#ball'),say=document.querySelector('#putt-say'),tip=document.querySelector('.tip');
-const place=()=>{const[x,y]=proj(0,br,0);hit.style.transform=`translate(${x}px,${y}px)`;hero.style.setProperty('--bx',x+'px');hero.style.setProperty('--by',y+'px')};
+const place=()=>{const d=dolly;dolly=0;view();const[x,y]=proj(0,br,0);dolly=d;view();hit.style.transform=`translate(${x}px,${y}px)`;hero.style.setProperty('--bx',x+'px');hero.style.setProperty('--by',y+'px')};
 /* light: 0 = 7 AM, 1 = 7 PM */
 const light=()=>{const az=(2*shown-1)*Math.atan(fv[0]*.86),e=.085+.95*Math.sin(Math.PI*Math.min(1,Math.max(0,shown)))**1.5;return{el:Math.sin(e),sun:[Math.sin(az)*Math.cos(e),Math.sin(e),-Math.cos(az)*Math.cos(e)]}};
 const set=(pr,L)=>{gl.useProgram(pr.p);gl.uniform3fv(pr.u('sun'),L.sun);gl.uniform3fv(pr.u('ro'),ro);gl.uniform1f(pr.u('T'),T);gl.uniform1f(pr.u('el'),L.el);gl.uniformMatrix4fv(pr.u('vp'),false,vp);gl.uniform1f(pr.u('gust'),gust);gl.uniform2fv(pr.u('cup'),cup);gl.uniform3fv(pr.u('ball'),ball);gl.uniform1f(pr.u('br'),br);gl.uniform1f(pr.u('sinkt'),sinkt);gl.uniformMatrix3fv(pr.u('cam'),false,cam)};
-const draw=()=>{const L=light();gl.viewport(0,0,cv.width,cv.height);gl.disable(gl.BLEND);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);gl.disable(gl.DEPTH_TEST);
+let draws=0;const draw=()=>{draws++;const L=light();gl.viewport(0,0,cv.width,cv.height);gl.disable(gl.BLEND);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);gl.disable(gl.DEPTH_TEST);
 set(bg,L);gl.uniform2fv(bg.u('fv'),fv);gl.uniform1f(bg.u('cr'),cr);gl.uniform1f(bg.u('pull'),pull);gl.uniform2fv(bg.u('aim'),aim);gl.uniform1i(bg.u('trees'),0);gl.bindVertexArray(vb);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
-gl.enable(gl.DEPTH_TEST);set(bl,L);gl.bindVertexArray(vg);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,7,nB);
+gl.enable(gl.DEPTH_TEST);set(bl,L);gl.bindVertexArray(vg);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,7,Math.round(nB*LEV[lv][1]));
 set(fl,L);gl.uniform1i(fl.u('logo'),1);gl.bindVertexArray(vf);gl.drawArrays(gl.TRIANGLES,0,nF);
-if(ball[1]>-.12){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);set(lb,L);gl.uniformMatrix3fv(lb.u('rot'),false,rot);gl.bindVertexArray(vl);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}};
+if(ball[1]>-.12){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);set(lb,L);gl.uniformMatrix3fv(lb.u('rot'),false,rot);gl.bindVertexArray(vl);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+out.drawImage(off,0,0)};
 /* play */
 const FR=.62,line=()=>{aim=[Math.sin(aimA),-Math.cos(aimA)]},best=()=>{const c=cups[pin];aimA=Math.atan2(c[0],-c[1]);pow=Math.sqrt(2*FR*(Math.hypot(...c)+.16))/2.75;line()};
 const reset=()=>{ball[0]=0;ball[1]=br;ball[2]=0;vel[0]=vel[1]=0;sinkt=0;state='rest';pull=0;hit.style.pointerEvents='';best()};
@@ -125,12 +130,13 @@ const step=dt=>{const g=1;if(state=='roll'){const s=Math.hypot(...vel),ns=Math.m
 const cx=ball[0]-cup[0],cz=ball[2]-cup[1],cd=Math.hypot(cx,cz);if(cd<cr*.92){if(ns<1.55){state='drop';sinkt=.02;vel[0]*=.3;vel[1]*=.3;return}if(!step.lip){step.lip=1;vel[0]+=(cx/cd)*.35;vel[1]*=.82}}else step.lip=0;
 if(ns===0||edge(ball[0],ball[2])>.03){const dist=Math.hypot(ball[0],ball[2]),need=Math.hypot(...cup);const wide=Math.abs(aim[0]*cup[1]-aim[1]*cup[0])>cr;done(cd<.45?'So close. Try again.':dist<need-.12?'Short. Pull back a little more.':wide&&dist<need+.5?'Just wide. Try again.':'Too long. Ease off a little.')}}
 else if(state=='drop'){sinkt=Math.min(1,sinkt+dt*3.4);ball[1]=br-.2*sinkt*sinkt;ball[0]+=(cup[0]-ball[0])*.2;ball[2]+=(cup[1]-ball[2])*.2;if(sinkt>=1){gust=1;done(putts==1?'In the hole. One putt!':`In the hole. ${['','','Two','Three','Four','Five'][putts]||'A few'} putts.`,1)}}};
-let last=0,run=0,vis=true,acc=0,slow=0,cnt=0;const wake=()=>{if(!run&&vis&&!document.hidden){run=1;last=0;requestAnimationFrame(frame)}};
-const frame=t=>{if(!vis||document.hidden){run=0;return}const idle=state=='rest'&&!drag&&Math.abs(time-shown)<.001&&!back;if(!last)last=t-16;let dt=(t-last)/1000;if(idle&&dt<.03&&!still.matches){requestAnimationFrame(frame);return}last=t;if(dt<.2&&!idle){slow+=dt;if(++cnt==30){if(slow/30>.034&&scale>.55){scale*=.8;size()}slow=cnt=0}}dt=Math.min(dt,.05);
-if(!still.matches)T+=dt;gust=Math.max(0,gust-dt*.45);shown+=(time-shown)*(still.matches?1:Math.min(1,dt*7));const n=3;for(let i=0;i<n;i++)step(dt/n);
+/* the sky, pond and flag keep moving only on a computer that draws them easily (fast); anywhere else nothing is drawn until something is used */
+let last=0,run=0,vis=true,slow=0,cnt=0,fast=false,ok=false;const flat=()=>{ok=false;hero.classList.add('flat')};const wake=()=>{if(ok&&!run&&vis&&!document.hidden){run=1;last=0;requestAnimationFrame(frame)}};
+const frame=t=>{if(!ok||!vis||document.hidden){run=0;return}const idle=state=='rest'&&!drag&&Math.abs(time-shown)<.001&&!back;if(!last)last=t-16;let dt=(t-last)/1000;if(idle&&dt<.03&&!still.matches){requestAnimationFrame(frame);return}last=t;if(!idle&&dt<2){slow+=dt;if(++cnt==30||slow>1&&cnt>3){const a=slow/cnt;if(a>.034){fast=false;if(lv&&(a>.09||lv>3)){lv--;scale=LEV[lv][0];size()}else if(!lv&&a>.25){run=0;return flat()}}slow=cnt=0}}dt=Math.min(dt,.1);
+if(!still.matches)T+=dt;gust=Math.max(0,gust-dt*.45);shown+=(time-shown)*(still.matches?1:Math.min(1,dt*7));const n=Math.max(3,Math.ceil(dt/.017));for(let i=0;i<n;i++)step(dt/n);
 const goal=state=='roll'||state=='drop'||(state=='wait'&&!back)?Math.min(1,Math.max(0,-ball[2]/3)):0;if(!still.matches)dolly+=(goal-dolly)*Math.min(1,dt*2.2);
 if(back){for(const i of[0,1])cup[i]+=(cupTo[i]-cup[i])*Math.min(1,dt*4);if(ball[2]!==9){ball[0]=0;ball[1]=-1;}if(dolly<.03){dolly=0;cup=[...cupTo];back=0;reset();tell('')}}
-view();draw();if(still.matches&&Math.abs(time-shown)<.001&&!drag){run=0;return}requestAnimationFrame(frame)};
+view();draw();if((still.matches||!fast&&state=='rest'&&!back&&gust<=0)&&Math.abs(time-shown)<.001&&!drag){run=0;slow=cnt=0;return}requestAnimationFrame(frame)};
 /* a drag that starts on the scene never selects page text; touch scrolling is untouched */
 let held=0;hero.addEventListener('mousedown',e=>{if(e.target.closest('a,input,#putt'))return;held=1;e.preventDefault()});addEventListener('mouseup',()=>held=0);document.addEventListener('selectstart',e=>{if(held)e.preventDefault()});
 /* pull back */
@@ -140,7 +146,11 @@ const up=e=>{if(!drag)return;const d=drag;drag=null;hero.classList.remove('aimin
 const go=()=>{if(hit._skip||state!=='rest')return;strike();wake()};hit.addEventListener('click',go);document.querySelector('#putt').addEventListener('click',()=>{if(state=='rest'){if(!keyed)best();strike();wake()}});
 let keyed=0;for(const b of[hit,document.querySelector('#putt')])b.addEventListener('keydown',e=>{const k={ArrowLeft:[-.03,0],ArrowRight:[.03,0],ArrowUp:[0,.03],ArrowDown:[0,-.03]}[e.key];if(!k||state!=='rest')return;e.preventDefault();keyed=1;hero.classList.add('played');aimA=Math.max(-.7,Math.min(.7,aimA+k[0]));pow=Math.max(.2,Math.min(1,pow+k[1]));pull=pow**2*1.32;line();wake()});
 const tm=document.querySelector('#time'),to=document.querySelector('#time-say');const clock=()=>{time=+tm.value/1000;const m=Math.round((7*60+time*720)/10)*10,h=Math.floor(m/60);const s=`${h%12||12}:${String(m%60).padStart(2,'0')} ${h<12?'AM':'PM'}`;to.textContent=s;tm.setAttribute('aria-valuetext',s);tm.style.setProperty('--v',time);hero.classList.toggle('noon',time>.2&&time<.78);wake()};tm.addEventListener('input',clock);
-new IntersectionObserver(e=>{vis=e[0].isIntersecting;wake()}).observe(cv);document.addEventListener('visibilitychange',wake);new ResizeObserver(()=>{size();draw()}).observe(cv);cv.addEventListener('webglcontextlost',e=>{e.preventDefault();hero.classList.add('flat')});
-reset();clock();shown=time;size();draw();hero.classList.add('ready');wake();
-window.__g={get s(){return{state,putts,ball:[...ball],pin,time:shown,dolly,scale}},best,set(a,p){aimA=a;pow=p;line()},strike};
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;wake()}).observe(cv);document.addEventListener('visibilitychange',wake);new ResizeObserver(()=>{if(ok){size();draw()}}).observe(cv);off.addEventListener('webglcontextlost',e=>{e.preventDefault();flat()});
+reset();clock();shown=time;
+/* time a few small frames first and climb to the best level this computer draws comfortably, or keep the still picture */
+(async()=>{const px=new Uint8Array(4),cost=async n=>{lv=n;scale=LEV[n][0];size();let c=1e9;for(let i=0;i<3;i++){const t=performance.now();draw();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);if(i)c=Math.min(c,performance.now()-t);await new Promise(f=>setTimeout(f,20))}return c};
+let c=await cost(0);if(c>200)return flat();let n=0;while(n<4&&c<32){const d=await cost(n+1);if(d>65)break;n++;c=d}
+fast=n===4&&c<14;lv=n;scale=LEV[n][0];size();draw();ok=true;hero.classList.add('ready');wake()})();
+window.__g={get s(){return{state,putts,ball:[...ball],pin,time:shown,dolly,scale,lv,fast,ok,draws}},best,set(a,p){aimA=a;pow=p;line()},strike};
 })();
