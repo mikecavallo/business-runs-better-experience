@@ -84,5 +84,26 @@ let tm;word.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(print,1
 word.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();print()}});
 B.again=()=>print(.01);document.fonts.ready.then(()=>{if(B.g)B.size()});document.fonts.load("400 40px Ram").then(()=>{let done=0;new IntersectionObserver(([e],o)=>{if(e.isIntersecting&&!done){done=1;print(1.6);o.disconnect()}},{threshold:.35}).observe($("#slot2"));if(still.matches){done=1;print()}});
 $("#carry").onclick=()=>{$("#msg").value=`I’d like “${word.value.trim()||"my idea"}” on ${T[S.t].toLowerCase()}, in ${I[S.i][0].toLowerCase()} ink on ${F[S.f][0].toLowerCase()}.`};
+
+/* menu, and links that only look the part */
+const menu=$("#menu"),bg=$(".burger"),flip=o=>{menu.classList.toggle("on",o);bg.setAttribute("aria-expanded",o)};bg.onclick=()=>flip(!menu.classList.contains("on"));
+document.addEventListener("click",e=>{const a=e.target.closest("a");if(a&&a.hasAttribute("data-x")){e.preventDefault();return}if(a||!e.target.closest("header"))flip(false);if(!e.target.closest(".wall"))pull(-1)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){flip(false);pull(-1)}});
+
+/* the wall: every row filled edge to edge, any print pulls forward */
+const wall=$("#wall"),tiles=[...wall.querySelectorAll("button")],ra=tiles.map(b=>+b.style.getPropertyValue("--r"));let held=-1;
+const pull=n=>{if(held>=0)tiles[held].setAttribute("aria-pressed",false);held=n;if(n>=0)tiles[n].setAttribute("aria-pressed",true)};
+const hang=()=>{const W=wall.clientWidth,gap=phone.matches?4:6,tot=ra.reduce((a,b)=>a+b),rows=Math.max(1,Math.round(tot*(phone.matches?92:W*.125)/W));let i=0,acc=0;
+ for(let k=1;k<=rows;k++){const goal=tot*k/rows,st=i;let s=0;while(i<ra.length&&(k===rows||acc+ra[i]/2<=goal)){s+=ra[i];acc+=ra[i];i++}const h=(W-gap*(i-st-1)-.5)/s;let x=0;for(let q=st;q<i;q++){const w=h*ra[q],b=tiles[q];b.parentNode.style.flex=`0 0 ${w}px`;b.style.setProperty("--ox",(x+w/2)/W*100+"%");b.style.setProperty("--oy",k===1?"0%":k===rows?"100%":"50%");b.style.setProperty("--z",Math.max(1.25,Math.min(phone.matches?2:1.7,300/w)));x+=w+gap}}};
+new ResizeObserver(hang).observe(wall);tiles[0].tabIndex=0;
+tiles.forEach((b,n)=>{b.onclick=()=>pull(held===n?-1:n);b.onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const m=(n+d+tiles.length)%tiles.length;b.tabIndex=-1;tiles[m].tabIndex=0;tiles[m].focus();pull(m)}}});
+
+/* products: one pool of ink, three things to wear or hold */
+const goods=$("#products"),C=new Ink($("#ink3"),$("#slot3"),phone.matches?16000:32000),its=[...$("#items").children],G=["shirts","hoodie","koozies"].map(n=>{const i=new Image;i.src=`assets/${n}.webp`;return i});let gi=0,gask=0;
+if(C.g)goods.classList.add("gl3");cloth(goods,C,"#1f6fb5");
+const wear=async(n,d)=>{const me=++gask;gi=n;its.forEach((l,i)=>{l.classList.toggle("on",i===n);l.firstElementChild.setAttribute("aria-pressed",i===n)});const im=$("#slot3 img");im.src=G[n].src;im.alt=its[n].firstElementChild.textContent+" printed by Wahoo";if(!C.g)return;try{await G[n].decode()}catch(e){}if(me===gask)C.to(C.load(G[n],G[n].naturalWidth,G[n].naturalHeight,{cols:200}),d||1.3)};
+its.forEach((l,n)=>l.firstElementChild.onclick=()=>wear(n));C.again=()=>wear(gi,.01);document.fonts.ready.then(()=>{if(C.g)C.size()});
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){wear(0,1.7);o.disconnect()}},{threshold:.3}).observe($("#slot3"));
+
 $("#form").addEventListener("submit",e=>{e.preventDefault();$("#ok").textContent="This is a design preview. Please contact Wahoo Screen Graphix at 910-297-4827."});
 })();

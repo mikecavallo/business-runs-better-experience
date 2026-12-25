@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f8861d'/%3E%3Cg fill='%2310223f'%3E%3Ccircle cx='9' cy='9' r='4'/%3E%3Ccircle cx='23' cy='9' r='3'/%3E%3Ccircle cx='9' cy='23' r='3'/%3E%3Ccircle cx='23' cy='23' r='2'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="assets/rammetto.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/ink-wahoo.webp" as="image">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style-2.css">
 </head>
 <body>
 <a class="skip" href="#say">Skip the ink</a>
@@ -18,7 +18,8 @@
 <section class="pond" id="pond" data-tone="light" aria-label="Prints by Wahoo Screen Graphix">
   <canvas id="ink" aria-hidden="true"></canvas>
   <header><a class="logo" href="#pond"><img src="assets/logo.webp" width="181" height="94" alt="Wahoo Screen Graphix"></a>
-    <nav aria-label="Main"><a href="#say">Try an idea</a><a href="#how">How we work</a><a href="#contact">Contact</a></nav>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main"><a href="#pond">Home</a><a href="#" data-x>Catalog</a><a href="#gallery">Gallery</a><a href="#products">Products</a><a href="#how">About</a><a href="#contact">Contact</a><a href="#say">Try an idea</a></nav>
     <a class="btn tel" href="tel:+19102974827">910-297-4827</a></header>
   <div class="lead">
     <h1>A small fish in a big pond.</h1>
@@ -33,10 +34,18 @@
 </section>
 
 <main>
+<section class="intro wrap" id="intro">
+  <h2>Beautiful hand crafted prints, with your design.</h2>
+  <img class="rig" src="assets/press.webp" width="452" height="286" alt="A carousel screen printing press with a different color on every arm" loading="lazy">
+  <blockquote>“In an ocean of screen printing choices, Wahoo Screen Graphics is a small fish in a big pond, and that’s just the way we like it. We’ll give you the personal service and attention the big guys can’t.”</blockquote>
+  <div class="txt"><p>At Wahoo, our approach to design, printing and service has a fresh coastal vibe. We’re laid back, friendly, yet lightning fast. You’ll get the finest quality and best price.</p>
+  <p>Whether you’re searching for quality apparel or unique accessories to showcase your logo or message, we’ll work with you from start to finish. We’ll help you choose the style you want that fits your budget.</p></div>
+</section>
+
 <section class="say" id="say" data-tone="dark" aria-labelledby="sayh">
   <canvas id="ink2" aria-hidden="true"></canvas>
   <div class="top"><h2 id="sayh">You say it. We print&nbsp;it.</h2>
-  <p data-calm>Someone once called us at midnight to pitch a meatball shirt. Your turn.</p></div>
+  <p data-calm>One day we’ll tell you about the guy who, after a few too many beers, called at midnight to pitch us a meatball shirt. Your turn.</p></div>
   <div class="slot" id="slot2"></div>
   <form class="tools" id="tools" onsubmit="return false">
     <label class="word"><span>Your words</span><input id="word" maxlength="36" value="Meatball" autocomplete="off" spellcheck="false"></label>
@@ -47,16 +56,39 @@
   </form>
 </section>
 
+<section class="gallery" id="gallery" aria-labelledby="galh">
+  <div class="wrap"><h2 id="galh">Gallery of awesome</h2>
+  <div class="txt"><p>Here are some examples of our work that we’re particularly proud of. Let us help you reach a whole new level of cool!</p>
+  <p>Do you have your own super cool logo? Simple. Just send your art to us in a .png or .jpeg file and we’ll get right on it.</p></div></div>
+  <ul class="wall" id="wall"><li><button type="button" tabindex="-1" style="--r:1.333" aria-pressed="false"><img src="assets/wall-bigsomething.webp" width="300" height="225" alt="Big Something" loading="lazy"><span aria-hidden="true">Big Something</span></button></li><li><button type="button" tabindex="-1" style="--r:1.333" aria-pressed="false"><img src="assets/wall-reaper.webp" width="300" height="225" alt="De Oppresso Liber" loading="lazy"><span aria-hidden="true">De Oppresso Liber</span></button></li><li><button type="button" tabindex="-1" style="--r:1.087" aria-pressed="false"><img src="assets/wall-middle.webp" width="300" height="276" alt="Middle Ground" loading="lazy"><span aria-hidden="true">Middle Ground</span></button></li><li><button type="button" tabindex="-1" style="--r:1.579" aria-pressed="false"><img src="assets/wall-reddogs-car.webp" width="300" height="190" alt="Jimmy’s Red Dog’s" loading="lazy"><span aria-hidden="true">Jimmy’s Red Dog’s</span></button></li><li><button type="button" tabindex="-1" style="--r:1.277" aria-pressed="false"><img src="assets/wall-buddys.webp" width="300" height="235" alt="Buddy’s, Wrightsville Beach" loading="lazy"><span aria-hidden="true">Buddy’s, Wrightsville Beach</span></button></li><li><button type="button" tabindex="-1" style="--r:0.862" aria-pressed="false"><img src="assets/wall-pirates.webp" width="262" height="304" alt="Pirates Pride Sportfishing" loading="lazy"><span aria-hidden="true">Pirates Pride Sportfishing</span></button></li><li><button type="button" tabindex="-1" style="--r:0.865" aria-pressed="false"><img src="assets/wall-hollands.webp" width="300" height="347" alt="Hollands Shelter Creek" loading="lazy"><span aria-hidden="true">Hollands Shelter Creek</span></button></li><li><button type="button" tabindex="-1" style="--r:0.750" aria-pressed="false"><img src="assets/wall-skull.webp" width="300" height="400" alt="Painted animal skull" loading="lazy"><span aria-hidden="true">Painted animal skull</span></button></li><li><button type="button" tabindex="-1" style="--r:1.333" aria-pressed="false"><img src="assets/wall-wahoo.webp" width="300" height="225" alt="Wahoo Screen Graphix" loading="lazy"><span aria-hidden="true">Wahoo Screen Graphix</span></button></li><li><button type="button" tabindex="-1" style="--r:0.870" aria-pressed="false"><img src="assets/wall-neptune.webp" width="300" height="345" alt="King Neptune" loading="lazy"><span aria-hidden="true">King Neptune</span></button></li><li><button type="button" tabindex="-1" style="--r:1.079" aria-pressed="false"><img src="assets/wall-yanez.webp" width="300" height="278" alt="Yañez Fiberglass Repair" loading="lazy"><span aria-hidden="true">Yañez Fiberglass Repair</span></button></li><li><button type="button" tabindex="-1" style="--r:1.136" aria-pressed="false"><img src="assets/wall-triton.webp" width="300" height="264" alt="Triton Series" loading="lazy"><span aria-hidden="true">Triton Series</span></button></li><li><button type="button" tabindex="-1" style="--r:0.752" aria-pressed="false"><img src="assets/wall-puckers.webp" width="300" height="399" alt="Crazy Puckers" loading="lazy"><span aria-hidden="true">Crazy Puckers</span></button></li><li><button type="button" tabindex="-1" style="--r:0.752" aria-pressed="false"><img src="assets/wall-frankfest.webp" width="300" height="399" alt="Frank Fest" loading="lazy"><span aria-hidden="true">Frank Fest</span></button></li><li><button type="button" tabindex="-1" style="--r:1.333" aria-pressed="false"><img src="assets/wall-koozies.webp" width="300" height="225" alt="Printed koozies" loading="lazy"><span aria-hidden="true">Printed koozies</span></button></li><li><button type="button" tabindex="-1" style="--r:1.333" aria-pressed="false"><img src="assets/wall-dixon.webp" width="300" height="225" alt="David Dixon Trio" loading="lazy"><span aria-hidden="true">David Dixon Trio</span></button></li><li><button type="button" tabindex="-1" style="--r:1.333" aria-pressed="false"><img src="assets/wall-cruisers.webp" width="300" height="225" alt="Sun Coast Cruisers" loading="lazy"><span aria-hidden="true">Sun Coast Cruisers</span></button></li><li><button type="button" tabindex="-1" style="--r:1.282" aria-pressed="false"><img src="assets/wall-wahoo2.webp" width="300" height="234" alt="Wahoo Screen Graphix, on a tee" loading="lazy"><span aria-hidden="true">Wahoo Screen Graphix, on a tee</span></button></li><li><button type="button" tabindex="-1" style="--r:1.333" aria-pressed="false"><img src="assets/wall-survivor.webp" width="300" height="225" alt="Survivor SUP" loading="lazy"><span aria-hidden="true">Survivor SUP</span></button></li><li><button type="button" tabindex="-1" style="--r:1.333" aria-pressed="false"><img src="assets/wall-street.webp" width="300" height="225" alt="Rainy street" loading="lazy"><span aria-hidden="true">Rainy street</span></button></li><li><button type="button" tabindex="-1" style="--r:1.333" aria-pressed="false"><img src="assets/wall-ceviche.webp" width="300" height="225" alt="Ceviche’s" loading="lazy"><span aria-hidden="true">Ceviche’s</span></button></li><li><button type="button" tabindex="-1" style="--r:0.752" aria-pressed="false"><img src="assets/wall-cork.webp" width="300" height="399" alt="Cork-N-Cork" loading="lazy"><span aria-hidden="true">Cork-N-Cork</span></button></li><li><button type="button" tabindex="-1" style="--r:1.115" aria-pressed="false"><img src="assets/wall-seapath.webp" width="300" height="269" alt="Seapath Yacht Club" loading="lazy"><span aria-hidden="true">Seapath Yacht Club</span></button></li><li><button type="button" tabindex="-1" style="--r:1.657" aria-pressed="false"><img src="assets/wall-wall.webp" width="300" height="181" alt="The wall of prints" loading="lazy"><span aria-hidden="true">The wall of prints</span></button></li><li><button type="button" tabindex="-1" style="--r:1.333" aria-pressed="false"><img src="assets/wall-hardee.webp" width="300" height="225" alt="Hardee Landscape &amp; Irrigation" loading="lazy"><span aria-hidden="true">Hardee Landscape &amp; Irrigation</span></button></li><li><button type="button" tabindex="-1" style="--r:1.333" aria-pressed="false"><img src="assets/wall-juvn8.webp" width="300" height="225" alt="Juvn8 Muscadine Smoothies" loading="lazy"><span aria-hidden="true">Juvn8 Muscadine Smoothies</span></button></li><li><button type="button" tabindex="-1" style="--r:1.333" aria-pressed="false"><img src="assets/wall-darrells.webp" width="300" height="225" alt="Darrell’s BBQ" loading="lazy"><span aria-hidden="true">Darrell’s BBQ</span></button></li><li><button type="button" tabindex="-1" style="--r:1.333" aria-pressed="false"><img src="assets/wall-greenes.webp" width="300" height="225" alt="Greene’s Marine" loading="lazy"><span aria-hidden="true">Greene’s Marine</span></button></li><li><button type="button" tabindex="-1" style="--r:1.333" aria-pressed="false"><img src="assets/wall-freedom.webp" width="300" height="225" alt="Freedom Team" loading="lazy"><span aria-hidden="true">Freedom Team</span></button></li><li><button type="button" tabindex="-1" style="--r:1.333" aria-pressed="false"><img src="assets/wall-sport.webp" width="300" height="225" alt="Sport City Rec" loading="lazy"><span aria-hidden="true">Sport City Rec</span></button></li><li><button type="button" tabindex="-1" style="--r:1.333" aria-pressed="false"><img src="assets/wall-tranz.webp" width="300" height="225" alt="Tranzparent Dreamz" loading="lazy"><span aria-hidden="true">Tranzparent Dreamz</span></button></li><li><button type="button" tabindex="-1" style="--r:1.333" aria-pressed="false"><img src="assets/wall-bigwho.webp" width="300" height="225" alt="Big Who" loading="lazy"><span aria-hidden="true">Big Who</span></button></li><li><button type="button" tabindex="-1" style="--r:1.333" aria-pressed="false"><img src="assets/wall-glasses.webp" width="300" height="225" alt="Funny glasses" loading="lazy"><span aria-hidden="true">Funny glasses</span></button></li><li><button type="button" tabindex="-1" style="--r:1.333" aria-pressed="false"><img src="assets/wall-driskill.webp" width="300" height="225" alt="Driskill" loading="lazy"><span aria-hidden="true">Driskill</span></button></li><li><button type="button" tabindex="-1" style="--r:1.333" aria-pressed="false"><img src="assets/wall-hook.webp" width="300" height="225" alt="Off the Hook" loading="lazy"><span aria-hidden="true">Off the Hook</span></button></li><li><button type="button" tabindex="-1" style="--r:1.604" aria-pressed="false"><img src="assets/wall-prowash.webp" width="300" height="187" alt="Cape Fear Pro Wash" loading="lazy"><span aria-hidden="true">Cape Fear Pro Wash</span></button></li><li><button type="button" tabindex="-1" style="--r:1.000" aria-pressed="false"><img src="assets/wall-reddogs.webp" width="300" height="300" alt="Jimmy’s @ Red Dogs" loading="lazy"><span aria-hidden="true">Jimmy’s @ Red Dogs</span></button></li></ul>
+</section>
+
+<section class="goods" id="products" data-tone="dark" aria-labelledby="goodh">
+  <canvas id="ink3" aria-hidden="true"></canvas>
+  <div class="col"><h2 id="goodh">If you can dream it, we can print it.</h2>
+    <ul class="items" id="items" data-calm>
+      <li class="on"><button type="button" aria-pressed="true">T-shirts</button><p>We encourage you to think outside of the boxy t shirt box.</p></li>
+      <li><button type="button" aria-pressed="false">Hoodies</button><p>We have hundreds of styles of shirts in all sorts of fabrics and colors.</p></li>
+      <li><button type="button" aria-pressed="false">Koozies and more</button><p>We have lots of accessories to choose from like hats, bags, aprons, and cups. Get creative! Check out our Catalog for some fresh ideas.</p></li>
+    </ul>
+    <a class="btn big" href="#" data-x>See our catalog</a></div>
+  <div class="slot" id="slot3"><img src="assets/shirts.webp" alt="Yellow and orange Wahoo T-shirts"></div>
+</section>
+<section class="brands wrap" aria-labelledby="brh"><h3 id="brh">Top quality T-shirts</h3><ul>
+  <li><img src="assets/b-comfort.webp" width="612" height="265" alt="Comfort Colors" loading="lazy"></li><li><img src="assets/b-nextlevel.webp" width="288" height="63" alt="Next Level Apparel" loading="lazy"></li><li><img src="assets/b-champion.webp" width="480" height="265" alt="Champion" loading="lazy"></li><li><img src="assets/b-hanes.webp" width="203" height="81" alt="Hanes Brands" loading="lazy"></li><li><img src="assets/b-gildan.webp" width="269" height="79" alt="Gildan" loading="lazy"></li><li><img src="assets/b-anvil.webp" width="182" height="89" alt="Anvil" loading="lazy"></li></ul></section>
+
 <section class="how" id="how"><div class="wrap">
-  <h2>50 years of printing between us. No <span class="nb">fuddy-duddies.</span></h2>
+  <div class="tale"><h2>50 years of printing between us. No <span class="nb">fuddy-duddies.</span></h2>
+  <p>We combine the best new technology with good old fashioned business sense to give you an outstanding product at a good price, with service so fast it’ll make your head spin.</p>
+  <p>There are plenty of impersonal screen printing companies who are happy to take your order without so much as a “how do you do.” Fill in a few boxes on an order form, cross your fingers and wait.</p></div>
   <dl>
-    <div><dt>See it and feel it first</dt><dd>Hold the shirt before we print it. There are hundreds of styles, in all sorts of fabrics and colors.</dd></div>
-    <div><dt>We’ve been known to print just one</dt><dd>A single custom shirt, to make sure you’re happy before we let ’er rip with the whole shebang.</dd></div>
-    <div><dt>No logo? We’ll design one</dt><dd>Just getting started is fine. Got art already? Send a .png or .jpeg and we’ll get right on it.</dd></div>
+    <div><dt>See it and feel it first</dt><dd>At Wahoo, we let you see and feel the piece of clothing or accessory you’re interested in. We make sure it’s right for you. Heck, we might even suggest an item you’ve never thought of before, one that will sell like gangbusters for you or make you the envy of your industry!</dd></div>
+    <div><dt>We’ve been known to print just one</dt><dd>Now, don’t let this get around, but we’ve even been known to print up a single custom shirt for a client, just to make sure they’re happy before we let ’er rip with the whole shebang. Now THAT’s service you won’t find anywhere else.</dd></div>
+    <div><dt>No logo? We’ll design one</dt><dd>We’ll work with you to make your logo shine, or even design a logo for you if you’re just getting started.</dd></div>
   </dl>
 </div>
 <ul class="rack" aria-label="More of our prints">
-  <li><img src="assets/ink-puckers.webp" width="280" height="300" alt="Crazy Puckers hockey print" loading="lazy"></li>
+  <li><img src="assets/ink-puckers-2.webp" width="280" height="300" alt="Crazy Puckers hockey print" loading="lazy"></li>
   <li><img src="assets/ink-hook.webp" width="280" height="140" alt="Off the Hook print with a North Carolina map" loading="lazy"></li>
   <li><img src="assets/ink-sport.webp" width="270" height="210" alt="Sport City Rec print with a skyline" loading="lazy"></li>
   <li><img src="assets/ink-toucan.webp" width="240" height="120" alt="Ceviche’s print with a toucan" loading="lazy"></li>
@@ -64,10 +96,11 @@
 
 <section class="contact" id="contact"><div class="wrap">
   <div class="hey"><h2>We can’t wait to hear you shout “Wahoo!”</h2>
-    <p>Call, text or email. We Wahoo pretty much 24/7.</p>
+    <p>We get a kick out of hearing our customers shout it when they see the work we’ve done for them.</p>
+    <p>Call, text, <a href="#" data-x>tweet</a>, hit us up on <a href="#" data-x>Facebook</a>, or just send an email like the rest of the planet. We Wahoo pretty much 24/7.</p>
     <a class="line" href="tel:+19102974827">910-297-4827</a>
     <a class="line sm" href="mailto:wahooscreengraphix@gmail.com">wahooscreengraphix<wbr>@gmail.com</a>
-    <p class="dog">Coming by the shop? Fair warning: you must like dogs and the smell of fresh ink.</p></div>
+    <p class="dog">We’ll get back to you so fast you’ll be convinced we have no life outside of Wahoo. Or, come on by the shop. Fair warning: must like dogs and the smell of fresh ink.</p></div>
   <form id="form" novalidate>
     <label>Name<input name="n" autocomplete="name"></label>
     <label>Email<input name="e" type="email" autocomplete="email"></label>
@@ -77,6 +110,9 @@
   </form>
 </div></section>
 </main>
-<footer><div class="wrap"><img src="assets/logo.webp" width="181" height="94" alt="" loading="lazy"><p>Wahoo Screen Graphix, Wilmington, NC</p><p>Every print shown is Wahoo’s own work.</p></div></footer>
-<script src="assets/ink.js"></script>
+<footer><div class="wrap"><div><img src="assets/logo.webp" width="181" height="94" alt="Wahoo Screen Graphix" loading="lazy"><p>Fast. Fresh. Local.</p></div>
+<nav aria-label="Footer"><a href="#how">About</a><a href="#products">Products</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a href="#" data-x>Catalog</a><a href="#pond">Home</a></nav>
+<nav aria-label="Social"><a href="#" data-x>Instagram</a><a href="#" data-x>YouTube</a><a href="#" data-x>Facebook</a></nav>
+<p class="end">Wahoo Screen Graphix, Wilmington, NC<br>Prints shown come from Wahoo’s own gallery.</p></div></footer>
+<script src="assets/ink-2.js"></script>
 </body></html>
