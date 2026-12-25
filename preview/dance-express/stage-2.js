@@ -3,8 +3,11 @@ const { sin, cos, PI, min, max, abs, sign, exp, hypot, acos } = Math, R = PI / 1
 const clamp = (v, a = 0, b = 1) => max(a, min(b, v)), mix = (a, b, k) => a + (b - a) * k, ss = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 const curve = p => t => { let i = 0; while (i < p.length - 2 && t > p[i + 1][0]) i++; const [a, u] = p[i], [b, v] = p[i + 1]; return mix(u, v, clamp((t - a) / (b - a))); };
 const smooth = p => { const f = curve(p); return t => (f(t - .025) + f(t) * 2 + f(t + .025)) / 4; };
-export function makeStage(cv, { calm = false, onLand = () => {}, onFrame = () => {} } = {}) {
-  let ren; try { ren = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); } catch { return null; }
+export async function makeStage(cv, { calm = false, onLand = () => {}, onFrame = () => {} } = {}) {
+  /* drawn off screen and copied to the page; computers without a graphics card get their own way of drawing, further down */
+  let ren, off, soft = false; const make = aa => { off = document.createElement('canvas'); return new T.WebGLRenderer({ canvas: off, antialias: aa, powerPreference: 'high-performance', preserveDrawingBuffer: !aa }); };
+  try { ren = make(true); const g = ren.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); soft = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : ''); if (soft) { ren.dispose(); ren.forceContextLoss(); ren = make(false); } } catch { return null; }
+  const out = cv.getContext('2d');
   ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFSoftShadowMap; ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1.12;
   const sc = new T.Scene(); sc.background = new T.Color('#0d0420');
   /* soft boxes to give satin and patent leather something to reflect */
@@ -80,10 +83,10 @@ export function makeStage(cv, { calm = false, onLand = () => {}, onFrame = () =>
     { name: 'Musical Theatre', move: 'kick', tights: cloth('#ff8fb0'), shoe: { mat: M('#e3122f', { roughness: .3, metalness: .35, clearcoat: 1, clearcoatRoughness: .2 }), sole: dark, heel: .05, top: low(.066, .36, .58), strap: [.36], bow: satin('#e3122f') } },
     { name: 'Lyrical', move: 'high', tights: cloth('#8f6bff'), shoe: { mat: leather('#e0a883'), sole: M('#c98d5a'), top: low(.05, .3, .56), rim: .004 }, extra: ({ sh }) => sh.add(cuff(cloth('#fff'), .052, .083, -L2 + .1, -L2 + .34, .0045)) },
   ];
-  const GAP = .5, line = CAST.map((d, i) => {
+  const GAP = .5, line = []; for (let k = 0; k < CAST.length; k++) { if (soft) await new Promise(r => setTimeout(r, 12)); line.push((d => { const i = k;
     const g = new T.Group(); g.position.set((i - (CAST.length - 1) / 2) * GAP, 0, -.27); sc.add(g); if (d.skirt) { const k = new T.Group(); d.skirt(k); k.scale.z = .5; k.position.y = -.1; g.add(k); }
     const legs = [leg(d, -1), leg(d, 1)]; legs.forEach(l => g.add(l.g)); return { ...d, i, g, x: g.position.x, legs, t: 9, side: i % 2, kick: 0, bob: 0, inn: d.you ? 0 : 1, landed: 1, style: d.move };
-  });
+  })(CAST[k])); }
   /* the empty pair, waiting */
   const me = line.find(d => d.you), wait = new T.Group(); for (const s of [-1, 1]) { const b = new T.Group(); b.add(shoe(me.shoe)); b.position.set(s * .1, 0, .16 + (s > 0 ? .05 : 0)); b.rotation.y = s * .32; wait.add(b); } wait.position.x = me.x; sc.add(wait); spot.target.position.set(me.x, 0, .16); spot.position.x = me.x + .3;
 
@@ -119,28 +122,53 @@ export function makeStage(cv, { calm = false, onLand = () => {}, onFrame = () =>
     const [A, p, u, e] = env[d.style], x = d.t; let k = 0, dip = 0;
     if (x < e + .5) { dip = .05 * sin(PI * clamp(x / (p * 1.6))) + .045 * sin(PI * clamp((x - e - .02) / .3)); k = x < p ? 0 : x < u + p ? A * (1 - Math.pow(1 - (x - p) / u, 3)) : A * (1 - ss(u + p, e + u, x)); if (d.style === 'shuffle' && x < .5) k = max(k * .0, 30 * abs(sin(x * 12.6)) * (x < .5 ? 1 : 0)); if (d.style === 'shuffle' && x >= .5) k = 0; }
     if (!d.landed && k < 3 && x > p + u) { d.landed = 1; onLand(d); }
-    d.kick += (clamp((k - 34) / 50) * d.inn - d.kick) * .5; const beat = calm ? 0 : (1 - cos(t * 4.4)) / 2 * .016;
+    d.kick += (clamp((k - 34) / 50) * d.inn - d.kick) * .5; const beat = calm || soft ? 0 : (1 - cos(t * 4.4)) / 2 * .016;
     if (d.you) { const v = d.inn; d.legs.forEach(l => { l.g.visible = v > .001; }); d.g.position.y = (1 - v) * 1.25; }
     setLeg(d.legs[d.side], k, dip + beat, d); setLeg(d.legs[1 - d.side], 0, dip + beat, d); } };
 
   const cam = new T.PerspectiveCamera(24, 1, .5, 40); let Wd = 1, Hd = 1, foot0 = 0, camX = 0, aim = 0, half = 1, phone = false, PX = 1;
+
+  /* ---- without a graphics card: only the part of the stage around moving dancers is redrawn, small enough to keep up; once they land it is sharpened in narrow strips, and nothing is drawn after that ---- */
+  const { round, ceil, floor, sqrt } = Math, px = new Uint8Array(4), J = [[0, 0], [.25, .5], [-.25, -.5], [.5, -.25]]; let offY = 0, full = true, acc = null, area = null, fine = 0, strips = 0, budget = .25, late = 0, hot = true, warm = [];
+  const pose = () => { drape(api.clock); poseAll(api.clock); cam.position.x = camX; sunL.position.x = camX - 3.6; sunL.target.position.x = camX; };
+  const sync = () => { const g = ren.getContext(); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); };
+  const across = (x, y, z) => { cam.updateMatrixWorld(); V.set(x, y, z).project(cam); return (V.x + 1) / 2 * off.width; };
+  const span = d => [min(across(d.x - .36, .5, -.3), across(d.x - .36, 1, 1.2)), max(across(d.x + 1.1, .5, -.3), across(d.x + .36, 1, 1.2))];
+  const keep = (a, b) => { for (const d of line) { const [l, r] = span(d); d.g.visible = r > a && l < b; } };
+  const region = (x, w, vw, vh) => { ren.setViewport(0, 0, vw, vh); ren.setScissor(max(0, floor(x) - 3), 0, ceil(w) + 6, vh); ren.setScissorTest(true); };
+  const warmUp = () => { const t0 = performance.now(); pose(); region(0, 16, 16, 16); const lit = warm.all; lit.forEach(o => { o.visible = false; }); while (warm.length && performance.now() - t0 < 60) { const o = warm.shift(), was = []; o.visible = true; o.traverse(c => { was.push([c, c.frustumCulled]); c.frustumCulled = false; }); ren.render(sc, cam); sync(); was.forEach(([c, v]) => { c.frustumCulled = v; }); o.visible = false; } lit.forEach(o => { o.visible = o !== conf; }); wait.visible = !api.joined || me.inn < 1; };
+  const paint = () => {
+    const W = off.width, H = off.height, act = calm ? [] : line.filter(d => d.t < env[d.style][3] + .55 || d.kick > .004);
+    if (full || act.length || hot) {
+      hot = act.length > 0; if (!hot) line.forEach(d => { d.kick = 0; }); pose(); let a = 0, b = W; if (!full && act.length) { a = W; b = 0; for (const d of act) { const [l, r] = span(d); a = min(a, l); b = max(b, r); } } else if (!full && area) [a, b] = area; a = max(0, floor(a)); b = min(W, ceil(b)); full = false; if (b <= a) return;
+      const k = min(1, sqrt(budget * 1e6 / ((b - a) * H))), vw = max(8, round(W * k)), vh = max(8, round(H * k)), t0 = performance.now(); keep(a - 4, b + 4); ren.shadowMap.autoUpdate = true; region(a * vw / W, (b - a) * vw / W, vw, vh); ren.render(sc, cam); sync(); const t = performance.now() - t0; out.drawImage(off, a * vw / W, H - vh, (b - a) * vw / W, vh, a, 0, b - a, H); api.draws++; onFrame();
+      area = area ? [min(area[0], a), max(area[1], b)] : [a, b]; fine = 0; if (t > 130) budget = max(.05, budget * .75); else if (t < 65) budget = min(1.6, budget * 1.15); late = t > 450 && budget <= .06 ? late + 1 : 0; if (late > 4) api.dead = true; return;
+    }
+    if (!area) return; const [a, b] = area;
+    if (!fine) { strips = clamp(ceil((b - a) * H / 1e6 / max(.08, budget) * 1.2), 1, 14); pose(); line.forEach(d => { d.g.visible = true; }); ren.shadowMap.autoUpdate = false; ren.shadowMap.needsUpdate = true; region(0, 8, 8, 8); ren.render(sc, cam); sync(); fine = 1; return; }
+    const i = fine - 1, p = floor(i / strips), n = i % strips, x = round(mix(a, b, n / strips)), x2 = round(mix(a, b, (n + 1) / strips)), pr = W / Wd;
+    keep(x - 4, x2 + 4); cam.setViewOffset(Wd, Hd, J[p][0] / pr, offY + J[p][1] / pr, Wd, Hd); region(x, x2 - x, W, H); ren.render(sc, cam); sync(); cam.setViewOffset(Wd, Hd, 0, offY, Wd, Hd); api.draws++;
+    if (n === strips - 1) { if (!acc) { acc = document.createElement('canvas'); acc.width = W; acc.height = H; } const g = acc.getContext('2d'), w = b - a; g.globalAlpha = .25; g.globalCompositeOperation = 'lighter'; if (!p) { g.clearRect(a, 0, w, H); out.drawImage(off, a, 0, w, H, a, 0, w, H); } g.drawImage(off, a, 0, w, H, a, 0, w, H); if (p === 3) { out.drawImage(acc, a, 0, w, H, a, 0, w, H); area = null; fine = 0; return; } }
+    fine++;
+  };
   const V = new T.Vector3(), api = {
     line, me, joined: false,
-    size(pxRatio, floorPx, legPx, across) { const r = cv.getBoundingClientRect(); Wd = max(1, r.width); Hd = max(1, r.height); ren.setPixelRatio(min(devicePixelRatio || 1, pxRatio)); ren.setSize(Wd, Hd, false); phone = across < CAST.length; PX = min(Wd / (across * GAP + (phone ? 0 : .5)), legPx / HEM); half = Wd / PX / 2; cam.aspect = Wd / Hd; cam.rotation.set(0, 0, 0); const vis = Hd / PX, dist = vis / 2 / Math.tan(12 * R); cam.position.set(camX, 1.42, dist); cam.setViewOffset(Wd, Hd, 0, Hd / 2 + 1.42 * PX - (Hd - floorPx), Wd, Hd); cam.updateProjectionMatrix(); foot0 = floorPx; api.pan(aim, true); },
+    size(pxRatio, floorPx, legPx, across) { const r = cv.getBoundingClientRect(); Wd = max(1, r.width); Hd = max(1, r.height); const pr = min(devicePixelRatio || 1, soft ? 1.75 : pxRatio); if (soft) ren.setSize(round(Wd * pr), round(Hd * pr), false); else { ren.setPixelRatio(pr); ren.setSize(Wd, Hd, false); } cv.width = off.width; cv.height = off.height; acc = null; phone = across < CAST.length; PX = min(Wd / (across * GAP + (phone ? 0 : .5)), legPx / HEM); half = Wd / PX / 2; cam.aspect = Wd / Hd; cam.rotation.set(0, 0, 0); const vis = Hd / PX, dist = vis / 2 / Math.tan(12 * R); cam.position.set(camX, 1.42, dist); offY = Hd / 2 + 1.42 * PX - (Hd - floorPx); cam.setViewOffset(Wd, Hd, 0, offY, Wd, Hd); cam.updateProjectionMatrix(); foot0 = floorPx; api.pan(aim, true); },
     peek(x, y, z, tx, ty, tz) { cam.clearViewOffset(); cam.position.set(x, y, z); cam.lookAt(tx, ty, tz); api.tilted = 1; cam.updateProjectionMatrix(); ren.render(sc, cam); },
-    pan(x, now) { const lim = max(0, (CAST.length * GAP + .3) / 2 - half); aim = clamp(x, -lim, lim); if (now || calm) camX = aim; },
+    pan(x, now) { const lim = max(0, (CAST.length * GAP + .3) / 2 - half); aim = clamp(x, -lim, lim); if (now || calm) { camX = aim; full = true; } },
     at(cx, cy) { const r = cv.getBoundingClientRect(), wx = camX + (cx - r.left - Wd / 2) / PX, wy = (Hd - foot0 - (cy - r.top)) / PX; let b = null; for (const d of line) if (abs(d.x - wx) < GAP * .5) b = d; return wy < 1.25 && wy > -.6 ? b : null; },
     kick(d, style) { if (d.you && !api.joined) return false; if (d.t < .42) return false; d.style = style || d.move; d.t = 0; d.landed = 0; d.side = 1 - d.side; if (calm) { d.t = .3; api.draw(); } return true; },
     wave(style = 'kick', gap = .085, from = 0) { line.forEach((d, i) => setTimeout(() => { d.side = 0; api.kick(d, style); }, 1000 * gap * abs(i - from))); },
-    join() { if (api.joined) return; api.joined = true; api.pan(me.x); if (calm) { me.inn = 1; wait.visible = false; spot.intensity = 9; api.draw(); } },
+    join() { if (api.joined) return; api.joined = true; api.pan(me.x); if (calm) { me.inn = 1; wait.visible = false; spot.intensity = 9; full = true; api.draw(); } },
     spotOf(d) { V.set(d.x, 0, .2).project(cam); return [(V.x + 1) / 2 * Wd, (1 - V.y) / 2 * Hd]; },
     lower() { if (api.low) return; api.low = 1; sunL.shadow.mapSize.set(1024, 1024); sunL.shadow.map?.dispose(); sunL.shadow.map = null; }, clock: 0,
-    draw() { drape(api.clock); poseAll(api.clock); cam.position.x = camX; sunL.position.x = camX - 3.6; sunL.target.position.x = camX; ren.render(sc, cam); onFrame(); },
-    step(dt) { api.clock += dt; for (const d of line) d.t += dt; if (abs(aim - camX) > .001) camX += (aim - camX) * (1 - exp(-dt * 4));
-      if (api.joined && me.inn < 1) { me.inn = min(1, me.inn + dt / .55); const q = me.inn; if (q >= 1) { wait.visible = false; pop(); spot.intensity = 9; me.t = .3; onLand(me); setTimeout(() => api.wave('kick', .11, me.i), 380); } }
-      if (!api.joined) { const h = max(0, sin(api.clock * 2.2)) ** 8; wait.children.forEach((b, i) => { b.position.y = h * .045 * (i ? 1 : .55); }); }
-      if (bits.length) { let on = 0; bits.forEach((b, i) => { b.vy -= 5.2 * dt; b.vx *= 1 - dt * .9; b.vy = max(b.vy, -1.3); if (b.y > .006 || b.vy > 0) { b.x += b.vx * dt; b.y = max(.006, b.y + b.vy * dt); b.z += b.vz * dt * (b.y > .01 ? 1 : 0); b.r += b.s * dt; on++; } dm.position.set(b.x, b.y, b.z); dm.rotation.set(b.y < .01 ? PI / 2 : b.r, b.r * .6, b.r * .3); dm.updateMatrix(); conf.setMatrixAt(i, dm.matrix); }); conf.instanceMatrix.needsUpdate = true; if (!on) bits.length = 0; }
-      api.draw(); }
+    draw() { if (soft) { full = true; return; } pose(); ren.render(sc, cam); out.drawImage(off, 0, 0); api.draws++; onFrame(); }, soft, draws: 0, dead: false,
+    step(dt) { if (soft && warm.length) { warmUp(); return; } if (!soft) api.clock += dt; if (!calm) for (const d of line) d.t += dt; if (soft && abs(aim - camX) > .001) full = true; if (abs(aim - camX) > .001) camX += (aim - camX) * (1 - exp(-dt * 4));
+      if (!calm && api.joined && me.inn < 1) { full = true; me.inn = min(1, me.inn + dt / .55); const q = me.inn; if (q >= 1) { wait.visible = false; pop(); spot.intensity = 9; me.t = .3; onLand(me); setTimeout(() => api.wave('kick', .11, me.i), 380); } }
+      if (!api.joined && !soft) { const h = max(0, sin(api.clock * 2.2)) ** 8; wait.children.forEach((b, i) => { b.position.y = h * .045 * (i ? 1 : .55); }); }
+      if (bits.length) { full = true; let on = 0; bits.forEach((b, i) => { b.vy -= 5.2 * dt; b.vx *= 1 - dt * .9; b.vy = max(b.vy, -1.3); if (b.y > .006 || b.vy > 0) { b.x += b.vx * dt; b.y = max(.006, b.y + b.vy * dt); b.z += b.vz * dt * (b.y > .01 ? 1 : 0); b.r += b.s * dt; on++; } dm.position.set(b.x, b.y, b.z); dm.rotation.set(b.y < .01 ? PI / 2 : b.r, b.r * .6, b.r * .3); dm.updateMatrix(); conf.setMatrixAt(i, dm.matrix); }); conf.instanceMatrix.needsUpdate = true; if (!on) bits.length = 0; }
+      if (soft) paint(); else api.draw(); }
   };
+  if (soft) { warm = sc.children.filter(o => !o.isLight && o !== sunL.target && o !== spot.target); warm.all = warm.slice(); }
   return api;
 }

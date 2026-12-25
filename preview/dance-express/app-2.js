@@ -1,9 +1,11 @@
-import { makeStage } from './stage.js';
+import { makeStage } from './stage-2.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, cv = $('#stage'), join = $('#join'), list = $('#cast'), live = $('#live'), hall = $('.hall');
 /* ---- shoes on boards: short knocks, only when sound is on ---- */
 let ac, loud = false; const knock = d => { if (!loud || !ac) return; const t = ac.currentTime, tap = /Tap|Clog|You|Theatre/.test(d.name), n = ac.createBufferSource(), b = ac.createBuffer(1, 2400, ac.sampleRate), q = b.getChannelData(0); for (let i = 0; i < 2400; i++) q[i] = (Math.random() * 2 - 1) * Math.exp(-i / (tap ? 160 : 420)); n.buffer = b; const f = ac.createBiquadFilter(); f.type = tap ? 'highpass' : 'lowpass'; f.frequency.value = tap ? 2100 : 420; const g = ac.createGain(); g.gain.value = tap ? .34 : .6; n.connect(f).connect(g).connect(ac.destination); n.start(t); const o = ac.createOscillator(), v = ac.createGain(); o.frequency.setValueAtTime(tap ? 320 : 120, t); o.frequency.exponentialRampToValueAtTime(tap ? 140 : 55, t + .09); v.gain.setValueAtTime(.24, t); v.gain.exponentialRampToValueAtTime(.001, t + .12); o.connect(v).connect(ac.destination); o.start(t); o.stop(t + .13); };
-const S = makeStage(cv, { calm, onLand: knock, onFrame: () => place() });
+/* last resort: a still picture of the same stage */
+const plain = () => { cv.hidden = join.hidden = true; $('.cast').style.display = 'none'; hall.style.background = `#1a0745 url(assets/still-${innerWidth <= 800 ? 'm' : 'd'}.webp) center bottom/cover`; };
+const S = await makeStage(cv, { calm, onLand: knock, onFrame: () => place() });
 function place() { if (!S || join.hidden) return; const [x, y] = S.spotOf(S.me), w = join.offsetWidth; join.style.transform = `translate(${Math.round(x - w / 2)}px,${Math.round(y - (innerWidth <= 800 ? 96 : 116))}px)`; join.style.opacity = x > w / 2 && x < hall.clientWidth - w / 2 ? 1 : 0; }
 if (S) {
   let px = 2, last = 0, seen = true, idle = 0, still = false, slow = 0, from = 0;
@@ -14,13 +16,13 @@ if (S) {
   let was = null; const roam = e => { const d = hit(e); if (d && d !== was) { idle = -3; if (d.you && !S.joined) { was = d; return; } S.kick(d); show(d); } was = d; };
   cv.addEventListener('pointermove', roam); cv.addEventListener('pointerdown', e => { was = null; const d = hit(e); if (d && d.you && !S.joined) enter(); else roam(e); }); cv.addEventListener('pointerleave', () => { was = null; });
   const enter = () => { idle = -5; const had = document.activeElement === join; S.join(); join.hidden = true; const b = $$('li', list)[S.me.i]; b.hidden = false; show(S.me); if (had) $('button', b).focus({ preventScroll: true }); live.textContent = 'You are in the line.'; }; join.onclick = enter;
-  const loop = now => { if (!seen) return; const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; if (dt > .034) { if (++slow > 45 && px > .8) { px *= .72; slow = 0; S.lower(); fit(); } } else slow = Math.max(0, slow - 1);
+  const loop = now => { if (!seen) return; if (S.dead) { plain(); return; } const dt = Math.min(S.soft ? .15 : .05, (now - last) / 1000 || .016); last = now; if (S.soft) { S.step(dt); requestAnimationFrame(loop); return; } if (dt > .034) { if (++slow > 45 && px > .8) { px *= .72; slow = 0; S.lower(); fit(); } } else slow = Math.max(0, slow - 1);
     if (!still) { idle += dt; if (idle > 5) { idle = 0; from = from ? 0 : 9; S.wave('kick', .12, from); if (innerWidth <= 800) { S.pan(S.line[from].x); setTimeout(() => idle > -1 && S.pan(S.line[from ? 5 : 5].x), 1500); } } } S.step(dt); requestAnimationFrame(loop); };
   S.pan(S.me.x, true); new ResizeObserver(fit).observe(hall); document.fonts.ready.then(fit); fit();
-  if (calm) $('#hold').hidden = true; else { new IntersectionObserver(([e]) => { const w = seen; seen = e.isIntersecting; if (seen && !w) { last = performance.now(); requestAnimationFrame(loop); } }).observe(hall); requestAnimationFrame(loop); setTimeout(() => S.wave('kick', .12, 0), 900); }
+  if (calm || S.soft) $('#hold').hidden = true; if (!calm || S.soft) { new IntersectionObserver(([e]) => { const w = seen; seen = e.isIntersecting; if (seen && !w) { last = performance.now(); requestAnimationFrame(loop); } }).observe(hall); requestAnimationFrame(loop); if (!calm) setTimeout(() => S.wave('kick', .12, 0), S.soft ? 2200 : 900); }
   $('#hold').onclick = e => { still = !still; e.currentTarget.textContent = still ? 'Play' : 'Pause'; e.currentTarget.setAttribute('aria-pressed', still); };
   $('#snd').onclick = e => { loud = !loud; e.currentTarget.textContent = 'Sound ' + (loud ? 'on' : 'off'); e.currentTarget.setAttribute('aria-pressed', loud); if (loud) { ac = ac || new AudioContext(); ac.resume(); S.wave('kick', .12, 0); idle = -3; } };
-} else { cv.hidden = join.hidden = true; $('.cast').hidden = true; }
+} else plain();
 
 /* ---- footprints that follow you across the floor ---- */
 const NS = 'http://www.w3.org/2000/svg', floor = $('#steps'), svg = $('#prints'), SH = { s: 'M0-27C11-28 13-14 11-4 10 4 9 8 9 14 9 25-9 25-9 14-9 8-10 4-11-4-13-14-11-28 0-27Z', h: 'M1-31C10-30 10-14 8-3 7 3 4 6 0 6-5 6-8 2-9-4-11-15-8-32 1-31ZM0 14C6 14 7 18 6 23 5 29-5 29-6 23-7 18-6 14 0 14Z', b: 'M2-20C11-19 11-8 8 0 6 6 8 11 7 18 5 27-7 27-8 18-9 11-6 6-9-1-12-10-9-21 2-20ZM-7-28a4 5 0 1 0 .1 0ZM0-31a3 3.6 0 1 0 .1 0ZM6-29a2.6 3 0 1 0 .1 0ZM11-25a2.3 2.7 0 1 0 .1 0Z', k: 'M0-31C14-32 15-17 13-7 11 1 11 6 11 14 11 30-11 30-11 14-11 6-11 1-13-7-15-17-14-32 0-31ZM-9-14H9V-10H-9ZM-10-5H10V-1H-10ZM-8 12H8V16H-8Z' };
