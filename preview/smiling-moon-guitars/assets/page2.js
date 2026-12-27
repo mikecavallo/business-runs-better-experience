@@ -1,8 +1,8 @@
 // The wall of strings, the menu and the preview form.
 (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, $ = (s, r = document) => [...r.querySelectorAll(s)];
-  const menu = document.getElementById('menu'), toast = document.getElementById('toast'); let tt;
-  $('header nav a, footer nav a').forEach(a => a.addEventListener('click', e => { menu.open = false; if (a.hash === '#videos') { e.preventDefault(); toast.textContent = 'The Videos page is not part of this homepage preview.'; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 4200); } }));
+  const menu = document.getElementById('menu');
+  $('header nav a, footer nav a').forEach(a => a.addEventListener('click', e => { menu.open = false; if (a.hash === '#videos') e.preventDefault(); }));
   addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.firstElementChild.focus(); } });
   document.addEventListener('click', e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
   const form = document.getElementById('form'), note = document.getElementById('note'), tell = () => { note.textContent = 'This is a design preview. Please contact Smiling Moon Guitars at 704-517-1759.'; };
