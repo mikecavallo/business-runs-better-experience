@@ -1,0 +1,314 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive"><title>The Stitchin’ Magician | Homepage concept by Business Runs Better</title><meta name="theme-color" content="#3f2a7a"><link rel="icon" href="data:,"><style>@font-face{font-family:Berk;src:url(assets/berkshire-swash-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Alg;src:url(assets/alegreya-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Alg;src:url(assets/alegreya-sans-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--wal:#1c0d08;--cream:#fbf1df;--mag:#a8125c;--vio:#3f2a7a;--teal:#0d5a60;--gold:#f0b53c;--ink:#2a1420}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wal);color:var(--ink);font:400 1.19rem/1.5 Alg,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Berk,Georgia,serif;font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.concept{background:var(--vio);color:#fff;font-size:1rem;line-height:1.3;padding:.55rem max(1rem,4vw);display:flex;flex-wrap:wrap;gap:.1rem 1.2rem;justify-content:space-between}
+.concept a{padding:.1rem 0}
+.top{background:#130805;color:var(--cream);display:flex;align-items:center;gap:1.6rem;padding:.5rem max(1rem,4vw);position:relative;z-index:9}
+.top .nm{font:400 1.45rem/1 Berk,Georgia,serif;text-decoration:none;color:var(--gold);white-space:nowrap}
+.top nav{display:flex;flex-wrap:wrap;gap:.1rem 1.25rem;margin-left:auto}.top nav a{text-decoration:none;padding:.4rem 0;font-size:1.06rem}.top nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+.tel{background:var(--gold);color:#1c0d08;font-weight:700;text-decoration:none;padding:.5rem .95rem;border-radius:6px;white-space:nowrap}
+#mb{display:none;background:none;border:2px solid var(--gold);color:var(--cream);border-radius:6px;padding:.35rem .6rem;min-height:44px;font-weight:700}
+/* scene */
+.stage{position:relative;height:calc(100svh - 104px);min-height:560px;max-height:1000px;overflow:hidden;background:#2b140b;isolation:isolate}
+.rig{position:absolute;--k:max(100cqw,182.4cqh);width:var(--k);aspect-ratio:2160/1184;left:50%;top:0;translate:-50% 0}
+.stagebox{position:absolute;inset:0;container-type:size;overflow:hidden}
+.rig>img,.rig>canvas,.sh{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.rig>.m{inset:auto}
+.cl.front{z-index:2}.cl{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;backface-visibility:hidden}
+#cloth{filter:brightness(.97)}.dimple{position:absolute;width:13%;aspect-ratio:1.5;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,#4a240a66,#4a240a2e 45%,#fff6e01f 68%,transparent);transition:opacity .2s}.stage.rdy.fin .dimple{opacity:0}.glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(42% 46% at var(--gx,54%) 66%,#ffd9a0cc,#ffb56a66 52%,transparent 80%);mix-blend-mode:overlay}
+#clothsh{background:#000;opacity:.5;filter:blur(14px)}
+.say{position:absolute;left:max(1rem,4vw);top:clamp(1.4rem,6.5vh,4.2rem);width:min(41vw,37rem);color:var(--cream);z-index:3}
+.say h1{font-size:clamp(3rem,6.1vw,6.2rem);color:#ffe3a1;text-shadow:0 2px 22px #0009}
+.say p{text-wrap:pretty;font-size:clamp(1.15rem,1.5vw,1.45rem);line-height:1.38;max-width:29em;margin:1.1rem 0 0;text-shadow:0 1px 10px #000c}
+.ctl{position:absolute;left:max(1rem,4vw);bottom:clamp(.8rem,3.5vh,2.4rem);z-index:4;display:flex;align-items:flex-end;gap:1.3rem;color:var(--cream)}
+#pedal{position:relative;display:block;width:clamp(200px,19vw,290px);aspect-ratio:480/248;background:none;border:0;padding:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;filter:drop-shadow(0 16px 12px #0009)}
+#pedal img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#pedal .dn{opacity:0}#pedal.on .dn{opacity:1}#pedal.on .up{opacity:0}
+.hint{display:block;text-align:center;font-weight:700;font-size:1.12rem;margin:0 0 -.9rem;text-shadow:0 1px 6px #000}
+.side{display:grid;gap:.6rem;justify-items:start}
+.pl{background:#fbf1df;color:#2a1420;border:0;border-radius:6px;font-weight:700;padding:.55rem 1rem;min-height:44px}.pl:hover{background:#fff}
+.thr{border:0;margin:0;padding:0;display:flex;align-items:center;gap:.15rem}.thr legend{float:left;font-size:1.02rem;margin-right:.5rem;text-shadow:0 1px 6px #000}
+.thr label{position:relative;width:44px;height:52px;display:grid;place-items:center;cursor:pointer;border-radius:8px}
+.thr input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.thr i{width:30px;aspect-ratio:84/135;background:url(assets/wide-spools.webp) calc(var(--i)*25%) 0/500% 100%;transition:translate .2s}
+.thr label:has(:checked){background:#fbf1df30;box-shadow:inset 0 -4px var(--gold)}.thr label:has(:checked) i{translate:0 -3px}.thr label:has(:focus-visible){outline:3px solid var(--gold)}
+.ill{position:absolute;right:max(1rem,2vw);bottom:.7rem;z-index:3;color:#f3dcc0;font-size:1rem;margin:0;text-shadow:0 1px 5px #000}
+#done{position:absolute;z-index:6;right:max(1rem,4vw);bottom:3.2rem;background:var(--cream);padding:1rem 1.2rem;border-radius:8px;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;box-shadow:0 18px 50px #0009}
+.ctl{transition:opacity .35s,visibility .35s}.stage.fin .ctl{opacity:0;visibility:hidden}#done[hidden]{display:none}#done b{font:400 1.5rem/1 Berk,Georgia,serif;margin-right:.5rem}#done .pl{background:var(--mag);color:#fff}#done .pl+.pl{background:var(--vio)}
+.glow,.dimple{opacity:0}.stage.rdy .glow{opacity:1}.stage.rdy .dimple{opacity:1}.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}html:not(.js) .stagebox,html:not(.js) .ctl{display:none}
+@media(max-width:1080px){.js #mb{display:block}.top .tel{margin-left:auto}.js .top nav{display:none;position:absolute;left:0;right:0;top:100%;background:#130805;padding:.4rem max(1rem,4vw) 1rem;box-shadow:0 18px 30px #000a}.js .top nav.open{display:grid}.top nav a{font-size:1.25rem;padding:.65rem 0;border-bottom:1px solid #ffffff22}html:not(.js) .top{flex-wrap:wrap}}
+@media(max-width:820px),(max-aspect-ratio:1/1){
+ .stage{height:max(500px,calc(100svh - 242px));min-height:0;max-height:860px}
+ .rig{--k:max(100cqw,60cqh);aspect-ratio:1170/2250;top:auto;bottom:auto;top:calc(var(--py,0) * 1px)}
+ .say{top:.75rem;width:auto;right:1rem}.say h1{font-size:clamp(2.35rem,11.4vw,4.6rem);max-width:5.4em;line-height:.98}
+ .say p{text-wrap:pretty;display:none}
+ .ctl{left:0;right:0;bottom:.5rem;padding:0 .8rem;gap:.6rem;justify-content:space-between}
+ #pedal{width:min(41vw,250px)}.hint{font-size:min(1.02rem,4.4vw);white-space:nowrap}.side{gap:.25rem;justify-items:end}.thr legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.thr label{width:min(36px,9.4vw);height:46px}.thr i{width:25px}
+ .ill{bottom:auto;top:calc(.95rem + min(22.4vw,9rem));right:auto;left:1rem}.top{gap:.6rem;padding:.45rem .8rem}.top .nm{font-size:clamp(1rem,4.7vw,1.4rem)}.tel{padding:.45rem .55rem;font-size:1.08rem}
+ .stage.rdy .glow{opacity:.55}
+ #done{left:.8rem;right:.8rem;bottom:.8rem;justify-content:center;padding:.75rem .6rem;gap:.5rem}#done b{flex:1 0 100%;text-align:center;margin:0}#done .pl{padding:.5rem .8rem;font-size:1.08rem}
+}
+.below{display:none}@media(max-width:820px),(max-aspect-ratio:1/1){.below{display:block;background:#2b140b;color:var(--cream);margin:0;padding:1.3rem 1rem;font-size:1.25rem;line-height:1.4}}
+@media(max-width:379px){.top .nm{display:none}.js .top .tel{margin-left:0}.js #mb{margin-left:auto}}
+section{scroll-margin-top:0}.oi{font-size:1rem;opacity:.95}
+h2{font-size:clamp(2.3rem,4.6vw,4.4rem)}
+/* fabric: a pieced block of words */
+.fab{background:#0d5a60;color:#fff;padding:clamp(3rem,7vw,6.5rem) max(1rem,4vw)}
+.fabin{max-width:1320px;margin:auto;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(1.2rem,3vw,3rem);align-items:center}
+.patches{display:grid;grid-template-columns:repeat(6,1fr);gap:0;font-size:clamp(1.9rem,3.6vw,3.5rem);grid-row:1/3}
+.patches span{position:relative;display:grid;place-items:center;min-height:clamp(110px,15vw,215px);grid-column:span 3;color:#fff;isolation:isolate}
+.patches span::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--c);background-image:var(--p);background-size:var(--ps,26px 26px)}
+.patches span::after{content:"";position:absolute;inset:9px;border:3px dashed var(--d,#ffffffb0);border-radius:3px;z-index:-1}
+.patches span:nth-of-type(1){--c:#a8125c;--p:radial-gradient(#c7447f 22%,transparent 24%);grid-column:span 4}
+.patches span:nth-of-type(2){--c:#f0b53c;--d:#7a3b00;color:#2a1420;--p:linear-gradient(90deg,transparent 46%,#d99a1f 46% 54%,transparent 54%);grid-column:span 2;font-size:.74em}
+.patches span:nth-of-type(3){--c:#3f2a7a;--p:repeating-linear-gradient(45deg,#4e3892 0 5px,transparent 5px 14px);--ps:auto;grid-column:span 3}
+.patches span:nth-of-type(4){--c:#fbf1df;--d:#a8125c;color:#a8125c;--p:radial-gradient(#ecd3b0 18%,transparent 20%);--ps:20px 20px}
+.patches span:nth-of-type(5){--c:#a8125c;--p:repeating-linear-gradient(-45deg,#bb2a70 0 4px,transparent 4px 16px);--ps:auto;grid-column:span 6;font-size:1.35em}
+.fab figure{margin:0;background:#fbf1df;padding:12px;max-width:824px}.fab p{font-size:clamp(1.25rem,1.6vw,1.5rem);margin:0;max-width:34em}
+/* quilts */
+.qs{background:#f6e7cf;padding:clamp(3rem,7vw,6rem) max(1rem,4vw) clamp(2rem,5vw,4rem);overflow:clip}
+.qhead{max-width:1320px;margin:0 auto clamp(2rem,4vw,3.4rem);display:grid;grid-template-columns:1.4fr 1fr;gap:1rem 3rem;align-items:end}.qhead h2{color:#a8125c}.qhead p{margin:0;font-size:1.4rem;line-height:1.35}
+.wall{max-width:1320px;margin:auto;display:grid;gap:clamp(2.6rem,5vw,4.6rem)}
+.rail{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,6vw,6rem);padding:26px clamp(0rem,3vw,3rem) 0;align-items:start}
+.rail::before{content:"";position:absolute;left:-3vw;right:-3vw;top:14px;height:15px;border-radius:8px;background:linear-gradient(#c98a4b,#8a4f22 60%,#5e3212);box-shadow:0 9px 12px #0003}
+.q{margin:0;perspective:1200px;position:relative;z-index:1}.sw{position:relative;transform-origin:50% -12px;transform:rotateZ(var(--a,0deg)) rotateX(var(--b,0deg));filter:drop-shadow(0 18px 14px #4a240a55)}
+.sw::before,.sw::after{content:"";position:absolute;top:-22px;width:16px;height:46px;background:linear-gradient(90deg,#e9bd84,#b97b3e);border-radius:4px 4px 7px 7px;left:14%;z-index:2;box-shadow:0 3px 4px #0004}.sw::after{left:auto;right:14%}
+.sw img,.sw canvas{width:100%;height:auto;display:block}
+.q figcaption{margin-top:1.3rem;font-size:1.2rem;display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:center}.q figcaption a{font-weight:700;color:#a8125c;padding:.4rem 0}
+/* repairs */
+.rep{overflow:clip;background:#a9dcd8;color:#17292c;padding:clamp(3rem,7vw,6rem) max(1rem,4vw)}.repin{max-width:1320px;margin:auto}
+.rep h2{max-width:17em;color:#10383c}
+.look{position:relative;max-width:1130px;margin:clamp(1.4rem,3vw,2.4rem) auto 0;touch-action:pan-y;--x:80%;--y:24%;--r:clamp(64px,11.5vw,140px);cursor:grab}
+.look img{width:100%;height:auto;user-select:none;-webkit-user-drag:none}.look::after{content:"";position:absolute;left:1%;right:1%;bottom:-3%;height:9%;background:radial-gradient(closest-side,#0b2b2e88,transparent);z-index:-1}.look{isolation:isolate}
+.ins{position:absolute;inset:0;clip-path:circle(var(--r) at var(--x) var(--y));background:radial-gradient(circle at var(--x) var(--y),#7a4a22,#3a1f0e 170px)}.ins img{filter:brightness(1.6) sepia(.6);opacity:.33}.ins canvas{position:absolute}
+.ring{position:absolute;left:var(--x);top:var(--y);width:calc(2*var(--r));aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:9px solid #d9a23a;box-shadow:0 0 0 2px #7a4d08,inset 0 0 0 2px #7a4d08,inset 0 10px 26px #0008,0 14px 24px #0b2b2e77;pointer-events:none}
+.ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,#ffffff40,transparent 38%)}
+.lk{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center;justify-content:center;margin:2rem auto 0}.lk label{font-weight:700;font-size:1.2rem}.lk input{width:min(320px,70vw);height:44px;accent-color:#a8125c}
+.reptx{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 4rem;margin-top:clamp(2rem,4vw,3.4rem);font-size:1.3rem}.reptx p{margin:0 0 1rem}.reptx .big{font:400 clamp(1.6rem,2.5vw,2.35rem)/1.25 Berk,Georgia,serif;color:#10383c}
+/* p.s. */
+.ps{position:relative;background:#fbf1df;padding:clamp(3rem,7vw,6rem) max(1rem,4vw);overflow:clip}#rope{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.psin{max-width:1320px;margin:auto;display:grid;grid-template-columns:1.6fr 1fr;gap:3rem clamp(1.5rem,6vw,6rem);align-items:center}.ssign{grid-column:2;grid-row:1/3;position:relative;z-index:3}.ltr{font-size:1.4rem;line-height:1.4}.sg b{font:400 2.2rem/1.2 Berk,Georgia,serif;color:#3f2a7a}
+.snip{position:relative;text-align:center}.snip h2{color:#a8125c}#snip{position:relative;z-index:3;display:block;margin:1rem auto 0;width:min(100%,460px);background:none;border:0;padding:0}#sc{width:100%;display:block;filter:drop-shadow(0 12px 9px #4a240a55)}
+.ssign{height:auto;box-shadow:0 14px 30px #4a240a44}
+/* visit */
+.vis{background:#3f2a7a;color:#fff;padding:clamp(3rem,7vw,6rem) max(1rem,4vw)}.visin{max-width:1320px;margin:auto;display:grid;grid-template-columns:1fr 1.1fr;gap:3rem clamp(2rem,6vw,6rem);align-items:start}
+.lab{margin:1.5rem 0 0;font-size:1.2rem}.ph{font:400 clamp(2.6rem,5vw,4.2rem)/1.1 Berk,Georgia,serif;color:#ffd77a;text-decoration:none;white-space:nowrap}address{font-style:normal;font-size:1.7rem;line-height:1.3;font-weight:700;margin:.2rem 0 1rem}.em{display:inline-block;padding:.5rem 0;overflow-wrap:anywhere;font-size:1.25rem}.where img{width:min(100%,460px);height:auto;aspect-ratio:8/4.7;object-fit:cover;margin-top:1rem;border:10px solid #fbf1df}
+form{background:#fbf1df;color:#2a1420;padding:clamp(1.2rem,3vw,2.4rem);position:relative;outline:3px dashed #a8125c;outline-offset:-14px;display:grid;gap:1rem;border-radius:4px}form h3{font-size:2.3rem;color:#a8125c;margin:.4rem .4rem 0}form label,form .two,form .three{margin:0 .4rem;display:grid;font-weight:700;font-size:1.12rem;gap:.25rem}form .two label,form .three label{margin:0}.two{grid-template-columns:1fr 1fr;gap:1rem!important}.three{grid-template-columns:1.4fr 1fr .8fr;gap:1rem!important;align-items:end}
+input:not([type=range]):not([type=radio]),textarea{font:inherit;font-weight:400;width:100%;min-height:48px;padding:.5rem .7rem;border:2px solid #7d5a6b;border-radius:4px;background:#fff;color:#2a1420}form :focus-visible{outline-color:#3f2a7a}
+form button{justify-self:start;margin:0 .4rem;background:#a8125c;color:#fff;border:0;border-radius:6px;font-weight:700;font-size:1.25rem;padding:.7rem 2rem;min-height:48px}#fm{margin:0 .4rem .6rem;font-weight:700}.js #fm:not(.on){display:none}
+footer{background:#130805;color:#f3dcc0;padding:2.6rem max(1rem,4vw) 3rem;font-size:1.08rem}footer nav{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;margin-bottom:1.4rem}footer a{display:inline-block;padding:.35rem 0}footer p{margin:.3rem 0}
+@media(max-width:900px){.fabin,.qhead,.reptx,.psin,.visin{grid-template-columns:minmax(0,1fr)}.patches{grid-row:auto}.patches span{min-height:clamp(96px,27vw,190px)}.patches{font-size:clamp(1.7rem,8vw,3.6rem)}.ssign{grid-column:1;grid-row:auto;width:min(100%,420px);margin:auto}.look{margin-inline:-.5rem}}
+@media(max-width:620px){.rail{grid-template-columns:minmax(0,1fr);gap:2.6rem;padding-inline:.6rem}.three,.two{grid-template-columns:minmax(0,1fr)}form{padding:1.6rem .9rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.sw{transform:none!important}}
+html:not(.js) #mine,html:not(.js) .ring,html:not(.js) .ins,html:not(.js) .lk input,html:not(.js) .lk label,html:not(.js) #snip,html:not(.js) .tapme,html:not(.js) .snip .oi{display:none}html:not(.js) .rail:first-child{grid-template-columns:minmax(0,640px);justify-content:center}
+</style><script>document.documentElement.className='js'</script></head><body>
+<div class="concept"><a href="https://businessrunsbetter.com">Homepage concept by Business Runs Better</a><a href="https://thestitchinmagician.com/">Not the official Stitchin’ Magician website</a></div>
+<header class="top"><a class="nm" href="#top">The Stitchin’ Magician</a><nav id="nav" aria-label="Main"><a href="#top">Home</a><a href="#about">About Us</a><a href="#services">Services and Pricing</a><a href="#machines">Commercial Machines</a><a href="#contact">Contact Us</a></nav><a class="tel" href="tel:+13362471206">336-247-1206</a><button id="mb" type="button" aria-expanded="false" aria-controls="nav">Menu</button></header>
+<main><section class="stage" id="top" aria-label="Sew a quilt star">
+<noscript><picture class="poster"><source media="(max-width:820px),(max-aspect-ratio:1/1)" srcset="assets/poster-phone.webp"><img src="assets/poster-wide.webp" alt="Our illustration of an old black sewing machine with gold vines, sewing a star onto a square of cloth"></picture></noscript><div class="stagebox"><div class="rig" id="rig">
+<img id="tbl" alt="" fetchpriority="high">
+<div class="cl" id="clothsh"></div><canvas class="cl" id="cloth" width="960" height="960"></canvas>
+<div class="dimple" id="dimple"></div><img id="shd" alt=""><div class="glow"></div><img id="mch" class="m" alt="Our illustration of an old black sewing machine with gold vines, a wooden spool of thread and a square of cloth under the needle"><canvas id="mv" aria-hidden="true"></canvas>
+</div></div>
+<div class="say"><h1>The Stitchin’ Magician</h1><p>If you’re looking for competent, professional service for your sewing machine, embroidery machine, or serger, you’ve come to the right place.</p></div>
+<p class="ill">Our illustration</p>
+<div class="ctl"><div><span class="hint" id="hint">Hold the pedal to sew</span><button id="pedal" type="button" aria-describedby="hint" aria-label="Sewing machine pedal: hold to sew"><img class="up" src="assets/pedal-up.webp" alt="" draggable="false"><img class="dn" src="assets/pedal-down.webp" alt="" draggable="false"></button></div>
+<div class="side"><button id="auto" class="pl" type="button">Sew it for me</button>
+<fieldset class="thr"><legend>Thread</legend><label title="Magenta"><input type="radio" name="th" value="0" checked><span class="vh">Magenta</span><i style="--i:0"></i></label><label title="Violet"><input type="radio" name="th" value="1"><span class="vh">Violet</span><i style="--i:1"></i></label><label title="Marigold"><input type="radio" name="th" value="2"><span class="vh">Marigold</span><i style="--i:2"></i></label><label title="Teal"><input type="radio" name="th" value="3"><span class="vh">Teal</span><i style="--i:3"></i></label><label title="Cream"><input type="radio" name="th" value="4"><span class="vh">Cream</span><i style="--i:4"></i></label></fieldset></div></div>
+<div id="done" hidden><b>Your star is sewn.</b><button class="pl" type="button" id="hang">Hang it with the quilts</button><button class="pl" type="button" id="again">Sew another</button></div>
+<p class="vh" role="status" id="live"></p>
+</section>
+<p class="below">If you’re looking for competent, professional service for your sewing machine, embroidery machine, or serger, you’ve come to the right place.</p>
+<section class="fab" id="about"><div class="fabin">
+<h2 class="patches"><span>Fabric,</span> <span>batting,</span> <span>threads,</span> <span>notions,</span> <span>classes!!!</span></h2>
+<figure><img src="assets/shop.webp" width="800" height="600" loading="lazy" alt="Inside the shop: a wall of fabric bolts in every color, small quilts above them and a long cutting table"></figure>
+<p>The Stitchin’ Magician is the place to find quality fabrics such as Moda, Northcott, Quilting Treasures, Free Spirit, and others at great prices. Our fabric manager, Christina can help you select and match colors and patterns.</p>
+</div></section>
+<section class="qs" id="quilts"><div class="qhead"><h2>We also offer quilting and sewing craft classes.</h2><p>Drop by to sign up for our newsletter which has our monthly class schedules.</p></div>
+<div class="wall"><div class="rail">
+<figure class="q" id="mine"><div class="sw"><canvas id="hung" width="720" height="720" role="img" aria-label="Our illustration: an eight-point star on cream cloth"></canvas></div><figcaption><span id="mcap">Your star hangs here when you finish sewing it.</span> <span class="oi">Our illustration</span> <a href="#top" id="mgo">Sew your star</a></figcaption></figure>
+<figure class="q"><div class="sw"><img src="assets/quilt-star.webp" width="800" height="772" loading="lazy" alt="A quilt with one large star of red, green and cream diamonds in holiday prints"></div></figure></div>
+<div class="rail"><figure class="q"><div class="sw"><img src="assets/quilt-pink.webp" width="800" height="941" loading="lazy" alt="A quilt of curved patchwork blocks with a bright pink border"></div></figure>
+<figure class="q"><div class="sw"><img src="assets/quilt-butterfly.webp" width="800" height="972" loading="lazy" alt="A quilt top with twelve patchwork butterflies inside a rainbow border"></div></figure></div></div></section>
+<section class="rep" id="services"><div class="repin"><h2>Sewing machines, machine service &amp; repair, parts &amp; accessories!!!</h2>
+<div class="look" id="look"><img class="bd" src="assets/repair.webp" loading="lazy" alt="Our illustration of the old black machine, seen from the front"><div class="ins" aria-hidden="true"><img src="assets/repair.webp" loading="lazy" alt=""><canvas id="gears"></canvas></div><i class="ring" aria-hidden="true"></i></div>
+<div class="lk"><label for="gl">Slide the glass to look inside</label><input id="gl" type="range" min="0" max="100" value="72"><span class="oi">Our illustration</span></div>
+<div class="reptx"><p class="big">With over 30 years professional experience, our goal is to maintain a quick turn around and to maintain the highest level of customer satisfaction.</p>
+<div><p id="machines">Also, if you’re looking for quality new commercial machines, please check the commercial machines section featuring Consew and Chandler machines.</p>
+<p>We also market parts, needles, accessories, and notions for home and commercial machines.</p>
+<p>A selection of dependable fully refurbished previously owned home sewing machines are also available.</p></div></div></div></section>
+<section class="ps"><canvas id="rope" aria-hidden="true"></canvas><div class="psin"><div class="ltr"><p>Feel free to review our website and contact us with any questions or needs.</p><p>Thank you for visiting.</p><p class="sg"><b>Don Limnios</b><br>The Stitchin’ Magician</p></div>
+<div class="snip"><h2>P.S. We Sharpen Scissors.</h2><button type="button" id="snip" aria-label="Snip the thread"><canvas id="sc"></canvas></button><p class="oi">Our illustration. <span class="tapme">Tap the scissors.</span></p></div>
+<img class="ssign" src="assets/scissor-sign.webp" width="800" height="1057" loading="lazy" alt="A quilted wall hanging that says Scissor Sharpening, with a pair of scissors sewn in black and red, above a small quilted Welcome sign"></div></section>
+<section class="vis" id="contact"><div class="visin"><div class="where"><h2>Call Us or Visit Us Today!</h2>
+<p class="lab">Telephone:</p><a class="ph" href="tel:+13362471206">336-247-1206</a>
+<p class="lab">Our shop in Lexington is located at:</p><address>110-G Cotton Grove Road<br>Lexington, NC 27292</address>
+<p>This is in the Vanmar Plaza on the corner of Cotton Grove Road and South Talbert Blvd.</p>
+<p><a class="em" href="mailto:don@thestitchinmagician.com">don@thestitchinmagician.com</a></p>
+<img src="assets/sign.webp" width="800" height="800" loading="lazy" alt="The shop’s sign: a pink and purple star, a black sewing machine and a spool of blue thread. Fabrics, Notions, Sewing Machines, Service and Repair, 336-247-1206"></div>
+<form id="f" novalidate><h3>Contact Us</h3>
+<div class="two"><label>First Name *<input name="a" autocomplete="off"></label><label>Last Name *<input name="b" autocomplete="off"></label></div>
+<div class="two"><label>Phone *<input name="c" type="tel" autocomplete="off"></label><label>Email<input name="d" type="email" autocomplete="off"></label></div>
+<label>Address Line 1<input name="e" autocomplete="off"></label>
+<div class="three"><label>City<input name="g" autocomplete="off"></label><label>State/Province<input name="h" autocomplete="off"></label><label>ZIP<input name="i" autocomplete="off"></label></div>
+<label>Message<textarea name="m" rows="5"></textarea></label>
+<button type="submit">Submit</button><p id="fm" role="status">This is a design preview. Please contact The Stitchin’ Magician at 336-247-1206.</p></form></div></section>
+<footer><nav aria-label="More pages"><a href="#top">Home</a><a href="#about">About Us</a><a href="#services">Services and Pricing</a><a href="#" data-still>Commercial Machines page 1</a><a href="#" data-still>Commercial Machines page 2</a><a href="#" data-still>Commercial Machines page 3</a><a href="#" data-still>Commercial Machines page 4</a><a href="#" data-still>Feature Article: Which should I choose, Mechanical or Electronic?</a><a href="#contact">Contact Us</a></nav>
+<p>The Stitchin’ Magician<br>110-G Cotton Grove Road, Lexington, NC 27292<br>ph: <a href="tel:+13362471206">336-247-1206</a><br><a href="mailto:don@thestitchinmagician.com">don@thestitchinmagician.com</a></p><p>Copyright 2017 The Stitchin’ Magician. All rights reserved.</p></footer>
+</main><script>(()=>{const I={"wide":{"plane":[[44.7996,101.8759],[88.8427,74.4876],[64.369,31.6925],[24.9046,51.9468]],"frames":[{"eye":[55.8171,57.8977],"clamp":[56.2347,53.7693],"take":[57.3509,38.8215],"tip":2.595},{"eye":[55.8149,58.1247],"clamp":[56.2323,54.0003],"take":[57.3381,39.8804],"tip":2.466},{"eye":[55.8085,58.77],"clamp":[56.2254,54.6572],"take":[57.3228,41.1459],"tip":2.097},{"eye":[55.799,59.7332],"clamp":[56.2151,55.6376],"take":[57.3073,42.4239],"tip":1.546},{"eye":[55.7878,60.8654],"clamp":[56.2029,56.7898],"take":[57.294,43.5209],"tip":0.895},{"eye":[55.7766,61.9931],"clamp":[56.1909,57.9376],"take":[57.285,44.2727],"tip":0.244},{"eye":[55.7672,62.9458],"clamp":[56.1807,58.9071],"take":[57.2814,44.5674],"tip":-0.307},{"eye":[55.7609,63.5806],"clamp":[56.1739,59.5532],"take":[57.2839,44.3618],"tip":-0.676},{"eye":[55.7587,63.8032],"clamp":[56.1715,59.7797],"take":[57.2921,43.686],"tip":-0.805},{"eye":[55.7609,63.5806],"clamp":[56.1739,59.5532],"take":[57.3047,42.6404],"tip":-0.676},{"eye":[55.7672,62.9458],"clamp":[56.1807,58.9071],"take":[57.3199,41.3811],"tip":-0.307},{"eye":[55.7766,61.9931],"clamp":[56.1909,57.9376],"take":[57.3354,40.0987],"tip":0.244},{"eye":[55.7878,60.8654],"clamp":[56.2029,56.7898],"take":[57.3489,38.9891],"tip":0.895},{"eye":[55.799,59.7332],"clamp":[56.2151,55.6376],"take":[57.3581,38.2242],"tip":1.546},{"eye":[55.8085,58.77],"clamp":[56.2254,54.6572],"take":[57.3618,37.9231],"tip":2.097},{"eye":[55.8149,58.1247],"clamp":[56.2323,54.0003],"take":[57.3592,38.1332],"tip":2.466}],"guide":[[60.4231,23.205],[58.3146,50.767],[57.8906,50.635],[56.8414,52.3978]],"spool":[1501,83,1585,218],"spoolbox":[[70.6173,19.5097],[70.9076,10.6801],[68.5941,16.2587],[68.8527,7.495],[73.9758,17.8431],[74.3113,9.0471],[71.9239,14.6331],[72.2269,5.9028]],"machine":[1128,77,1968,766],"parts":[[1190,440,1245,749],[1871,0,2132,306]],"size":[2160,1184]},"phone":{"plane":[[59.2686,83.3463],[115.5364,53.7055],[37.5529,37.0399],[-24.3066,60.9235]],"frames":[{"eye":[47.2612,54.3304],"clamp":[48.5733,51.7678],"take":[53.8013,42.5489],"tip":2.595},{"eye":[47.2625,54.4641],"clamp":[48.574,51.9042],"take":[53.7936,43.1796],"tip":2.466},{"eye":[47.266,54.8443],"clamp":[48.5758,52.292],"take":[53.7843,43.9329],"tip":2.097},{"eye":[47.2712,55.4115],"clamp":[48.5786,52.8706],"take":[53.775,44.6931],"tip":1.546},{"eye":[47.2773,56.0778],"clamp":[48.5818,53.5502],"take":[53.767,45.3452],"tip":0.895},{"eye":[47.2834,56.741],"clamp":[48.585,54.2267],"take":[53.7615,45.7918],"tip":0.244},{"eye":[47.2886,57.301],"clamp":[48.5877,54.7979],"take":[53.7593,45.9669],"tip":-0.307},{"eye":[47.292,57.6739],"clamp":[48.5895,55.1783],"take":[53.7608,45.8447],"tip":-0.676},{"eye":[47.2932,57.8047],"clamp":[48.5902,55.3116],"take":[53.7658,45.4433],"tip":-0.805},{"eye":[47.292,57.6739],"clamp":[48.5895,55.1783],"take":[53.7734,44.8218],"tip":-0.676},{"eye":[47.2886,57.301],"clamp":[48.5877,54.7979],"take":[53.7826,44.0729],"tip":-0.307},{"eye":[47.2834,56.741],"clamp":[48.585,54.2267],"take":[53.792,43.3096],"tip":0.244},{"eye":[47.2773,56.0778],"clamp":[48.5818,53.5502],"take":[53.8001,42.6488],"tip":0.895},{"eye":[47.2712,55.4115],"clamp":[48.5786,52.8706],"take":[53.8057,42.193],"tip":1.546},{"eye":[47.266,54.8443],"clamp":[48.5758,52.292],"take":[53.8079,42.0135],"tip":2.097},{"eye":[47.2625,54.4641],"clamp":[48.574,51.9042],"take":[53.8064,42.1387],"tip":2.466}],"guide":[[54.3153,32.5398],[54.1129,49.343],[53.5124,49.3888],[51.9061,50.7342]],"spool":[752,455,844,608],"spoolbox":[[69.1261,27.7632],[69.4358,22.5147],[62.3529,26.4561],[62.5511,21.2334],[73.6797,25.9701],[74.0585,20.757],[66.9478,24.6941],[67.2165,19.5066]],"machine":[446,384,1144,1312],"parts":[[534,935,639,1291],[955,252,1170,590]],"size":[1170,2250]}},$=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)'),mq=matchMedia('(max-width:820px),(max-aspect-ratio:1/1)');
+const COL=['#b5146a','#5b3bb0','#f09a1c','#0f7f86','#efe0bd'],NAME=['Magenta','Violet','Marigold','Teal','Cream'];
+const rig=$('#rig'),cl=$('#cloth'),cs=$('#clothsh'),mv=$('#mv'),g=mv.getContext('2d'),c=cl.getContext('2d'),ped=$('#pedal'),auto=$('#auto'),N=960,HALF=10,U=N/20,S=4.05;
+let v,inf,im={},H,ready=0,col=0,W=1,HH=1;
+// ---- the path: eight diamonds, each a closed loop from the centre
+const pol=(r,a)=>[r*Math.cos(a),r*Math.sin(a)],Q=Math.PI/4,D=[];for(let k=0;k<8;k++){const a=k*Q-Math.PI/2,A=pol(S,a),B=pol(S,a+Q);D.push([[0,0],A,[A[0]+B[0],A[1]+B[1]],B])}
+const ST=[];D.forEach((d,k)=>{for(let e=0;e<4;e++){const p=d[e],q=d[(e+1)%4],n=6;for(let i=0;i<n;i++)ST.push({x:p[0]+(q[0]-p[0])*i/n,y:p[1]+(q[1]-p[1])*i/n,h:Math.atan2(q[1]-p[1],q[0]-p[0]),d:k})}});ST.push({x:0,y:0,h:ST[ST.length-1].h,d:7});
+for(let i=1;i<ST.length;i++){let a=ST[i].h;while(a-ST[i-1].h>Math.PI)a-=2*Math.PI;while(a-ST[i-1].h<-Math.PI)a+=2*Math.PI;ST[i].h=a}
+const TOT=ST.length-1;
+// ---- cloth
+const base=document.createElement('canvas');base.width=base.height=N;const b=base.getContext('2d'),px=p=>[N/2+p[0]*U,N/2+p[1]*U];
+const rnd=(s=>()=>(s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,((s^s>>>14)>>>0)/4294967296))(9);
+const weave=document.createElement('canvas');weave.width=weave.height=240;{const w=weave.getContext('2d');for(let i=0;i<240;i+=2){w.fillStyle=`rgba(70,40,20,${rnd()*.055})`;w.fillRect(i,0,1,240);w.fillStyle=`rgba(255,255,255,${rnd()*.07})`;w.fillRect(0,i,240,1);w.fillStyle=`rgba(70,40,20,${rnd()*.045})`;w.fillRect(0,i+1,240,1)}}
+function print(k){const t=document.createElement('canvas');t.width=t.height=96;const w=t.getContext('2d'),P=[['#a8125c','#f7b9d2'],['#41c0bd','#0c5559'],['#4b2f94','#d9c4ff'],['#f2b233','#a8125c']][k%4];w.fillStyle=P[0];w.fillRect(0,0,96,96);w.fillStyle=w.strokeStyle=P[1];
+ if(k%4==0)for(let i=0;i<4;i++)for(let j=0;j<4;j++){w.beginPath();w.arc(12+i*24,12+j*24+(i%2)*0,4,0,7);w.fill()}
+ if(k%4==1)for(let i=0;i<2;i++)for(let j=0;j<2;j++){const x=24+i*48,y=24+j*48;for(let l=0;l<5;l++){w.beginPath();w.ellipse(x+8*Math.cos(l*1.2566),y+8*Math.sin(l*1.2566),6,3.6,l*1.2566,0,7);w.fill()}w.fillStyle='#fff3cf';w.beginPath();w.arc(x,y,3.6,0,7);w.fill();w.fillStyle=P[1]}
+ if(k%4==2){w.lineWidth=3;for(let i=-96;i<192;i+=16){w.beginPath();w.moveTo(i,0);w.lineTo(i+96,96);w.stroke()}}
+ if(k%4==3){w.lineWidth=2.6;for(let i=0;i<3;i++)for(let j=0;j<3;j++){const x=16+i*32,y=16+j*32;w.beginPath();w.moveTo(x-6,y);w.lineTo(x+6,y);w.moveTo(x,y-6);w.lineTo(x,y+6);w.stroke()}}
+ return b.createPattern(t,'repeat')}
+const PR=[0,1,2,3].map(print);
+function poly(x,p){x.beginPath();p.forEach((q,i)=>x[i?'lineTo':'moveTo'](...px(q)));x.closePath()}
+const IN=17,edge=(()=>{const p=[],W_=(t,k)=>3.4*Math.sin(t*7+k*2.1)+2.2*Math.sin(t*13+k*4.7),L=N-2*IN;for(let k=0;k<4;k++)for(let i=0;i<40;i++){const t=i/40,o=IN+W_(t*Math.PI,k)*Math.sin(t*Math.PI)+(t<.07||t>.93?5*(1-Math.min(t,1-t)/.07):0),u=IN+t*L;p.push(k==0?[u,o]:k==1?[N-o,u]:k==2?[N-u,N-o]:[o,N-u])}const q=new Path2D;p.forEach((a,i)=>{const b=p[(i+1)%p.length];i?q.quadraticCurveTo(a[0],a[1],(a[0]+b[0])/2,(a[1]+b[1])/2):q.moveTo((a[0]+b[0])/2,(a[1]+b[1])/2)});q.closePath();return q})();
+const fold=document.createElement('canvas');fold.width=fold.height=N;{const f=fold.getContext('2d');f.save();f.clip(edge);const band=(x,y,a,w,d)=>{f.save();f.translate(x,y);f.rotate(a);const G=f.createLinearGradient(0,-w,0,w);G.addColorStop(0,'rgba(60,30,12,0)');G.addColorStop(.36,`rgba(60,30,12,${d})`);G.addColorStop(.5,`rgba(60,30,12,${d*.25})`);G.addColorStop(.62,`rgba(255,250,235,${d*1.5})`);G.addColorStop(1,'rgba(255,250,235,0)');f.fillStyle=G;const v=f.createLinearGradient(-430,0,430,0);f.fillRect(-900,-w,1800,2*w);f.restore()};
+ band(210,250,.62,125,.14);band(720,300,-1.05,140,.11);band(520,800,.16,120,.14);
+ for(const [x,y] of [[0,0],[N,0],[N,N],[0,N]]){const G=f.createRadialGradient(x,y,20,x,y,270);G.addColorStop(0,'rgba(255,252,240,.55)');G.addColorStop(.42,'rgba(255,250,235,.12)');G.addColorStop(.62,'rgba(60,30,12,.24)');G.addColorStop(1,'rgba(60,30,12,0)');f.fillStyle=G;f.fillRect(0,0,N,N)}
+ f.lineWidth=11;f.strokeStyle='rgba(70,38,16,.30)';f.stroke(edge);f.lineWidth=5;f.strokeStyle='rgba(255,250,236,.75)';f.stroke(edge);f.restore()}
+function blank(){b.setTransform(1,0,0,1,0,0);b.clearRect(0,0,N,N);b.fillStyle='#f3e8d3';b.fill(edge);b.fillStyle=b.createPattern(weave,'repeat');b.fill(edge);b.save();b.setLineDash([9,8]);b.lineWidth=2;b.strokeStyle='#5d86a8';D.forEach(d=>{poly(b,d);b.stroke()});b.setLineDash([7,6]);b.strokeStyle='rgba(120,85,55,.5)';b.lineWidth=2;b.strokeRect(46,46,N-92,N-92);b.restore()}
+function patch(x,k,lift=0,al=1){x.save();x.globalAlpha=al;const m=D[k][2],s=1+lift*.12;x.translate(N/2+m[0]/2*U,N/2+m[1]/2*U-lift*50);x.scale(s,s);x.translate(-N/2-m[0]/2*U,-N/2-m[1]/2*U);x.shadowColor='rgba(30,10,0,.55)';x.shadowBlur=5+lift*26;x.shadowOffsetY=2+lift*34;poly(x,D[k]);x.fillStyle=PR[k%4];x.fill();x.shadowColor='transparent';x.fillStyle=x.createPattern(weave,'repeat');x.fill();x.restore()}
+let stitch=function(i){const p=ST[i-1],q=ST[i];if(!p||!q)return;const m=D[q.d===p.d?q.d:p.d][2],cx=m[0]/2,cy=m[1]/2,f=(P)=>{const l=Math.hypot(cx-P.x,cy-P.y)||1,o=.17;return px([P.x+(cx-P.x)/l*o,P.y+(cy-P.y)/l*o])},A=f(p),B=f(q),t=.14,a=[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t],z=[B[0]-(B[0]-A[0])*t,B[1]-(B[1]-A[1])*t];b.lineCap='round';b.strokeStyle='rgba(20,5,0,.5)';b.lineWidth=7;b.beginPath();b.moveTo(a[0]+1.5,a[1]+2.5);b.lineTo(z[0]+1.5,z[1]+2.5);b.stroke();b.strokeStyle=COL[col];b.lineWidth=5.4;b.beginPath();b.moveTo(...a);b.lineTo(...z);b.stroke();b.strokeStyle='rgba(255,255,255,.4)';b.lineWidth=1.5;b.beginPath();b.moveTo(a[0]-.8,a[1]-1.2);b.lineTo(z[0]-.8,z[1]-1.2);b.stroke()}
+// draw the cloth at the size it is seen, so its edge and weave stay smooth; full detail when it comes up close
+let Mx=N;function res(f){const m=f?N:Math.max(320,Math.min(N,Math.round(1.25*Math.min(3,devicePixelRatio||1)*W*(v=='phone'?.5:.26))));if(m!==Mx||cl.width!==m){Mx=m;cl.width=cl.height=m}c.setTransform(m/N,0,0,m/N,0,0);c.imageSmoothingQuality='high'}
+const show=()=>{c.clearRect(0,0,N,N);c.drawImage(base,0,0);c.drawImage(fold,0,0)};
+// a brief glint runs once along the finished stitches
+function glint(t){show();const k=Math.floor(t*(TOT+40));c.save();c.lineCap='round';c.globalCompositeOperation='lighter';for(let i=0;i<40;i++){const m=k-i;if(m<1||m>TOT)continue;c.strokeStyle=`rgba(255,236,170,${.75*(1-i/40)})`;c.lineWidth=9*(1-i/52);c.beginPath();c.moveTo(...px([ST[m-1].x,ST[m-1].y]));c.lineTo(...px([ST[m].x,ST[m].y]));c.stroke()}if(k<=TOT){const [x,y]=px([ST[k].x,ST[k].y]);c.translate(x,y);c.fillStyle='rgba(255,246,214,.95)';c.beginPath();for(let i=0;i<8;i++){const R=i%2?6:34,a=i*Math.PI/4;c.lineTo(R*Math.cos(a),R*Math.sin(a))}c.fill()}c.restore()}
+// ---- state
+let n=0,ph=.5,sp=0,press=0,force=.5,robo=false,pX=0,pY=0,pH=ST[0].h,laid=-1,pat=null,lift=0,fin=false,gl=0,dn=0,want=0,held=0,dirty=true;
+// ---- projective map from the table (inches of cloth) to the picture
+function hom(w,P){const A=[];w.forEach(([x,y],i)=>{const [X,Y]=P[i];A.push([x,y,1,0,0,0,-x*X,-y*X,X],[0,0,0,x,y,1,-x*Y,-y*Y,Y])});for(let i=0;i<8;i++){let m=i;for(let r=i;r<8;r++)if(Math.abs(A[r][i])>Math.abs(A[m][i]))m=r;[A[i],A[m]]=[A[m],A[i]];for(let r=0;r<8;r++)if(r!=i){const f=A[r][i]/A[i][i];for(let k=i;k<9;k++)A[r][k]-=f*A[i][k]}}const h=A.map((r,i)=>r[8]/r[i]);return[[h[0],h[1],h[2]],[h[3],h[4],h[5]],[h[6],h[7],1]]}
+function solve(){H=hom([[-20,-20],[20,-20],[20,20],[-20,20]],inf.plane.map(p=>[p[0]/100*W,p[1]/100*HH]))}
+const mul=(A,B)=>A.map(r=>B[0].map((_,j)=>r[0]*B[0][j]+r[1]*B[1][j]+r[2]*B[2][j]));
+let lastM=null;const E3=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2,css=(el,M)=>{const q=M[2][2];el.style.transform=`matrix3d(${[M[0][0],M[1][0],0,M[2][0],M[0][1],M[1][1],0,M[2][1],0,0,q,0,M[0][2],M[1][2],0,q].map(x=>+(x/q).toFixed(7)).join()})`};
+// canvas y runs down, table y runs away: mirror, then turn so the seam feeds away from you
+function mat(sx,sy){const th=Math.PI/2+pH,C=Math.cos(th),s=Math.sin(th),z=1/U;return mul(H,mul([[C,s,sx],[s,-C,sy],[0,0,1]],[[z,0,-HALF-pX],[0,z,-HALF-pY],[0,0,1]]))}
+const at=(M,x,y)=>{const q=M[2][0]*x+M[2][1]*y+M[2][2];return[(M[0][0]*x+M[0][1]*y+M[0][2])/q,(M[1][0]*x+M[1][1]*y+M[1][2])/q]},CR=[[0,0],[N,0],[N,N],[0,N]];
+function lay(){const a=E3(Math.min(1,lift/.42)),f=E3(Math.max(0,(lift-.42)/.58)),ph_=v=='phone';let M=mat((ph_?-6:-13)*a,(ph_?-15:-12)*a);cs.style.opacity=.5-.12*f;
+ if(f>0){const R=rig.getBoundingClientRect(),B=$('.stage').getBoundingClientRect(),tp=ph_?$('.ill').offsetTop+$('.ill').offsetHeight+10:0,z=Math.min(ph_?(B.height-tp-140)*.93:B.height*.66,B.width*.8)/2,cx=B.left-R.left+B.width*(ph_?.5:.66),cy=B.top-R.top+(ph_?tp+(B.height-tp-140)/2:B.height*.43),P=CR.map(q=>at(M,...q)),mx=P.reduce((s,p)=>s+p[0],0)/4,my=P.reduce((s,p)=>s+p[1],0)/4;
+  // keep whichever way up it already lies, so it never spins through itself
+  const a0=Math.atan2(P[0][1]-my,P[0][0]-mx),k=Math.round((a0+Math.PI*3/4)/(Math.PI/2)),T=CR.map((_,i)=>{const t=-Math.PI*3/4+(i+k)*Math.PI/2+.05;return[cx+z*1.4142*Math.cos(t),cy+z*1.4142*Math.sin(t)]});
+  M=hom(CR,P.map((p,i)=>[lerp(p[0],T[i][0],f),lerp(p[1],T[i][1],f)-Math.sin(f*Math.PI)*HH*.03]))}
+ cl.classList.toggle('front',f>0);cs.classList.toggle('front',f>0);lastM=M;css(cl,M);css(cs,mul([[1,0,HH*(.004+.02*f)],[0,1,HH*(.007+.035*f)],[0,0,1]],M))}
+// ---- moving steel and thread
+const cell=(k,i)=>{const p=inf.parts[k],w=p[2]-p[0],h=p[3]-p[1];return[im['mv'+k],(i%8)*w,(i>>3)*h,w,h,p[0],p[1],w,h]};
+let blur=[];
+function mkblur(){blur=inf.parts.map((p,k)=>{const q=document.createElement('canvas');q.width=p[2]-p[0];q.height=p[3]-p[1];const x=q.getContext('2d');x.globalCompositeOperation='lighter';x.globalAlpha=1/16;for(let i=0;i<16;i++){const a=cell(k,i);x.drawImage(a[0],a[1],a[2],a[3],a[4],0,0,a[3],a[4])}return q})}
+const lerp=(a,b,t)=>a+(b-a)*t;
+function pose(){const f=(ph%1)*16,i=Math.floor(f)%16,j=(i+1)%16,t=f-Math.floor(f),A=inf.frames[i],B=inf.frames[j],o={};for(const k of['eye','clamp','take'])o[k]=[lerp(A[k][0],B[k][0],t),lerp(A[k][1],B[k][1],t)];o.tip=lerp(A.tip,B.tip,t);return o}
+function draw(){const [w,h]=inf.size;g.clearRect(0,0,w,h);const z=Math.min(1,Math.max(0,(sp-4.5)/4)),i=Math.round(ph*16)%16,P=pose(),X=p=>[p[0]*w/100,p[1]*h/100];
+ inf.parts.forEach((p,k)=>{if(z<1)g.drawImage(...cell(k,i));if(z>0){g.globalAlpha=z;g.drawImage(blur[k],p[0],p[1]);g.globalAlpha=1}});
+ if(z>.0){const m=inf.frames,av=k=>[0,1].map(a=>m.reduce((s,f)=>s+f[k][a],0)/16);for(const k of['eye','clamp','take']){const a=av(k);P[k]=[lerp(P[k][0],a[0],z),lerp(P[k][1],a[1],z)]}}
+ const b_=inf.spool,s0=[b_[2]-(b_[2]-b_[0])*.12,lerp(b_[1]+(b_[3]-b_[1])*.3,b_[1]+(b_[3]-b_[1])*.74,.5+.5*Math.sin(n*.13+ph*.13))],a=[[b_[0]+(b_[2]-b_[0])*.14,s0[1]],X(inf.guide[0]),X(inf.guide[1]),X(inf.guide[2]),X(P.take),X(inf.guide[3]),X(P.clamp),X(P.eye)],hole=X(inf.frames[8].eye),lw=w*(v=='phone'?.0042:.0016);
+ g.lineCap=g.lineJoin='round';const path=(dx,dy)=>{g.beginPath();a.forEach((p,i)=>{if(!i)return g.moveTo(p[0]+dx,p[1]+dy);const q=a[i-1],sl=[0,.05,0,0,.02,.04,.01,.0][i]*(P.tip>1?1:.35);g.quadraticCurveTo((p[0]+q[0])/2+dx,(p[1]+q[1])/2+sl*w*.35+dy,p[0]+dx,p[1]+dy)})};
+ {path(1.5,2.5);g.strokeStyle='rgba(0,0,0,.5)';g.lineWidth=lw;g.stroke();path(0,0);g.strokeStyle=COL[col];g.lineWidth=lw;g.stroke();g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=lw*.3;path(-lw*.2,-lw*.2);g.stroke();
+ const e=X(P.eye),SN=.2;if(fin){const cut=lift>=SN||RM.matches,z2=cut?Math.min(1,(lift-SN)/.12):0;const M=lastM,o=M?at(M,N/2,N/2):[0,0],h2=[o[0]/W*w,o[1]/HH*h];g.strokeStyle=COL[col];g.lineWidth=lw;if(!cut){g.beginPath();g.moveTo(...e);g.lineTo(...h2);g.stroke()}else{g.beginPath();g.moveTo(...e);g.quadraticCurveTo(e[0]+w*.004*Math.sin(z2*9)*(1-z2),e[1]+h*.02,e[0]-w*.007,e[1]+h*(.045-.012*z2));g.stroke();if(z2<1&&!RM.matches){const m=[e[0]*.5+h2[0]*.5,e[1]*.5+h2[1]*.5];g.beginPath();for(let i=0;i<4;i++){const a=i*Math.PI/2+.4,R=w*.009*(1-z2);g.moveTo(m[0]+R*.3*Math.cos(a),m[1]+R*.3*Math.sin(a));g.lineTo(m[0]+R*Math.cos(a),m[1]+R*Math.sin(a))}g.strokeStyle='#ffe9b0';g.stroke()}}}else if(P.tip>.0){g.beginPath();g.moveTo(...e);g.quadraticCurveTo(e[0]-w*.004*(1-z),(e[1]+hole[1])/2,hole[0],hole[1]);g.strokeStyle=COL[col];g.lineWidth=lw;g.stroke()}}
+ g.drawImage(im.spools,col*(b_[2]-b_[0]),0,b_[2]-b_[0],b_[3]-b_[1],b_[0],b_[1],b_[2]-b_[0],b_[3]-b_[1]);
+ // the length that leaves the spool sits in front of it
+ {g.beginPath();g.moveTo(b_[0]+(b_[2]-b_[0])*.5,s0[1]+lw);g.lineTo(a[0][0],a[0][1]);g.strokeStyle=COL[col];g.lineWidth=lw;g.stroke()}}
+// ---- time
+const say=t=>{$('#live').textContent=t};
+function startPatch(k,now){laid=k;if(RM.matches){patch(b,k);show()}else pat={k,t:now}}
+let last=0,raf=0;
+function tick(now){raf=0;const dt=Math.min(.4,Math.max(0,(now-last)/1000||0));last=now;
+ if(press||robo)held+=dt;else held=0;
+ const go=(press||robo||want>0)&&!fin,top=robo?19:8+6.4*force,tgt=go?Math.min(top,2+held*(robo?16:11)):0;
+ sp+=(tgt-sp)*Math.min(1,dt*(go?4:9));if(!go&&!fin)sp=Math.max(sp,1.7);
+ if(go||Math.abs(ph-.5)>.0001){let q=ph+sp*dt;
+  // stroke by stroke: the needle goes down once for every stitch, never more, never fewer
+  while(true){if(ph<.5&&q>=.5){if(n<TOT&&nxt){n++;stitch(n);dirty=true;nxt=false;if(want>0)want--;if(n>=TOT){ph=.5;q=.5;finish(now);break}}
+    if(!(press||robo||want>0)){ph=q=.5;sp=0;break}}
+   if(q>=1){ph=0;q-=1;nxt=true;continue}break}
+  if(ph>=.5&&q>ph||ph==0)nxt=true;ph=q}
+ if(!fin&&n<TOT&&ST[n+1].d>laid)startPatch(ST[n+1].d,now);
+ // cloth: waits while the needle is in it, feeds while it is out; corners turn on the needle
+ const A=ST[n],B=ST[Math.min(TOT,n+1)];let u=0;if(!fin&&ph!=.5){const w=ph<.5?ph+1:ph;u=Math.min(1,Math.max(0,(w-.72)/.56));u=u*u*(3-2*u)}
+ const tx=lerp(A.x,B.x,u),ty=lerp(A.y,B.y,u),th=B.h,dh=th-pH,big=Math.abs(dh)>.02;pX=tx;pY=ty;pH+=dh*Math.min(1,dt*(big?Math.max(7,sp*1.7):20));
+ if(pat){const t=Math.min(1,(now-pat.t)/320),e=1-(1-t)**3;show();if(t<1)patch(c,pat.k,1-e,Math.min(1,t*4));else{commit(pat.k);pat=null;show()}dirty=false}else if(dirty){show();dirty=false}
+ if(fin){const t=Math.min(1,(now-fin)/2300),e=RM.matches?1:t;lift=e;const y=Math.min(1,t*7);if(e>=1&&!RM.matches&&!gl){gl=now}if(gl&&!dn){const q=(now-gl)/850;if(q<1)glint(q);else{dn=1;show()}}ph=RM.matches?0:(.5+.5*y)%1;}
+ lay();draw();
+ if(go||ph!=.5||pat||Math.abs(ST[Math.min(TOT,n+1)].h-pH)>.001&&!fin||fin&&(lift<1||gl&&!dn))ask()}
+let nxt=true;const early=[];
+function commit(k){const keep=early.splice(0);patch(b,k);keep.forEach(([i,cc])=>{const o=col;col=cc;stitch0(i);col=o})}
+const stitch0=stitch;stitch=function(i){if(pat)early.push([i,col]);stitch0(i)};
+const ask=()=>{if(!raf&&ready){raf=requestAnimationFrame(tick)}};
+function finish(now){res(true);$('.stage').classList.add('fin');fin=now;robo=false;press=0;want=0;sp=0;if(pat){commit(pat.k);pat=null}dirty=true;ped.classList.remove('on');auto.textContent='Sew it for me';setTimeout(()=>{$('#done').hidden=false;say('Your star is sewn.')},RM.matches?0:2350);dispatchEvent(new CustomEvent('star',{detail:base}))}
+function reset(){res(false);$('.stage').classList.remove('fin');fin=false;gl=dn=0;n=0;laid=-1;pat=null;early.length=0;lift=0;ph=.5;sp=0;pX=pY=0;pH=ST[0].h;blank();dirty=true;nxt=true;$('#done').hidden=true;patch(b,0);laid=0;last=performance.now();ask()}
+// ---- controls
+const down=()=>{if(fin)return;if(robo){robo=false;auto.textContent='Sew it for me'}press=1;held=0;want=Math.max(want,3);ped.classList.add('on');last=performance.now();ask()},up=()=>{if(press)say(n+' of '+TOT+' stitches sewn.');press=0;ped.classList.remove('on')};
+const F=e=>{const r=ped.getBoundingClientRect();force=Math.min(1,Math.max(.15,1-(e.clientY-r.top)/r.height+.15))};
+ped.addEventListener('pointerdown',e=>{if(e.button)return;ped.setPointerCapture(e.pointerId);F(e);down()});ped.addEventListener('pointermove',e=>{if(press)F(e)});['pointerup','pointercancel','lostpointercapture'].forEach(k=>ped.addEventListener(k,up));ped.addEventListener('contextmenu',e=>e.preventDefault());
+ped.addEventListener('keydown',e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();if(!e.repeat){force=.7;down()}}});ped.addEventListener('keyup',e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();up()}});ped.addEventListener('blur',up);addEventListener('blur',up);
+ped.addEventListener('click',e=>{if(e.detail===0&&!press){want=Math.max(want,3);last=performance.now();ask()}});
+auto.addEventListener('click',()=>{if(fin)return;robo=!robo;held=0;auto.textContent=robo?'Stop sewing':'Sew it for me';last=performance.now();ask()});
+document.querySelectorAll('.thr input').forEach((r,i)=>r.addEventListener('change',()=>{col=i;last=performance.now();ask()}));
+$('#again').addEventListener('click',()=>{reset();ped.focus({preventScroll:true})});
+$('#hang').addEventListener('click',()=>{const t=$('#quilts');if(t)t.scrollIntoView({behavior:RM.matches?'auto':'smooth'})});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)up()});
+// ---- size and pictures
+const img=s=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=no;i.src='assets/'+s});
+async function load(){const k=mq.matches?'phone':'wide';if(k!==v){v=k;ready=0;inf=I[v];$('#tbl').src=`assets/${v}-table.webp`;$('#shd').src=`assets/${v}-shade.webp`;const m=$('#mch');m.src=`assets/${v}-machine.webp`;const [w,h]=inf.size,q=inf.machine;m.style.cssText=`left:${q[0]/w*100}%;top:${q[1]/h*100}%;width:${(q[2]-q[0])/w*100}%;height:${(q[3]-q[1])/h*100}%`;mv.width=w;mv.height=h;
+  const L=await Promise.all([img(v+'-mv0.webp'),img(v+'-mv1.webp'),img(v+'-spools.webp')]);if(v!==k)return;[im.mv0,im.mv1,im.spools]=L;mkblur();im.for=k}
+ if(im.for!==v)return;
+ const st=$('.stage').getBoundingClientRect();if(v=='phone'){const w=Math.max(st.width,st.height*.6);const hh=w*2250/1170,ny=inf.frames[8].eye[1]/100*hh,wantY=st.height*.60;rig.style.setProperty('--py',Math.max(st.height-hh,Math.min(0,wantY-ny)).toFixed(1));$('.ill').style.setProperty('--illy',st.height*.52)}
+ {const e=inf.frames[8].eye,d=$('#dimple').style;d.left=e[0]+'%';d.top=e[1]+'%';d.width=v=='phone'?'34%':'13%'}W=rig.offsetWidth;HH=rig.offsetHeight;solve();cl.style.width=cl.style.height=cs.style.width=cs.style.height=N+'px';res(!!fin);ready=1;$('.stage').classList.add('rdy');dirty=true;last=performance.now();ask()}
+blank();patch(b,0);laid=0;load();new ResizeObserver(()=>load()).observe($('.stage'));mq.addEventListener('change',load);
+window.__sew={cloth(){const q=document.createElement('canvas');q.width=q.height=N;const x=q.getContext('2d');x.drawImage(base,0,0);x.drawImage(fold,0,0);return q},get n(){return n},get fin(){return !!fin&&lift>=1},get robo(){return robo},TOT,ST,get ph(){return ph},get sp(){return sp},get tip(){return pose().tip},jump(k){while(n<k){n++;if(ST[n].d>laid){laid=ST[n].d;patch(b,laid)}stitch0(n)}dirty=true;pH=ST[Math.min(TOT,n+1)].h;last=performance.now();ask()}}})();
+(()=>{const $=s=>document.querySelector(s),X={"body": [1391, 860], "box": [0.16606757728253055, 0.04302325581395349, 0.8648454349388929, 0.8988372093023256], "gear": [866, 557], "sc": [474, 300]},RM=matchMedia('(prefers-reduced-motion:reduce)'),img=s=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.src='assets/'+s}),vis=(el,f)=>new IntersectionObserver(e=>f(e[e.length-1].isIntersecting),{rootMargin:'80px'}).observe(el);
+const nav=$('#nav'),mb=$('#mb'),shut=()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='Menu'};mb.onclick=()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'};nav.addEventListener('click',e=>{if(e.target.closest('a'))shut()});addEventListener('keydown',e=>{if(e.key=='Escape'&&nav.classList.contains('open')){shut();mb.focus()}});
+document.querySelectorAll('[data-still]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));$('#f').addEventListener('submit',e=>{e.preventDefault();$('#fm').classList.add('on')});
+// the visitor's own star
+const hc=$('#hung'),h=hc.getContext('2d');function hang(src){h.clearRect(0,0,720,720);h.save();if(!src){h.globalAlpha=1}h.drawImage(src||__blank(),0,0,720,720);h.restore()}
+const __blank=()=>__sew.cloth();hang();
+let had=false;addEventListener('star',e=>{had=true;hang(__sew.cloth());$('#mcap').textContent='The star you sewed.';$('#mgo').textContent='Sew another'});addEventListener('starreset',()=>{});
+$('#mgo').addEventListener('click',()=>{if(had)$('#again').click()});
+// quilts swing a little on their pegs
+const Q=[...document.querySelectorAll('.sw')].map((el,i)=>({el,a:0,va:0,b:0,vb:0,i,on:false}));Q.forEach(q=>{vis(q.el,o=>{q.on=o;if(o)go()});q.el.addEventListener('pointermove',e=>{q.va+=Math.max(-14,Math.min(14,e.movementX))*.35;go()})});
+let ly=scrollY,sr=0,lt=0;addEventListener('scroll',()=>{const d=Math.max(-60,Math.min(60,scrollY-ly));ly=scrollY;Q.forEach(q=>{if(q.on){q.vb+=d*.32;q.va+=d*.05*(q.i%2?1:-1)}});go()},{passive:true});
+const go=()=>{if(!sr&&!RM.matches)sr=requestAnimationFrame(t=>{lt=t;sr=requestAnimationFrame(sway)})};
+function sway(t){const dt=Math.min(.033,(t-lt)/1000);lt=t;let m=0;Q.forEach(q=>{if(!q.on)return;q.va+=(-26*q.a-2.2*q.va)*dt;q.a+=q.va*dt;q.vb+=(-30*q.b-2.6*q.vb)*dt;q.b=Math.max(-16,Math.min(16,q.b+q.vb*dt));m=Math.max(m,Math.abs(q.a),Math.abs(q.b),Math.abs(q.va)*.1,Math.abs(q.vb)*.1);q.el.style.setProperty('--a',q.a.toFixed(3)+'deg');q.el.style.setProperty('--b',q.b.toFixed(3)+'deg')});sr=m>.03?requestAnimationFrame(sway):0}
+// the glass
+const L=$('#look'),gc=$('#gears'),g=gc.getContext('2d'),sl=$('#gl');gc.width=X.gear[0];gc.height=X.gear[1];Object.assign(gc.style,{left:X.box[0]*100+'%',top:X.box[1]*100+'%',width:X.box[2]*100+'%',height:X.box[3]*100+'%'});
+// the slider follows the shaft: up the needle bar, along the arm, down the pillar
+const way=[[.155,.62],[.155,.25],[.80,.245],[.80,.80]],seg=way.slice(1).map((p,i)=>Math.hypot((p[0]-way[i][0])*1.65,p[1]-way[i][1])),tot=seg.reduce((a,b)=>a+b);
+function along(t){let d=t*tot;for(let i=0;i<seg.length;i++){if(d<=seg[i]||i==seg.length-1){const u=Math.min(1,d/seg[i]);return[0,1].map(k=>way[i][k]+(way[i+1][k]-way[i][k])*u)}d-=seg[i]}}
+const put=(x,y)=>{L.style.setProperty('--x',x*100+'%');L.style.setProperty('--y',y*100+'%')};sl.oninput=()=>put(...along(sl.value/100));put(...along(.72));
+let dr=0;const mv=e=>{const r=L.getBoundingClientRect();put(Math.min(.98,Math.max(.02,(e.clientX-r.left)/r.width)),Math.min(.96,Math.max(.04,(e.clientY-r.top)/r.height)))};L.addEventListener('pointerdown',e=>{dr=1;mv(e)});L.addEventListener('pointermove',e=>{if(dr||e.pointerType=='mouse')mv(e)});addEventListener('pointerup',()=>dr=0);addEventListener('pointercancel',()=>dr=0);
+let G,gon=false,gr=0;const gd=(i,a)=>{g.globalAlpha=a;g.drawImage(G,(i%3)*X.gear[0],Math.floor(i/3)*X.gear[1],X.gear[0],X.gear[1],0,0,X.gear[0],X.gear[1])};
+function turn(t){gr=0;if(!G)return;const f=t/1000*7%12,i=Math.floor(f);g.globalAlpha=1;g.clearRect(0,0,gc.width,gc.height);gd(i,1);if(!RM.matches){gd((i+1)%12,f-i);if(gon)gr=requestAnimationFrame(turn)}}
+let gq=false;vis(L,o=>{gon=o;if(o&&!gq){gq=true;img('gears.webp').then(i=>{G=i;turn(0)})}else if(o&&!gr)turn(performance.now())});
+// one thread across the page, and the scissors that cut it
+const S=$('.ps'),rc=$('#rope'),r=rc.getContext('2d'),sc=$('#sc'),s=sc.getContext('2d'),[sw,sh]=X.sc;sc.width=sw;sc.height=sh;let SI,P=[],cut=-1,cx=0,cy=0,RW,RH,op=7,tg=7,ron=false,rr=0,done=false,still=0;
+const sd=()=>{if(!SI)return;const i=Math.round(op);s.clearRect(0,0,sw,sh);s.drawImage(SI,(i%2)*sw,(i>>1)*sh,sw,sh,0,0,sw,sh)};
+function string(){const a=S.getBoundingClientRect(),b=sc.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);RW=a.width;RH=a.height;rc.width=RW*d;rc.height=RH*d;r.setTransform(d,0,0,d,0,0);cx=b.left-a.left+b.width*.17;cy=b.top-a.top+b.height*.5;P=[];const n=70;for(let i=0;i<=n;i++){const x=PI_()+(RW-2*PI_())*i/n;P.push({x,y:cy+Math.sin(i/n*Math.PI)*2,ox:x,oy:cy})}cut=-1;still=0}
+const PI_=()=>Math.min(24,RW*.02),LEN=()=>(RW-2*PI_())/70*1.0005;
+function rope(t){rr=0;const n=P.length-1;if(cut>=0){for(let k=0;k<2;k++){P.forEach((p,i)=>{if(i==0||i==n)return;const vx=(p.x-p.ox)*.992,vy=(p.y-p.oy)*.992;p.ox=p.x;p.oy=p.y;p.x+=vx;p.y+=vy+.16});for(let q=0;q<24;q++)for(let i=0;i<n;i++){if(i==cut)continue;const a=P[i],b=P[i+1],dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1,e=(l-LEN())/l/2;if(i){a.x+=dx*e;a.y+=dy*e}if(i+1<n){b.x-=dx*e;b.y-=dy*e}else{a.x+=dx*e;a.y+=dy*e}}}still++}
+ op+=(tg-op)*.38;if(tg==0&&op<.4&&cut<0){cut=P.findIndex(p=>p.x>cx)-1;P.forEach((p,i)=>{if(Math.abs(i-cut)<4&&i&&i<n)p.ox=p.x+(i<=cut?5:-5)});setTimeout(()=>{tg=7;ask()},260)}
+ paint();sd();if(ron&&(Math.abs(tg-op)>.05||cut>=0&&still<420))ask()}
+function paint(){r.clearRect(0,0,RW,RH);for(const e of[P[0],P[P.length-1]]){r.beginPath();r.arc(e.x,e.y,6,0,7);r.fillStyle='#3f2a7a';r.fill();r.beginPath();r.arc(e.x-1.5,e.y-1.5,2,0,7);r.fillStyle='#ffffffaa';r.fill()}const line=(a,b)=>{if(b-a<1)return;r.beginPath();r.moveTo(P[a].x,P[a].y);for(let i=a+1;i<b;i++)r.quadraticCurveTo(P[i].x,P[i].y,(P[i].x+P[i+1].x)/2,(P[i].y+P[i+1].y)/2);r.lineTo(P[b].x,P[b].y);r.lineCap=r.lineJoin='round';r.strokeStyle='#0002';r.lineWidth=5;r.save();r.translate(2,6);r.stroke();r.restore();r.strokeStyle='#5b3bb0';r.lineWidth=4;r.stroke();r.strokeStyle='#ffffff66';r.lineWidth=1.2;r.stroke()};cut<0?line(0,P.length-1):(line(0,cut),line(cut+1,P.length-1))}
+const ask=()=>{if(!rr)rr=requestAnimationFrame(rope)};
+function snip(){if(tg==0)return;if(RM.matches){string();cut=P.findIndex(p=>p.x>cx)-1;const m=P.length-1;P=P.map((p,i)=>({...p,y:Math.min(RH-8,p.y+(i<=cut?i/cut:(m-i)/(m-cut-1))**2*90)}));op=0;paint();sd();return}if(cut>=0)string();tg=0;ask()}
+$('#snip').onclick=()=>{done=true;snip()};const setup=()=>{string();paint();sd()};new ResizeObserver(()=>{const w=S.getBoundingClientRect();if(!RW||Math.abs(w.width-RW)>1||Math.abs(w.height-RH)>1){setup()}}).observe(S);
+setTimeout(()=>vis(S,o=>{ron=o;if(o&&!SI)img('scissors.webp').then(i=>{SI=i;setup();auto1()});if(o)ask()}));let seen=false;const auto1=()=>{if(seen&&!done&&SI&&!RM.matches){done=true;setTimeout(snip,700)}};new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;auto1()},{threshold:.8}).observe($('#snip'))})();
+</script></body></html>
