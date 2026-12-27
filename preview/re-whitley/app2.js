@@ -1,7 +1,6 @@
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const toast=$('.toast');let tt;const say=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2200)};
-document.addEventListener('click',e=>{if(e.target.closest('[data-stay]')){e.preventDefault();say('This page isn’t part of the concept.')}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-stay]')){e.preventDefault()}});
 const menu=$('.menu'),nav=$('#nav'),open=v=>{nav.classList.toggle('open',v);menu.setAttribute('aria-expanded',v)};
 menu.onclick=()=>open(!nav.classList.contains('open'));nav.addEventListener('click',e=>{if(e.target.closest('a'))open(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){open(false);menu.focus()}});
 /* one yard drawn at 14 moments between August and January; neighbours are mixed so it never jumps */
