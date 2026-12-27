@@ -1,7 +1,7 @@
 (()=>{
 const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const nav=$('#nav'),menu=$('.menu'),open=v=>{nav.classList.toggle('open',v);menu.setAttribute('aria-expanded',v)};menu.onclick=()=>open(!nav.classList.contains('open'));addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
-const toast=$('.toast');let tt;document.addEventListener('click',e=>{if(e.target.closest('[data-x]')){e.preventDefault();open(false);toast.textContent='This page isn’t part of the concept.';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2200)}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-x]')){e.preventDefault();open(false)}});
 $('#form').addEventListener('submit',e=>{e.preventDefault();$('.sent').textContent='This is a design preview. Please contact PowerComm Electrical Contractors, LLC at 919.773.2265.'});
 const pic=s=>{const i=new Image;i.src='assets/'+s;return i},clip=pic('clip.webp'),room=pic('room.webp'),door=pic('door.webp'),ok=i=>i.complete&&i.naturalWidth;
 
