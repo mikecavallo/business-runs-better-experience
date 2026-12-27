@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Wildwynn Stables | Homepage concept</title>
+<link rel="preload" href="assets/suez.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<noscript><style>.words button{pointer-events:none}.hint,#pause,.pick,.ask{display:none}</style></noscript>
+</head>
+<body>
+<div class="concept"><p>Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official Wildwynn Stables website. <a href="https://wildwynnstables.com/">See the current site</a></p></div>
+<header>
+  <a class="logo" href="#hero"><img src="assets/logo.webp" width="900" height="247" alt="Wildwynn Stables"></a>
+  <nav aria-label="Main">
+    <ul class="wide"><li><a href="#boarding">Boarding</a></li><li><a href="#events">Special Events</a></li><li><a href="#lessons">Lessons</a></li><li><a href="#contact">Contact</a></li></ul>
+    <details class="menu"><summary>Menu</summary><ul><li><a href="#boarding">Boarding</a></li><li><a href="#events">Special Events</a></li><li><a href="#lessons">Lessons</a></li><li><a href="#contact">Contact</a></li></ul></details>
+  </nav>
+</header>
+<main>
+<section class="hero" id="hero" aria-label="Welcome">
+  <canvas id="scene" role="img" aria-label="Painting of a grey horse trotting through an open arena. When it rains, the horse trots on under the covered arena."></canvas>
+  <div class="say">
+    <h1>Welcome to Wildwynn Stables</h1>
+    <p class="words"><button type="button" data-sky-set="rain" aria-pressed="false" aria-label="Rain: bring the rain">Rain</button> <span>or <button type="button" data-sky-set="sun" aria-pressed="true" aria-label="Shine: bring back the sun">shine</button></span></p>
+    <p class="where"><span class="s">150×300 open arena</span><span class="r">100×100 covered arena</span></p>
+  </div>
+  <div class="bar"><a class="btn" href="tel:+15182319475"><small>Barn Manager</small>(518) 231-9475</a><p class="hint">Drag the sky to change the weather</p><span class="end"><button type="button" id="pause">Pause</button><span class="ill">Our illustration</span></span></div>
+</section>
+
+<section class="welcome">
+  <h2>We have 40 plus years of combined experience</h2>
+  <div class="txt"><p>We’re constantly improving the facilities to meet the growing need of clients and the equine industry. Trust our experienced staff is here to help with whatever you may need.</p><a class="more" href="#" data-x>More about us</a></div>
+  <img src="assets/pasture.webp" width="960" height="720" alt="Red and purple sunset over the pasture at Wildwynn Stables">
+</section>
+
+<section class="boarding" id="boarding">
+  <div class="door"><img src="assets/aisle.webp" width="720" height="960" alt="Barn aisle with white block walls, a green stripe and horse stalls" loading="lazy"><i class="l" aria-hidden="true"></i><i class="r" aria-hidden="true"></i><b aria-hidden="true"></b></div>
+  <div class="txt">
+    <h2>Horse Boarding</h2>
+    <p class="lead">Our facility offers a few boarding options to meet your needs and wallet.</p>
+    <ul class="list"><li>Stall and pasture board</li><li>Separate pastures for mares and geldings</li><li>Excellent facilities and trails</li></ul>
+    <a class="more" href="#" data-x>Read more<span class="vh"> about boarding</span></a>
+  </div>
+</section>
+
+<section class="lessons" id="lessons">
+  <div class="txt">
+    <h2>Riding Instruction &amp; Training</h2>
+    <p class="lead">Meghan Sigtermans (Good Hands Horsemanship) is our resident Barn Manager and Riding Instructor/Horse Trainer.</p>
+    <p>We also allow for approved guest instructors/trainers that the boarding client accompanies.</p>
+  </div>
+  <img src="assets/lesson.webp" width="720" height="480" alt="Riding lesson in the open arena, with an instructor standing beside a rider on a bay horse" loading="lazy">
+  <div class="offer"><h3>We offer</h3><ul class="list"><li>Beginner session to those with or without horses</li><li>Individuals or groups can trailer in for lessons with their horse</li></ul><a class="more" href="#" data-x>Read more<span class="vh"> about lessons</span></a></div>
+</section>
+
+<section class="events" id="events">
+  <div class="head">
+    <h2>Event Hosting</h2>
+    <p class="lead">If you’re looking for a unique setting for a wedding, a reunion, or a place to host an arena for a horse or dog show, we can accommodate.</p>
+  </div>
+  <div class="plan">
+    <p class="sub">Choose a 100×100 covered arena, a 150×300 open arena, or rent both for a rain or shine event!</p>
+    <div class="pick" role="group" aria-label="Choose an arena"><button type="button" data-a="covered" aria-pressed="false">Covered arena</button><button type="button" data-a="open" aria-pressed="false">Open arena</button><button type="button" data-a="both" aria-pressed="true">Both</button></div>
+    <svg viewBox="6 0 427 178" role="img" aria-label="Plan of the two arenas at the same scale: covered 100 by 100, open 150 by 300">
+      <defs><clipPath id="c1"><rect x="8" y="33" width="100" height="100"/></clipPath><clipPath id="c2"><rect x="132" y="8" width="300" height="150"/></clipPath></defs>
+      <g class="ar covered"><g clip-path="url(#c1)"><image href="assets/roof.webp" x="8" y="33" width="300" height="104" preserveAspectRatio="none"/><path class="ribs" d="M18 33v100M28 33v100M38 33v100M48 33v100M68 33v100M78 33v100M88 33v100M98 33v100"/><path class="ridge" d="M58 33v100"/></g><rect class="rail" x="8" y="33" width="100" height="100"/><g class="hoof"></g><text x="58" y="149">100×100 covered</text></g>
+      <g class="ar open"><g clip-path="url(#c2)"><image href="assets/sand.webp" x="132" y="8" width="520" height="150" preserveAspectRatio="none"/></g><rect class="rail" x="132" y="8" width="300" height="150"/><g class="hoof"></g><text x="282" y="174">150×300 open</text></g>
+    </svg>
+    <p class="ask"><a class="btn" href="#contact">Ask about both arenas</a><span class="ill">Our illustration, arenas to scale</span></p>
+  </div>
+  <img class="barn" src="assets/barn.webp" width="960" height="720" alt="White barn dressed for an event, with curtains at the door, hay bales and flowers" loading="lazy">
+  <div class="incl">
+    <p class="lead">We offer special event services for weddings, reunions, shows, and clinics. Contact us for more information.</p>
+    <h3>Includes</h3>
+    <ul class="list"><li>Electricity</li><li>Guest parking area</li><li>Use of lounge and arena(s)</li></ul>
+    <a class="more" href="#" data-x>Read more<span class="vh"> about events</span></a>
+  </div>
+</section>
+
+<section class="trails">
+  <img src="assets/arena-rider.webp" width="1100" height="825" alt="Rider on a chestnut horse reaching down to a dog, with the covered arena behind" loading="lazy">
+  <div class="txt"><h2>Arenas and Trails</h2><p class="lead">Take a moment and look at the covered and open arena as well as our onsite trail network.</p></div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="info">
+    <h2>Contact</h2>
+    <dl>
+      <div><dt>Barn Manager, Meghan Sigtermans</dt><dd><a href="tel:+15182319475">(518) 231-9475</a></dd></div>
+      <div><dt>Wildwynn Stables</dt><dd><a href="tel:+19192705163">(919) 270-5163</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:info@wildwynnstables.com">info@wildwynnstables.com</a></dd></div>
+      <div><dt>Location</dt><dd>Youngsville, NC</dd></div>
+    </dl>
+    <img src="assets/fence-sunset.webp" width="720" height="540" alt="Horse standing at the pasture fence at sunset" loading="lazy">
+  </div>
+  <form>
+    <label for="n">Name</label><input id="n" name="name" autocomplete="name" required>
+    <label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required>
+    <label for="s">Subject</label><input id="s" name="subject" required>
+    <label for="m">Message</label><textarea id="m" name="message" rows="5" maxlength="2000" required></textarea>
+    <button class="btn" type="submit">Submit</button>
+    <p class="sent" role="status"></p>
+  </form>
+</section>
+</main>
+<footer>
+  <img src="assets/logo.webp" width="900" height="247" alt="Wildwynn Stables" loading="lazy">
+  <ul><li><a href="#boarding">Boarding</a></li><li><a href="#events">Special Events</a></li><li><a href="#lessons">Lessons</a></li><li><a href="#contact">Contact</a></li><li><a href="https://www.facebook.com/wildwynnstablesNC">Facebook</a></li></ul>
+</footer>
+<script src="assets/scene.js"></script>
+<script src="assets/page.js"></script>
+</body>
+</html>
