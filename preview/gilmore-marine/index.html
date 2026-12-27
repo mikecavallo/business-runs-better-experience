@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Gilmore Marine: Boat Sales in Reidsville, North Carolina (homepage concept)</title>
+<meta name="description" content="A homepage concept for Gilmore Marine, a full-service marine dealership in Reidsville, North Carolina.">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.className='js'</script>
+</head>
+<body>
+<p class="concept">Homepage concept by <a href="https://businessrunsbetter.com/">Business Runs Better</a>. Not the official site: <a href="https://www.gilmoremarine.com/">gilmoremarine.com</a></p>
+<div class="lake" id="lake">
+<canvas id="water" aria-hidden="true"></canvas>
+<header>
+<a class="name" href="#lake"><b>Gilmore Marine</b><span>Reidsville, North Carolina</span></a>
+<nav id="menu" aria-label="Main"><a href="#" data-stay>Showroom</a><a href="#lake" aria-current="page">Home</a><a href="#" data-stay>Outboard Service</a><a href="#" data-stay>Get Pre-Approved</a><a href="#" data-stay>Featured Inventory</a><a href="#contact">Contact Us</a></nav>
+<a class="tel" href="tel:+13363499209">(336) 349-9209</a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<p class="who">North Carolina’s Full-Service Outboard Marine Dealer</p>
+<canvas id="letters" aria-hidden="true"></canvas>
+<h1 id="line"><span class="a">A Boat for</span> <span>Every Family &amp;</span> <span>Every Angler.</span></h1>
+<div id="boat" role="slider" tabindex="0" aria-label="Boat position on the lake" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+<div class="tiller"><button type="button" id="go">Cross the lake</button><p id="how" aria-live="polite">Drag the boat to open the mist.</p></div>
+<p class="note">Our illustration, not their stock</p>
+</div>
+<main>
+<section class="about">
+<picture><source media="(max-width:759px)" srcset="images/above-m.webp" width="1000" height="1900"><img src="images/above-d.webp" alt="" width="2400" height="1500" loading="lazy"></picture>
+<div>
+<p class="big">Gilmore Marine is the leading <span class="nb">full-service</span> marine dealership located in Reidsville, North Carolina.</p>
+<p>Together with our dedicated staff, we offer the best boats, outboard and marine service in the area.</p>
+</div>
+<small>Our illustration, not their stock</small>
+</section>
+<section class="tough" id="tough">
+<img src="images/hull.webp" alt="" width="2600" height="1460" loading="lazy"><img class="lit" src="images/hull-lit.webp" alt="" width="2600" height="1460" loading="lazy">
+<h2>As Tough <span>As You Are.</span></h2>
+</section>
+<section class="lines">
+<figure><img src="images/stern.webp" alt="An aluminum fishing boat seen from behind, with an outboard motor and three seats" width="1500" height="1019" loading="lazy"><figcaption>Our illustration, not their stock</figcaption></figure>
+<div><h2>Boat Lines:</h2><p>Lowe Boats</p><h2>Motor Lines:</h2><p>Yamaha</p><p>Mercury Outboards</p></div>
+</section>
+<section class="contact" id="contact">
+<div class="where"><h2>Contact Us</h2><address><b>Gilmore Marine</b><br>908 Wilson St.<br>Reidsville, NC 27320</address><p>Phone: <a href="tel:+13363499209">336-349-9209</a></p><p><a href="mailto:gilmoremarine@bellsouth.net">gilmoremarine@bellsouth.net</a></p></div>
+<form id="form" novalidate>
+<label>First Name<input name="first" autocomplete="given-name"></label><label>Last Name<input name="last" autocomplete="family-name"></label>
+<label class="w6">Street Address<input name="street" autocomplete="street-address"></label>
+<label class="w2">City<input name="city" autocomplete="address-level2"></label><label class="w2">State/Province<input name="state" autocomplete="address-level1"></label><label class="w2">Zip Code<input name="zip" autocomplete="postal-code" inputmode="numeric"></label>
+<label>Home Phone<input name="phone" type="tel" autocomplete="tel"></label><label>Email<input name="email" type="email" autocomplete="email"></label>
+<label class="w6">Your Message<textarea name="message" rows="5"></textarea></label>
+<button type="submit">Submit</button><p id="sent" role="status"></p>
+</form>
+</section>
+</main>
+<footer><ul><li><a href="#" data-stay>Showroom</a></li><li><a href="#lake">Home</a></li><li><a href="#" data-stay>Outboard Service</a></li><li><a href="#" data-stay>Get Pre-Approved</a></li><li><a href="#" data-stay>Featured Boats</a></li><li><a href="#contact">Contact Us</a></li></ul>
+<p>© 2013 Gilmore Marine. Gilmore Marine is a premier dealer of Bass, Crappie, Mod-V and Deep-V aluminum fishing boats.</p></footer>
+<script src="js/page.js"></script>
+<script src="js/lake.js"></script>
+</body>
+</html>
