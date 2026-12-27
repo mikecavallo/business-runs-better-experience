@@ -5,7 +5,7 @@
   const WHO = ['low E', 'A', 'D', 'G', 'B', 'high E'], START = [.20, .10, .16, .12, .15, .08];
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ease = p => p * p * (3 - 2 * p), lerp = (a, b, t) => a + (b - a) * t;
   let G, mode = '', im = {}, W = 0, H = 0, k = 1, ox = 0, oy = 0, dpr = 1, glow = 0, tw = 0, seen = true, last = 0, raf = 0, eco = 0, slow = 0, vw = 0, vh = 0; const room = hero.querySelector('.room'), ctl = hero.querySelector('.ctl');
-  const S = NAMES.map((n, i) => ({ t: START[i], goal: null, turn: START[i] * 1.5 + i * .17, amp: 0, ph: 0, lit: 0, held: 0, spd: 0 }));
+  const S = NAMES.map((n, i) => ({ t: START[i], goal: null, turn: START[i] * 1.2 + i * .17, amp: 0, ph: 0, lit: 0, held: 0, spd: 0 }));
   const inTune = s => s.t >= 1, count = () => S.filter(inTune).length;
   const pic = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => (i.decode ? i.decode() : Promise.resolve()).then(() => ok(i), () => ok(i)); i.onerror = no; i.src = 'assets/' + src; });
   const at = p => [p[0] * k + ox, p[1] * k + oy];
@@ -14,7 +14,7 @@
   const tun = [...hero.querySelectorAll('.tuner')], say = document.getElementById('say');
   const label = i => { const s = S[i], p = Math.round(s.t * 100); tun[i].setAttribute('aria-valuenow', p); tun[i].setAttribute('aria-valuetext', inTune(s) ? 'in tune' : p < 45 ? 'slack' : p < 80 ? 'too low' : 'nearly there'); tun[i].classList.toggle('ok', inTune(s)); };
   function set(i, t, pluckIt) {
-    const s = S[i], was = inTune(s); t = clamp(t); if (t > .975) t = 1; s.turn += (t - s.t) * 1.5; s.amp = Math.max(s.amp, Math.min(1, Math.abs(t - s.t) * 9) * (1 - .55 * t)); s.t = t; label(i); bend(i);
+    const s = S[i], was = inTune(s); t = clamp(t); if (t > .975) t = 1; s.turn += (t - s.t) * 1.2; s.amp = Math.max(s.amp, Math.min(1, Math.abs(t - s.t) * 9) * (1 - .55 * t)); s.t = t; label(i); bend(i);
     if (!was && t === 1) { pluck(i, .8); const n = count(); say.textContent = n === 6 ? 'All six strings are in tune. The moon is full.' : 'The ' + WHO[i] + ' string is in tune. ' + n + ' of 6.'; hero.dataset.tuned = n; if (n === 6) finish(); else hero.classList.remove('full'); }
     if (was && t < 1) { hero.dataset.tuned = count(); hero.classList.remove('full'); document.documentElement.classList.remove('moonlit'); auto.textContent = 'Tune it for me'; }
     wake();
@@ -103,7 +103,7 @@
     S.forEach((s, i) => {
       if (s.goal) { const g = s.goal; g.t0 = g.t0 || now; const p = clamp((now - g.t0) / g.ms); set(i, lerp(g.from, g.to, ease(p))); if (p >= 1 && s.goal === g) { s.goal = null; g.then && g.then(); } busy = true; }
       if (s.held) { set(i, s.t + dt * .5); if (inTune(s)) s.held = 0; busy = true; }
-      if (s.amp > .008) { s.ph += dt * 2 * Math.PI * 1.25; s.amp *= Math.exp(-dt * lerp(2.6, 1.5, s.t)); busy = true; } else s.amp = 0;
+      if (s.amp > .008) { s.ph += dt * 2 * Math.PI * .9; s.amp *= Math.exp(-dt * lerp(2.6, 1.5, s.t)); busy = true; } else s.amp = 0;
     });
     const n = count(), wantM = n / 6, wantG = n === 6 ? 1 : n * .05; if (calm) { tw = wantM; glow = wantG; } else { if (Math.abs(wantM - tw) > .002) { tw += clamp(wantM - tw, -dt * .5, dt * .32); busy = true; } else tw = wantM; if (Math.abs(wantG - glow) > .002) { glow += clamp(wantG - glow, -dt * .6, dt * .36); busy = true; } else glow = wantG; }
     hero.style.setProperty('--glow', glow.toFixed(3)); draw(); if (busy) wake();
@@ -111,12 +111,14 @@
   function wake() { if (!raf && seen && im.a) { if (performance.now() - last > 200) last = performance.now() - 16; raf = requestAnimationFrame(step); } }
   async function fit() {
     const r = hero.getBoundingClientRect(), m = r.width < 760 || r.width < r.height * .95 ? 'm' : 'd'; W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, [2, 1.25, 1][eco]); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    if (m !== mode) { mode = m; hero.dataset.mode = m; const g = window.SMG[m], L = {}; const [a, b, ta, tb] = await Promise.all(['a', 'b', 'ta', 'tb'].map(n => pic(m + '-' + n + '.webp'))); if (mode !== m) return; im = { a, b, ta, tb }; G = g; }
+    if (m !== mode) { mode = m; hero.dataset.mode = m; const g = window.SMG[m], L = {}; const [a, b, ta, tb] = await Promise.all(['a', 'b', 'ta', 'tb'].map(n => pic(m + '-' + n + '.webp'))); if (mode !== m) return; im = { a, b, ta, tb }; G = g; return fit(); }
     if (!G) return; if (mode === 'd') { ctl.style.top = ''; k = Math.max(H / G.h, W / G.w); ox = W - G.w * k; oy = 0; } else { const c = hero.querySelector('.copy'), top = c.offsetTop + c.offsetHeight; if (vw !== W) { vw = W; vh = innerHeight; } const foot = 56, room0 = vh - (r.top + scrollY) - top - foot, free = room0 - 30; k = Math.max(W / 900, Math.min(W / 665, .85, Math.max(W / 780, free / 611))); ox = W / 2 - 450 * k; oy = top + 10 - 262 * k; const end = Math.min(10 + 960 * k, Math.max(10 + 604 * k + 20, room0)); room.style.height = end + foot + 'px'; ctl.style.top = top + end + 'px'; ctl.style.setProperty('--ty', 14 - end + 'px'); H = hero.offsetHeight; cv.height = Math.round(H * dpr); }
     base(); tun.forEach((b, i) => { const c = at(G.tuners[i].c), z = Math.max(46, Math.min(84, 96 * k)); b.style.cssText = `left:${c[0]}px;top:${c[1]}px;width:${z}px;height:${mode === 'd' ? z * 1.12 : Math.max(46, 122 * k)}px`; }); draw();
   }
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fit, 80); });
   new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen) wake(); }).observe(hero);
+  // heading and header can change height when their font arrives: lay the scene out again whenever they do
+  const parts = [hero.querySelector('.copy'), ...document.querySelectorAll('.concept,.top')], tall = () => parts.map(e => e.offsetHeight).join(); let ch = tall(); const ro = new ResizeObserver(() => { if (tall() !== ch) { ch = tall(); fit(); } }); parts.forEach(e => ro.observe(e));
   S.forEach((s, i) => label(i)); hero.dataset.tuned = 0;
   fit().then(() => { hero.classList.add('ready'); if (!calm) { const r = run; setTimeout(() => { if (r === run && !inTune(S[0])) ramp(0, 1, 2300); }, 1100); } });
   window.__moon = { play, make: h => { const o = ac; ac = { sampleRate: 48000, createBuffer: (a, L) => { const d = new Float32Array(L); return { getChannelData: () => d }; } }; const b = make(h).getChannelData(); ac = o; return b; }, S, set, pluck, strum, state: () => ({ mode, glow, tw, n: count(), k, ox, oy, eco, sound: on, t: S.map(s => +s.t.toFixed(2)) }) };
