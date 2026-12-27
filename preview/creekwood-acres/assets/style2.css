@@ -98,8 +98,6 @@ form .btn{justify-self:start}
 .badges{display:flex;gap:16px;align-items:center}
 .badges img{background:#fff;border-radius:4px;padding:4px;width:auto;height:64px}
 .foot ul{display:flex;gap:24px;font-weight:600}.foot li a{padding:12px 0;display:inline-block}
-.toast{position:fixed;z-index:9;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--pine);color:#fff;font-weight:600;padding:14px 20px;border-radius:8px;box-shadow:0 0 0 2px #fff;opacity:0;visibility:hidden;transition:.2s;width:max-content;max-width:calc(100vw - 40px)}
-.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
 @media(max-width:1420px){header{font-size:15px;gap:16px}.wide{gap:13px}.name{white-space:nowrap}}
 @media(max-width:1240px){.name{white-space:normal}.wide{display:none}.menu{display:block}}
 @media(max-width:760px){
@@ -108,4 +106,4 @@ form .btn{justify-self:start}
 .care .one h2{margin-top:0}.quote blockquote>div{width:100%}
 .home{order:3}.contact form{margin-top:28px}.contact{background:linear-gradient(transparent 540px,#6d9335 650px),url(field.webp) 38% 0/auto 660px no-repeat,#6d9335}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

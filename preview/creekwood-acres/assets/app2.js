@@ -117,8 +117,7 @@ window.__dog = {get: () => ({mode, dog: {...dog}, ball: {...ball}, cam}), seek(m
 })();
 // preview only: menu links stay on the page and the form sends nothing
 (() => {
-  const say = document.querySelector('.toast'); let t;
-  document.addEventListener('click', e => { const a = e.target.closest('a'), m = document.querySelector('.menu'); if (a && a.dataset.x !== undefined) { e.preventDefault(); say.textContent = `“${a.dataset.x || a.textContent.trim()}” isn’t part of this design preview.`; say.classList.add('on'); clearTimeout(t); t = setTimeout(() => say.classList.remove('on'), 3200); }
+  document.addEventListener('click', e => { const a = e.target.closest('a'), m = document.querySelector('.menu'); if (a && a.dataset.x !== undefined) e.preventDefault();
     for (const x of document.querySelectorAll('nav details[open]')) if (!x.contains(e.target) || a) x.open = false; });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') for (const x of document.querySelectorAll('nav details[open]')) { x.open = false; x.firstElementChild.focus(); } });
   document.querySelector('form').addEventListener('submit', e => { e.preventDefault(); document.querySelector('.sent').textContent = 'This is a design preview. Please contact Creekwood Acres at 704-226-2543.'; });
