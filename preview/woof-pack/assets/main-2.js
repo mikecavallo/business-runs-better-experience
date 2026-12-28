@@ -7,7 +7,7 @@ const burger = $('.burger'), nav = $('#menu');
 const menu = o => { nav.classList.toggle('on', o); burger.setAttribute('aria-expanded', o); };
 burger.onclick = () => menu(!nav.classList.contains('on'));
 nav.addEventListener('click', e => { if (e.target.closest('a[href]')) menu(false); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('on')) { menu(false); burger.focus(); } });
+addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('on') && !document.querySelector('.has.open')) { menu(false); burger.focus(); } });
 $('#form').addEventListener('submit', e => { e.preventDefault(); $('#said').textContent = 'This is a design preview. Please contact Woof Pack Pet Services at (828) 773-4811.'; });
 
 /* ---------- follow the treat ----------
@@ -151,3 +151,11 @@ const go = () => { if (still) { walk = 1; scene(); return; } walk = 0; mt = perf
 document.querySelectorAll('[data-way]').forEach(b => b.onclick = () => { way = +b.dataset.way; document.querySelectorAll('[data-way]').forEach(x => x.setAttribute('aria-pressed', x === b)); go(); });
 scene(); document.fonts && document.fonts.ready.then(scene); new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); go(); } }, { threshold: .4 }).observe(map);
 })();
+
+/* a service leads to its own driveway */
+document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => document.querySelector(`[data-way="${a.dataset.pick}"]`).click()));
+/* submenus open and close; their items stay put */
+const subs = [...document.querySelectorAll('.has')], shut = x => subs.forEach(d => { if (d !== x) { d.classList.remove('open'); d.firstElementChild.setAttribute('aria-expanded', false); } });
+subs.forEach(d => d.firstElementChild.addEventListener('click', () => { shut(d); d.firstElementChild.setAttribute('aria-expanded', d.classList.toggle('open')); }));
+addEventListener('click', e => { if (!e.target.closest('.has')) shut(); });
+addEventListener('keydown', e => { if (e.key !== 'Escape') return; const o = document.querySelector('.has.open'); if (o) { shut(); o.firstElementChild.focus(); } });

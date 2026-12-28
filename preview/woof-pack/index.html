@@ -7,7 +7,7 @@
 <title>Woof Pack Pet Services, Boone NC (homepage concept)</title>
 <meta name="description" content="Homepage concept by Business Runs Better. Not the official Woof Pack Pet Services website.">
 <link rel="preload" href="assets/gabarito.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style-2.css">
 </head>
 <body>
 <p class="concept">Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official Woof Pack Pet Services website. <a href="https://woof-pack.net/">See the current site</a></p>
@@ -16,7 +16,11 @@
   <a class="logo" href="#top">Woof Pack <span>Pet Services</span></a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav id="menu" aria-label="Main">
-    <a href="#training">Dog Training in Boone, NC</a><a href="#boarding">Boarding</a><a href="#daycare">Doggie Daycare</a><a data-off>About Us</a><a href="#contact">Contact Us</a>
+    <div class="has"><button type="button" aria-expanded="false">Dog Training in Boone, NC</button><div class="drop"><a data-off>Dog training classes</a><a data-off>AKC Good citizen</a><a data-off>Super Dog</a><a data-off>Star Puppy</a><a data-off>Woof Pack Graduates!</a></div></div>
+    <div class="has"><button type="button" aria-expanded="false">Boarding</button><div class="drop"><a data-off>Dog Boarding</a></div></div>
+    <a data-off>Doggie Daycare</a>
+    <div class="has"><button type="button" aria-expanded="false">About Us</button><div class="drop"><a data-off>Our Team</a><a data-off>Full-time Woof Pack</a><a data-off>Client Testimonials</a><a data-off>Rates and Policies</a><a data-off>Photos</a></div></div>
+    <a href="#contact">Contact Us</a>
   </nav>
 </header>
 
@@ -25,7 +29,6 @@
   <div class="words">
     <h1>Woof Pack Pet Services</h1>
     <p>Welcome to Woof Pack Pet Services of Boone, NC. We provide dog boarding, doggie daycare, and a variety of dog training and sports classes at our boarding and training facilities!</p>
-    <p class="now">We are not accepting any new boarding or daycare clients.</p>
     <a class="btn main" href="#training">Dog Training Classes</a>
     <div class="cues" role="group" aria-label="Lead the puppy with the treat">
       <button type="button" data-cue="sit">Sit</button><button type="button" data-cue="down">Down</button><button type="button" data-cue="treat">Treat</button>
@@ -40,38 +43,24 @@
 </section>
 
 <section class="training" id="training" aria-labelledby="ht">
+  <img class="mel" src="assets/trainer.webp" alt="Melissa Hemmings Helms cheek to cheek with a brown dog" width="524" height="526" loading="lazy">
   <div class="lead">
     <h2 id="ht">Dog Training Classes</h2>
-    <p class="notice">Group classes will resume in March 2027.</p>
     <p>Our dog training classes are administered by ABC Certified Dog Trainer Melissa Hemmings Helms, and are designed for dogs of all ages and training levels.</p>
-    <p>We use positive reinforcement in our classes. No prong, choke, or shock collars of any kind are permitted.</p>
     <a class="btn" data-off>View Training Schedule</a>
-  </div>
-  <img class="mel" src="assets/trainer.webp" alt="Melissa Hemmings Helms cheek to cheek with a brown dog" width="524" height="526" loading="lazy">
-  <div class="classes">
-    <h3>Dog Training Classes and Certifications</h3>
-    <p class="src">From the October/November 2026 schedule.</p>
-    <details name="c" open><summary>STAR Puppy</summary><p>The beginner puppy program for puppies (up to 9 months) who want to get a head start on their Canine Good Citizen skills and work through puppy behaviors and improve socialization skills.</p></details>
-    <details name="c"><summary>Canine Good Citizen / Therapy Dog Preparation</summary><p>Dogs learn to sit-stay, down-stay, come when called, walk on a loose leash, calmly greet a person, and calmly pass by another dog. The Canine Good Citizen test is given as the last class and is included in the price of the class.</p></details>
-    <details name="c"><summary>Rally Obedience</summary><p>A timed course using directional signs to guide the handler through the course. One of the exceptional features of Rally Obedience is that handlers may talk to their dogs, giving them praise, encouragement, or give repeated commands or hand signals.</p></details>
-    <details name="c"><summary>Sport Sampler</summary><p>Ever wondered which dog sport your dog would actually enjoy? Scent Work, Agility, Rally, Tricks and Parkour, one each week, taught at an introductory level.</p></details>
   </div>
 </section>
 
-<section class="stay" aria-label="Boarding and daycare">
-  <article id="boarding">
-    <h2>Luxury Dog Boarding</h2>
-    <p class="full">At this time we are boarding on a very limited basis and during limited timeframes. We are not accepting any new boarding or daycare clients.</p>
-    <p>Our Boone, NC dog boarding facility is built around safety, comfort, and fun for your dog. It consists of Loki’s Lounge, Lucybelle’s Lodge, and our outdoor play area.</p>
-    <ul><li>Separate rooms with solid walls for safety and security</li><li>TV’s with DogTV playing</li><li>5 daily outdoor excursions</li><li>24 Hour supervision with cameras in each room</li></ul>
-  </article>
-  <article id="daycare">
-    <h2>Doggie Daycare</h2>
-    <p class="full">For the foreseeable future, we will NOT be accepting new daycare clients due to an extensive waitlist.</p>
-    <p>Currently we offer doggie daycare at our facility Monday through Saturday.</p>
-    <ul><li>Mental stimulation and exercise while you are at work</li><li>Socialization with other dogs</li><li>A safe, supervised environment</li></ul>
-    <p>Drop Off: 7:00 – 9:00 am<br>Pick Up: 4:00 – 6:00 pm</p>
-  </article>
+<section class="stay" id="services" aria-labelledby="hs">
+  <h2 id="hs">Our Services</h2>
+  <ul>
+    <li><a href="#ways" data-pick="0">Luxury Dog Boarding</a></li>
+    <li><a href="#ways" data-pick="1">Dog Training Classes and Certifications</a></li>
+    <li><a href="#ways" data-pick="0">Doggie Daycare</a></li>
+    <li><a data-off>Family Dog Private Training</a></li>
+    <li><a data-off>Therapy Pets Unlimited</a></li>
+    <li><a data-off>Dog Birthday Parties</a></li>
+  </ul>
 </section>
 
 <section class="ways" id="ways" aria-labelledby="hw">
@@ -93,7 +82,6 @@
     <p><b>Woof Pack Boarding and Daycare</b><a class="big" href="tel:+18287731173">(828) 773-1173</a></p>
     <p><a href="mailto:woofpackpetservices@yahoo.com">woofpackpetservices@yahoo.com</a></p>
     <address>410 Appaloosa Trail, Boone, NC 28607</address>
-    <p>Mon-Sat 7:00am-6:00pm<br>Closed Daily 12:00pm-1:00pm</p>
   </div>
   <form id="form" novalidate>
     <label>Your Name <input name="name" autocomplete="off"></label>
@@ -106,12 +94,11 @@
 </main>
 
 <footer>
-  <div><h2>Our Services</h2><a href="#boarding">Dog Boarding</a><a href="#training">Dog Training</a><a href="#daycare">Doggie Daycare</a><a data-off>Family Dog Private Training</a><a data-off>Therapy Pets Unlimited</a><a data-off>Dog Birthday Parties</a></div>
-  <div><h2>Pages</h2><a data-off>AKC Good Citizen</a><a data-off>Super Dog</a><a data-off>Star Puppy</a><a data-off>Woof Pack Graduates!</a><a data-off>Rates and Policies</a><a data-off>Photos</a></div>
-  <div><h2>About Us</h2><a data-off>Woof Pack Team</a><a data-off>Full-time Woof Pack</a><a data-off>Satisfied Woof Pack Clients</a></div>
+  <div class="pages"><h2>Pages</h2><div><a data-off>Boone, NC Dog Boarding, and Doggie Daycare</a><a data-off>Boone, NC Dog Training Classes and Certifications</a><a data-off>Boone, NC Doggie Daycare, Short-term Dog Boarding, Dog Sitting</a><a data-off>Contact Us</a><a data-off>Dog Training in Boone, NC</a><a data-off>Super Dog</a><a data-off>Woof Pack Graduates!</a><a data-off>AKC Good citizen</a><a data-off>Star Puppy</a><a data-off>Doggie Daycare</a><a data-off>Full-time Woof Pack</a><a data-off>Luxury Dog Boarding</a><a data-off>Photos</a><a data-off>Rates and Policies</a><a data-off>Satisfied Woof Pack Clients</a><a data-off>Welcome to Woof Pack</a><a data-off>Woof Pack Team</a><a data-off>Contact</a></div></div>
+  <div><h2>Quick Links</h2><a data-off>Dog Training Schedule</a><a data-off>Contact Form</a></div>
   <div><h2>Social</h2><a data-off>Facebook</a><a data-off>Instagram</a></div>
   <p class="end">© Woof Pack Pet Services. The puppy and trainer photos come from Woof Pack’s current website. The puppy’s movements, the treat and the driveway drawing were made for this concept.</p>
 </footer>
-<script src="assets/main.js"></script>
+<script src="assets/main-2.js"></script>
 </body>
 </html>
