@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Dan Simon Heating &amp; AC | Lake Norman and Charlotte, NC (homepage concept)</title>
+<meta name="description" content="Homepage concept for Dan Simon Heating &amp; AC, serving Charlotte, Lake Norman and surrounding areas.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="assets/ms.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Merriweather Sans";src:url(assets/ms.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:MsFb;src:local("Verdana"),local("DejaVu Sans"),local("Arial");size-adjust:93%}
+:root{--navy:#0d1f38;--night:#081527;--blue:#1c5fc4;--red:#c9252c;--ink:#1c232d;--paper:#fff;--ice:#e6eff8;--f:"Merriweather Sans",MsFb,sans-serif;--gut:clamp(20px,4.6vw,76px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:12px}
+body{font:400 17px/1.65 var(--f);color:var(--ink);background:var(--paper)}
+img{max-width:100%;display:block}a{color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #ffb84d;outline-offset:3px;border-radius:4px}
+.nb{white-space:nowrap}
+.concept{background:var(--night);color:#dbe6f3;font-size:13px;line-height:1.4;padding:8px var(--gut);text-align:center}
+.concept a{color:#fff;font-weight:600;margin-left:18px;white-space:nowrap}
+header{display:flex;align-items:center;gap:36px;padding:12px var(--gut);background:#fff}
+header img{width:158px;height:auto}
+nav{display:flex;gap:6px;margin-left:auto}
+nav a,.tel{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;text-decoration:none;font-weight:600}
+nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.tel{color:var(--blue);font-weight:800;font-size:19px;padding-right:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;border-radius:6px;font:700 17px/1.1 var(--f);text-decoration:none;cursor:pointer;background:var(--red);color:#fff}
+.btn:hover{background:#ab1a21}.btn.ice{background:#fff;color:#10386f}.btn.ice:hover{background:#dbe9f8}.btn.quiet{background:rgba(8,21,39,.82);color:#fff}.btn.quiet:hover{background:#081527}
+.hero{position:relative;background:var(--night);color:#fff}
+.stage{position:relative;height:calc(100svh - 112px);min-height:max(610px,42.5vw);overflow:hidden}
+.stage picture,.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.stage img{object-fit:cover;object-position:60% 100%}
+.stage .sun{opacity:0;transition:opacity .5s}.stage.warm .sun{opacity:1}
+.stage canvas{touch-action:pan-y;opacity:0;-webkit-user-select:none;user-select:none}.stage.live canvas{opacity:1}.stage canvas.on{cursor:pointer}
+.stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,16,31,.86),rgba(6,16,31,.72) 32%,rgba(6,16,31,0) 58%)}
+.say{position:absolute;z-index:2;left:var(--gut);top:clamp(36px,9vh,104px);width:min(43vw,820px);pointer-events:none}
+.say a{pointer-events:auto}
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(38px,5.1vw,108px)}
+.say p{font-size:clamp(17px,1.35vw,21px);line-height:1.55;margin-top:22px;max-width:33em;color:#e8f0f9}
+.say .btn{margin-top:28px}
+.own{display:block;width:fit-content;margin-top:20px;padding:10px 0;font-weight:600;text-underline-offset:5px}
+.acts{position:absolute;z-index:3;right:var(--gut);bottom:26px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+#hint{position:absolute;z-index:2;left:71%;top:26px;transform:translateX(-50%);font-weight:600;font-size:17px;pointer-events:none;transition:opacity .4s;text-shadow:0 1px 8px #06101f}#hint.off{opacity:0}
+.note{position:absolute;z-index:2;left:var(--gut);bottom:16px;font-size:13px;color:#dbe6f3}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:760px) and (max-aspect-ratio:11/10){.stage{height:84vw}.stage img{object-position:85% 100%}.say{top:clamp(36px,5vw,70px)}#hint{left:68%;top:26px}}
+@media(max-width:759px){
+ header{gap:8px;flex-wrap:wrap;padding:10px var(--gut) 4px}header img{width:132px}.tel{margin-left:auto;font-size:18px}nav{order:3;width:100%;margin:0 -10px}nav a{padding:0 10px}
+ .stage{height:clamp(400px,min(128vw,calc(100svh - 196px)),680px);min-height:0}.stage img{object-position:48% 100%}
+ .stage:after{background:linear-gradient(rgba(6,16,31,.72),rgba(6,16,31,.35) 26%,rgba(6,16,31,0) 40%)}
+ .say{display:contents}h1{position:absolute;z-index:2;left:var(--gut);right:var(--gut);top:22px;font-size:clamp(33px,9.6vw,58px);pointer-events:none}
+ .rest{padding:22px var(--gut) 26px}.rest p{margin-top:0;font-size:17px}.rest .btn{width:100%;margin-top:20px}.own{margin-top:12px}
+ #hint{left:var(--gut);transform:none;top:auto;bottom:80px;background:rgba(8,21,39,.78);padding:5px 11px;border-radius:5px;font-size:15px}
+ .acts{left:var(--gut);right:var(--gut);bottom:16px;justify-content:flex-start}.note{position:static;padding:0 var(--gut) 18px}
+ .acts .btn{padding:0 18px}
+}
+@media(min-width:560px) and (max-width:759px){h1{font-size:6.3vw;white-space:nowrap}}
+@media(max-width:359px){header img{width:112px}.tel{font-size:16px}.acts .btn{padding:0 12px;font-size:16px}.stage{height:380px}}
+.wrap{padding-inline:var(--gut);max-width:1680px;margin-inline:auto}
+.up{border-bottom:1px solid #d5dfea}.up .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 40px;padding-block:14px}
+.up h2{font-size:19px;letter-spacing:-.01em}.up span{font-weight:600}.up a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-underline-offset:5px;color:#174f9f}
+h2{font-size:clamp(31px,3.6vw,58px)}h3{font-size:clamp(25px,2.3vw,36px)}
+#services .wrap{padding-block:clamp(56px,6vw,100px);display:grid;grid-template-columns:7fr 5fr;gap:clamp(44px,4.6vw,76px) clamp(24px,3vw,48px)}
+#services p{margin-top:12px;max-width:38em}#services h3{margin-top:22px}
+.pic{position:relative;overflow:hidden;background:var(--night)}.pic img{width:100%;height:100%;object-fit:cover}.pic .btn{position:absolute;right:14px;bottom:14px;min-height:46px;padding:0 18px;font-size:16px}
+.fire{aspect-ratio:1/.62}.fire canvas{position:absolute;inset:0;width:100%;height:100%}
+.top{aspect-ratio:1/.868}.top>div{position:absolute;left:0;right:0;top:50%;aspect-ratio:1;transform:translateY(-53%)}#turn{position:absolute;left:23.6%;top:35.7%;width:61.0%;height:45.8%;-webkit-mask:radial-gradient(closest-side,#000 88%,transparent);mask:radial-gradient(closest-side,#000 88%,transparent);opacity:0;transition:opacity .35s;background:url(assets/cool-fan.webp) 0 0/800% 100%}.top.on #turn{opacity:1;animation:turn .42s steps(8) infinite}@keyframes turn{to{background-position:114.2857% 0}}
+.care{grid-column:1/-1;display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,3vw,48px);align-items:center}#services .care h3{margin-top:0}
+.slot{aspect-ratio:2}.slot .btn{bottom:auto;top:14px}.slot img{position:absolute;inset:0}.slot .fl{width:50%;height:74%;left:5%;top:13%;inset:auto;left:5%;top:13%}
+.slot .used{transform:translate(108%,83%) rotate(-5deg)}
+.slot.wait .used{transform:none}.slot.wait .new{transform:translateX(200%)}
+.slot.go .used{animation:out 2.5s both}.slot.go .new{animation:into 1.7s 2.3s cubic-bezier(.3,.05,.2,1) both}
+@keyframes out{0%{transform:none;animation-timing-function:cubic-bezier(.5,0,.5,1)}10%{transform:translateX(1.5%);animation-timing-function:cubic-bezier(.55,0,.45,1)}68%{transform:translateX(108%);animation-timing-function:cubic-bezier(.5,0,.75,.6)}100%{transform:translate(108%,83%) rotate(-5deg)}}
+@keyframes into{0%{transform:translateX(200%)}100%{transform:none}}
+.same{background:var(--navy);color:#fff;overflow:hidden;position:relative;isolation:isolate}
+.same .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,3vw,48px) clamp(28px,5vw,90px);padding-block:clamp(28px,3vw,52px) clamp(56px,6vw,96px)}
+.ten{position:absolute;z-index:1;top:0;left:0;width:100%;aspect-ratio:1/.36;display:flex;pointer-events:none}
+.ten i{flex:1;background:url(assets/icicles-a.webp) 0 0/1000% 100% no-repeat;visibility:hidden}.ten .stay,.wait .ten i{visibility:visible}
+.fell .ten i:not(.stay){visibility:visible;animation:drop 1.2s cubic-bezier(.55,.02,.9,.5) both}
+@keyframes drop{0%{transform:none}9%{transform:translateY(5px) rotate(.8deg)}18%{transform:translateY(7px) rotate(-.4deg)}80%{opacity:1}100%{transform:translateY(190%) rotate(7deg);opacity:0}}
+.big{grid-column:1/-1;font-size:clamp(32px,4.5vw,76px)}.big b{display:block;font-weight:800;font-size:clamp(150px,27vw,470px);line-height:.86;letter-spacing:-.055em;margin-left:-.04em;margin-bottom:.09em;transition:color 1.4s .5s}.wait .big b{color:#4079c4}
+.three{list-style:none;padding:0;font-size:clamp(20px,1.7vw,26px);line-height:1.6;font-weight:600;color:#bcd6f4}.same figure{margin-top:26px}.same figure img{width:100%;max-width:578px;height:auto}
+.vow div+div{margin-top:34px}.vow p{margin-top:12px;color:#dce7f4;max-width:36em}
+.opt{background:var(--ice)}.opt .wrap{padding-block:clamp(56px,6.4vw,104px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,88px);align-items:start}
+.opt p{margin-top:14px;max-width:36em}.opt h2+p{margin-top:20px}.opt .mb h3{color:#174f9f}.opt .heat{margin-top:34px}.opt .heat h3{color:#b01e25}
+#contact .wrap{padding-block:clamp(64px,8vw,130px);display:grid;grid-template-columns:5fr 7fr;gap:44px clamp(32px,6vw,110px)}
+#contact h3{font-size:20px;letter-spacing:-.01em;margin:28px 0 4px}#contact p a{font-weight:600;text-underline-offset:4px;display:inline-block;padding:5px 0}
+form{display:grid;gap:18px}form h2{margin-bottom:6px}label{font-weight:600;display:grid;gap:6px}input,textarea{font:400 17px/1.5 var(--f);color:var(--ink);padding:12px 14px;border:1.5px solid #6d7f94;border-radius:6px;width:100%;background:#fff}textarea{min-height:170px;resize:vertical}
+form .btn{justify-self:start}#sent{font-weight:600;color:#10386f;min-height:1.65em}
+footer{background:var(--night);color:#dbe6f3}footer .wrap{padding-block:44px;display:grid;grid-template-columns:1fr auto;gap:18px 48px;align-items:end}footer .l{font-size:clamp(21px,2vw,30px);font-weight:700;line-height:1.35;color:#fff;max-width:25em;text-wrap:balance}footer p+p{margin-top:12px;font-size:15px}footer a{display:inline-flex;min-height:44px;align-items:center}
+@media(max-width:759px){
+ #services .wrap,.same .wrap,.opt .wrap,#contact .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}
+ .big b{font-size:36.5vw}.ten{aspect-ratio:1/.42}.pic .btn{right:10px;bottom:10px;padding:0 14px;font-size:15px}.slot .btn{bottom:auto;top:8px;min-height:44px}
+ .care{grid-template-columns:minmax(0,1fr);gap:22px}.care .slot{order:-1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body id="top">
+<p class="concept">Homepage concept by Business Runs Better. Not the official Dan Simon Heating &amp; AC website. <a href="https://simonhvac.com/">Official site</a> <a href="https://businessrunsbetter.com/">businessrunsbetter.com</a></p>
+<header>
+<a href="#top" aria-label="Simon Heating and Cooling, top of page"><img src="assets/logo.webp" width="303" height="100" alt="Simon Heating &amp; Cooling"></a>
+<nav aria-label="Main"><a href="#top">Home</a><a href="#services">Services</a><a href="#contact">Contact Us</a></nav>
+<a class="tel" href="tel:+17043617971">704-361-7971</a>
+</header>
+<main>
+<section class="hero">
+<div class="stage">
+<picture><source media="(max-width:759px)" srcset="assets/iced-m.webp"><img src="assets/iced.webp" width="1800" height="1125" alt="Illustration: an outdoor heating and air unit locked in clear ice, with icicles hanging from its lid, on a frosty blue morning." fetchpriority="high"></picture>
+<canvas id="ice" aria-hidden="true"></canvas>
+<p id="hint">Press or drag on the ice</p>
+<div class="acts" hidden><button class="btn quiet" id="fan" hidden>Stop the fan</button><button class="btn ice" id="thaw">Thaw it out</button></div>
+</div>
+<div class="say">
+<h1>Heating and air is all we do.</h1>
+<div class="rest">
+<p>SimonHVAC are the Lake Norman, Charlotte and surrounding area specialists because heating and air is all we do. Call us at <a class="nb" href="tel:+17043617971">704-361-7971</a></p>
+<a class="btn" href="#contact">Get in touch</a>
+<a class="own" href="https://simonhvac.com/ice-on-the-unit-outside/">Ice on the unit outside</a>
+</div>
+</div>
+<p class="note">Illustration by Business Runs Better</p>
+<p class="sr" id="say" role="status"></p>
+</section>
+<section class="up"><div class="wrap"><h2>Latest updates</h2><span>Heating &amp; AC tune-up and safety inspection</span><a href="https://simonhvac.com/ice-on-the-unit-outside/">Ice on the unit outside</a></div></section>
+<section id="services" aria-label="Services"><div class="wrap">
+<div><div class="pic fire"><img src="assets/burn.webp" width="1200" height="744" loading="lazy" alt="Illustration: a row of blue gas flames in a furnace, with the pipes above them glowing warm."><button class="btn quiet" id="light" hidden>Turn on the heat</button></div><h3>Heating solutions</h3><p>Whether you’re remodeling, building a new home, repairing or simply replacing your existing heating system, you can depend on us for reliable, efficient heating solutions that will last for years to come.</p></div>
+<div><div class="pic top"><div><img src="assets/cool.webp" width="1000" height="1000" loading="lazy" alt="Illustration: looking down on the fan of an outdoor unit in low sunlight."><i id="turn" aria-hidden="true"></i></div></div><h3>AC services</h3><p>Stay cool and comfortable with our premium air conditioning systems and repair services. We install and do repair work on all the brand names you trust to beat the toughest heat spells.</p></div>
+<div class="care"><div><h3>Routine maintenance</h3><p>For convenience and peace of mind, Simon Heating &amp; AC offers annual service contracts for low-cost maintenance of residential, commercial or industrial equipment.</p></div><div class="pic slot"><img src="assets/slot.webp" width="1600" height="800" loading="lazy" alt="Illustration: a clean white air filter in its slot, and the clogged gray one that came out of it."><img class="fl used" src="assets/filter-used.webp" width="900" height="666" loading="lazy" alt=""><img class="fl new" src="assets/filter-new.webp" width="900" height="666" loading="lazy" alt=""><img src="assets/slot-front.webp" width="1600" height="800" loading="lazy" alt=""><button class="btn quiet" id="swap" hidden>Change the filter</button></div></div>
+</div></section>
+<section class="same"><div class="ten" aria-hidden="true"><i style="background-position:0.000% 0;animation-delay:0.5s"></i><i style="background-position:11.111% 0;animation-delay:0.15s"></i><i style="background-position:22.222% 0;animation-delay:0.9s"></i><i style="background-position:33.333% 0;animation-delay:1.35s"></i><i style="background-position:44.444% 0;animation-delay:1.2s"></i><i style="background-position:55.556% 0;animation-delay:0.05s"></i><i style="background-position:66.667% 0;animation-delay:0.7s"></i><i style="background-position:77.778% 0;animation-delay:1.05s"></i><i style="background-position:88.889% 0;animation-delay:0.3s"></i><i class=stay style="background-position:100.000% 0"></i></div><div class="wrap">
+<h2 class="big"><b>90%</b> of all repairs are completed same day</h2>
+<div><ul class="three"><li>Rapid response times</li><li>Excellent quality service</li><li>Guaranteed repairs</li></ul><figure><img src="assets/bag.webp" width="578" height="300" loading="lazy" alt="A technician’s tool bag beside an outdoor unit, with a Simon note that reads: 90% of all repairs are completed same day."></figure></div>
+<div class="vow"><div><h3>Guaranteed repairs</h3><p>We guarantee all our work. All new parts carry a 1 year warranty. Our labor is also backed by a 1 year warranty from time of initial repair. We also provide written invoices for every job.</p></div>
+<div><h3>Rapid response</h3><p>Our goal is to help our customers in a timely manner.</p><p>We answer and return calls as soon as we are able, usually within the hour, we like to give each customer that personal attention they deserve.</p></div></div>
+</div></section>
+<section class="opt"><div class="wrap">
+<div><h2>We provide options to keep your system running at its best so you don’t have to</h2><p>Routine service options available. Call us for more info <a class="nb" href="tel:+17043617971">704-361-7971</a></p>
+</div>
+<div><div class="mb"><h3>We provide service and installation on all major brands</h3></div><div class="heat"><h3>The heat is coming</h3><p>Don’t wait till it’s too late! Call us to set up an appointment to service HVAC systems and get yourself ready for summer!</p></div></div>
+</div></section>
+<section id="contact"><div class="wrap">
+<div><h2>Contact us</h2><h3>Service areas</h3><p>North Carolina: Lake Norman, Charlotte and all surrounding areas</p><h3>Call us via phone</h3><p><a href="tel:+17043617971">(704) 361-7971</a></p><h3>Emails</h3><p>General: <a href="mailto:dan@simonhvac.com">dan@simonhvac.com</a></p><h3>Calls &amp; emails</h3><p>We make it priority to respond to all calls and emails within the hour they are received.</p></div>
+<form id="f" novalidate><h2>Send us mail</h2><label>Name<input name="name" autocomplete="name"></label><label>E-mail<input name="email" type="email" autocomplete="email"></label><label>Subject<input name="subject"></label><label>Message<textarea name="message"></textarea></label><button class="btn" type="button" id="send">Send message</button><p id="sent" role="status"></p></form>
+</div></section>
+</main>
+<footer><div class="wrap"><div><p class="l">For affordable and efficient heating or air conditioning solutions call Dan Simon.</p><p>Dan Simon Heating &amp; AC. Servicing the Charlotte, Lake Norman and surrounding areas.</p><p>Copyright (c) 2009 - 2021 SimonHVAC. All rights reserved. Outdoor unit, ice, burner and filter pictures are illustrations by Business Runs Better.</p></div><div><a href="tel:+17043617971">(704) 361-7971</a><br><a href="mailto:dan@simonhvac.com">dan@simonhvac.com</a></div></div></footer>
+<script>(()=>{const $=q=>document.querySelector(q);$('#send').onclick=()=>{$('#sent').textContent='This is a design preview. Please contact Dan Simon Heating & AC at (704) 361-7971.'};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!window.IntersectionObserver)return;
+const once=(el,th,f,m)=>new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){f();o.disconnect()}},{threshold:th,rootMargin:m||'0px'}).observe(el);
+const top=$('.top');new IntersectionObserver(e=>top.classList.toggle('on',e[0].isIntersecting),{threshold:.35}).observe(top);
+const slot=$('.slot'),swap=$('#swap');slot.classList.add('wait');swap.hidden=false;const go=()=>{slot.classList.remove('go');void slot.offsetWidth;slot.classList.remove('wait');slot.classList.add('go');swap.textContent='Change it again'};swap.onclick=go;once(slot,.7,()=>setTimeout(()=>{if(slot.classList.contains('wait'))go()},700));
+const same=$('.same');same.classList.add('wait');once($('.big b'),.8,()=>setTimeout(()=>{same.classList.remove('wait');same.classList.add('fell')},900),'0px 0px -22% 0px')})()</script>
+<script src="assets/burner.js" defer></script>
+<script>window.ICEBOX=[954,393,1860,1248];window.FANBOX=[1206.5,445.5,1652.5,661.5];window.GEO={foot:[[1045,985],[1490,1180],[1735,985]],lid:[[995,530],[1568,668],[1845,515]],nose:1540,hint:[1190,690]}</script>
+<script src="assets/plates.js" defer></script>
+<script src="assets/ice.js" defer></script>
+</body>
+</html>
