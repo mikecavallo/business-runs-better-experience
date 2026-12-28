@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>CLT Locksmith | Harrisburg, Concord and Charlotte NC (homepage concept)</title>
+<meta name="description" content="Homepage concept for CLT Locksmith, a locksmith in Harrisburg, NC.">
+<meta name="theme-color" content="#04261d">
+<link rel="preload" href="assets/pod.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Podkova;src:url(assets/pod.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:PodkovaFb;src:local("Rockwell"),local("Roboto Slab"),local("DejaVu Serif"),local("Georgia");size-adjust:92%}
+@font-face{font-family:"Public Sans";src:url(assets/pub.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--enamel:#06392c;--deep:#04261d;--pit:#021711;--brass:#e3b04b;--brass-hi:#f6d78c;--ink:#10241d;--paper:#e9eeea;--white:#f7faf7;--slab:Podkova,PodkovaFb,Georgia,serif;--text:"Public Sans",system-ui,sans-serif;--gut:clamp(18px,4.4vw,64px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.6 var(--text);color:var(--ink);background:var(--paper)}
+img{max-width:100%;display:block}a{color:inherit}
+:focus-visible{outline:3px solid var(--brass-hi);outline-offset:3px;border-radius:4px}
+.nb{white-space:nowrap}
+.concept{background:#fff;color:#1c2b26;font-size:13px;line-height:1.35;padding:8px var(--gut);text-align:center}
+.concept a{color:#0a5a43;font-weight:600}
+.hero{position:relative;background:var(--deep);color:var(--white);display:grid;grid-template-rows:1fr auto;height:calc(100svh - 106px);min-height:600px;max-height:1000px;overflow:hidden}
+.stage{position:relative;overflow:hidden;min-height:0}
+.stage canvas,.stage picture,.stage picture img{position:absolute;inset:0;width:100%;height:100%}
+.stage picture img{object-fit:cover;max-width:none}
+.slide input{touch-action:pan-y}.stage canvas{touch-action:pan-y;cursor:grab}.stage canvas.held{cursor:grabbing}
+.over{position:absolute;z-index:2;inset:0 0 auto 0;padding:0 var(--gut);pointer-events:none}
+.over a,.over button{pointer-events:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:8px;border:0;background:linear-gradient(#efc56c,#d9a23a);color:#1e1503;font:700 17px/1 var(--text);text-decoration:none;cursor:pointer;box-shadow:inset 0 1px 0 #ffe9b5,inset 0 -2px 0 #a87416,0 6px 14px -6px #000a;transition:transform .15s cubic-bezier(.23,1,.32,1),filter .15s}
+.btn:active{transform:translateY(1px) scale(.985)}
+h1,h2,h3{font-family:var(--slab);font-weight:700;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(40px,5.2vw,86px);max-width:12em;margin-top:clamp(6px,1.6vh,22px);text-shadow:0 2px 18px #02171199}
+.lead{max-width:min(62vw,54em);margin-top:14px;font-size:clamp(16px,1.25vw,19px);line-height:1.5;color:#e4efe9;text-shadow:0 1px 10px #021711}
+.bench{position:relative;z-index:3;background:linear-gradient(#0a1512,#050c0a);box-shadow:inset 0 1px 0 #ffffff24;padding:14px var(--gut) 16px;display:grid;grid-template-columns:max-content minmax(180px,1fr) minmax(190px,19em);gap:12px clamp(20px,3vw,48px);align-items:center}
+fieldset{border:0;padding:0;display:flex;gap:6px}
+legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.kind{position:relative}
+.kind input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.kind span{display:flex;align-items:center;min-height:46px;padding:0 16px;border-radius:8px;font-weight:600;font-size:16px;color:#cfdcd6;background:#13231e;box-shadow:inset 0 1px 0 #ffffff14;transition:background .15s,color .15s}
+.kind input:checked+span{background:var(--paper);color:var(--ink)}
+.kind input:focus-visible+span{outline:3px solid var(--brass-hi);outline-offset:2px}
+@media(hover:hover){.kind:hover input:not(:checked)+span{background:#1d342c;color:#fff}.btn:hover{filter:brightness(1.07)}}
+.slide{display:block}
+.slide input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:46px;background:none;cursor:grab;margin:0}
+.slide input:active{cursor:grabbing}
+.slide input::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(#5d6663,#c5ccc9 40%,#6c7572);box-shadow:0 1px 0 #ffffff22,0 0 0 1px #000}
+.slide input::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(#5d6663,#c5ccc9 40%,#6c7572)}
+.slide input::-webkit-slider-thumb{-webkit-appearance:none;width:58px;height:38px;margin-top:-14px;border-radius:8px;background:repeating-linear-gradient(90deg,#0000 0 4px,#7a5410 4px 5px,#ffe3a0 5px 6px,#0000 6px 8px) center/24px 18px no-repeat,linear-gradient(#f2cb77,#cf9529);box-shadow:inset 0 1px 0 #fff0c9,inset 0 -2px 0 #986710,0 4px 10px #000a}
+.slide input::-moz-range-thumb{width:58px;height:38px;border:0;border-radius:8px;background:linear-gradient(#f2cb77,#cf9529);box-shadow:inset 0 1px 0 #fff0c9,0 4px 10px #000a}
+.say{font-weight:600;font-size:16px;line-height:1.35;color:#fff;min-height:2.7em;display:flex;align-items:center}
+
+.bar{position:relative;z-index:6;background:#052a20;box-shadow:inset 0 -1px 0 #ffffff1c;color:#fff;display:flex;align-items:center;gap:16px;padding:0 clamp(14px,2.2vw,64px);height:72px}
+.bar>img{width:158px;height:auto;flex:none}
+nav{margin-left:auto;display:flex;flex-wrap:nowrap}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 clamp(5px,.55vw,11px);font-size:15px;font-weight:500;white-space:nowrap;text-decoration:none;color:#dbe8e1;border-radius:6px;cursor:pointer}
+.menu{display:none;margin-left:auto;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #ffffff55;background:none;color:#fff;font:600 16px/1 var(--text);cursor:pointer}
+.bar .btn{min-height:46px;padding:0 18px;flex:none}
+.hero .over{padding-top:clamp(14px,2.8vh,34px)}
+.tag{position:absolute;z-index:3;left:0;top:0;background:#021711d9;color:#fff;font-weight:600;font-size:15px;line-height:1;padding:8px 10px;border-radius:6px;pointer-events:none;visibility:hidden;will-change:transform}.live .tag{visibility:visible}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--gut)}
+section{position:relative}
+h2{font-size:clamp(32px,3.7vw,54px)}h3{font-size:clamp(23px,2vw,29px);line-height:1.12}
+p{max-width:68ch;text-wrap:pretty}p+p{margin-top:1em}
+.tel{font-weight:700;white-space:nowrap}
+.intro{padding:clamp(56px,7vw,104px) 0 clamp(56px,6vw,92px)}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.intro .find{margin-top:20px;font-weight:600;color:#0a5a43;font-size:18px}
+.ways{list-style:none;padding:0;margin-top:30px;border-top:2px solid #0a5a43}
+.ways li{font:700 clamp(20px,1.7vw,25px)/1.2 var(--slab);padding:14px 0;border-bottom:1px solid #b9cac2}
+.intro .btn{margin-top:26px}
+.edge{display:block;width:100%;height:clamp(12px,1.8vw,26px);position:absolute;left:0;top:0;margin-top:-1px}
+.work{background:radial-gradient(120% 70% at 20% 0,#0d5542,#073e30 55%,#052c22);color:#f2f7f4;padding:clamp(58px,6.6vw,104px) 0 clamp(60px,7vw,110px)}
+.items{list-style:none;padding:0;margin-top:clamp(8px,2vw,24px);display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(20px,3.4vw,52px);row-gap:clamp(44px,5vw,76px)}
+.items li{grid-column:span 4;scroll-margin-top:20px}
+.items .pic{height:clamp(190px,18.5vw,260px);margin:0 0 20px}
+.items .pic img{width:100%;height:100%;object-fit:contain;object-position:0 100%}
+.items p{margin-top:8px;color:#dfeae5;font-size:16.5px}
+.towns{padding:clamp(56px,7vw,104px) 0}
+.town{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px clamp(24px,5vw,80px);padding:clamp(26px,3vw,42px) 0;border-top:1px solid #b9cac2;align-items:baseline}
+.town:first-child{border-top:0;padding-top:0}.town:last-child{padding-bottom:0}
+.town h2{font-size:clamp(34px,4.6vw,68px)}
+.why{background:#fff;padding:clamp(56px,6vw,96px) 0}
+.why .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,76px);align-items:start}
+.why img{width:100%;height:auto}.why h2{margin-bottom:22px;font-size:clamp(30px,3.1vw,46px)}
+.scam{font:600 clamp(20px,1.75vw,25px)/1.36 var(--slab);color:#0a4a39;margin:1.1em 0}
+.lic{background:#fff;padding:0 0 clamp(60px,7vw,104px)}
+.plate{position:relative;border-radius:14px;margin-top:clamp(24px,3vw,44px);padding:clamp(32px,3vw,44px) clamp(32px,3.2vw,48px);color:#2a1b03;background:radial-gradient(130% 160% at 22% -20%,#ffe9b0 0,#e6b653 30%,#c08a2b 62%,#dcab4b 100%);box-shadow:inset 0 2px 1px #fff3cf,inset 0 -3px 2px #7d5512,0 22px 36px -22px #3a270699}
+.plate:before{content:"";position:absolute;inset:0;border-radius:14px;opacity:.28;mix-blend-mode:multiply;background:repeating-linear-gradient(90deg,#0000 0 3px,#8a5a1833 3px 4px,#0000 4px 9px,#fff3 9px 10px);pointer-events:none}
+.plate i{position:absolute;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff0c4,#b47f25 55%,#6d4a10);box-shadow:0 1px 2px #0007}
+.plate i:nth-of-type(1){left:14px;top:14px}.plate i:nth-of-type(2){right:14px;top:14px}.plate i:nth-of-type(3){left:14px;bottom:14px}.plate i:nth-of-type(4){right:14px;bottom:14px}
+.plate p{position:relative;font-weight:600}
+.plate ul{position:relative;list-style:none;padding:0;margin-top:16px;display:grid;gap:12px}
+.plate li{font:700 clamp(19px,1.75vw,25px)/1.25 var(--slab);text-shadow:0 1px 0 #ffedbd}
+.after{margin-top:30px}
+.word{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(28px,5vw,76px);padding-top:clamp(28px,3vw,44px);border-top:1px solid #cfdad5}
+.word a:not(.btn),.after a{color:#0a5a43;font-weight:600}
+.word h3{margin-bottom:10px}
+.talk{background:radial-gradient(110% 90% at 85% 0,#0d5542,#063628 60%,#04261d);color:#f2f7f4;padding:clamp(56px,7vw,104px) 0}
+.talk .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,84px);align-items:start}
+.talk p{margin-top:16px}.talk .btn{margin-top:24px}
+.pair{margin-top:30px;width:min(100%,460px);height:auto;filter:drop-shadow(0 18px 18px #0008)}
+form{background:#f7faf7;color:var(--ink);border-radius:14px;padding:clamp(22px,2.6vw,38px);box-shadow:0 30px 50px -30px #000}
+form label{display:block;margin-top:16px;font-weight:600;font-size:16px}
+form input,form textarea{display:block;width:100%;margin-top:6px;min-height:50px;border:1.5px solid #6f857c;border-radius:8px;background:#fff;padding:11px 13px;font:400 17px/1.45 var(--text);color:var(--ink)}
+form textarea{min-height:140px;resize:vertical}form :focus-visible,.light :focus-visible{outline-color:#0a5a43}
+.sent{margin-top:16px;font-weight:600;color:#0a4a39}
+footer{background:#021711;color:#d5e2dc;padding:30px 0 34px;font-size:15px}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:center}footer img{width:150px;height:auto}
+[id]{scroll-margin-top:16px}
+@media(max-width:1420px){.bar .btn{margin-left:auto}.menu{margin-left:0;order:3}.bar{padding:0 var(--gut)}nav{display:none;position:absolute;right:0;left:0;top:100%;background:#052a20;padding:10px var(--gut) 18px;flex-wrap:wrap;box-shadow:0 18px 30px -12px #000b;margin:0}nav.on{display:grid;grid-template-columns:1fr 1fr}nav a{font-size:17px;min-height:48px;padding:0 6px}.menu{display:block}}
+@media(max-width:1000px){.items li:nth-child(n){grid-column:span 6}.intro .wrap,.why .wrap,.talk .wrap{grid-template-columns:1fr}.why img{max-width:560px}}
+@media(max-width:350px){.bar>img{width:80px!important}.bar .btn{padding:0 8px!important;font-size:14px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:1000px){.bench{grid-template-columns:auto 1fr}.slide{grid-column:1/-1;grid-row:2}}
+@media(max-width:760px){
+ .concept{font-size:12px;padding:6px 14px}
+ .hero{height:auto;max-height:none;min-height:0;display:block}
+ .hero .over{position:relative;padding:12px 18px 14px;background:linear-gradient(#0a4a39,#06392c)}
+ .bar{height:58px;gap:9px;padding:0 14px}.bar>img{width:104px}.bar .btn{min-height:44px;padding:0 11px;font-size:15px;margin-left:auto}.menu{margin-left:0;padding:0 10px;font-size:15px;order:3}
+ h1{font-size:clamp(36px,10.6vw,60px);margin-top:4px}.lead{margin-top:8px;font-size:16px;line-height:1.45;max-width:none}
+ .stage{height:clamp(270px,calc(100svh - 452px),420px)}
+  .tag{font-size:14px;padding:7px 9px}
+ .bench{display:block;padding:8px 18px 12px}
+ fieldset{gap:6px}.kind{flex:1 1 auto}.kind span{justify-content:center;padding:0 8px;font-size:15px;min-height:44px}
+ .items,.town,.word{grid-template-columns:1fr}.items li:nth-child(n){grid-column:auto}.items .pic{height:min(52vw,230px);margin:0 0 14px}.items .pic img{object-position:0 100%}.plate{padding:36px 30px}
+ .slide{margin-top:4px}.say{font-size:15px;min-height:1.4em}
+}
+@media(max-width:760px) and (max-height:760px){.concept{padding:4px 14px}.bar{height:54px}h1{font-size:36px;margin-top:0}.lead{margin-top:5px;line-height:1.38}.hero .over{padding:8px 18px 10px}.stage{height:272px}.bench{padding:7px 18px 8px}.slide{margin-top:0}.slide input{height:44px}}
+</style>
+<noscript><style>.bench{display:none}</style></noscript>
+</head>
+<body id="top">
+<div class="concept">Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official CLT Locksmith website. <a href="https://cltlocksmith.com/">Visit the official site</a></div>
+<div class="bar"><img src="assets/logo.webp" width="493" height="133" alt="CLT Locksmith">
+ <nav id="nav" aria-label="Main"><a href="#top">Home</a><a href="#car">Car Keys</a><a href="#lockout">Lockout Service</a><a href="#residential">Residential</a><a href="#commercial">Commercial</a><a data-off role="link" aria-disabled="true">UNCC Locksmith</a><a href="#cutting">Key Cutting</a><a href="#master">Master Key system</a><a data-off role="link" aria-disabled="true">News/Blog</a><a href="#contact">Contact</a></nav>
+ <a class="btn" href="tel:+19805216952">(980) 521-6952</a><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>
+<header class="hero">
+ <div class="over">
+  <h1>The right key for the job</h1>
+  <p class="lead">Residential, commercial and automotive locksmith services in Harrisburg, Concord and Charlotte, NC.</p>
+ </div>
+ <div class="stage" id="stage">
+  <picture><source media="(max-width:760px)" srcset="assets/still-m.webp"><img src="assets/still.webp" alt="Illustration of a key cutting machine: a guide follows the teeth of an old key while a wheel cuts the same teeth into a new one"></picture>
+  <canvas id="cut" aria-hidden="true"></canvas>
+  <span class="tag a">Your old key</span><span class="tag b">Your new key</span>
+ </div>
+ <div class="bench" id="bench">
+  <fieldset><legend>Which key do you need?</legend>
+   <label class="kind"><input type="radio" name="k" value="home" checked><span>Home</span></label>
+   <label class="kind"><input type="radio" name="k" value="biz"><span>Business door</span></label>
+   <label class="kind"><input type="radio" name="k" value="cab"><span>Office cabinet</span></label></fieldset>
+  <label class="slide"><input id="t" type="range" min="0" max="1000" value="0" aria-label="Slide the carriage to cut the key"></label>
+  <p class="say" id="say" role="status">Slide the carriage to cut your new key.</p>
+ </div>
+</header>
+<main class="light">
+<section class="intro"><div class="wrap">
+ <div><h2>Harrisburg Locksmith, Concord, Charlotte</h2>
+  <p class="find">Lost Keys, Transponder Car Keys, Door Re-keying, Lockout Service</p>
+  <ul class="ways"><li>24-Hour Emergency Lockout Service</li><li>Your Full Service Concord Locksmith</li><li>Number One Locksmith In Harrisburg</li></ul></div>
+ <div><p>CLT Locksmith provides residential, commercial and automotive services as a Harrisburg locksmith, Concord locksmith, and locksmith in Charlotte, NC. We also cover the UNCC (University), Charlotte Motor Speedway, and Concord Mills Mall area.</p>
+  <p>CLT Locksmith is a Harrisburg NC based licensed, bonded, and insured locksmith service provider. At CLT Locksmith we provide automotive, residential and commercial locksmith services which include; car keys, rekeys, lockouts and traditional locksmith services. We only use certified registered locksmiths to complete your work.</p>
+  <p>CLT Harrisburg Locksmith prides itself on quality service, honesty, integrity and dependability. Thank you in advance for letting us serve you and the community.</p>
+  <a class="btn" href="tel:+19805216952">Call Now at (980) 521-6952</a></div>
+</div></section>
+<section class="work"><svg class="edge" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true"><path fill="#e9eeea" d="M0 0L27.6 0L61.4 15.6L81.4 15.6L115.2 0L190.0 0L204.3 6.6L224.3 6.6L238.6 0L306.8 0L347.1 18.6L367.1 18.6L407.4 0L466.6 0L490.0 10.8L510.0 10.8L533.4 0L623.8 0L632.9 4.2L652.9 4.2L662.0 0L747.1 0L775.7 13.2L795.7 13.2L824.3 0L900.4 0L918.6 8.4L938.6 8.4L956.8 0L1000 0Z"/></svg><div class="wrap">
+ <h2>What we do</h2>
+ <ul class="items">
+  <li id="lockout"><div class="pic"><img src="assets/bench-1.webp" alt="A brass door knob with a keyhole" loading="lazy"></div><h3>Emergency Lockout service</h3><p>Keys locked in your car we can open it, lockout pro. Keys locked in your house or business we can get you in, We also open RVs. Fast Harrisburg lockout unlocking service</p></li>
+  <li id="car"><div class="pic"><img src="assets/bench-2.webp" alt="A car remote with a laser cut key" loading="lazy"></div><h3>Automotive Locksmith Services</h3><p>High security Laser keys, Broken key extraction, Ignition replacement and problems fixed, Transponder chip keys and Remote programming, The car key experts.</p></li>
+  <li id="residential"><div class="pic"><img src="assets/bench-3.webp" alt="A deadbolt and its bolt" loading="lazy"></div><h3>Residential Locksmith Service</h3><p>Re-key your existing locks, key duplication, Keyless entry systems, Emergency home lock out service, New lock installation / Deadbolt installation, Peephole installation</p></li>
+  <li id="commercial"><div class="pic"><img src="assets/bench-4.webp" alt="Two cabinet locks and a small key" loading="lazy"></div><h3>Commercial Locksmith Services</h3><p>File cabinet locks &amp; keys, Lock change &amp; installation, Lock re-key, Master key systems, Lock repair, Peephole installation, Store front door lock re-keying, Door problems fixed.</p></li>
+  <li id="cutting"><div class="pic"><img src="assets/bench-5.webp" alt="Three uncut brass keys" loading="lazy"></div><h3>Key Cutting</h3><p>We cut keys for just about anything Home locks, Car keys, Business and commercial doors and locks, Safe keys, Luggage keys, Office cabinet keys and more</p></li>
+  <li id="master"><div class="pic"><img src="assets/bench-6.webp" alt="One key in front of three locks" loading="lazy"></div><h3>Master Key system</h3><p>Have one key open many doors as part of a master key system plus a single for each door. Great for hotels, office complexes, Apartments and more, It expands with you.</p></li>
+ </ul></div></section>
+<section class="towns"><div class="wrap">
+ <div class="town"><h2>Harrisburg Locksmith</h2><p>We are a Harrisburg locksmith offering 24/7 lockout and full locksmith services. Harrisburg is located in southwestern Cabarrus County in North Carolina. Harrisburg has developed into one of the top ten most affluent areas in the Charlotte region, with the population growing from 2,000 a decade ago to over 14,000 today. <b>Call us for all your Harrisburg locksmith needs <a class="tel" href="tel:+19805216952">(980) 521-6952</a></b></p></div>
+ <div class="town"><h2>Charlotte Locksmith</h2><p>Charlotte is the largest city in North Carolina and CLT is proud to offer Charlotte locksmith services for the Charlotte NC area Lost car keys, Lockouts, ignition problems, Lock re-keying, Commercial services and all your Charlotte locksmith needs. Charlotte the second-largest banking center in the United States creating many jobs in the area if your are having car key problems we will come to you.</p></div>
+ <div class="town"><h2>Concord Locksmith</h2><p>Concord is located in NC's rapidly growing northeast quadrant of the Charlotte metropolitan we cover the area as a professional locksmith in Concord. Back in 2015, Concord was ranked as the city with the 16th fastest growing economy in the United States. As your business grows we are here to help with any of your Concord locksmith needs. Business, Residential and automotive your hometown locksmith.</p></div>
+</div></section>
+<section class="why"><div class="wrap">
+ <div class="side"><img src="assets/key-man.webp" width="768" height="679" alt="Drawing from CLT Locksmith: a smiling locksmith holding a giant gold key in front of the city skyline" loading="lazy">
+ <div class="plate"><i></i><i></i><i></i><i></i><p>Please see below for all of our professional licenses and affiliations:</p>
+  <ul><li>Licensed, Insured and Bonded in North Carolina</li><li>North Carolina Locksmith License #1315</li><li>North Carolina Locksmith Association #3032</li><li>Associated Locksmiths of America Membership #60346</li></ul></div>
+ </div>
+ <div><h2>There are several reasons to choose us as your Charlotte / Harrisburg Locksmith service</h2>
+  <p>When you hire us to be your Harrisburg locksmith, you receive more than just a set of keys. We value each and every one of our customers and are dedicated to making you a loyal customer for all of your locksmith needs. For automotive, residential or commercial locksmith services CLT Locksmith is here for you.</p>
+  <p>CLT Locksmith has over 11 years as a professional locksmith service in Harrisburg. Our experience in the locksmith business has helped us build a reputation as a prompt and dependable residential, commercial and automotive locksmith service provider covering the Harrisburg, Charlotte and Concord areas. We are available for you when you need us, so you will never have to worry about lost keys or being locked out or your home or car. We have a key for every lock problem. We believe in delivering high quality, professional service to each of our customers and we always put your needs first. Losing your keys is very frustrating, whether it is to your car, home, or office. CLT Harrisburg Locksmith aims to get you back inside your property fast without causing any damage.</p>
+  <p class="scam">Don't get fooled by those $20 locksmith scammers that lure you in with false advertising. Choose CLT Locksmith, a company who has the experience, credentials, and dedication to get your locksmith job done right.</p>
+  <p>CLT Locksmith is a licensed Charlotte locksmith that focuses on delivering quality work with fast results. Let us be your Charlotte, Concord or Harrisburg locksmith today.</p></div>
+</div></section>
+<section class="lic"><div class="wrap">
+ <div class="word"><div><p>If you are still not convinced that we are the locksmith service provider you need to call, please see our reviews and what others are saying about us on our <a href="https://www.facebook.com/CLTLocksmith/reviews/">Facebook page</a>, Google Reviews, etc., etc. Call us today at <a class="tel" href="tel:+19805216952">(980) 521-6952</a>.</p></div>
+  <div><h3>Leave Us a Review!</h3><p>We've found that customer reviews are very helpful in keeping our business thriving. We would truly appreciate a review from you! Visit your preferred site to leave a review or comment.</p></div></div>
+</div></section>
+<section class="talk" id="contact"><div class="wrap">
+ <div><h2>Are you looking for an experienced, licensed, bonded, and insured locksmith?</h2>
+  <p>Then look no further! We can solve all kinds of Harrisburg emergency locksmith issues, our highly qualified expert locksmiths can come out for an emergency call anytime your need us. We use the most advanced locksmith tools and equipment enabling us to provide you with the best locksmith services available. Our Charlotte, Concord, Harrisburg NC locksmith services will provide you with the most professional quick service you can find in the locksmith industry. Whether you need your car key replaced, suffered a lock out, or need a master key system created, look to us for your locksmith needs!</p>
+  <a class="btn" href="tel:+19805216952">Call (980) 521-6952</a>
+  <img class="pair" src="assets/new-home.webp" width="1480" height="600" alt="" loading="lazy"></div>
+ <form id="form" novalidate onsubmit="return false"><h3>Send Us a Message</h3><p>If you would like to speak with a locksmith call, email, text or fill out the form below and we will get back to you just as soon as we stop cutting keys</p>
+  <label>Your name<input name="n" autocomplete="off"></label><label>Your email<input name="e" type="email" autocomplete="off"></label><label>Your phone<input name="p" type="tel" autocomplete="off"></label><label>Your message<textarea name="m"></textarea></label>
+  <button class="btn" type="button">Send</button><p class="sent" role="status"></p></form>
+</div></section>
+</main>
+<footer><div class="wrap"><img src="assets/logo.webp" width="493" height="133" alt="" loading="lazy"><span>CLT Locksmith, Harrisburg NC, <a class="tel" href="tel:+19805216952">(980) 521-6952</a></span><span>The key machine, keys and locks on this page are illustrations.</span></div></footer>
+<script src="assets/page.js"></script>
+<script src="assets/machine.js"></script>
+</body>
+</html>
