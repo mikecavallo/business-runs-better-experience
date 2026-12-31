@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Emerald Isle Paddle Tours: homepage concept</title>
+<link rel="preload" href="assets/shoulders.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/sound.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="concept">Homepage concept by <a href="https://businessrunsbetter.com" target="_blank" rel="noopener">Business Runs Better</a>. Not the official Emerald Isle Paddle Tours website. <a href="https://www.emeraldislepaddletours.com/" target="_blank" rel="noopener">Official site</a></p>
+<main>
+<section class="ride" id="ride">
+  <img class="back" src="assets/sound.webp" width="2000" height="1500" alt="A group on paddle boards on calm Bogue Sound under a wide blue sky, with the bridge on the horizon">
+  <canvas id="c" aria-hidden="true"></canvas>
+  <header><a class="logo" href="#ride"><img src="assets/logo.webp" width="622" height="224" alt="Emerald Isle Paddle Tours. Standup paddle board rentals and tours"></a>
+  <nav aria-label="Main"><a href="#tours">SUP Tours</a><a href="#rentals">SUP Rentals</a><a href="#yoga">SUP Yoga</a><a href="#faqs">FAQs</a></nav><a class="tel" href="tel:2528762595">252-876-2595</a></header>
+  <div class="hello"><h1>Stand up and paddle</h1><p id="cap" aria-live="polite">Take a guided tour through the marshes and estuaries of Bogue Sound.</p></div>
+  <div class="keys"><button id="pl" type="button" class="pad" aria-label="Paddle on the left">Left</button><button id="up" type="button" class="btn">Stand up</button><button id="pr" type="button" class="pad" aria-label="Paddle on the right">Right</button></div>
+</section>
+
+<section class="tours" id="tours">
+  <div class="words"><h2>Paddle board tours</h2>
+  <p class="lead">Take a guided tour through the marshes and estuaries of Bogue Sound. By design, our tours use the wind and the tide to slowly propel you through our beautiful aquatic paradise.</p></div>
+  <img class="g1" src="assets/group.webp" width="1067" height="800" loading="lazy" alt="Paddlers standing and sitting on boards beside the bridge, reflected in still water">
+  <img class="g2" src="assets/dog.webp" width="1066" height="800" loading="lazy" alt="A woman sitting on a paddle board with a small dog peeking out of a yellow life jacket">
+  <div class="more"><p class="lead">No experience is necessary. Just show up and paddle!</p><p>Tours are normally about 2 hours. Depending on the wind and tide, tours may vary in length.</p><a class="btn" href="#book">Book a tour</a></div>
+</section>
+
+<section class="party" id="party">
+  <div><h2>How many people are in your group?</h2><p>Tours are $50 per person. All equipment is provided as well as instruction.</p>
+  <div class="step"><button type="button" id="less" aria-label="One fewer">&minus;</button><output id="n" aria-live="polite">4</output><button type="button" id="more" aria-label="One more">+</button></div></div>
+  <p class="total"><span id="sum"></span><small id="say"></small></p>
+  <div class="rack" id="rack" aria-hidden="true"></div>
+</section>
+
+<section class="rent" id="rentals">
+  <div><h2>Paddle board rentals</h2><p>All rental prices include delivery, pick-up, and all equipment.</p>
+  <dl><div><dt>Per day</dt><dd>$60</dd></div><div><dt>Weekly rental</dt><dd>$250</dd></div></dl></div>
+  <div class="week"><p id="wl">How many days?</p><div id="days" role="group" aria-labelledby="wl"></div><p class="out" id="rs" aria-live="polite"></p></div>
+</section>
+
+<section class="yoga" id="yoga"><img src="assets/yoga.webp" width="1800" height="1350" loading="lazy" alt="A yoga class sitting on paddle boards on the water by the marsh, under heavy white clouds">
+  <div><h2>Paddle board yoga</h2><p>All of the wonderful benefits of yoga, while floating on a paddle board. No experience is required, just show up and have a good time!</p><p><b>$50 per person</b>, offered twice per week during the summer.</p></div></section>
+
+<section class="faqs" id="faqs"><h2>Frequently asked questions</h2><div>
+  <article><h3>What do I need to bring on a paddle tour?</h3><p>Bring your water shoes and sunscreen. We provide the board, paddle, lifejacket and water. If you want to bring snacks or other beverages, we can transport a limited amount.</p></article>
+  <article><h3>How old should you be?</h3><p>We’ve paddled with groups from ages 7 to 70. Please advise so we can plan accordingly. Children are required to wear their lifejackets on paddle tours. If you prefer they wear their own, you are more than welcome to bring it.</p></article>
+  <article><h3>How long is the tour?</h3><p>Tours are normally about 2 hours. Depending on the wind and tide, tours may vary in length.</p></article>
+  <article><h3>Is it difficult to learn to stand up paddle?</h3><p>No, people of all abilities can learn to stand up paddle. Paddle tours are on flatwater and geared to the beginning paddler.</p></article>
+  <article><h3>What methods of payment do you accept?</h3><p>We accept cash and credit/debit cards.</p></article>
+  <article><h3>Do you deliver and pick up rental boards?</h3><p>Yes, delivery and pick-up is included for all rentals.</p></article></div>
+</section>
+
+<section class="book" id="book">
+  <div><h2>Book a tour</h2><p>If you would like to book a tour or receive more information, fill out the form and we can schedule a tour time based on what works best for your group. Please feel free to email us if you have any questions!</p>
+  <a class="call" href="tel:2528762595">252-876-2595</a>
+  <p class="links"><a href="mailto:emeraldislepaddletours@gmail.com">emeraldislepaddletours@gmail.com</a><a href="https://www.facebook.com/emeraldislepaddletours/" target="_blank" rel="noopener">Facebook</a><a href="https://instagram.com/emeraldislepaddletours" target="_blank" rel="noopener">Instagram</a></p></div>
+  <form id="form" novalidate><label>First name<input autocomplete="off"></label><label>Last name<input autocomplete="off"></label><label>Email<input type="email" autocomplete="off"></label><label>People in your group<input id="gn" inputmode="numeric" autocomplete="off"></label><label class="w">Comment<textarea rows="4"></textarea></label><button class="btn">Send</button><p role="status"></p></form>
+</section>
+</main>
+<footer><p>Emerald Isle Paddle Tours, Emerald Isle, NC</p><p><a href="https://www.emeraldislepaddletours.com/" target="_blank" rel="noopener">Official site</a></p></footer>
+<script src="ride.js" defer></script><script src="app.js" defer></script>
+</body></html>
