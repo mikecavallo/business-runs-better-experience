@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>G &amp; B Auto Sales: quality pre-owned vehicles in Louisburg, NC (homepage concept)</title>
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#inventory">Skip to inventory</a>
+<div class="concept"><p>Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official G &amp; B Auto Sales website. <a href="https://www.gandbautosales.com/">See the current site</a></p></div>
+<header class="top" id="top">
+  <a class="logo" href="#top"><img src="assets/logo.webp" alt="G &amp; B Auto Sales" width="295" height="134"></a>
+  <nav id="nav" aria-label="Main">
+    <a href="#top" aria-current="page">Home</a><a href="#inventory">Inventory</a><a href="#" data-stay>Get Approved</a><a href="#calculator">Loan Calculator</a><a href="#locater">Vehicle Locater</a><a href="#" data-stay>Company History</a><a href="#directions">Directions</a><a href="#contact">Contact Us</a>
+  </nav>
+  <a class="call" href="tel:+19194961171">919-496-1171</a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+<main>
+<section class="hero" aria-label="Walk the row">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="pens" aria-hidden="true"><img class="p2" src="assets/pen2.webp" alt="" width="1800" height="207"><img class="p1" src="assets/pen1.webp" alt="" width="1800" height="237"></div>
+  <div class="say">
+    <h1>Quality pre-owned cars, trucks, vans and SUVs</h1>
+    <p>At affordable prices that fit your budget.</p>
+  </div>
+  <div class="row" id="row" tabindex="0" role="group" aria-label="Row of vehicles. Use the left and right arrow keys to walk along it."></div>
+  <div class="dock" id="dock">
+    <div class="walk"><button id="prev" aria-label="Previous vehicle"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><button id="next" aria-label="Next vehicle"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div>
+    <div class="now" aria-live="polite"><b id="nm"></b><span id="sp"></span></div>
+    <div class="budget"><label for="max">Most you want to spend</label><output id="maxv" for="max">Any price</output><input id="max" type="range" min="5000" max="22000" step="500" value="22000"><span id="cnt"></span></div>
+    <a class="btn ask" href="#contact" id="ask">Ask about this one</a>
+  </div>
+</section>
+
+<section class="inv" id="inventory">
+  <div class="wrap">
+    <div class="invhead">
+      <h2><span id="shown">28</span> vehicles in inventory</h2>
+      <div class="fee"><strong>We proudly offer $0 processing fees.</strong><p>Tax, temp tag and title fees are not included in advertised price.</p></div>
+    </div>
+    <div class="filters">
+      <div class="types" id="types" role="group" aria-label="Type"></div>
+      <label>Make<select id="make"></select></label>
+      <label>Sort by<select id="sort"><option value="">Newest listing</option><option value="p">Lowest price</option><option value="m">Fewest miles</option><option value="y">Newest year</option></select></label>
+    </div>
+    <ul class="list" id="list"></ul>
+    <button class="more" id="more" hidden></button>
+    <p class="fine">Prices, miles and details as listed on gandbautosales.com on December 30, 2026. The vehicle pictures on this page are illustrations in the listed color, not photos of the vehicles for sale.</p>
+  </div>
+</section>
+
+<section class="fin" id="calculator">
+  <div class="glass" id="calcglass"><img src="assets/truck-black.webp" alt="" width="1664" height="800" loading="lazy"><canvas></canvas></div>
+  <div class="wrap">
+    <div class="fintext">
+      <h2>In house financing</h2>
+      <p>Ready to secure your financing? Fill out the application and Louisburg Financial Services, Inc. will go to work securing a loan for you right away.</p>
+      <a class="btn" href="#" data-stay>Get approved</a>
+    </div>
+    <form class="calc" id="calc" novalidate>
+      <h3>Loan calculator</h3>
+      <div class="f"><label for="cp">Sales price</label><input id="cp" inputmode="numeric" autocomplete="off"></div>
+      <div class="f"><label for="cd">Down payment</label><input id="cd" inputmode="numeric" autocomplete="off" placeholder="$0"></div>
+      <div class="f"><label for="cr">Interest rate</label><input id="cr" inputmode="decimal" autocomplete="off" placeholder="%"></div>
+      <fieldset><legend>No. of months</legend><label><input type="radio" name="n" value="24"><span>24</span></label><label><input type="radio" name="n" value="30"><span>30</span></label><label><input type="radio" name="n" value="36" checked><span>36</span></label></fieldset>
+      <button class="btn">Do the math</button><button class="plain" type="reset">Reset</button>
+      <p class="msg" id="cmsg" role="status"></p>
+    </form>
+    <p class="fine">This car loan calculator is not an offer and has no legal effect. It is a rough guide only. Results are approximate, with no guarantee of accuracy.</p>
+  </div>
+</section>
+
+<section class="loc" id="locater">
+  <div class="lot"><picture><source media="(max-width:760px)" srcset="assets/stall-m.webp"><img src="assets/stall.webp" alt="" width="2000" height="1300" loading="lazy"></picture><canvas id="lotc"></canvas></div>
+  <div class="wrap">
+    <h2>Not in the inventory? Have no fear!</h2>
+    <p>Put G &amp; B Auto Sales to work for you. Tell us everything that is important to you about your dream car. Often we find that car or truck for you in as little as a week.</p>
+    <form id="wish" novalidate>
+      <label class="wide" for="w1">What should we park here?</label>
+      <input id="w1" maxlength="14" autocomplete="off" placeholder="Red pickup">
+      <div class="chips" role="group" aria-label="Transmission and options"><button type="button">Automatic</button><button type="button">Manual</button><button type="button">4X4</button><button type="button">Power seats</button><button type="button">CD player</button><button type="button">Air conditioning</button></div>
+      <a class="btn" href="#contact" id="wsend">Send us this one</a>
+    </form>
+  </div>
+</section>
+
+<section class="visit" id="directions">
+  <div class="wrap">
+    <div class="where">
+      <h2>2050 US Hwy 401 South, Louisburg</h2>
+      <dl><div><dt>Monday - Friday</dt><dd>9am-6pm</dd></div><div><dt>Saturday</dt><dd>9am-2pm</dd></div></dl>
+      <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=2050+US+Hwy+401+South+Louisburg+NC+27549" target="_blank" rel="noopener">Get directions</a>
+    </div>
+    <div class="ways">
+      <div class="tabs" role="tablist" aria-label="Coming from" id="tabs"></div>
+      <ol id="steps" role="tabpanel" tabindex="0"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="badges" aria-label="Memberships and payment"><img src="assets/badges-a.webp" alt="NIADA Certified Master Dealer, CARFAX vehicle history reports, Carolinas Independent Automobile Dealers Association" width="372" height="104" loading="lazy"><img src="assets/badges-b.webp" alt="NIADA, Visa, MasterCard" width="312" height="104" loading="lazy"></section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="who">
+      <h2>Talk to Will or Bobby</h2>
+      <a class="big" href="tel:+19194961171">919-496-1171</a>
+      <dl>
+        <div><dt>Will Davis</dt><dd>President/Owner</dd></div>
+        <div><dt>Bobby Davis</dt><dd>Sales Manager</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:sales@gandbautosales.com">sales@gandbautosales.com</a></dd></div>
+        <div><dt>Fax</dt><dd>919-496-0372</dd></div>
+      </dl>
+    </div>
+    <form id="msg" novalidate>
+      <div class="f"><label for="n">Name</label><input id="n" autocomplete="off"></div>
+      <div class="f"><label for="e">E-mail</label><input id="e" type="email" autocomplete="off"></div>
+      <div class="f"><label for="p">Phone #</label><input id="p" type="tel" autocomplete="off"></div>
+      <div class="f wide"><label for="c">How may we help you?</label><textarea id="c" rows="5"></textarea></div>
+      <button class="btn">Send</button>
+      <p class="msg" id="fmsg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <img src="assets/logo.webp" alt="G &amp; B Auto Sales" width="295" height="134" loading="lazy">
+    <nav aria-label="Footer"><a href="#top">Home</a><a href="#inventory">Inventory</a><a href="#" data-stay>Get Approved</a><a href="#calculator">Loan Calculator</a><a href="#locater">Vehicle Locater</a><a href="#" data-stay>Company History</a><a href="#directions">Directions</a><a href="#contact">Contact Us</a></nav>
+    <p>2050 US Hwy 401 South, Louisburg, North Carolina 27549<br><a href="tel:+19194961171">919-496-1171</a></p>
+    <p class="fine">Current website powered by ComSoft, designed and maintained by JTZ Enterprise. Vehicles, pennants and parking lot on this page are illustrations made for this concept.</p>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
