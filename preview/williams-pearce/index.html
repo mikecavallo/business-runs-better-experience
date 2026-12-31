@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Williams-Pearce &amp; Associates, Zebulon NC: homepage concept</title>
+<link rel="preload" href="assets/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="concept">Homepage concept by <a href="https://businessrunsbetter.com" target="_blank" rel="noopener">Business Runs Better</a>. Not the official Williams-Pearce website. <a href="https://www.wpsurvey.com/" target="_blank" rel="noopener">Official site</a></p>
+<header class="top"><a class="brand" href="#top"><img src="assets/logo.webp" width="475" height="74" alt="Williams-Pearce and Associates"></a><nav aria-label="Main"><a href="#top" aria-current="page">Home</a><a data-x href="#">Contact</a></nav><a class="tel" href="tel:9192699605">(919) 269-9605</a></header>
+<main id="top">
+<section class="hero" id="hero">
+  <canvas id="land" role="img" aria-label="A model of a piece of land, built up in layers like a contour map, with the chosen survey drawn on it"></canvas>
+  <div class="say"><h1>Where does your land end?</h1><p class="lead">We are land surveyors in Zebulon. Pick a survey and see what it puts on the ground.</p></div>
+  <div class="pick" id="pick" role="group" aria-label="Services provided"></div>
+  <p class="what" id="what" aria-live="polite"></p>
+  <div class="view"><button id="flat" type="button">Look straight down</button><p>Drag to turn the land. It is an example, not a real property.</p></div>
+</section>
+
+<section class="rod">
+  <div class="scope"><canvas id="eye" role="slider" tabindex="0" aria-label="Rod seen through the instrument" aria-valuemin="2" aria-valuemax="9" aria-valuenow="5"></canvas></div>
+  <div class="rodtext"><h2>Look through the instrument</h2>
+  <p class="lead">Drag the rod up and down. Where the center line crosses it is the reading.</p>
+  <p class="read"><b id="rd">5.42</b> feet</p>
+  <p>The ground at the rod is that far below the line of sight. Take enough of those readings and you have the shape of the land, or the height of a floor for an elevation certificate.</p>
+  <img src="assets/station.webp" width="306" height="306" loading="lazy" alt="A surveying instrument on a yellow tripod against a blue sky"></div>
+</section>
+
+<section class="area">
+  <div><h2>Within 50 miles of Zebulon</h2><p class="lead">That is our service area. Pick a town and we will run the line.</p>
+  <p class="line" id="line" aria-live="polite"></p><p class="fine">Straight-line miles between town centers.</p></div>
+  <div class="map" id="map"><svg viewBox="-520 -520 1040 1040" aria-hidden="true"><circle r="500" class="edge"/><circle r="400"/><circle r="300"/><circle r="200"/><circle r="100"/><path d="M0-500V500M-500 0H500"/><line id="shot" x1="0" y1="0" x2="0" y2="0"/></svg><span class="home">Zebulon</span></div>
+</section>
+
+<section class="contact" id="contact">
+  <div><h2>Contact us today</h2><p class="lead">Thank you for your interest. We look forward to hearing from you soon.</p>
+  <a class="big" href="tel:9192699605">(919) 269-9605</a>
+  <dl><div><dt>Fax</dt><dd>(919) 269-4354</dd></div><div><dt>Hours</dt><dd>Monday to Friday, 8 a.m. to 5 p.m.</dd></div><div><dt>Office</dt><dd>1000 N Arendell Avenue<br>P.O. Box 892<br>Zebulon, NC 27597<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Williams-Pearce+%26+Associates,+1000+N+Arendell+Ave,+Zebulon,+NC+27597" target="_blank" rel="noopener">Directions</a></dd></div>
+  <div><dt>E-mail</dt><dd class="mail"><a href="mailto:dow@wpsurvey.com">Danny Williams</a><a href="mailto:ctp@wpsurvey.com">Clyde Pearce</a><a href="mailto:bgw@wpsurvey.com">Beth Winstead</a><a href="mailto:kay@wpsurvey.com">Kay Griffin</a><a href="mailto:mpw@wpsurvey.com">Marie Williams</a></dd></div></dl></div>
+  <form id="form" novalidate><label>First name<input autocomplete="off"></label><label>Last name<input autocomplete="off"></label><label>E-mail<input type="email" autocomplete="off"></label><label>Phone number<input type="tel" autocomplete="off"></label><label class="w">Comments<textarea rows="7"></textarea></label><button class="btn">Submit</button><p role="status"></p></form>
+</section>
+</main>
+<footer><p>&copy; 2026 Williams-Pearce &amp; Associates</p><p><a data-x href="#">Legal Notice</a> <a data-x href="#">Privacy Policy</a></p></footer>
+<script src="terrain.js" defer></script><script src="land.js" defer></script><script src="app.js" defer></script>
+</body></html>
