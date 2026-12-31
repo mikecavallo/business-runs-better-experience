@@ -1,0 +1,22 @@
+(()=>{const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// where the dog is, moment by moment
+const S={sun:[810,'In the yard. A very large dog yard for a game of fetch, or just to relax and enjoy getting attention.'],rain:[540,'On the covered part of the run. The outdoor run is 10 feet long and partially covered in case of inclement weather.'],hot:[950,'In the doggie pool. We put pools out in the yard when it is hot.'],bed:[178,'In bed. A private, climate controlled suite with a comfortable bed, cuddles and a bedtime kong.']};
+const sc=$('scene'),sv=$('sv'),dg=$('dg'),fp=$('fp');sv.querySelector('.drops').innerHTML=Array.from({length:46},(_,i)=>{const x=425+(i*173)%780,cov=x<618;return`<path d="M${x} ${cov?20+(i*37)%120:(i*61)%330}l-5 24" style="animation-delay:${-(i%9)/9}s"/>`}).join('');
+let x=810,to=810,dir=1,fl=0,raf=0,last=0,key='sun';
+const pan=()=>{const w=sc.clientWidth,W=sv.getBoundingClientRect().width,k=W/1200;sv.style.transform=`translateX(${-Math.max(0,Math.min(W-w,x*k-w/2))}px)`};
+const put=()=>{const y=key==='hot'&&Math.abs(x-950)<70?388:key==='bed'&&x<240?356:x<410?374:x<700?376:392;dg.setAttribute('transform',`translate(${x.toFixed(1)} ${y}) scale(${dir*.98} .98)`);fp.setAttribute('transform',`rotate(${fl.toFixed(1)} 400 292)`);pan()};
+function step(n){raf=0;const dt=Math.max(0,Math.min(.05,(n-(last||n))/1000));last=n;const d=to-x;if(Math.abs(d)>3){dir=Math.sign(d);x+=dir*Math.min(Math.abs(d),330*dt)}else x=to;const near=Math.max(0,1-Math.abs(x-400)/75);fl+=((x!==to?-dir*near*72:0)-fl)*Math.min(1,dt*9);const go=x!==to;dg.classList.toggle('walk',go);dg.classList.toggle('lie',!go&&key==='bed');put();if(go||Math.abs(fl)>.3)raf=requestAnimationFrame(step);else last=0}
+const set=k=>{key=k;sc.dataset.s=k;to=S[k][0];$('now').innerHTML='<b>'+S[k][1].replace('. ','.</b> ');document.querySelectorAll('[data-s][type=button]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));dg.classList.remove('lie');if(calm){x=to;dir=1;dg.classList.toggle('lie',k==='bed');put()}else if(!raf)raf=requestAnimationFrame(step)};
+document.querySelectorAll('[data-s][type=button]').forEach(b=>b.onclick=()=>set(b.dataset.s));set('sun');put();addEventListener('resize',put);
+// the stay. Holiday dates are the ones listed for 2026
+const D=864e5,u=s=>Date.UTC(...s.split('-').map((v,i)=>i===1?v-1:+v)),iso=t=>new Date(t).toISOString().slice(0,10),nice=t=>new Date(t).toLocaleDateString('en-US',{timeZone:'UTC',weekday:'long',month:'long',day:'numeric'});
+const PK=[['2026-02-14','2026-02-22'],['2026-04-04','2026-04-12'],['2026-05-23','2026-05-31'],['2026-06-28','2026-07-11'],['2026-09-05','2026-09-13'],['2026-11-21','2026-11-29'],['2026-12-20','2027-01-03']].map(r=>r.map(u));
+const n0=new Date(),td=Date.UTC(n0.getFullYear(),n0.getMonth(),n0.getDate());let st=td+14*D;while(new Date(st).getUTCDay()!==5)st+=D;$('a').value=iso(st);$('b').value=iso(st+3*D);$('a').min=iso(td);
+function bill(){const a=$('a').value&&u($('a').value),b=$('b').value&&u($('b').value),n=a&&b?Math.round((b-a)/D):0;if($('a').value)$('b').min=iso(a+D);if(n<1){$('bn').textContent='Pick a drop off day and a later pick up day.';$('bt').textContent='';$('bc').textContent='';$('tx').hidden=true;return}
+$('tx').hidden=false;
+$('bn').textContent=`${n} night${n>1?'s':''} for one dog${$('nt').checked?', with a nail trim':''}`;$('tx').href='sms:4349605483?&body='+encodeURIComponent(`Hi Patty, I’d like to board my dog from ${nice(a)} to ${nice(b)}. Do you have room?`);$('bt').textContent='$'+(n*50+($('nt').checked?20:0)).toLocaleString('en-US');const pk=PK.some(r=>a<=r[1]&&b>=r[0]),by=a-(pk?7:3)*D;
+$('bc').textContent=(by<td?`These dates need ${pk?'7 days':'72 hours'} to cancel, so call Patty first.`:pk?`That’s peak holiday season. If plans change, cancel by ${nice(by)}, 7 days ahead.`:`If plans change, cancel by ${nice(by)}, at least 72 hours ahead.`)+(!pk&&b>u('2027-01-03')?' Holiday weeks need 7 days, and the 2027 holiday dates aren’t listed yet.':'')}
+$('pf').oninput=bill;$('pf').onsubmit=e=>e.preventDefault();bill();
+let tt;document.addEventListener('click',e=>{const a=e.target.closest('[data-x]');if(!a)return;e.preventDefault();const t=$('toast');t.textContent=a.dataset.x+' will work on the finished site.';t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3200)});
+$('cf').onsubmit=e=>{e.preventDefault();$('fm').textContent='This is a preview, so nothing was sent. Please call or text 434-960-5483.'};
+})();
