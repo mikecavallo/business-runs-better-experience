@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Lumberton Bowling Center, Lumberton NC: homepage concept</title>
+<link rel="preload" href="assets/Yellowtail.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="lib/three.js"><link rel="modulepreload" href="lib/cannon.js"><link rel="modulepreload" href="phys.js">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="concept">Homepage concept by <a href="https://businessrunsbetter.com" target="_blank" rel="noopener">Business Runs Better</a>. Not the official Lumberton Bowling Center website. <a href="https://lumbertonbowl.com/" target="_blank" rel="noopener">Official site</a></p>
+<header><a class="logo" href="#top">Lumberton Bowl</a><nav aria-label="Main"><a href="#prices">Prices</a><a href="#specials">Specials</a><a href="#parties">Parties</a><a href="#leagues">Leagues</a><a href="#contact">Contact</a></nav><a class="tel" href="tel:9107394499">910-739-4499</a></header>
+<main>
+<section class="alley" id="top">
+  <picture class="poster"><source media="(max-aspect-ratio:9/10)" srcset="assets/lane-tall.webp"><img src="assets/lane.webp" width="1440" height="700" alt=""></picture>
+  <canvas id="lane" tabindex="0" role="application" aria-label="A bowling lane with ten pins. Left and right arrows move the ball, Enter rolls it."></canvas>
+  <h1>Where the good times roll</h1>
+</section>
+<section class="score" aria-label="Score sheet"><ol id="board"></ol><div class="turn"><p id="say" aria-live="polite">Flick the ball up the lane.</p><button class="btn" id="go" type="button">Roll for me</button></div></section>
+
+<section class="cost" id="prices">
+  <div class="ask"><h2>What will it cost?</h2>
+  <fieldset><legend>Day</legend><div class="days" id="days"><button type="button" data-d="1">Mon</button><button type="button" data-d="2">Tue</button><button type="button" data-d="3">Wed</button><button type="button" data-d="4">Thu</button><button type="button" data-d="5">Fri</button><button type="button" data-d="6">Sat</button><button type="button" data-d="0">Sun</button></div></fieldset>
+  <label class="time">Start time <output id="tl">2:00 pm</output><input type="range" id="time" min="10" max="23" step=".5" value="14"></label>
+  <div class="steps"><div class="step"><span id="s1">Bowlers</span><button type="button" data-s="n,-1" aria-label="Fewer bowlers">−</button><output id="n" aria-labelledby="s1">4</output><button type="button" data-s="n,1" aria-label="More bowlers">+</button></div>
+  <div class="step"><span id="s2">Games each</span><button type="button" data-s="g,-1" aria-label="Fewer games">−</button><output id="g" aria-labelledby="s2">2</output><button type="button" data-s="g,1" aria-label="More games">+</button></div>
+  <div class="step"><span id="s3">Hours on a lane</span><button type="button" data-s="h,-1" aria-label="Fewer hours">−</button><output id="h" aria-labelledby="s3">2</output><button type="button" data-s="h,1" aria-label="More hours">+</button></div></div>
+  <label class="shoe"><input type="checkbox" id="shoes" checked> Everyone needs shoes, $3.50 a pair</label></div>
+  <div class="bill" id="bill" aria-live="polite"></div>
+  <p class="fine">From the prices on lumbertonbowl.com, by start time, for up to six bowlers on one lane. Prices can change. Call <span class="nb">910-739-4499</span> before you come.</p>
+</section>
+
+<section class="spec" id="specials">
+  <h2>We have specials every day of the week</h2>
+  <ul><li><b>$2</b><div><h3>Monday and Wednesday</h3><p>12 to 5 pm. Per game, per person.</p></div></li>
+  <li><b>$16</b><div><h3>Monday through Thursday</h3><p>After 6 pm. Per lane, per hour.</p></div></li>
+  <li><b>$60</b><div><h3>The Family Special</h3><p>Any time lanes are available. 2 hours of bowling, up to 6 pairs of shoes and 6 fountain drinks, per lane. Bumpers and ball ramps available!</p></div></li>
+  <li><b>$7.50</b><div><h3>Billiards</h3><p>Per hour, Monday to Thursday. $9.00 per hour, Friday to Sunday.</p></div></li></ul>
+</section>
+
+<section class="party" id="parties">
+  <div class="ph"><h2>Take your birthday bowling</h2><p>Let us host your next big event. Bowling makes everything more fun. You’ll have the fun and we’ll take care of the details, including the mess!</p></div>
+  <div class="guests"><label for="kids"><output id="kn">12</output> bowlers</label><input type="range" id="kids" min="10" max="30" value="12"><div class="hats" id="hats" aria-hidden="true"></div></div>
+  <div class="packs">
+    <article><h3>One hour, on the lanes</h3><p class="tot"><b data-r="10"></b> <span>$10 per bowler</span></p><ul><li>One hour of bowling</li><li>45 minutes at a table on the lanes</li></ul></article>
+    <article><h3>One hour, party room</h3><p class="tot"><b data-r="12"></b> <span>$12 per bowler</span></p><ul><li>One hour of bowling</li><li>1 hour in the private party room</li></ul></article>
+    <article><h3>Two hours, on the lanes</h3><p class="tot"><b data-r="20"></b> <span>$20 per bowler</span></p><ul><li>Two hours of bowling</li><li>The tables behind the lanes for the whole party</li><li>Popcorn and chips</li><li>Great for teens!</li></ul></article>
+  </div>
+  <div class="all"><p><b>Every party has</b> shoes, ball ramps and bumpers, soft drinks for the party guests, plates, napkins, utensils and tablecloths. We set up and clean up!</p><p><b>Add if you like</b> a 12-slice single-topping pizza for $8, or hot dogs at $1.50 each.</p><p><b>To book</b> there is a 10 bowler minimum, and a $25 deposit confirms your reservation.</p><a class="btn" href="tel:9107394499">Call to book your party</a></div>
+</section>
+
+<section class="league" id="leagues">
+  <div class="lh"><h2>Join a league!</h2><p>It’s a great way to make new friends and relax after work. It’s fun, it’s competitive, and it’s great exercise.</p>
+  <div class="pick" role="group" aria-label="Show leagues"><button type="button" data-l="all" aria-pressed="true">All ten</button><button type="button" data-l="day" aria-pressed="false">Daytime</button><button type="button" data-l="eve" aria-pressed="false">Evenings</button></div></div>
+  <table id="lt"><caption>Fall and winter leagues, as listed for 2025/26. Call for this season’s dates.</caption><thead><tr><th scope="col">League</th><th scope="col">When</th><th scope="col">Team of</th><th scope="col">Weekly</th></tr></thead><tbody>
+  <tr data-k="day"><th scope="row">Seniors 50+</th><td>Monday, 10 am</td><td data-t="4"></td><td>$11</td></tr>
+  <tr data-k="eve"><th scope="row">Alley Cats</th><td>Monday, 7 pm</td><td data-t="4"></td><td>$18</td></tr>
+  <tr data-k="eve"><th scope="row">B-N-L</th><td>Tuesday, 7 pm</td><td data-t="4"></td><td>$20</td></tr>
+  <tr data-k="day"><th scope="row">Coffee Break Mixed</th><td>Wednesday, 10 am</td><td data-t="3"></td><td>$12</td></tr>
+  <tr data-k="eve"><th scope="row">Commercial</th><td>Wednesday, 7:15 pm</td><td data-t="4"></td><td>$20</td></tr>
+  <tr data-k="day"><th scope="row">Early Birds</th><td>Thursday, 10 am</td><td data-t="3"></td><td>$15</td></tr>
+  <tr data-k="eve"><th scope="row">Thursday Trio</th><td>Thursday, 7 pm</td><td data-t="3"></td><td>$15</td></tr>
+  <tr data-k="eve"><th scope="row">Shoot-Out!</th><td>Friday, 6 pm</td><td data-t="3"></td><td>$18</td></tr>
+  <tr data-k="day"><th scope="row">Youth</th><td>Saturday, 10 am</td><td data-t="3"></td><td>$10</td></tr>
+  <tr data-k="eve"><th scope="row">WKNDRS</th><td>Sunday, 6 pm</td><td data-t="3"></td><td>$15</td></tr></tbody></table>
+</section>
+
+<section class="come" id="contact">
+  <div><h2>Come bowl</h2><p class="now" id="now"></p>
+  <table id="hrs"><caption class="sr">Hours of operation</caption><tbody><tr data-d="1"><th scope="row">Monday</th><td>10 am to 10 pm</td></tr><tr data-d="2"><th scope="row">Tuesday</th><td>10 am to 11 pm</td></tr><tr data-d="3"><th scope="row">Wednesday</th><td>10 am to 11 pm</td></tr><tr data-d="4"><th scope="row">Thursday</th><td>10 am to 11 pm</td></tr><tr data-d="5"><th scope="row">Friday</th><td>10 am to midnight</td></tr><tr data-d="6"><th scope="row">Saturday</th><td>11 am to midnight</td></tr><tr data-d="0"><th scope="row">Sunday</th><td>2 pm to 10 pm</td></tr></tbody></table></div>
+  <address><a class="big" href="tel:9107394499">910-739-4499</a><span>2205 Godwin Avenue<br>Lumberton, NC 28358</span><a href="mailto:centerlumberton@bellsouth.net">centerlumberton@bellsouth.net</a><p><a href="#" data-x="The Careers page">Careers</a> <a href="#" data-x="The Facebook link">Facebook</a> <a href="#" data-x="The Twitter link">Twitter</a></p>
+  <form class="club" data-m="This is a preview, so nobody was added."><label>Join our email list<span><input type="email" name="email" autocomplete="email" placeholder="Your email" required><button class="btn" type="submit">Join</button></span></label><p aria-live="polite"></p></form></address>
+  <form class="msg" data-m="This is a preview, so nothing was sent. Please call 910-739-4499."><h3>Send us a message</h3><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel"></label><label>Message<textarea name="message" rows="3" required></textarea></label><button class="btn" type="submit">Send</button><p aria-live="polite"></p></form>
+</section>
+</main>
+<footer><span class="logo">Lumberton Bowl</span><p>2205 Godwin Avenue, Lumberton. <a href="tel:9107394499">910-739-4499</a></p></footer>
+<p class="toast" id="toast" role="status" hidden></p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pin" viewBox="0 0 40 116"><path fill="var(--pf,#fff)" d="M20 14c5 0 8 4 8 9 0 6-3 9-3 15 0 10 11 19 11 38 0 16-5 28-7 38H11C9 104 4 92 4 76c0-19 11-28 11-38 0-6-3-9-3-15 0-5 3-9 8-9z"/><path fill="#b3140f" d="M15 35h10v4.600H15zM14.600 43h10.800l1 4H13.600z"/></symbol><symbol id="hat" viewBox="0 0 40 20"><path d="M20 0l9 17H11z"/><circle cx="20" cy="2" r="2.600" fill="#fff"/></symbol></svg>
+<script src="app.js"></script><script type="module" src="bowl.js"></script>
+</body></html>
