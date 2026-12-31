@@ -1,0 +1,19 @@
+(()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mb=$('#mb'),nav=$('#nav'),men=v=>{nav.classList.toggle('on',v);mb.textContent=v?'Close':'Menu';mb.setAttribute('aria-expanded',v)};mb.onclick=()=>men(!nav.classList.contains('on'));nav.onclick=e=>{if(e.target.closest('a'))men(false)};addEventListener('keydown',e=>{if(e.key=='Escape')men(false)});
+$('#cf').onsubmit=e=>{e.preventDefault();$('#ok').textContent='This is a design preview. Please contact LogosDirect at 1-866-273-2335.'};$('#wf').onsubmit=e=>e.preventDefault();
+const st=$('#stage'),cv=$('#cv'),zr=$('#zr'),live=$('#live'),B=$$('.seg button');let a=null,tm=[],hold=false,inn=true;
+const flat=()=>{const i=new Image;i.src='assets/field.webp';i.alt='Rows of T-shirts, white on red, spelling the word logo';i.style.cssText='width:100%;height:100%;object-fit:cover';cv.replaceWith(i);$('#ctl').remove();$('#note').remove()};
+const see=()=>{const r=st.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)scrollTo({top:Math.max(0,scrollY+r.top-8)})};
+const go=im=>{if(window.FD&&im)try{a=FD(cv,{still,tee:'assets/tee.webp',print:im,count:w=>w>700?2600:1500,tick:z=>{if(!hold)zr.value=Math.round(z*100)}})}catch(e){a=null}if(!a)return flat();
+const mark=b=>B.forEach(x=>x.setAttribute('aria-pressed',x==b)),stop=()=>{tm.forEach(clearTimeout);tm=[]},zoom=(v,s)=>{inn=v<.5;st.classList.toggle('in',inn);a.zoom(v,s);if(still)zr.value=v*100};
+const say=t=>{live.textContent=t;cv.setAttribute('aria-label','About '+(Math.round(a.total/100)*100).toLocaleString('en-US')+' T-shirts. '+t)};
+const pre=(b,z=true)=>{mark(b);a.show({t:b.dataset.t,logo:!!b.dataset.l,sp:b==B[0]});if(z)zoom(1);say('The shirts spell '+b.dataset.t+'.')};
+mark(B[0]);zoom(still?1:0,true);if(!still)a.focus(a.pick(st.clientWidth/2,st.clientHeight/2));a.show({t:'Logo',logo:true,sp:1},still?null:[0,0]);if(!still){tm.push(setTimeout(()=>zoom(1),1900),setTimeout(()=>pre(B[1]),6200),setTimeout(()=>pre(B[2]),9800),setTimeout(()=>pre(B[0]),13400))}
+B.forEach(b=>b.onclick=()=>{stop();pre(b);see()});
+$('#wf').onsubmit=e=>{e.preventDefault();stop();const v=$('#wd').value.trim();if(!v){$('#wd').focus();return say('Type a few words first.')}mark(null);a.show({t:v,logo:true,word:v});zoom(1);say('The shirts spell '+v+'.');$('#wd').blur();see()};
+$('#fl').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;stop();const i=new Image,u=URL.createObjectURL(f),bad=()=>{URL.revokeObjectURL(u);$('#note').textContent='We could not open that picture. Try a PNG or JPG.';say('We could not open that picture.')};i.onerror=bad;i.onload=()=>{if(!i.naturalWidth)return bad();mark(null);a.show({img:i});zoom(1);$('#note').textContent='Tap any shirt to see your logo up close. It stays on your device.';say('The shirts show your logo.');see();URL.revokeObjectURL(u)};i.src=u};
+zr.oninput=()=>{stop();hold=true;const v=zr.value/100;inn=v<.5;st.classList.toggle('in',inn);a.zoom(v,still)};zr.onchange=()=>{hold=false};
+const at=e=>{const b=st.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+cv.onclick=e=>{stop();if(inn)zoom(1);else{a.pick(...at(e));zoom(0)}};cv.onpointermove=e=>a.hover(...at(e));cv.onpointerleave=()=>a.out();cv.onpointerup=cv.onpointercancel=e=>{if(e.pointerType!='mouse')a.out()};
+new ResizeObserver(()=>a.resize()).observe(st);let vis=true;new IntersectionObserver(([e])=>{vis=e.isIntersecting;a.go(vis&&!document.hidden)}).observe(st);document.addEventListener('visibilitychange',()=>a.go(!document.hidden&&vis))};
+const im=new Image;im.src='assets/logo.webp';const lim=new Promise(r=>setTimeout(r,2500));Promise.race([Promise.all([im.decode(),document.fonts.load('800 40px Parkinsans')]),lim]).then(()=>go(im.naturalWidth?im:null),()=>go(null))})();
