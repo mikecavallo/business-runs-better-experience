@@ -1,0 +1,13 @@
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const BG=['#ffc42e','#7fd3e6','#ff8464','#f9b6c4','#f7d94c','#ff6a3d','#8fe0c3','#8cc8ff'];
+const st=$('.stage'),cv=$('canvas',st),big=$('.big'),pick=$('.pick');let ok=false,i=0;try{ok=Tank.init(cv)}catch(e){console.warn(e)}
+FIN.forEach((f,k)=>{const b=document.createElement('button');b.setAttribute('aria-pressed',k==0);if(ok)b.append(Tank.shot(f,200,128));else{const s=new Image;s.src=`assets/t${k}.webp`;s.alt='';b.append(s)}const s=document.createElement('span');s.textContent=f.n;b.append(s);b.onclick=()=>go(k);pick.append(b);const a=document.createElement('button');a.textContent=f.n;a.onclick=()=>{scrollTo({top:0,behavior:RM?'auto':'smooth'});go(k)};$('.fx').append(a)});
+function fit(){big.style.fontSize='100px';const w=big.firstChild?(r=>{r.selectNodeContents(big);return r.getBoundingClientRect().width})(document.createRange()):0;if(w)big.style.fontSize=Math.min(innerWidth<=900?150:330,100*(innerWidth-(innerWidth<=900?24:70))/w)+'px'}
+function go(k,first){i=k;const f=FIN[k];document.documentElement.style.setProperty('--bg',BG[k]);big.textContent=f.n.replace(/[®™]/g,'').replace('Ditzler ','');fit();$('.say h2').textContent=f.n;$('.say p').textContent=f.t;$$('button',pick).forEach((b,j)=>b.setAttribute('aria-pressed',j==k));if(ok){Tank.set(f,first||RM);if(!first&&!RM)Tank.swing()}else $('.still').src=`assets/t${k}.webp`}
+go(0,true);document.fonts&&document.fonts.ready.then(fit);addEventListener('resize',fit);
+if(ok){st.classList.add('live');Tank.bind(st);Tank.watch();Tank.onlost=()=>st.classList.remove('live');if(!RM)Tank.turn(.55,2.6)}else $('.tools').hidden=true;
+$$('.turn').forEach(b=>b.onclick=()=>Tank.nudge(+b.dataset.d));$$('.clear input').forEach(r=>r.onchange=()=>ok&&Tank.gloss(+r.value,RM));
+const D=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'})).getDay();$$('tr[data-d]').forEach(t=>t.classList.toggle('now',t.dataset.d.split(' ').includes(''+D)));
+const open=()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName=='DETAILS')d.open=true};addEventListener('hashchange',open);open();
+const bg=$('.burger'),nav=$('#nav');bg.onclick=()=>{const o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o)};nav.onclick=e=>{const d=e.target.hash&&$(e.target.hash);if(d&&d.tagName=='DETAILS')d.open=true;nav.classList.remove('open');bg.setAttribute('aria-expanded',false)};
+$('form').onsubmit=e=>{e.preventDefault();$('.note').textContent='This is a design preview. Please contact Miller Coatings & Equipment at 919-894-2111.'};
