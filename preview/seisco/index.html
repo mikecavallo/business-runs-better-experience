@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SEISCO, LLC, seismic anchors, Rocky Mount NC | Homepage concept</title>
+<meta name="description" content="A homepage concept for SEISCO, LLC, seismic anchors and installation hardware, Rocky Mount, NC.">
+<link rel="icon" href="assets/icon.png">
+<link rel="preload" href="assets/any.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="bar">Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official SEISCO website. <a href="https://seiscoanchors.com/">See the current site</a></p>
+<header>
+  <a class="logo" href="#top"><img src="assets/logo.png" width="138" height="99" alt="SEISCO"></a>
+  <nav id="nav" aria-label="Main"><a href="#about">Company</a><a href="#tests">Anchor tests</a><a href="#products">Products</a><a href="#docs">Documentation</a><a href="#contact">Contacts</a></nav>
+  <a class="tel" href="tel:+12524511105">252.451.1105</a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+<main id="top">
+<section class="quake" id="quake">
+  <canvas id="cv" aria-hidden="true"></canvas>
+  <div class="say"><h1>We anchor your world!</h1>
+    <p>Seismic anchors and installation hardware for telecom equipment, data centers and power centers.</p></div>
+  <div class="do"><button id="go">Start the quake</button><button id="up">Stand them up</button><span id="hint">Or grab the floor and shake it yourself.</span></div>
+  <div class="feet" id="feet"></div>
+</section>
+
+<section class="about" id="about">
+  <div><h2>World leader in seismic installation technology!</h2>
+  <p>SEISCO, LLC provides seismic anchors and specialized installation hardware to telecommunications equipment providers, data centers, power centers, and other installation sites requiring seismic anchoring hardware. We have a standard seismic and non-seismic anchoring product line to choose from. In addition, we have engineering and design capability to meet your specific product specifications.</p>
+  <p>SEISCO, LLC has been shipping anchoring hardware to both domestic and international locations for over 25 years and has approximately one million anchors in service.</p>
+  <p>Our corporate culture is one of personalized customer service and high product quality. We have a proven track record of on-time delivery and provide many of our products on a just-in-time basis.</p></div>
+  <img src="assets/show.webp" width="602" height="480" alt="SEISCO trade show booth with a red round sign, equipment racks and a table of anchors" loading="lazy">
+</section>
+
+<section class="tests" id="tests">
+  <div class="tl"><h2>Pull one out.</h2>
+    <p>Drag the anchor up until the concrete gives. The numbers are from the tensile strength chart in SEISCO’s own spec sheet, tested in 3500 PSI concrete.</p>
+    <div class="sizes" role="group" aria-label="Anchor size"><button data-z="0" aria-pressed="false">M10</button><button data-z="1" aria-pressed="true">M12</button><button data-z="2" aria-pressed="false">M16</button></div>
+    <p class="num"><output id="num">0</output><span id="ntx">tensile</span></p>
+    <div class="plot" id="plot" aria-hidden="true"></div>
+    <p class="fine" id="fine"></p></div>
+  <div class="pull" id="pull"><canvas id="pc" aria-hidden="true"></canvas><label for="pr">Pull</label><input id="pr" type="range" min="0" max="100" value="0"></div>
+</section>
+
+<section class="products" id="products">
+  <h2>Products</h2>
+  <p class="lead">This is not a complete listing, so if you don’t see an item that you need, please feel free to contact us. We can design an anchor to fit your specific application if the ones listed do not meet your requirements.</p>
+  <div class="cols">
+    <div><h3>Anchor product line</h3><ul><li>Seismic Anchors</li><li>Drop-In Anchors</li><li>Wedge Anchors</li></ul></div>
+    <div><h3>Anchor related hardware</h3><ul><li>Torque Nuts</li><li>Bushings</li><li>Plate Washers</li><li>Belleville Washers</li></ul></div>
+    <div><h3>Installation related hardware and tools</h3><ul><li>Hold Down Plates</li><li>Hold Down Kits</li><li>Raised Floor Kits</li><li>Threaded Rods</li><li>Isolation Shims and Pads</li><li>Channels</li><li>Drill Bits and Rebar Cutters</li><li>Anchor Setting Tools</li><li>Misc Hardware</li></ul></div>
+  </div>
+  <p class="tip">Tap an item to add it to a quote request.</p>
+  <div class="strip"><img src="assets/p1.webp" width="138" height="40" alt="Seismic anchor with a red collar" loading="lazy"><img src="assets/p2.webp" width="138" height="72" alt="Two anchors and two round washers" loading="lazy"><img src="assets/p3.webp" width="138" height="104" alt="Two anchors with square plate washers" loading="lazy"><img src="assets/p4.webp" width="138" height="67" alt="Anchor with a thick round washer" loading="lazy"><img src="assets/p5.webp" width="138" height="65" alt="Drop-in anchor" loading="lazy"><img src="assets/p6.webp" width="138" height="124" alt="Round black pad with a center hole" loading="lazy"><img src="assets/p7.webp" width="138" height="185" alt="Slotted brown shim" loading="lazy"><img src="assets/p8.webp" width="138" height="104" alt="Metal plate with three slots" loading="lazy"></div>
+</section>
+
+<section class="docs" id="docs">
+  <div><h2>Anchor documentation</h2><p>The SEISCO Anchor is NTS / NEBS certified and Bellcore GR-63-CORE compliant.</p></div>
+  <ul><li><a href="https://seiscoanchors.com/download_files/NTSREP.PDF">NTS Report <span>PDF, 2,195 KB</span></a></li><li><a href="https://seiscoanchors.com/download_files/SEISCOAnchorSpecSheet.pdf">Anchor Spec Sheet <span>PDF, 26 KB</span></a></li><li><a href="https://seiscoanchors.com/pgInstallSheets.htm">Anchor Installation Sheets <span>View sheets</span></a></li></ul>
+  <p class="torq"><b>TorqNut Cell Tower Products</b> SEISCO, LLC has a distributorship agreement with TORQNUT.COM, who provides cell tower hardware consisting of M20 Blind Bolt Anchors, 1/2" Torque Nuts, and other cell tower hardware solutions. <a href="http://www.torqnut.com">Visit www.torqnut.com for details</a></p>
+</section>
+
+<section class="contact" id="contact">
+  <div><h2>Let us become your partner in meeting your seismic installation hardware needs!</h2>
+    <a class="big" href="tel:+12524511105">252.451.1105</a>
+    <dl><div><dt>Customer Service</dt><dd>Carrie Mozingo<br><a href="mailto:carrie@seisupply.com">carrie@seisupply.com</a></dd></div><div><dt>Managing Partner</dt><dd>Keith Askew<br><a href="mailto:keith@seisupply.com">keith@seisupply.com</a></dd></div><div><dt>Mailing Address</dt><dd>PO Box 7784<br>Rocky Mount, NC 27804</dd></div><div><dt>Physical Location</dt><dd>2597 Eastern Ave.<br>Rocky Mount, NC 27804</dd></div></dl></div>
+  <form id="form" novalidate>
+    <h3>Request a price quote</h3>
+    <label for="n">Name</label><input id="n" autocomplete="name">
+    <label for="e">Email or phone</label><input id="e">
+    <label for="m">What do you need to anchor?</label><textarea id="m" rows="6"></textarea>
+    <button>Send</button><p id="st" role="status"></p>
+  </form>
+</section>
+</main>
+<footer><p>SEISCO, LLC, Rocky Mount, North Carolina</p><p>The racks, the floor and the moving anchors are illustrations made for this concept. They are not an engineering simulation.</p></footer>
+<script src="app.js" defer></script>
+</body>
+</html>
