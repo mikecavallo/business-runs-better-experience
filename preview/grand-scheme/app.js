@@ -1,0 +1,12 @@
+(()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const mb=$('#mb'),nav=$('#nav');mb.onclick=()=>mb.setAttribute('aria-expanded',nav.classList.toggle('on'));nav.onclick=()=>{nav.classList.remove('on');mb.setAttribute('aria-expanded',false)};
+const W=$$('.ways button');W.forEach((b,i)=>b.onclick=()=>{window.wall.paper(i);W.forEach((x,k)=>x.setAttribute('aria-pressed',k==i));const r=$$('[name=paper]')[i];r.checked=true;board('paper')});
+const T=$$('[role=tab]'),show=i=>T.forEach((t,k)=>{t.setAttribute('aria-selected',k==i);t.tabIndex=k==i?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=k!=i});
+T.forEach((t,i)=>{t.onclick=()=>show(i);t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const k=(i+d+T.length)%T.length;show(k);T[k].focus()}}});
+const val=n=>$(`[name=${n}]:checked`),B={floor:['.c-floor',k=>`assets/f-${k}.webp`],counter:['.c-stone',k=>`assets/s-${k}.webp`],paper:['.c-paper',k=>`assets/way${k}.webp`]};
+function board(n){const el=$(n=='door'?'.c-door':B[n][0]),k=val(n).dataset.k,set=()=>{if(n=='door')el.dataset.style=k;else el.firstElementChild.style.backgroundImage=`url(${B[n][1](k)})`};
+ if(el.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&board.live){const r=getComputedStyle(el).transform;el.getAnimations().forEach(a=>a.cancel());const o=el.animate([{transform:r},{transform:r+' translate(0,-46px) rotate(-7deg) scale(1.06)',opacity:0}],{duration:170,easing:'ease-in',fill:'forwards'});o.onfinish=()=>{set();o.cancel();el.animate([{transform:r+' translate(0,-60px) rotate(6deg) scale(1.1)',opacity:0},{transform:r+' translate(0,3px) scale(.995)',opacity:1,offset:.75},{transform:r}],{duration:340,easing:'cubic-bezier(.3,.7,.3,1)'})}}else set();
+ $('.tag').innerHTML=['floor','door','counter','paper'].map(x=>`<span>${val(x).value}</span>`).join('')}
+for(const n of['floor','door','counter','paper']){board(n);$$(`[name=${n}]`).forEach(r=>r.onchange=()=>board(n))}board.live=true;
+let sent='';$('#use').onclick=()=>{const t=$('[name=m]'),now=`I'd like to talk about this scheme.\nFloor: ${val('floor').value}\nCabinet door: ${val('door').value}\nCountertop: ${val('counter').value}\nWallpaper colors: ${val('paper').value}`;/* add to what the visitor typed; only our own earlier lines are replaced */t.value=sent&&t.value.includes(sent)?t.value.replace(sent,()=>now):t.value.trim()?t.value.trimEnd()+'\n\n'+now:now;sent=now};
+$('#f').onsubmit=e=>{e.preventDefault();$('#fm').textContent='This is a design preview. Please contact The Grand Scheme at (910) 547-8091.'}})();
