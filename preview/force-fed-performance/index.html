@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Force-Fed Performance: performance shop in Fayetteville, NC (homepage concept)</title>
+<meta name="description" content="Homepage concept for Force-Fed Performance, a forced-induction and fine tuning shop at 834 Stanley St. in Fayetteville, NC.">
+<meta name="theme-color" content="#102e38">
+<link rel="preload" href="assets/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="bar">Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official Force-Fed Performance website. <a href="https://force-fedperformance.com/">See the current site</a></p>
+<section class="hero" id="top">
+  <header class="head">
+    <a class="logo" href="#top"><img src="assets/logo.webp" width="345" height="124" alt="Force Fed Performance"></a>
+    <nav id="nav" aria-label="Main"><a href="#about">About us</a><a href="#services">Services</a><a href="#builds">Engine builds</a><a href="#contact">Contact us</a></nav>
+    <a class="tel" href="tel:+19103542871">(910) 354-2871</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  </header>
+  <div class="stage" id="stage" aria-hidden="true">
+    <img class="cold" src="assets/turbo.webp" srcset="assets/turbo-m.webp 1300w, assets/turbo.webp 2160w" sizes="(max-width:760px) 700px, 100vw" width="2160" height="960" alt="" fetchpriority="high">
+    <img class="hot" id="hot" src="assets/hot.webp" srcset="assets/hot-m.webp 650w, assets/hot.webp 1080w" sizes="(max-width:760px) 350px, 50vw" width="1080" height="480" alt="">
+  </div>
+  <canvas id="air" aria-hidden="true"></canvas>
+  <div class="copy">
+    <h1 id="h1" aria-label="Force-Fed Performance"><span class="ln" aria-hidden="true">Force-Fed</span><span class="ln" aria-hidden="true">Performance</span></h1>
+    <p class="lead">Your premier performance shop in the eastern U.S., with years of experience in forced-induction platforms and fine tuning.</p>
+  </div>
+  <div class="ctl">
+    <svg class="gauge" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#0a1d24"/><circle cx="100" cy="100" r="92" fill="none" stroke="#cfd8da" stroke-width="5"/><g id="ticks"></g><path id="arc" fill="none" stroke="#ff6a1a" stroke-width="7" stroke-linecap="round"/><text x="100" y="150" text-anchor="middle">BOOST</text><g id="needle"><path d="M97 112 L100 26 L103 112Z" fill="#e3b32e"/></g><circle cx="100" cy="100" r="11" fill="#cfd8da"/></svg>
+    <div><button class="hold" id="hold" type="button">Hold to build boost</button><button class="snd" id="snd" type="button" aria-pressed="false">Turn sound on</button></div>
+  </div>
+</section>
+
+<main>
+<section class="about" id="about">
+  <div class="w">
+    <h2>Welcome to <span class="nb">Force-Fed</span> Performance</h2>
+    <p class="big">We specialize in everything from Mitsubishi, Toyota, Subaru, Nissan and many other platforms.</p>
+    <div class="drive">
+      <fieldset class="makes" id="makes"><legend>What do you drive?</legend>
+        <label><input type="radio" name="make" value="Mitsubishi"><span>Mitsubishi</span></label>
+        <label><input type="radio" name="make" value="Toyota" checked><span>Toyota</span></label>
+        <label><input type="radio" name="make" value="Subaru"><span>Subaru</span></label>
+        <label><input type="radio" name="make" value="Nissan"><span>Nissan</span></label>
+        <label><input type="radio" name="make" value="Another make"><span>Another make</span></label>
+      </fieldset>
+      <div class="pic" id="pic"><img src="assets/toyota.webp" width="960" height="640" alt="A red Toyota Supra parked on the grass by the Force-Fed Performance sign"></div>
+    </div>
+  </div>
+</section>
+
+<section class="serv" id="services">
+  <div class="w">
+    <h2>Services we offer</h2>
+    <p class="sub">Including, but not limited to, the list below. Tap what you need and it goes into your note to the shop.</p>
+    <div class="list" id="list"></div>
+    <div class="sheet"><p id="sum" aria-live="polite">Nothing picked yet.</p><a class="btn" href="#contact">Take it to the form</a></div>
+  </div>
+</section>
+
+<section class="builds" id="builds">
+  <div class="w">
+    <div class="btxt"><h2>Engine builds</h2>
+    <p>With many years of experience in building numerous platforms for all types of use, we can accommodate everything from a simple repair to a full engine rebuild to support your vehicle’s performance needs.</p>
+    <a class="btn" href="#contact">Contact us today to get started</a></div>
+    <img class="e1" src="assets/block.webp" width="401" height="298" loading="lazy" alt="A four-cylinder engine block on the bench, seen from above, with two pistons at the top">
+    <img class="e2" src="assets/v8.webp" width="316" height="339" loading="lazy" alt="A V8 engine with a black intake manifold, ready to go in">
+    <img class="e3" src="assets/bay.webp" width="366" height="333" loading="lazy" alt="An engine bay with gold valve covers and a black intake">
+  </div>
+</section>
+
+<section class="staff">
+  <div class="w">
+    <img src="assets/evo-show.webp" width="429" height="283" loading="lazy" alt="A dark Mitsubishi Lancer Evolution with purple wheels and its hood up at a show">
+    <div><p class="big">Each of our staff members has over 10 years of experience in the automotive performance industry.</p>
+    <p>Our main goal at Force-Fed Performance is customer satisfaction. We also sell a wide variety of aftermarket performance parts and accessories, many of which we keep in stock. If we don’t have it, we can get it.</p></div>
+  </div>
+  <dl class="w perks">
+    <div><dt>Fast shipping</dt><dd>If your item is in stock, it will ship on the same day.</dd></div>
+    <div><dt>Gift certificates</dt><dd>Available for that hard to shop for person.</dd></div>
+    <div><dt>Flexible schedule</dt><dd>Schedule your installation and tune up when it’s convenient for you.</dd></div>
+    <div><dt>Secure payments</dt><dd>Order with confidence, we have 100% secure payment processing. PayPal, MasterCard, American Express and Visa.</dd></div>
+  </dl>
+</section>
+
+<section class="contact" id="contact">
+  <div class="w">
+    <div class="info">
+      <h2>Contact us</h2>
+      <address>
+        <a class="p" href="tel:+19103542871">(910) 354-2871</a>
+        <a href="mailto:force-fedperformance@hotmail.com">force-fedperformance@hotmail.com</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Force-Fed+Performance+834+Stanley+St+Fayetteville+NC+28306">834 Stanley St.<br>Fayetteville, NC 28306</a>
+      </address>
+      <p class="soc"><a href="https://www.instagram.com/forcefedtuned/">Instagram</a><a href="https://www.facebook.com/ForceFedPerformanceLLC">Facebook</a><a href="https://www.youtube.com/channel/UCjKb0nCZdFGD4pzON9ecBqQ">YouTube</a><a href="https://twitter.com/forcefedperform">Twitter</a></p>
+    </div>
+    <form id="form" novalidate>
+      <label>Your name (required)<input name="name" autocomplete="name" required></label>
+      <label>Your email (required)<input name="email" type="email" autocomplete="email" required></label>
+      <label>Subject<input name="subject"></label>
+      <label>Your message<textarea name="message" rows="6"></textarea></label>
+      <button class="btn" type="submit">Send</button>
+      <p class="note" id="note" role="status">This is a preview, so the form doesn’t send anything.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="w"><p>© Force-Fed Performance. Fayetteville, North Carolina.</p><p>The turbo and gauge are illustrations made for this concept. Photos and logo are from the shop’s current website.</p></div></footer>
+<script src="app.js"></script>
+</body>
+</html>
