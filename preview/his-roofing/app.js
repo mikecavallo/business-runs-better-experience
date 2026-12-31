@@ -1,0 +1,8 @@
+(()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const mb=$('#mb'),nav=$('#nav');mb.onclick=()=>mb.setAttribute('aria-expanded',nav.classList.toggle('on'));nav.onclick=()=>{nav.classList.remove('on');mb.setAttribute('aria-expanded',false)};
+yard.onstate=s=>{$('#say').textContent=s.done?'That’s a bundle.':`${s.pile} of ${s.total} in the bundle`;$('#split').textContent=s.done?'Split another':'Split a shake'};$('#split').onclick=()=>yard.strike();
+/* move over the roof photo */
+const im=$('.air img'),B=$$('.bn details'),fly=d=>{if(!d){im.style.transform='';return}const w=im.offsetWidth,h=im.offsetHeight,W=im.parentNode.clientWidth,H=im.parentNode.clientHeight,z=+d.dataset.z,ox=im.offsetLeft,oy=im.offsetTop,c=(v,l,o,s)=>Math.min(-o,Math.max(l-o-s,v));im.style.transform=`translate(${c(W/2-ox-d.dataset.x*w*z,W,ox,w*z)}px,${c(H/2-oy-d.dataset.y*h*z,H,oy,h*z)}px) scale(${z})`};
+B.forEach(d=>d.addEventListener('toggle',()=>{if(d.open){B.forEach(x=>x!=d&&(x.open=false));fly(d)}else if(!B.some(x=>x.open))fly()}));addEventListener('resize',()=>fly(B.find(x=>x.open)));
+let sent='';$('#use').onclick=()=>{const t=$('[name=m]'),c=$$('.ticks input:checked').map(x=>x.value),now=c.length?`Please check my roof. It ${c.length>1?c.slice(0,-1).join(', ')+' and '+c.at(-1):c[0]}.`:'Please check my roof.';/* add below what the visitor typed; replace only our own earlier line */t.value=sent&&t.value.includes(sent)?t.value.replace(sent,()=>now):t.value.trim()?t.value.trimEnd()+'\n\n'+now:now;sent=now};
+$('#f').onsubmit=e=>{e.preventDefault();$('#fm').textContent='This is a design preview. Please contact H.I.S. Roofing at 919-934-8305.'}})();
