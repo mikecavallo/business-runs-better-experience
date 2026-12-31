@@ -1,0 +1,9 @@
+(()=>{const bg=$('.burger'),nv=$('#nav'),sh=v=>{nv.classList.toggle('show',v);bg.setAttribute('aria-expanded',v)};bg.onclick=()=>sh(!nv.classList.contains('show'));nv.onclick=e=>{if(e.target.closest('a'))sh(false)};addEventListener('keydown',e=>{if(e.key==='Escape'&&nv.classList.contains('show')){sh(false);bg.focus()}});
+// the mail piece gains one thing at each step
+const back=$('.back'),B=$$('.steps button');let h='';for(let i=0;i<65;i++){const t=(i*7+i*i)%4,y=t&1?0:7,b=t&2?22:15;h+=`<rect x="${i*4}" y="${y}" width="1.8" height="${b-y}"/>`}$('.code').innerHTML=h;
+const step=n=>{B.forEach((b,i)=>b.setAttribute('aria-expanded',i===n));back.dataset.n=n;back.className='back '+[...Array(n+1).keys()].map(i=>'s'+i).join(' ')+' now'+n};B.forEach((b,i)=>b.onclick=()=>step(i));step(0);
+// paper sizes drawn to one scale
+const P={post:[[[8.5,5.5],[8,5],[7,5],[6,4]],'Popular sizes: 8.5 x 5.5, 8 x 5, 7 x 5 and 4 x 6 inches. And more.'],pad:[[[5.5,8.5],[5,8],[3.67,8.5],[4,6]],'Standard sizes: 8.5 x 5.5, 8.5 x 3.67, 4 x 6 and 5 x 8 inches. And more.'],biz:[[[3.5,2],[3.5,2]],'Standard size: 2 x 3.5 inches. Round or square corners, 14 or 16 pt, uncoated, matte, or UV on the front or both sides.']},col=['#00aeef','#ff3ea5','#ffe600','#fff'],S=$('.sheets');
+const show=k=>{$$('.pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===k));S.className='sheets '+k;S.innerHTML=P[k][0].map((s,i)=>`<span style="--w:${s[0]};--h:${s[1]};--c:${col[i]};--i:${i};--n:${P[k][0].length}"><b>${Math.min(...s)} x ${Math.max(...s)}</b></span>`).join('');$('.note2').textContent=P[k][1]};$$('.pick button').forEach(b=>b.onclick=()=>show(b.dataset.p));show('post');
+$$('[data-stay]').forEach(a=>a.onclick=e=>e.preventDefault());
+$('form').onsubmit=e=>{e.preventDefault();$('.note').textContent='This is a design preview. Please contact The Printing Shoppe at 910-755-6151.'}})();
