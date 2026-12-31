@@ -1,0 +1,30 @@
+/* The sample pages, drawn the way a prepress room needs them: four separations, one per ink. */
+export const PW=1024,PH=1536;
+const T={
+ lead:'We are your single source for prepress, printing, binding, mailing, and fulfillment. We work closely with our clients to make ourselves part of their workflow to produce broadsheets, tabloids, magazines, catalogs, and booklets.',
+ print:'Triangle Web Printing can handle print jobs in a variety of formats and color configurations. Our experienced pressmen make sure that every job we print is up to customer standards and turned around in a timely fashion. Whether your job is all black or four color, on newsprint or 50-lb. offset, we work hard to ensure the results you require.',
+ pre:'We accept your PDFs for printing, integrating them into our workflow. Whether you are making a PDF for the first time or are an experienced graphic designer, we can answer your questions. We provide specifications and software settings to help you get the results you need. We can also supply proofs either in hard copy or electronic form.',
+ reg:'Our computer to plate system allows both conventional and stochastic screening. We compensate for web growth for the closest possible color registration.',
+ bind:'Our bindery staff can saddle-stitch a booklet to your specifications. We also have the staff and machinery to place inserts in your publication, including zoned inserts and distribution.',
+ ful:'If you need your job mailed, we have the staff and equipment to get it out complete and on time. If you need delivery, we can deliver locally. If you need shipping, we can arrange transport through an available freight line.',
+ dur:'We’re located in Durham, NC near the Research Triangle Park, convenient to the entire Triangle area.'};
+const cvs=()=>{const c=document.createElement('canvas');c.width=PW;c.height=PH;return c};
+const fit=(x,t,font,max,size)=>{for(;size>20;size-=2){x.font=font.replace('#',size);if(x.measureText(t).width<=max)break}return size};
+/* justified columns of equal length */
+function cols(x,t,X,Y,w,n,g,size,lh){x.font=`400 ${size}px PT`;const cw=(w-g*(n-1))/n,L=[[]];for(const k of t.split(' ')){const l=L[L.length-1];if(l.length&&x.measureText([...l,k].join(' ')).width>cw)L.push([k]);else l.push(k)}const m=Math.ceil(L.length/n);
+ L.forEach((l,i)=>{let p=X+Math.floor(i/m)*(cw+g);const y=Y+(i%m)*lh,sum=l.reduce((a,b)=>a+x.measureText(b).width,0),gap=(cw-sum)/(l.length-1);if(i===L.length-1||l.length<2||gap>size*.9)x.fillText(l.join(' '),p,y);else for(const k of l){x.fillText(k,p,y);p+=x.measureText(k).width+gap}});return Y+m*lh}
+const rule=(x,y,h=2,a=52,b=PW-52)=>x.fillRect(a,y,b-a,h);
+const wrap=(x,t,X,y,w,lh)=>{let l='';for(const k of t.split(' ')){if(l&&x.measureText(l+' '+k).width>w){x.fillText(l,X,y);y+=lh;l=k}else l=l?l+' '+k:k}x.fillText(l,X,y);return y+lh};
+function name(x,t,mono){x.textAlign='center';const s=fit(x,t,'800 #px BOD',PW-110,170);x.fillText(t,PW/2,150+s*.12);x.textAlign='left';rule(x,206,3);x.font='600 23px IS';x.fillText('SAMPLE PAGE',52,240);x.textAlign='center';x.fillText('DURHAM, NC',PW/2,240);x.textAlign='right';x.fillText(mono?'ALL BLACK':'FOUR COLOR',PW-52,240);x.textAlign='left';rule(x,256,3)}
+export function draw(kind,img,paper){const A=cvs(),K=cvs(),a=A.getContext('2d',{willReadFrequently:true}),x=K.getContext('2d',{willReadFrequently:true});a.fillStyle='#fff';a.fillRect(0,0,PW,PH);x.fillStyle='#000';x.textBaseline='alphabetic';
+ if(kind==='front'){name(x,paper);
+  a.save();a.beginPath();a.rect(52,290,920,770);a.clip();a.drawImage(img,52,290,920,770);a.restore();x.font='400 21px PT';x.fillText('Balloons over the pines. A picture made for this sample page.',52,1092);x.font='800 92px BOD';const y=wrap(x,'Your news, on newsprint, on schedule',52,1190,920,90);cols(x,T.lead,52,y-26,920,3,30,26,34)}
+ if(kind==='left'){a.fillStyle='#0b8ea3';a.fillRect(52,60,920,300);x.font='800 176px BOD';a.fillStyle='#fff';a.font=x.font;a.fillText('Prepress',84,268);x.font='800 60px BOD';let y=wrap(x,'From your PDF to the plate',52,440,920,62);cols(x,T.pre,52,y,920,2,34,31,41);
+  a.save();a.beginPath();a.rect(52,860,450,420);a.clip();a.drawImage(img,-60,770,740,620);a.restore();const S=[['#00a4e4','Cyan'],['#ec008c','Magenta'],['#ffef00','Yellow'],['#000','Black']];S.forEach(([c,n],i)=>{const Y=860+i*105;(i<3?a:x).fillStyle=c;(i<3?a:x).fillRect(530,Y,120,92);x.fillStyle='#000';x.font='800 52px BOD';x.fillText(n,680,Y+62)});cols(x,T.reg,52,1345,920,2,34,32,42)}
+ if(kind==='right'){x.font='800 150px BOD';x.fillText('Bindery',52,180);rule(x,214,6);cols(x,T.bind,52,270,920,2,34,31,41);a.save();a.beginPath();a.rect(52,470,920,430);a.clip();a.drawImage(img,-420,190,1500,1255);a.restore();a.fillStyle='#e4002b';a.fillRect(52,930,920,150);a.fillStyle='#fff';a.font='800 104px BOD';a.fillText('Fulfillment',84,1040);cols(x,T.ful,52,1140,920,2,34,32,42);x.font='800 58px BOD';x.fillText('Mailed, delivered or shipped',52,1482)}
+ return{A,K}}
+/* RGB art + black type -> C, M, Y, K */
+export function separate({A,K},y0=0,y1=PH,out){const h=y1-y0,a=A.getContext('2d').getImageData(0,y0,PW,h).data,k=K.getContext('2d').getImageData(0,y0,PW,h).data;out=out||new Uint8Array(PW*PH*4);const o=y0*PW*4;for(let i=0;i<a.length;i+=4){let c=255-a[i],m=255-a[i+1],y=255-a[i+2],g=Math.min(c,m,y);g=g<70?0:(g-70)*1.378;const q=255-g;if(q>1){c=255-(255-c)/q*255;m=255-(255-m)/q*255;y=255-(255-y)/q*255}else c=m=y=0;const t=k[i+3];const f=1-t/255;out[o+i]=Math.max(0,c)*f;out[o+i+1]=Math.max(0,m)*f;out[o+i+2]=Math.max(0,y)*f;out[o+i+3]=Math.max(g,t)}return out}
+export function rename(pg,t,mono){const x=pg.K.getContext('2d');x.clearRect(0,0,PW,262);x.fillStyle='#000';name(x,t,mono)}
+/* black over art, for the folded pieces further down the page */
+export function flat(pg){const c=cvs(),x=c.getContext('2d');x.fillStyle='#f4f0e6';x.fillRect(0,0,PW,PH);x.globalCompositeOperation='multiply';x.drawImage(pg.A,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=.92;x.drawImage(pg.K,0,0);return c}
