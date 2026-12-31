@@ -1,0 +1,12 @@
+(()=>{const $=(q,r=document)=>r.querySelector(q);
+const b=$('.burger'),m=$('#menu'),t=o=>{b.setAttribute('aria-expanded',o);m.classList.toggle('open',o)};b.addEventListener('click',()=>t(b.getAttribute('aria-expanded')!='true'));m.addEventListener('click',()=>t(false));addEventListener('keydown',e=>{if(e.key=='Escape')t(false)});
+/* countertop: soft patches of the sample, laid over each other until the slab is full */
+const [top,edge]=document.querySelectorAll('.slab canvas'),btn=[...document.querySelectorAll('.sw button')],name=$('.name'),im=new Image(),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let run=0;
+const patch=i=>{const c=document.createElement('canvas');c.width=108;c.height=116;const x=c.getContext('2d');x.drawImage(im,i*108,0,108,116,0,0,108,116);x.globalCompositeOperation='destination-in';const g=x.createRadialGradient(54,58,26,54,58,53);g.addColorStop(0,'#000');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(0,0,108,116);return c};
+const lay=(i,fast)=>{const p=patch(i),id=++run,X=top.getContext('2d'),Y=edge.getContext('2d'),cells=[];for(let y=-20;y<500;y+=44)for(let x=-20;x<1540;x+=44)cells.push([x+Math.random()*30-15,y+Math.random()*30-15,x+Math.random()*160]);cells.sort((a,b)=>a[2]-b[2]);
+const put=(c,x,y)=>{c.save();c.translate(x,y);c.rotate(Math.floor(Math.random()*4)*Math.PI/2);c.drawImage(p,-54,-58);c.restore()};
+let k=0;const go=()=>{if(id!=run)return;const n=fast?cells.length:Math.min(cells.length,k+14);for(;k<n;k++){const[x,y]=cells[k];put(X,x,y);if(y>380)for(const q of[10,50])put(Y,x+q,q)}if(k<cells.length)requestAnimationFrame(go);else{const g=X.createLinearGradient(0,0,1500,470);g.addColorStop(.1,'#fff0');g.addColorStop(.3,'#ffffff3d');g.addColorStop(.42,'#ffffff3d');g.addColorStop(.5,'#fff0');X.fillStyle=g;X.fillRect(0,0,1500,470)}};go()};
+im.onload=()=>lay(15,true);im.src='assets/stone.webp';
+btn.forEach(e=>e.addEventListener('click',()=>{btn.forEach(o=>o.setAttribute('aria-pressed',o==e));name.textContent=e.getAttribute('aria-label');lay(+e.dataset.i,still)}));
+$('.form').addEventListener('submit',e=>{e.preventDefault();$('.said').textContent='This is a design preview. Please contact Atlantic Bath and Kitchen at (910) 262-0280.'});
+})();
