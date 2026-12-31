@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Aero Marine Biotech: CNC machine shop in Wilmington, NC (homepage concept)</title>
+<link rel="preload" href="assets/redhat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#shop">Skip to the shop</a>
+<div class="concept"><p>Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official Aero Marine Biotech website. <a href="https://www.aeromarinebiotech.com/">See the current site</a></p></div>
+<section class="hero" id="top">
+  <header class="head">
+    <a class="logo" href="#top"><img src="assets/logo.webp" alt="AMB Aero Marine Biotech" width="520" height="238"></a>
+    <nav id="nav" aria-label="Main"><a href="#top" aria-current="page">Home</a><a href="#shop">Machine Shop</a><a href="#contact">Contact</a></nav>
+    <a class="call" href="tel:+19105388636">910-538-8636</a>
+    <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  </header>
+  <div class="say">
+    <h1>Short setups. Parts on time.</h1>
+    <p class="lead">CNC machining and engineering in Wilmington, NC. Prototype and production parts for customers nationwide.</p>
+    <ul class="jobs" id="jobs" aria-label="Parts on the table"></ul>
+    <div class="acts"><button class="btn" id="run">Run the table</button><button class="btn ghost" id="fresh">Load new blanks</button></div>
+    <p class="hint" id="hint" role="status">Drag a part to any address on the plate.</p>
+  </div>
+  <div class="table" id="table">
+    <picture><source media="(max-width:900px)" srcset="assets/plate-m.webp"><img class="plate" id="plate" src="assets/plate-d.webp" alt="Illustration of a steel tooling plate with lettered columns and numbered rows, holding four parts" width="1488" height="986"></picture>
+    <canvas id="chips" aria-hidden="true"></canvas>
+    <img class="spindle" id="spindle" src="assets/spindle.webp" alt="" width="290" height="1101">
+  </div>
+</section>
+<main>
+<section class="intro wrap" id="shop">
+  <h2>Work-holding with an address</h2>
+  <div><p>Unique fixturing methods, combined with our alphanumeric, quick change work-holding systems, play an essential role in saving our customers money with short setup and lead times.</p>
+  <p>AMB provides industry leading manufacturing expertise, design solutions and service to modern trade industries. The latest technology, advanced manufacturing techniques and lean practices let us maintain a consistent reputation for quality goods, 100% on time delivery and competitive pricing.</p></div>
+</section>
+<figure class="strip"><img src="assets/vises.webp" alt="Three machining vises lined up on the work-holding plate inside the CNC mill" width="1400" height="310" loading="lazy"><figcaption class="wrap">Vises on the plate, inside the mill.</figcaption></figure>
+<section class="fit" id="fit">
+  <div class="wrap">
+    <div class="ftext">
+      <h2>Will your part fit?</h2>
+      <p>Haas VF3SS CNC milling machine with 4th axis rotary. Type a size and see it inside the work envelope.</p>
+      <form id="ff" novalidate>
+        <fieldset class="shape"><legend>Shape</legend><label><input type="radio" name="s" value="b" checked>Block</label><label><input type="radio" name="s" value="r">Round, on the 4th axis</label></fieldset>
+        <div class="dims" id="dims"></div>
+        <p class="ans" id="ans" role="status"></p>
+      </form>
+    </div>
+    <svg id="box" viewBox="0 0 640 500" role="img" aria-label="Work envelope drawn to scale with your part inside"></svg>
+    <figure><img src="assets/haas.webp" alt="The gray and white Haas VF3SS milling machine in the AMB shop, tool holders on its front shelf" width="538" height="390" loading="lazy"></figure>
+    <dl><div><dt>Work envelope</dt><dd>40" X, 20" Y, 25" Z</dd></div><div><dt>4th axis</dt><dd>8.26" diameter x 20" length</dd></div><div><dt>Spindle</dt><dd>Cat 40, 12,000 RPM</dd></div></dl>
+  </div>
+</section>
+<section class="tripp wrap" id="tripp">
+  <img src="assets/tripp.webp" alt="Machinist Tripp Jones standing in the shop beside a cart of finished metal parts" width="362" height="644" loading="lazy">
+  <div>
+    <h2>Ask for Tripp Jones, machinist</h2>
+    <p>Welcome to Aero Marine Biotech, a Wilmington, NC CNC machine shop where the utmost attention is paid to your vision and application.</p>
+    <p>Our ultimate goal is to meet your scheduling and performance request, on time, to ensure a lifetime repeat business relationship. With your support we promise to strive to meet all expectations and to develop a lifelong partnership. Every effort will be made to become your #1 choice when a new project arrives.</p>
+    <p><a class="big" href="tel:+19105388636">910-538-8636</a></p>
+    <p>Please call for appointment.<br>Open Monday to Friday, 7 AM to 7 PM. Saturday by appointment.</p>
+  </div>
+</section>
+<section class="two">
+  <figure><img src="assets/cad.webp" alt="A computer screen showing a CAD model of three vises on a tooling plate" width="481" height="392" loading="lazy"><figcaption><h3>CAD design</h3><p>Three vises on a plate, planned on screen first.</p></figcaption></figure>
+  <figure><img src="assets/inside.webp" alt="A machinist in a red shirt setting up parts inside the mill" width="449" height="374" loading="lazy"><figcaption><h3>Set up specialists</h3><p>Prototype and production parts, made in the United States of America.</p></figcaption></figure>
+</section>
+</main>
+<section class="contact" id="contact">
+  <img class="bld" src="assets/building.webp" alt="The gray metal Aero Marine Biotech building with its gear sign, seen from the parking lot" width="739" height="479" loading="lazy">
+  <div class="cbox">
+    <h2>Call us today to discuss your project</h2>
+    <p>We are always available and look forward to your call.</p>
+    <address>Aero Marine Biotech<br>3109 North Kerr Avenue, Wilmington, NC 28405<br>In Airport Industrial Park<br><a href="tel:+19105388636">910-538-8636</a><br><a href="mailto:sdswilmington@gmail.com">sdswilmington@gmail.com</a></address>
+    <form id="f" novalidate><label>Name<input name="name" autocomplete="name"></label><label>Email<input name="email" type="email" autocomplete="email"></label><label>Phone<input name="phone" type="tel" autocomplete="tel"></label><label class="wide">Message<textarea name="message" id="message" rows="4"></textarea></label><button class="btn">Send message</button><p class="msg" id="msg" role="status"></p></form>
+  </div>
+</section>
+<footer><div class="wrap"><p>©2024 Aero Marine BioTech</p><p>The tooling plate, spindle and four parts at the top are illustrations made for this concept. Photographs are from the current Aero Marine Biotech website.</p></div></footer>
+<script src="app.js"></script>
+</body>
+</html>
