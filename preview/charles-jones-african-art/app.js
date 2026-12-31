@@ -1,0 +1,7 @@
+(()=>{const $=(q,r=document)=>r.querySelector(q);const b=$('.burger'),m=$('#menu'),t=o=>{b.setAttribute('aria-expanded',o);m.classList.toggle('open',o)};b.addEventListener('click',()=>t(b.getAttribute('aria-expanded')!='true'));m.addEventListener('click',()=>t(false));addEventListener('keydown',e=>{if(e.key=='Escape')t(false)});
+const C=window.Wall,h=$('.hero');if(C&&C.live){const li=[...document.querySelectorAll('.wall li')],n=li.length,cl=$('.cl'),pv=$('.pv'),nx=$('.nx'),hint=$('.hint');
+const say=()=>{const s=C.state(),e=li[s.cur],ex=$('.ex',e);$('.now b').textContent=$('b',e).textContent;$('.now span').textContent=$('.sz',e).textContent+', '+$('.pr',e).textContent+(ex?'. '+ex.textContent:'');cl.textContent=s.near?'Step back':'Step closer';pv.disabled=s.home&&!s.near;nx.disabled=s.cur==n-1};
+h.addEventListener('work',say);h.addEventListener('used',()=>{hint.classList.add('off');setTimeout(say,60)});
+const go=d=>{hint.classList.add('off');const s=C.state();if(d<0&&s.cur==0)C.start();else C.next(d);say()};pv.addEventListener('click',()=>go(-1));nx.addEventListener('click',()=>go(1));cl.addEventListener('click',()=>{hint.classList.add('off');const s=C.state();s.near?C.back():C.go(s.cur,true);say()});say()}
+document.querySelectorAll('.form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();$('.said',f).textContent='This is a design preview. Please call the gallery at 910-794-3060.'}));
+})();
