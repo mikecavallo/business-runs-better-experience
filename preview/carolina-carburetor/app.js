@@ -1,0 +1,36 @@
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.addEventListener('click',e=>{if(e.target.closest('[data-stay]'))e.preventDefault()});
+const head=$('.head'),menu=$('.menu'),shut=()=>{head.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='Menu'};
+menu.onclick=()=>{const o=head.classList.toggle('open');menu.setAttribute('aria-expanded',o);menu.textContent=o?'Close':'Menu'};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&head.classList.contains('open')){shut();menu.focus()}});$('#nav').onclick=e=>{if(e.target.closest('a'))shut()};
+/* ---- the rebuild: 48 drawings, one position */
+const N=47,cv=$('#cv'),cx=cv.getContext('2d'),sh=$('#sh'),sx=sh.getContext('2d'),hero=$('.hero'),range=$('#t'),cap=$('#cap'),btns=[...document.querySelectorAll('#steps button')],mq=matchMedia('(max-width:760px)');
+const STEP=[[0,'As it arrives.','Drag the carburetor to rebuild it.'],[9,'Disassembled.','Each unit is disassembled, then remanufactured to like-new condition.'],[19.5,'Bare metal.','Media blasting, then ultra-sonic cleaning.'],[28,'Plated.','Dichromating and yellow zinc, like it just came off the assembly line.'],[37,'Rebuilt.','Reassembled by hand with quality components, then flow tested.']];
+let shade,pos=0,set='',img=[],raf=0,step=-1,used=false;
+btns.forEach(b=>b.style.left=b.dataset.f/N*100+'%');
+function load(){const s=mq.matches?'m':'d';if(s===set)return;set=s;img=[];shade=new Image();shade.onload=()=>draw();shade.src=`assets/shade-${s}.webp`;const add=i=>{const m=new Image();m.decoding='async';m.onload=()=>{m.ok=1;if(Math.abs(i-pos)<3)draw()};m.src=`assets/${s}/${String(i).padStart(2,'0')}.webp`;img[i]=m};for(const k of[4,2,1])for(let i=0;i<=N;i+=k)if(!img[i])add(i)}
+function near(i){for(let d=0;d<=N;d++){if(img[i-d]?.ok)return img[i-d];if(img[i+d]?.ok)return img[i+d]}}
+function size(){const r=Math.min(2,devicePixelRatio||1),w=Math.round(cv.clientWidth*r),h=Math.round(cv.clientHeight*r);if(w&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}}
+function draw(){const m=near(Math.round(pos));if(!m)return;hero.classList.add('go');size();const W=cv.width,H=cv.height,iw=m.naturalWidth,ih=m.naturalHeight,s=Math.max(W/iw,H/ih),fx=mq.matches?.5:.7,fy=mq.matches?.6:.5;cx.clearRect(0,0,W,H);const b=[(W-iw*s)*fx,(H-ih*s)*fy,iw*s,ih*s];cx.drawImage(m,...b);if(!shade.complete||!shade.naturalWidth)return;const q=4;sh.style.top=mq.matches?cv.offsetTop+'px':'';sh.width=Math.round(W/q);sh.height=Math.round(H/q);sx.fillStyle='#fff';sx.fillRect(0,0,sh.width,sh.height);const n=Math.round(pos),cw=shade.naturalWidth/8,ch=shade.naturalHeight/6;sx.imageSmoothingQuality='high';sx.drawImage(shade,n%8*cw+1,(n>>3)*ch+1,cw-2,ch-2,...b.map(v=>v/q))}
+function put(p){pos=Math.max(0,Math.min(N,p));range.value=pos;range.style.setProperty('--p',pos/N*100+'%');let k=0;STEP.forEach((s,i)=>{if(pos>=s[0])k=i});if(k!==step){step=k;cap.innerHTML=`<b>${STEP[k][1]}</b> <span>${STEP[k][2]}</span>`;range.setAttribute('aria-valuetext',STEP[k][1]);btns.forEach((b,i)=>b.setAttribute('aria-pressed',i===k))}draw()}
+function glide(to,ms){cancelAnimationFrame(raf);if(still)return put(to);const a=pos,t0=performance.now(),f=t=>{const x=Math.min(1,(t-t0)/ms),e=x<.5?2*x*x:1-(2-2*x)**2/2;put(a+(to-a)*e);if(x<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+btns.forEach(b=>b.onclick=()=>{used=true;glide(+b.dataset.f,350+Math.abs(b.dataset.f-pos)*45)});
+range.oninput=()=>{used=true;cancelAnimationFrame(raf);put(+range.value)};
+range.onkeydown=e=>{const s={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:8,PageDown:-8}[e.key];if(s){e.preventDefault();used=true;cancelAnimationFrame(raf);put(Math.round(pos)+s)}};
+let d=null;cv.onpointerdown=e=>{used=true;cancelAnimationFrame(raf);d={x:e.clientX,p:pos};cv.setPointerCapture(e.pointerId);cv.classList.add('on')};
+cv.onpointermove=e=>{if(d)put(d.p+(e.clientX-d.x)/cv.clientWidth*N*(mq.matches?1.15:1.6))};cv.onpointerup=cv.onpointercancel=()=>{d=null;cv.classList.remove('on')};
+load();put(still?N:0);mq.addEventListener('change',()=>{load();draw()});new ResizeObserver(()=>draw()).observe(cv);
+const wait=setInterval(()=>{if(used)return clearInterval(wait);if(img.filter(m=>m&&m.ok).length>=N){clearInterval(wait);setTimeout(()=>{if(!used&&!still)glide(N,5600)},700)}},120);
+/* ---- kinds */
+const K=[['Automotive','auto','A silver four-barrel carburetor on an engine','Antique and classic car carburetors',['We have done thousands of carburetors for muscle cars, classic cars, Corvettes and antique treasures. Being car enthusiasts ourselves, we know how important a quality product is to you.','Every one is reassembled by hand. Full restorations make your carburetor look like it just came off the assembly line.'],''],
+['Marine','marine','A marine engine carburetor','Rebuilt for all inboard makes and models',['For sterndrive and inboard applications, single and twin engine. Marine carburetors are completely tested, calibrated and idle-adjusted for your specific vessel, then packaged for safe shipment to you.'],'MerCruiser, Volvo Penta, OMC, Solex, GM, Holley, Rochester, AFB, Edelbrock, Weber, Carter, Nikki, Zenith, Crusader, Pleasurecraft, Gray Marine, Chris Craft'],
+['Tractor','tractor','A rebuilt Massey Ferguson tractor carburetor in yellow zinc, with its gasket','More farm tractor power',['Whether you are restoring a vintage tractor or maintaining a working farm, we can custom calibrate your carburetor to the engine combination you want.'],'Allis Chalmers, Case, Ford, John Deere, Farmall-International Harvester, Massey Ferguson, Massey Harris, Minneapolis Moline, Oliver'],
+['Industrial','heavy','A copper-colored Schebler carburetor on blue shop cloth','Heavy duty and hard to find',['Industrial carburetors have a variety of linkage configurations, which makes them difficult to find. We remanufacture carburetors for forklifts, air compressors, welding equipment and so on, through our complete process.'],'']];
+const pick=$('#pick'),kind=$('#kind');let cur=-1;
+pick.innerHTML=K.map((k,i)=>`<button role="tab" id="k${i}" aria-controls="kind">${k[0]}</button>`).join('');
+function show(i,quiet){if(i===cur)return;cur=i;const k=K[i];[...pick.children].forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});kind.setAttribute('aria-labelledby','k'+i);kind.innerHTML=`<img src="assets/${k[1]}.webp" alt="${k[2]}"${i===2?' class="fit"':''}><div><h3>${k[3]}</h3>${k[4].map(p=>`<p>${p}</p>`).join('')}${k[5]?`<p class="makes">${k[5]}</p>`:''}</div>`;kind.classList.remove('in');if(!quiet){void kind.offsetWidth;kind.classList.add('in')}}
+pick.onclick=e=>{const b=e.target.closest('button');if(b)show([...pick.children].indexOf(b))};pick.onkeydown=e=>{const s={ArrowRight:1,ArrowLeft:-1}[e.key];if(s){show((cur+s+4)%4);pick.children[cur].focus()}};show(0,1);
+document.querySelectorAll('[data-kind]').forEach(a=>a.addEventListener('click',()=>show(+a.dataset.kind)));
+/* ---- the tag writes itself */
+const f=$('#f');f.oninput=()=>{const v=n=>f.elements[n].value.trim(),t=[v('year'),v('make'),v('type')].filter(Boolean).join(' ');$('#tt').textContent=t||'Your carburetor'};
+f.onsubmit=e=>{e.preventDefault();$('#msg').textContent='This is a design preview, so nothing was sent. Please call Carolina Carburetor at 910-232-5794.'};
