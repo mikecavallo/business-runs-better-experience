@@ -1,0 +1,17 @@
+(function(){var d=document,$=function(i){return d.getElementById(i)},q=function(s){return[].slice.call(d.querySelectorAll(s))},de=d.documentElement,rm=matchMedia('(prefers-reduced-motion:reduce)').matches,A=null,n=3,tops=[],amt=0;
+var mb=$('mb'),nav=$('nav');mb.onclick=function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)};nav.onclick=function(e){if(e.target.tagName=='A'){nav.classList.remove('open');mb.setAttribute('aria-expanded',false)}};
+$('fm').onsubmit=function(e){e.preventDefault();$('say').textContent='This is a design preview. Please contact Jimbo’s Breakfast & Lunch at (910) 799-2211.'};
+var od=$('od'),pr=$('pr'),lab=pr.querySelector('span'),bar=pr.querySelector('i'),N={strawberries:'strawberries',blueberries:'blueberries',bananas:'bananas',chocolate:'chocolate chips',pecans:'pecans'};
+function say(){var l=tops.map(function(t){return N[t]});if(amt>.04)l.push('syrup');var s=(n==3?'Full stack (3)':'Short stack (2)')+(l.length?' with '+(l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0]):'');if(od.textContent!=s)od.textContent=s}
+function meter(a){amt=a;bar.style.setProperty('--s',Math.min(1,a*1.02));say();if(a<.9&&lab.textContent!='Hold to pour the syrup')lab.textContent='Hold to pour the syrup'}
+function flat(){de.classList.add('flat');A=null}
+var cv=$('cv');function frame(w,h){var hd=d.querySelector('.tk').getBoundingClientRect(),st=cv.getBoundingClientRect();if(w>860&&w/h>1&&hd.right<st.right-w*.3){var l=(hd.right-st.left)/w,fr=1-l;return{wide:true,w:9.5/fr,h:7.3,x:l+fr*.53,y:.56,el:.74}}return{w:Math.min(8.4,Math.max(6.7,w/h*5)),h:5.25,x:.5,y:.53,el:.70}}
+function boot(){try{A=window.STACK&&STACK.start(cv,{still:rm,frame:frame,syrup:meter,full:function(){lab.textContent='That’s plenty. Start over?';stop()},lost:flat})}catch(e){A=null}window.__A=A;if(!A)return flat()}
+q('[data-n]').forEach(function(b){b.onclick=function(){n=+b.dataset.n;q('[data-n]').forEach(function(x){x.setAttribute('aria-pressed',x==b)});A&&A.stack(n);say()}});
+q('[data-t]').forEach(function(b){b.onclick=function(){var t=b.dataset.t,i=tops.indexOf(t);if(i<0)tops.push(t);else tops.splice(i,1);b.setAttribute('aria-pressed',i<0);A&&A.top(t,i<0);say()}});
+var on=false,t0=0,tm=0;function go(c){if(!A||on)return;clearTimeout(tm);if(amt>.9){if(c!==false){A.wipe()}return}if(c!==false)A.center();on=true;t0=Date.now();A.pour(true)}
+function stop(e){if(!on)return;on=false;var l=e&&e.type=='pointercancel'?0:1500-(Date.now()-t0);clearTimeout(tm);if(l>0&&!rm)tm=setTimeout(function(){A&&A.pour(false)},l);else A&&A.pour(false)}
+pr.addEventListener('pointerdown',function(e){if(e.button)return;go()});pr.oncontextmenu=function(e){e.preventDefault()};pr.addEventListener('keydown',function(e){if((e.key==' '||e.key=='Enter')){e.preventDefault();if(!e.repeat)go()}});pr.addEventListener('keyup',stop);pr.addEventListener('blur',stop);['pointerup','pointercancel'].forEach(function(k){addEventListener(k,stop)});
+pr.addEventListener('click',function(e){if(e.detail===0&&!on&&!e.pointerType){go();stop()}});
+cv.addEventListener('pointerdown',function(e){if(e.button||!A||!A.on(e.clientX,e.clientY))return;A.aim(e.clientX,e.clientY);go(false)});cv.addEventListener('pointermove',function(e){if(!A)return;if(on)A.aim(e.clientX,e.clientY);else cv.style.cursor=A.on(e.clientX,e.clientY)?'pointer':'default'});
+var s=d.createElement('script');s.src='assets/stack.js';s.onload=boot;s.onerror=flat;d.head.appendChild(s)})();
