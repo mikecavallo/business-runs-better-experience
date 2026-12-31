@@ -1,0 +1,17 @@
+(()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mb=$('#mb'),nav=$('#nav');const men=v=>{nav.classList.toggle('on',v);mb.textContent=v?'Close':'Menu';mb.setAttribute('aria-expanded',v)};mb.onclick=()=>men(!nav.classList.contains('on'));nav.onclick=e=>{if(e.target.closest('a'))men(false)};addEventListener('keydown',e=>{if(e.key=='Escape')men(false)});
+const st=$('#stage'),cv=$('#cv'),gr=$('#grip');let a=null;
+const frame=(w,h)=>innerWidth>820?{span:Math.max(5.75,8.8*h/w),y:.98,dx:.215,lift:2.2}:{span:Math.max(4.9,4*h/w),y:.62,dx:0,lift:2.1};
+if(window.UM)try{a=UM(cv,{still,frame})}catch(e){a=null}
+if(!a){const i=new Image;i.src='assets/bowl.webp';i.alt='A black bowl of noodles with chopsticks lifting them';i.className='alt';i.style.cssText='position:absolute;right:'+(innerWidth>820?'4%':'0')+';bottom:0;height:100%;width:auto;max-width:none';cv.replaceWith(i);gr.remove()}
+else{let id=null;const mv=e=>{const b=st.getBoundingClientRect();a.to(e.clientX-b.left,e.clientY-b.top)};
+const dn=e=>{if(e.pointerType!='mouse'&&e.currentTarget!=gr)return;if(e.button)return;id=e.pointerId;e.currentTarget.setPointerCapture(id);mv(e);e.preventDefault()};
+for(const el of[gr,cv]){el.addEventListener('pointerdown',dn);el.addEventListener('pointermove',e=>{if(e.pointerId==id)mv(e)});for(const t of['pointerup','pointercancel','lostpointercapture'])el.addEventListener(t,()=>{if(id!=null){id=null;a.free()}})}
+gr.addEventListener('keydown',e=>{const k={ArrowUp:[0,.3],ArrowDown:[0,-.3],ArrowLeft:[-.25,0],ArrowRight:[.25,0]}[e.key];if(k){e.preventDefault();a.nudge(...k)}});gr.addEventListener('blur',()=>a.free());
+const f=()=>{const[x,y]=a.grip();gr.style.transform=`translate(${x}px,${y}px)`;gr.setAttribute('aria-valuenow',Math.round(Math.max(0,Math.min(100,a.y/3*100))))};if(still){f();gr.addEventListener('pointermove',f)}else setInterval(f,120);
+let w=innerWidth;new ResizeObserver(()=>a.resize()).observe(st);new IntersectionObserver(([e])=>a.go(e.isIntersecting&&!document.hidden)).observe(st);document.addEventListener('visibilitychange',()=>a.go(!document.hidden&&st.getBoundingClientRect().bottom>0))}
+$$('.pick input').forEach(i=>i.onchange=()=>{a&&a.pick(i.value);$$('.desc p').forEach(p=>p.hidden=p.dataset.d!=i.value)});
+const T=$$('[role=tab]');const tab=i=>T.forEach((t,k)=>{t.setAttribute('aria-selected',k==i);t.tabIndex=k==i?0:-1;$('#p'+k).hidden=k!=i});T.forEach((t,i)=>{t.onclick=()=>tab(i);t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=(i+d+3)%3;tab(n);T[n].focus()}}});
+const C=$$('.cat');if(innerWidth<=820)$$('[role=tabpanel]').forEach(p=>[...p.children].forEach((d,i)=>d.open=!i));$$('summary').forEach(s=>s.onkeydown=e=>{if(innerWidth>820&&/Enter| /.test(e.key))e.preventDefault()});$('#hot').onchange=e=>{$('#menus').classList.toggle('hotonly',e.target.checked);if(e.target.checked)C.forEach(d=>d.open=true)};addEventListener('resize',()=>{if(innerWidth>820)C.forEach(d=>d.open=true)});$$('summary').forEach(s=>s.tabIndex=innerWidth>820?-1:0);
+const day=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'})).getDay();$$('tr[data-w]').forEach(r=>r.classList.toggle('now',r.dataset.w.includes(day)));
+$('form').onsubmit=e=>{e.preventDefault();$('#ok').textContent='This is a design preview. Please contact Umaii at 910-821-8474.'}})();
