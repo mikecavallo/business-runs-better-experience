@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Johnson CNC, Star NC: homepage concept</title>
+<link rel="preload" href="assets/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="concept">Homepage concept by <a href="https://businessrunsbetter.com" target="_blank" rel="noopener">Business Runs Better</a>. Not the official Johnson CNC website. <a href="https://www.johnsoncnc.com/" target="_blank" rel="noopener">Official site</a></p>
+<header class="top">
+  <a class="brand" href="#top"><img src="assets/logo.webp" width="402" height="128" alt="Johnson CNC, Precision is Our Passion"></a>
+  <button class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav id="menu" aria-label="Main"><a href="#top" aria-current="page">Home</a><a data-x href="#">About us</a><a data-x href="#">Quality</a><a data-x href="#">Services</a><a data-x href="#">Equipment</a><a data-x href="#">Contact us</a><a data-x href="#">Directions</a></nav>
+</header>
+<main id="top">
+<section class="hero" id="hero">
+  <h1 aria-label="Precision is our passion"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></h1>
+  <canvas id="cal" aria-hidden="true"></canvas>
+  <div id="blade"></div>
+  <button id="jaw" type="button" role="slider" aria-label="Caliper jaw" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"></button>
+  <button id="unit" type="button" aria-label="Switch between inches and millimeters"></button>
+  <div class="under"><p>A CNC machine shop in Star, North Carolina. Drag the jaw and see how it measures up.</p><div class="acts"><a class="btn" href="#contact">Ask for a quote</a><a class="btn line" href="tel:9104281245">910-428-1245</a></div></div>
+</section>
+
+<section class="intro">
+  <img src="assets/mill.webp" width="900" height="600" alt="A milling tool cutting a steel part, throwing blue and gold chips">
+  <div><h2>Often ahead of schedule</h2>
+  <p class="lead">We utilize efficient and precise CNC machine tools to manufacture products often times ahead of schedule. That efficiency allows us to keep costs at a minimum, without sacrificing quality.</p>
+  <p>Our computerized production facility is extremely flexible and quickly adaptable to meet your specific needs. Our manufacturing capabilities span a broad range of materials and industries.</p></div>
+</section>
+
+<section class="blast" id="services">
+  <div class="plate"><img src="assets/parts.webp" width="803" height="600" loading="lazy" alt="Finished parts on a shop table: steel flanges and hubs, brass fittings, aluminum rings and a white plastic rail"><canvas id="rust" aria-hidden="true"></canvas><p id="bhint">Rub to sandblast</p></div>
+  <div><h2>From one prototype to full production</h2>
+  <ul><li>Full production on CNC milling and turning centers</li><li>One piece prototype machining</li><li>Small order broaching and keyseating</li><li>Low production surface grinding</li><li>Sandblasting</li><li>Vibratory finishing</li></ul>
+  <button class="btn" id="clean">Blast it clean</button></div>
+</section>
+
+<section class="floor" id="equipment">
+  <div class="head"><h2>36 CNC machines on the floor</h2><div><p id="fnote">Every circle is one machine. Run your hand over them, or pick a kind.</p><div class="kinds" role="group" aria-label="Kinds of machine"><button data-g="0">Vertical machining</button><button data-g="1">Horizontal machining</button><button data-g="2">Turning</button><button data-g="all">Start the whole shop</button></div></div></div>
+  <canvas id="shop" role="img" aria-label="36 machine spindles in a grid"></canvas>
+  <div class="lists" id="lists"></div>
+</section>
+
+<section class="quality">
+  <h2>Quality is a winning formula</h2>
+  <div><p class="lead">Quality is a cornerstone of what we do, and as with everything we strive to better ourselves on a daily basis.</p>
+  <p>In 2013 we saw the need to certify our quality system and sought ISO 9001 certification. We look forward to continuous improvement in all aspects of business.</p>
+  <p><a href="https://www.johnsoncnc.com/quality/" target="_blank" rel="noopener">See our Quality page and ISO 9001 certificate</a></p></div>
+</section>
+
+<section class="apart">
+  <h2>What sets us apart</h2>
+  <dl><div><dt>Full attention to quality</dt><dd>In most cases our product quality far exceeds your minimum requirements.</dd></div><div><dt>Small business size</dt><dd>Our small size allows us to create small town relationships with our customers.</dd></div><div><dt>Large business production</dt><dd>No quantity too large.</dd></div></dl>
+  <p class="vids"><a data-x href="#">Watch our machines at work: three videos</a></p>
+</section>
+
+<section class="contact" id="contact">
+  <div><h2>We look forward to your call</h2>
+  <a class="big" href="tel:9104281245">910-428-1245</a>
+  <p>Fax 910-828-4137<br><a href="mailto:ryanj@johnsoncnc.com">ryanj@johnsoncnc.com</a></p>
+  <address>Johnson CNC LLC<br>133 S Main St<br>Star, NC 27356<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Johnson+CNC,+133+S+Main+St,+Star,+NC+27356" target="_blank" rel="noopener">Directions</a></address></div>
+  <form id="form" novalidate><p>Ask for a quote, get machining advice, or simply contact our team.</p>
+  <label>Name<input name="n" autocomplete="off"></label><label>E-mail address<input name="e" type="email" autocomplete="off"></label><label>Message<textarea name="m" rows="6"></textarea></label><button class="btn">Send</button><p role="status"></p></form>
+</section>
+</main>
+<footer><p>&copy; Johnson CNC LLC</p><p><a data-x href="#">Announcements</a> <a data-x href="#">Share on Facebook</a> <a data-x href="#">Sitemap</a></p></footer>
+<script src="caliper.js" defer></script><script src="app.js" defer></script>
+</body></html>
