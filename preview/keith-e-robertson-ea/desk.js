@@ -1,0 +1,54 @@
+// The concerns listed on the current homepage, one sealed envelope each. Drag them about, or open one.
+(()=>{
+const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const L=[['I owe back taxes','I owe the IRS and state back taxes. I’m afraid an agent is going to knock on my door!','Let me help reduce the burden of worrying about back taxes. I know what to do and more importantly, what not to do.'],
+['LLC or S-Corp?','My friend Jimmy said I should definitely set up an LLC. My brother said he has an S-Corp. What do I do?','Don’t guess at your business entity requirements. Undoing an incorrect choice can be very difficult and expensive.'],
+['Not filed in ten years','I haven’t filed my tax returns in over ten years. Will I face prosecution?','Unfiled tax returns can be a stressful monkey on your back. I can help.'],
+['A notice of lien','I received a “notice of lien” from the IRS. How did I end up in this position?','The IRS works according to a well defined process when it comes to debt collection. Make sure you understand what your obligations and your rights are.'],
+['Was last year done right?','I’m not sure if my taxes were done correctly last year. Is there a way to fix this if needed?','A second set of eyes on your tax return is never a bad idea. Don’t be left guessing.'],
+['Garnished wages','My wages have been garnished due to taxes owed. But, my medical expenses have gone up. Now what?','Sometimes circumstances change and the IRS will modify a garnishment order. You need to engage them to make this happen, however.'],
+['Selling my rental','How do I avoid being surprised by a huge tax bill when I sell my rental property?','There are many ways to be surprised by taxes. Get ahead of this with the right knowledge and planning.'],
+['Payroll taxes not sent','I never sent in my employees’ payroll taxes. Can I fix this mess?','As a business owner, you are the first “trustee” of your employees’ withholding taxes. This is not something the government takes lightly.'],
+['My payroll company','My payroll company treats me like a cash machine. Don’t they realize I’m the customer?','Personal, customized payroll services can often make a huge difference, and it is surprisingly affordable.'],
+['Asset seizure','I think the IRS is going to seize my assets. Is there any other option?','The IRS is often wrong or misguided when it comes to satisfying debt owed. Don’t become a victim; being proactive is critical.'],
+['A plan for my business','My business needs a financial vision and plan. Where do I begin?','Proper planning, with a comprehensive view of your business goals will help assure your long term success.'],
+['The IRS wrote to me','I was contacted by the IRS about my prior taxes; I don’t know what to do.','I know how to handle inquiries and audits from the IRS. This is something you do not want to attempt to handle on your own.'],
+['Paying over time','I owe the IRS a lot of money. I wish I could pay them over time.','In many cases, the IRS will accept a payment plan. Negotiating one does require some skill.'],
+['It’s all too much','I’m overwhelmed by the idea of completing my business and personal tax returns.','You’ve come to the right place. I take the burden off of you and will get this done, accurately and completely.']];
+const C=['#f6f3ea','#e3c08e','#dfe9f0','#f6f3ea','#f0dcb4','#fbfaf6','#d9b27c'],S=['#a34e1c','#1c5b56','#7a2f3c','#2c5a85','#87702a'];
+// where each lies: x and y as shares of the desk, then the angle
+const BIG=[[.41,.04,-7],[.61,.02,5],[.80,.05,-5],[.39,.22,4],[.59,.205,-2],[.80,.24,8],[.42,.40,-5],[.61,.38,6],[.80,.43,-7],[.40,.58,7],[.59,.575,1],[.80,.61,5],[.215,.50,-7],[.49,.76,-5]];
+const SM=[[.03,.33,-9],[.44,.32,8],[.20,.39,4],[.47,.44,-11],[.02,.47,10],[.26,.50,-5],[.48,.56,7],[.05,.60,-12],[.27,.64,9],[.46,.68,-6],[.03,.72,5],[.24,.74,-8],[.36,.38,-3],[.17,.55,13]];
+const desk=$('#desk'),pile=$('#pile'),stage=$('#stage'),env=$('#env'),let_=$('#letter'),count=$('#count'),next=$('#next');const say=$('.say p'),first=say.textContent,tel=document.createElement('a');tel.href='tel:9198468336';tel.textContent='(919) 846-8336';let W,H,w,top=20,busy=false,cur=null,back=null;const done=new Set();
+const E=L.map(([t],i)=>{const b=document.createElement('button'),s=document.createElement('span');b.type='button';b.className='e';s.textContent=t;b.append(s);b.style.setProperty('--c',C[i%C.length]);b.style.setProperty('--s',S[i%S.length]);b.setAttribute('aria-label','Open the envelope: '+t);pile.append(b);const o={b,i,x:0,y:0,r:0};
+  let d=null,moved=false;b.addEventListener('pointerdown',e=>{if(busy)return;d=[e.clientX-o.x,e.clientY-o.y,e.clientX,e.clientY];moved=false;b.style.zIndex=++top;b.setPointerCapture(e.pointerId)});
+  b.addEventListener('pointermove',e=>{if(!d)return;if(!moved&&Math.hypot(e.clientX-d[2],e.clientY-d[3])<7)return;moved=true;o.x=Math.max(-w*.4,Math.min(W-w*.6,e.clientX-d[0]));o.y=Math.max(-w*.1,Math.min(H-w*.3,e.clientY-d[1]));place(o,1.04)});
+  const up=()=>{if(d&&moved)place(o);d=null};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('click',()=>{if(moved){moved=false;return}chain=false;rate=1;open(o)});return o});
+const tf=(o,s=1)=>`translate(${o.x}px,${o.y}px) rotate(${o.r}deg) scale(${s})`,place=(o,s)=>{o.b.style.transform=tf(o,s)};
+function lay(){W=desk.clientWidth;H=desk.clientHeight;const sm=W<=900;w=sm?Math.min(190,W*.485):Math.max(250,Math.min(330,W*.225,H*.4));desk.style.setProperty('--w',w+'px');E.forEach((o,i)=>{const p=(sm?SM:BIG)[i];o.x=p[0]*W;o.y=(sm?.365+(p[1]-.32)*.88:p[1])*H;o.r=p[2];if(sm)o.x=Math.min(o.x,W-w-8);place(o)})}
+function tell(){const n=L.length-done.size;count.textContent=!done.size?L.length+' envelopes':n?n+' still sealed':'A clear desk';next.textContent=n?'Open the next one':'Start again';say.replaceChildren(...(n?[first]:['That was the whole pile. To talk about yours, call ',tel]))}
+// rate: a letter opened with 'Next envelope' plays faster; clicks meanwhile are counted, not lost
+let rate=1,queue=0,chain=false;
+const hurry=()=>{rate=Math.max(rate,4);stage.getAnimations({subtree:true}).forEach(a=>a.updatePlaybackRate(3))};
+const an=(e,k,t,o={})=>still?Promise.resolve():e.animate(k,{duration:t/rate,easing:'cubic-bezier(.3,.7,.2,1)',fill:'both',...o}).finished;
+const clr=()=>[env,let_,...let_.children,...env.querySelectorAll('i')].forEach(e=>e.getAnimations().forEach(a=>a.cancel()));
+async function open(o){if(busy)return;busy=true;cur=o;back=document.activeElement===o.b||document.activeElement===next?document.activeElement:next;
+  const[t,q,a]=L[o.i];$('#q').textContent=q;$('#a').textContent=a;env.classList.remove('turned');env.style.setProperty('--c',C[o.i%C.length]);env.querySelector('.front span').textContent=t;stage.hidden=false;pile.inert=$('.tray').inert=true;clr();o.b.style.visibility='hidden';
+  if(!still){const ew=env.offsetWidth,f=`translate(${o.x+w/2-W/2}px,${o.y+w*.23-H/2}px) rotateZ(${o.r}deg) scale(${w/ew})`,[p1,p2,p3]=let_.children,fl=env.querySelector('.flap'),k=ew*.86/let_.offsetWidth;
+    p1.style.visibility=p3.style.visibility='hidden';let_.style.opacity=0;stage.animate([{backgroundColor:'#07201e00'},{backgroundColor:'#07201ebf'}],{duration:chain?1:500});
+    await an(env,[{transform:f+' rotateY(0)'},{transform:'translate(0,40px) rotateZ(0) scale(1) rotateY(180deg)'}],560);
+    env.getAnimations().forEach(a=>a.cancel());env.classList.add('turned');await an(fl,[{transform:'scaleY(1)',background:'var(--c)'},{transform:'scaleY(0)',background:'var(--c)',offset:.45},{transform:'scaleY(0)',background:'var(--in)',offset:.46},{transform:'scaleY(-1)',background:'var(--in)'}],280,{easing:'linear'});
+    let_.style.opacity='';const c='translate(-50%,-50%)';
+    let_.animate([{transform:`${c} translateY(30px) scale(${k},${k*.8})`,opacity:0,offset:0},{transform:`${c} translateY(-20px) scale(${k},${k*.9})`,opacity:1,offset:.3},{transform:`${c} translateY(-90px) scale(${k})`,offset:.6},{transform:c,offset:1}],{duration:560/rate,fill:'both',easing:'ease-in-out'});
+    await an(env,[{transform:'translate(0,40px)'},{transform:'translate(0,40px)',offset:.45},{transform:`translate(0,${H*.8}px) rotate(-7deg)`}],640,{easing:'ease-in'});
+    p1.style.visibility=p3.style.visibility='';an(p3,[{transform:'rotateX(-176deg)'},{transform:'rotateX(0)'}],460);await an(p1,[{transform:'rotateX(176deg)'},{transform:'rotateX(0)'}],460,{delay:90/rate})}
+  else env.style.display='none';
+  done.add(o.i);tell();$('#nx').hidden=done.size===L.length;let_.focus({preventScroll:true});busy=false;rate=1;if(queue){queue--;if(done.size<L.length)follow();else queue=0}}
+async function shut(){if(busy||!cur)return;busy=true;const x=W<=900?-W*.2:-W*.36;await an(let_,[{transform:'translate(-50%,-50%)',opacity:1},{transform:`translate(-50%,-50%) translate(${x}px,${H*.45}px) rotate(-9deg) scale(.2)`,opacity:0}],320,{easing:'ease-in'});stage.hidden=true;pile.inert=$('.tray').inert=false;clr();cur=null;busy=false}
+async function follow(){if(busy||!cur)return;if(done.size===L.length)return;if(!still){const g=let_.cloneNode(true);g.removeAttribute('id');g.inert=true;g.setAttribute('aria-hidden','true');g.removeAttribute('aria-live');g.querySelectorAll('[id]').forEach(e=>{if(e.id==='q')e.className='q';if(e.id==='a')e.className='a';e.removeAttribute('id')});g.style.pointerEvents='none';stage.append(g);const x=W<=900?-W*.2:-W*.36;g.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:`translate(-50%,-50%) translate(${x}px,${H*.45}px) rotate(-9deg) scale(.2)`,opacity:0}],{duration:300,easing:'ease-in',fill:'both'}).finished.finally(()=>g.remove());let_.style.opacity=0}cur=null;chain=true;rate=queue?4:1.9;await nxt()}
+const nxt=async()=>{if(done.size===L.length){done.clear();E.forEach(o=>o.b.style.visibility='');lay();drop();tell();return}const s=E.filter(o=>!done.has(o.i)).sort((a,b)=>(+b.b.style.zIndex||b.i)-(+a.b.style.zIndex||a.i));await open(s[0])};
+next.addEventListener('click',()=>{if(!busy){chain=false;rate=1;nxt()}});$('#nx').addEventListener('click',follow);stage.addEventListener('click',e=>{if(!busy)return;e.stopPropagation();e.preventDefault();if(chain)queue=Math.min(queue+1,L.length-done.size-1);hurry()},true);const fin=async()=>{await shut();(back&&back.style.visibility!=='hidden'?back:next).focus({preventScroll:true})};$('#cl').addEventListener('click',fin);
+stage.addEventListener('click',e=>{if(e.target===stage)fin()});addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)fin()});
+function drop(){if(still)return;E.forEach((o,i)=>o.b.animate([{transform:`translate(${o.x+W*.1}px,${-w}px) rotate(${o.r*3+30}deg) scale(1.15)`},{transform:tf(o)}],{duration:520,delay:i*45,easing:'cubic-bezier(.2,.8,.3,1)',fill:'backwards'}))}
+lay();tell();drop();let lw=innerWidth,lt;addEventListener('resize',()=>{clearTimeout(lt);lt=setTimeout(()=>{if(innerWidth!==lw){lw=innerWidth;lay()}},150)});
+})();
