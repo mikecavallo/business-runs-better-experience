@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Divin’ Dawgs Scuba, New Bern NC: homepage concept</title>
+<link rel="icon" href="assets/logo.webp">
+<link rel="preload" href="assets/BowlbyOne.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="lib/three.js"><link rel="modulepreload" href="dog.js">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="concept">Homepage concept by <a href="https://businessrunsbetter.com" target="_blank" rel="noopener">Business Runs Better</a>. Not the official Divin’ Dawgs Scuba website. <a href="https://divindawgs.com/" target="_blank" rel="noopener">Official site</a></p>
+<header><a class="logo" href="#top"><img src="assets/logo.webp" width="400" height="261" alt="Divin’ Dawgs Scuba"></a><nav aria-label="Main"><a href="#learn">Learn<span> to dive</span></a><a href="#rentals">Rentals</a><a href="#service">Service</a><a href="#travel">Travel</a><a href="#staff">Staff</a><a href="#visit">Visit</a><a href="#" data-x="The online shop">Shop</a></nav><a class="tel" href="tel:2526383432">252-638-3432</a></header>
+<main>
+<section class="dive" id="top">
+  <picture class="poster"><source media="(max-aspect-ratio:1/1)" srcset="assets/sea-tall.webp"><img src="assets/sea.webp" width="1440" height="800" alt="A yellow Labrador in scuba gear swims past a shipwreck"></picture>
+  <canvas id="sea" aria-hidden="true"></canvas>
+  <div class="head"><h1>We don’t sell certifications. <span>We train divers.</span></h1></div>
+  <div class="comp"><button type="button" id="air" aria-describedby="say"><span>Breathe in</span></button><div class="read"><p><b id="depth">48</b> ft</p><p><b id="got">0</b> bones</p></div><p id="say" aria-live="polite">Hold to breathe in and rise. Let go to breathe out and sink.</p></div>
+</section>
+
+<section class="learn" id="learn">
+  <div class="top"><h2>How deep do you want to go?</h2><div class="pool"><p><b>Start in the pool.</b> Try SCUBA is an introduction to breathing underwater, with one of our instructors beside you.</p><a class="btn" href="tel:2526383432">Try SCUBA from $75</a></div></div>
+  <div class="chart" id="chart">
+    <ol id="bars"></ol>
+    <div class="line" id="line"><output id="ft">60 ft</output></div>
+    <input type="range" id="dep" min="10" max="200" step="5" value="60" aria-label="Depth in feet">
+  </div>
+  <p class="ans" id="ans" aria-live="polite"></p>
+  <p class="more">Every course has its own prerequisites, and dates are set with the shop. We also teach Supervised Diver, Essentials, Open Water Sidemount, Rescue, Recreational Trimix, Master Diver, Self-Sufficient Diver and DPV, plus wreck, cavern, decompression, trimix and gas blending. Ready to go pro? Ask about Dive Master and instructor development.</p>
+</section>
+
+<section class="wel">
+  <img src="assets/class.webp" width="500" height="316" alt="Three divers in gear talking in the water beside a dock" loading="lazy">
+  <div><h2>What’s your dream dive?</h2><p>Whether it’s a sea of tropical fish on a pristine coral reef, exploring the shipwrecks of the Graveyard of the Atlantic, diving with sharks in the Bahamas or somewhere in between, Divin’ Dawgs Scuba can train and outfit you to make that dream come true.</p><p>From our inception, the Divin’ Dawgs philosophy has embodied training first and foremost. Come train with and learn from some of the best divers and instructors in the industry.</p>
+  <ul><li><img src="assets/sdi.webp" width="202" height="208" alt="Scuba Diving International" loading="lazy"></li><li><img src="assets/tdi.webp" width="261" height="214" alt="Technical Diving International" loading="lazy"></li><li><img src="assets/frti.webp" width="420" height="158" alt="First Response Training International" loading="lazy"></li></ul></div>
+</section>
+
+<section class="rent" id="rentals">
+  <div class="rh"><h2>Pack for the weekend</h2><p>New diver without your own gear? Trying something before you buy? Take it off the wall and see the price for a three-day weekend rental.</p></div>
+  <div class="wall" id="wall"></div>
+  <div class="slip"><h3>Your weekend rental</h3><ul id="list"></ul><div class="days"><span id="dl">Extra days</span><button type="button" data-n="-1" aria-label="Fewer days">−</button><output id="days" aria-labelledby="dl">0</output><button type="button" data-n="1" aria-label="More days">+</button></div><p class="sum"><span>Total</span><b id="sum">$0</b></p><p id="note"></p><a class="btn" href="tel:2526383432">Call to check availability</a></div>
+  <p class="alt">Also for rent: hooded vest $8, weight pouch $10, mask and snorkel $10, fins $10, aluminum 80 with nitrox $18, steel tank with air $18 or nitrox $20 (tanks are $5 per extra day). Weights are free when rented with a package. Prices are from divindawgs.com, so please confirm with the shop.</p>
+</section>
+
+<section class="svc" id="service">
+  <div><h2>We service what we sell</h2><p>All our service technicians are factory trained and certified for warranty servicing and repairs. Wetsuits, regulators, manifolds, BCs, tanks and most anything else dive related. We are prepared to keep you diving.</p><img src="assets/gear.webp" width="800" height="533" alt="Close view of a dive console with compass and gauge" loading="lazy"></div>
+  <table><caption class="sr">Cylinder and regulator service prices</caption><tbody>
+  <tr><th scope="row">Hydrostatic test</th><td>$30</td></tr><tr><th scope="row">Visual inspection, air or EANx cylinder</th><td>$30</td></tr><tr><th scope="row">Valve overhaul</th><td>$20 + parts</td></tr><tr><th scope="row">Cylinder tumble</th><td>$35</td></tr><tr><th scope="row">Cylinder whip</th><td>$10</td></tr><tr><th scope="row">Recondition O-ring seat</th><td>$5</td></tr><tr><th scope="row">Oxygen cleaning<small>Includes Viton O-rings and Christo-Lube</small></th><td>$35</td></tr><tr><th scope="row">Regulator service and overhaul<small>Not including environmentally sealed</small></th><td>From $45 a stage</td></tr><tr><th scope="row">Computer battery, annual BCD service</th><td>By model</td></tr></tbody></table>
+</section>
+
+<section class="trav" id="travel"><img src="assets/trips.webp" width="800" height="533" alt="Three divers under clear water with palm trees above the surface" loading="lazy"><div><h2>Travel with us</h2><p>Short trips to exotic vacations. We’ve got a trip for you!</p><p>No trips are listed online right now. Call and ask what’s coming up.</p><a class="btn" href="tel:2526383432">Ask about the next trip</a></div></section>
+
+<section class="staff" id="staff"><h2>Meet the dawgs</h2>
+<ul>
+<li><img src="assets/staff-1.webp" width="420" height="352" alt="Tim Stelma" loading="lazy"><div><h3>Tim Stelma</h3><p class="r">Owner, instructor, technician</p><p>A retired United States Marine who found another passion under water. “Not only the thrill of diving, but teaching the next generation of divers a passion that I fell in love with.”</p></div></li>
+<li><img src="assets/staff-2.webp" width="420" height="484" alt="Kevin Blaylock" loading="lazy"><div><h3>Kevin Blaylock</h3><p class="r">Owner, manager, technician</p><p>On his 40th birthday he was given a gift certificate for his open water certification, and he never looked back. He is now a Rescue Diver and a technician for many of the brands we carry.</p></div></li>
+<li><img src="assets/staff-3.webp" width="420" height="420" alt="Jess Livingston" loading="lazy"><div><h3>Jess Livingston</h3><p class="r">Sales, rescue diver</p><p>Raised in Montana, then the Marine Corps. Diving since 2023. “My favorite is Bermuda so far! I look forward to learning more! Also, no, I didn’t lose a bet, I enjoy my half shaved head!”</p></div></li>
+<li><img src="assets/staff-4.webp" width="420" height="818" alt="Gust Rose in a drysuit and dive gear" loading="lazy"><div><h3>Gust Rose</h3><p class="r">Instructor, sales, technician</p><p>Born and raised in Ohio, and a Marine Corps veteran. An active instructor who also fixes anything IT related. You will probably find Gust behind the counter or on the sales floor. Come by and see Gust!</p></div></li>
+<li><img src="assets/staff-5.webp" width="420" height="560" alt="Dedan C Langston" loading="lazy"><div><h3>Dedan C Langston</h3><p class="r">Instructor</p><p>A network engineer by day who lives and breathes scuba diving, “an addiction that was born in 1996.” An independent PADI instructor and Master Scuba Diver Trainer who teaches specialties for us.</p></div></li>
+</ul></section>
+
+<section class="visit" id="visit">
+  <div><h2>Come see us</h2><p class="now" id="now"></p><address>801 Cardinal Rd<br>New Bern, NC 28562</address><p><a class="big" href="tel:2526383432">252-638-3432</a><a href="mailto:info@divindawgs.com">info@divindawgs.com</a></p><p class="soc"><a href="#" data-x="The Facebook link">Facebook</a> <a href="#" data-x="The Instagram link">Instagram</a> <a href="#" data-x="Your account page">My account</a></p></div>
+  <table id="hrs"><caption>Evenings by appointment. Contact Gust or Kevin for appointments.</caption><tbody><tr data-d="1"><th scope="row">Monday</th><td>10 am to 6 pm</td></tr><tr data-d="2"><th scope="row">Tuesday</th><td>10 am to 6 pm</td></tr><tr data-d="3"><th scope="row">Wednesday</th><td>By appointment</td></tr><tr data-d="4"><th scope="row">Thursday</th><td>10 am to 6 pm</td></tr><tr data-d="5"><th scope="row">Friday</th><td>10 am to 6 pm</td></tr><tr data-d="6"><th scope="row">Saturday</th><td>By appointment</td></tr><tr data-d="0"><th scope="row">Sunday</th><td>By appointment</td></tr></tbody></table>
+  <form><h3>Send us a message</h3><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Message<textarea name="message" rows="4" required></textarea></label><button class="btn" type="submit">Send</button><p aria-live="polite"></p></form>
+</section>
+</main>
+<footer><p>Divin’ Dawgs Scuba, 801 Cardinal Rd, New Bern</p><a href="tel:2526383432">252-638-3432</a><p class="art">The dog, the wreck, the sea and the gear drawings are artwork made for this concept. The photos, logos, prices and course depths come from the Divin’ Dawgs website, and staff bios are shortened from it.</p></footer>
+<p class="toast" id="toast" role="status" hidden></p>
+<script src="app.js"></script><script type="module" src="dive.js"></script>
+</body></html>
