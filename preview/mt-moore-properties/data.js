@@ -1,0 +1,29 @@
+// name, town, facts line, status, details (from each property's own page)
+const TOWN={Kinston:['yellow','#f2c21a'],'La Grange':['blue','#1f7fd0'],Dover:['green','#4fa06c'],Vanceboro:['white','#f7f6f2'],Greenville:['black','#3b3a3c'],'New Bern':['red','#dc4a3a'],Ayden:['silver','#a9b2b8'],Straits:['teal','#2aa3a6']};
+const OPEN='Taking applications',OCC='Occupied';
+const P=[
+['3651 Hwy 55 W','Kinston','3 bedrooms, 1.5 baths, $1,750 a month',OPEN,'$1,750 per month. Available soon. Attached one-car garage, central heat, LVP and vinyl floors, dual sinks, electric range, refrigerator, lawn, washer and dryer hook-up. Close to most shopping.','Brick ranch home with a wide lawn'],
+['Nichols Dr','Vanceboro','3 bedrooms, 2 baths',OCC,'Manufactured home. Central heat, electric heat and air, dual sinks, carpet and vinyl floors, laundry room, washer and dryer hook-up. No appliances.','Long manufactured home on an open lot'],
+['South Caswell St','La Grange','2 bedrooms, 1 bath',OCC,'Central heat and air, hardwood floors, back porch, screened-in porch, washer and dryer hook-up. Furnish your own appliances. No smoking. No pets inside or outside.','Yellow cottage with a white front porch and metal roof'],
+['Coleman Lane','La Grange','3 bedrooms, 2 baths',OCC,'Nice size yard and large closets. Central heat, carpet and vinyl floors. Washer, dryer and dishwasher hook-ups. No appliances.','White house with a porch and a wide driveway'],
+['W King St','La Grange','1 bedroom, 1 bath',OPEN,'Available soon. Central heat, electric heat and air, electric range, carpet and vinyl floors, washer hook-up. Close to most shopping. Ask Travis about the rent.','Small white house with a front porch'],
+['N Main St','Dover','3 bedrooms, 1½ baths','Not available','Central heat and A/C (gas pack), high ceilings, screened-in porch, laundry room, electric range, vinyl floors, washer and dryer hook-up.','Older home with a screened porch and a peaked roof'],
+['Hwy 55 E','Dover','2 bedrooms, 2 baths',OCC,'Carport and deck. Central heat, electric heat and air, laundry room, tile and vinyl floors, washer and dryer hook-up.','Brick home set back behind a large lawn'],
+['Cal Jones Rd','Ayden','3 bedrooms, 2 baths','Sold','Manufactured home. Central heat, deck, laundry room, electric range, refrigerator, washer and dryer hook-up.','Manufactured home under tall pines'],
+['Crestway Place','Greenville','3 bedrooms, 2 baths',OCC,'1,400 sq ft single-family home in a small, quiet neighborhood. Lawn maintenance included. Vaulted ceiling, fireplace, built-in microwave, attic storage, dual sinks, refrigerator. No pets inside or outside. No smoking.','White house with a peaked entry and brick steps'],
+['East Wilson St','Dover','3 bedrooms, 1 bath',OCC,'Detached garage for two, back porch, shed and workshop. Hardwood floors, fireplace, central heat, dual sinks, laundry room, electric range, refrigerator.','White farmhouse with a deep porch and metal roof'],
+['Hwy 43 S','Vanceboro','Manufactured home',OCC,'Central heat, electric heat and air, carpet, electric range, laundry room.','Manufactured home beside a palm tree'],
+['Laurel St','New Bern','3 bedrooms, 2 baths','Remodel in progress','1,900 sq ft. Detached garage, deck, hardwood floors, dual sinks, laundry room, electric range, refrigerator, washer and dryer hook-up.','Brick and siding home with a long driveway'],
+['West Queen St','La Grange','3 bedrooms, 2 baths',OCC,'Single-family home with a one-car garage.','Cream house with an attached garage'],
+['Hwy 55 West, carport','Kinston','2 bedrooms, 1 bath',OCC,'Carport, fireplace, hardwood, tile and vinyl floors, gas heating, laundry room, dual sinks, electric range, refrigerator.','Low brick home behind a shaded lawn'],
+['Hwy 55 West, shed','Kinston','2 bedrooms, 2 baths',OCC,'Carport and shed. Central heat, ceramic tile and carpet, laundry room, dual sinks, electric range, washer and dryer hook-up.','Brick home with a small front porch'],
+['N Main St, workshop','Dover','3 bedrooms, 1 bath',OCC,'Workshop and shed. Hardwood, carpet and vinyl floors, central heat, laundry room, electric range, refrigerator.','White house with a metal roof and picket fence'],
+["Harker's Island Road",'Straits','3 bedrooms, 2 baths',OCC,'2,000 sq ft. Carport and detached garage, back porch, deck and outdoor shower. Fireplace, vaulted ceiling, hardwood floors. Lawn maintenance included.','Ranch home with a long front porch and carport'],
+['Joyner St','La Grange','3 bedrooms, 1 bath',OPEN,'Available soon. Central heat, window unit A/C, electric range, vinyl floors, washer and dryer hook-up. Ask Travis about the rent.','Pale yellow house with a white porch'],
+['Spring Hill Street','La Grange','2 bedrooms, 1 bath',OCC,'Central heat, window unit A/C, carpet and vinyl floors, electric range, refrigerator. Close to most shopping.','Gray cottage with a small porch'],
+['Belltown Rd','Dover','3 bedrooms, 2 baths','Sold','Manufactured home at Fort Barnwell. Fireplace, laundry room, central heat, carpet, washer and dryer hook-up.','Manufactured home under autumn trees'],
+['Brandy Avenue','La Grange','4 bedrooms, 2 baths',OCC,'1,850 sq ft manufactured home. Fireplace, laundry room, central heat, carpet, electric range, refrigerator.','White manufactured home on a grassy lot'],
+['Brandy Ave','La Grange','3 bedrooms, 2 baths',OCC,'Spacious doublewide on a private lot, 1,900 sq ft. Fireplace, laundry room, electric range, refrigerator.','Long white doublewide with a small porch'],
+['Warehousing','Dover','3 loading docks',OCC,'$2,500 per month. Lots of open floor plan space, ground-level walk-out, cement floor, central heat, 8 bathrooms.','Long metal warehouse in a field'],
+['Hwy 55 West, store','Kinston','Commercial, 2 bathrooms',OCC,'Cement block building with concrete floors, central heat and rock parking.','Low white block building with a covered front']];
+const SMALL=[7,11,20,21,22];
