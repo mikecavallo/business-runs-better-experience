@@ -5,7 +5,7 @@
 body{margin:0;background:var(--ink);color:var(--cream);font:400 18px/1.5 Lexend,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .concept{margin:0;background:#0d0a0f;color:var(--cream);font-size:14px;line-height:20px;text-align:center;padding:6px 14px}
-.top{position:sticky;top:0;z-index:9;height:72px;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 66px}
+.top{position:sticky;top:0;z-index:9;height:72px;background:rgb(255 255 255/.98);color:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 66px}
 .logo{display:block;line-height:0}.logo img{width:166px;height:auto}
 #nav{display:flex;gap:26px}#nav a{font-size:16px;font-weight:500;text-decoration:none;padding:10px 0;background:linear-gradient(var(--red),var(--red)) 0 calc(100% - 6px)/0 2px no-repeat;transition:background-size .3s var(--out)}
 #nav a:hover,#nav a:focus-visible{background-size:100% 2px}.burger{display:none}
