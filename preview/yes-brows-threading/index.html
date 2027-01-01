@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Yes! Brows Threading Studio, Burlington NC</title>
+<meta name="description" content="Eyebrow threading at 2757 South Church Street, Burlington, NC. Open seven days a week. (336) 584-1217.">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#threading">Skip to content</a>
+<p class="note">Homepage concept by <a href="https://businessrunsbetter.com">Business Runs Better</a>. Not the official Yes! Brows website. <a href="http://www.yesbrows.com/">See the current site</a></p>
+<header class="hero" id="home">
+  <div class="bar">
+    <a class="logo" href="#home">Yes! Brows</a>
+    <nav aria-label="Main">
+      <a href="#threading">Threading</a><a href="#specials">Specials</a><a href="#location">Location</a><a href="#contact">Contact Us</a>
+    </nav>
+    <a class="tel" href="tel:+13365841217">(336) 584-1217</a>
+    <button class="menu" aria-expanded="false" aria-controls="mnav">Menu</button>
+  </div>
+  <nav id="mnav" aria-label="Phone menu" hidden>
+    <a href="#home">Home</a><a href="#threading">Threading</a><a href="#specials">Specials</a><a href="#location">Location</a><a href="#contact">Contact Us</a>
+  </nav>
+  <canvas id="word" aria-hidden="true"></canvas>
+  <div id="room"></div>
+  <div class="herofoot">
+    <div><h1><span class="vh">Yes! </span><span class="bw">Brows </span>Threading Studio</h1><p class="lead">Welcome! We are in Burlington, open seven days a week.</p></div>
+    <div class="ctl">
+      <button id="auto" class="btn">Thread it for me</button>
+      <p id="say" aria-live="polite">Drag the thread across the letters.</p>
+    </div>
+  </div>
+</header>
+<main>
+<section id="threading" class="why">
+  <div class="whyhead">
+    <h2>What threading does for your brows</h2>
+    <img src="assets/benefits.webp" width="600" height="300" alt="A close portrait showing neatly shaped eyebrows" loading="lazy">
+  </div>
+  <ul class="strings">
+    <li><p>Beautifies the shape of your eyebrows and gives a more youthful appearance</p></li>
+    <li><p>Safer than waxing or chemical methods</p></li>
+    <li><p>Will not damage your skin, great for people with sensitive skin</p></li>
+    <li><p>Results typically last longer than waxing</p></li>
+    <li><p>Recommended by dermatologists</p></li>
+    <li><p>With regular treatment, hair growth is finer</p></li>
+  </ul>
+</section>
+<section id="specials" class="spec">
+  <h2>Current specials</h2>
+  <div class="line">
+    <svg class="cord" aria-hidden="true"><path/></svg>
+    <div class="tag" tabindex="0" role="group" aria-label="Special: $5 off with 2 items"><i></i><b>$5 off</b><span>with 2 items</span></div>
+    <div class="tag" tabindex="0" role="group" aria-label="Special: $40 for full service"><i></i><b>$40</b><span>for full service</span></div>
+    <figure class="tag pic"><i></i><img src="assets/eye-violet.webp" width="300" height="236" alt="An eye with violet shadow under a shaped brow" draggable="false"></figure>
+  </div>
+  <p class="specnote">Give a tag a swing, then <a href="#contact" data-s="Current specials">ask us about the specials</a>.</p>
+</section>
+<section id="location" class="visit">
+  <div class="vtop">
+    <h2 id="open">Open seven days a week</h2>
+    <div class="addr">
+      <p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=2757+South+Church+Street+Burlington+NC+27215">2757 South Church Street<br>Burlington, NC 27215</a></p>
+      <p><a href="tel:+13365841217">(336) 584-1217</a></p>
+      <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=2757+South+Church+Street+Burlington+NC+27215">Get directions</a>
+    </div>
+  </div>
+  <ol class="week" id="week"></ol>
+  <p class="hol">Closed Easter, Thanksgiving, and Christmas. Open at noon on New Year's Day, the day after Thanksgiving, and the day after Christmas.</p>
+</section>
+<section id="contact" class="contact">
+  <div>
+    <h2>Have a question? Want to comment?</h2>
+    <p>We would love to hear from you!</p>
+    <img src="assets/eye-brown.webp" width="300" height="236" alt="A brown eye under a full, shaped brow" loading="lazy">
+  </div>
+  <form id="form" novalidate>
+    <div class="two"><label>Name<input name="n" autocomplete="name"></label>
+    <label>Email<input name="e" type="email" autocomplete="email"></label></div>
+    <label>Subject<input name="s" id="subj"></label>
+    <label>Message<textarea name="m" rows="5"></textarea></label>
+    <button class="btn">Send message</button>
+    <p id="fnote" role="status"></p>
+  </form>
+</section>
+</main>
+<footer>
+  <p class="logo">Yes! Brows</p>
+  <p>Yes! Brows Threading Studio<br>2757 South Church Street, Burlington, NC 27215</p>
+  <p><a href="tel:+13365841217">(336) 584-1217</a></p>
+  <nav aria-label="Footer"><a href="#home">Home</a><a href="#threading">Threading</a><a href="#specials">Specials</a><a href="#location">Location</a><a href="#contact">Contact Us</a></nav>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
