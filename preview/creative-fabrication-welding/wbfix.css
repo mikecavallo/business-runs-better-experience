@@ -1,0 +1,2 @@
+/* 98% opaque sticky bars: avoid Chrome-no-GPU black flash over WebGL. Design unchanged. */
+div.concept{background-color:rgba(28,42,48,.98)!important}
